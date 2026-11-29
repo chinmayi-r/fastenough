@@ -1,0 +1,11 @@
+task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
+glass,90,oracle,0.7353,310,8,166,reflex_step,0.6176,260.1
+glass,91,oracle,0.96,304,12,192,reflex_step,0.76,255.5
+glass,92,oracle,1.0,344,12,218,reflex_step,0.8405,316.2
+glass,93,oracle,0.75,449,24,262,reflex_step,0.6429,256.4
+glass,94,oracle,1.0,500,25,279,reflex_step,0.7143,321.3
+glass,95,oracle,0.75,143,60,1167,reflex_step,0.75,648.4
+glass,96,oracle,1.0,411,23,275,reflex_step,0.8824,242.0
+glass,97,oracle,0.9355,302,60,1063,reflex_step,0.5806,1543.3
+glass,98,oracle,0.9545,229,60,957,reflex_step,0.5455,989.7
+glass,99,oracle,1.0,500,26,324,reflex_step,0.8235,492.5

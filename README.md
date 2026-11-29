@@ -1,8 +1,9 @@
 # fastenough
 
 **What this is.** Tasks for a robot where the world keeps moving while the robot thinks, so every second of
-thinking has a price. There is one task so far: a fire spreads in the lab room, and the robot carries items to a
-safe strip before the room burns. It runs on the lab's kinder simulator (kindergarden at commit `86c55a4`, pybullet).
+thinking has a price. In every task a fire spreads in the lab room, and the robot carries items to a safe strip
+before the room burns. Six tasks add one thing each to the fire: an alarm with a hidden deadline, glass on the floor,
+wind, a flood, people to rescue, and an extinguisher ([TASKS.md](fastenough/research/fire/TASKS.md)). It runs on the lab's kinder simulator (kindergarden at commit `86c55a4`, pybullet).
 
 **What it is for.** To study when thinking is worth its time. A simple rule that never thinks and a strong model
 that thinks slowly should both fall short, so that there is something to gain from choosing between them.
@@ -19,6 +20,28 @@ that thinks slowly should both fall short, so that there is something to gain fr
 
 `tasks` imports nothing from `design` or `research`, and `design` imports nothing from `research`.
 [fastenough/test_layers.py](fastenough/test_layers.py) checks this.
+
+## The result so far, in short
+
+On rooms 0-99 of all seven tasks ([TASKS.md](fastenough/research/fire/TASKS.md) sections 7 and 10):
+
+- **A one-line rule improves when it picks up nearby items on the way home** ("batching"), by 0.03-0.07 on every task.
+- **Liane's method works**: a strong model writes, before the game, a Python program from recorded games, and the
+  program plays in milliseconds. Taught by a slow planner's games instead of a slow language model's, the program is
+  better on 6 of 7 tasks and comes within 0.01-0.05 of the planner on four of them.
+- **What is left to the oracle has two parts.** One is information no robot has (on the alarm, knowing the deadline
+  is worth 0.14). The other is search a better program could still capture (on the fire, the fair planner is level
+  with the oracle, 0.14 above the program).
+
+| task | reflex | best rule with batching | program taught by Haiku | program taught by the planner | fair planner | oracle |
+|---|---|---|---|---|---|---|
+| fire | 0.61 | 0.68 | 0.68 | 0.70 | 0.84 | 0.85 |
+| alarm | 0.55 | 0.64 | 0.58 | 0.62 | 0.69 | 0.83 |
+| glass | 0.46 | 0.63 | 0.63 | 0.73 | 0.74 | 0.83 |
+| wind | 0.52 | 0.55 | 0.61 | 0.66 | 0.68 | 0.74 |
+| flood | 0.52 | 0.56 | 0.59 | 0.69 | 0.73 | 0.77 |
+| people | 0.37 | 0.48 | 0.59 | 0.53 | 0.56 | 0.65 |
+| extinguisher | 0.61 | 0.68 | 0.70 | 0.74 | 0.86 | 0.91 |
 
 ## The fire room
 
@@ -55,6 +78,9 @@ python -m fastenough.research.fire.run_rooms --tag my_run --agents random reflex
 - The fourth line is the research runner, the one every stored result comes from. A run named `my_run` writes into
   `fastenough/research/fire/results/firelab_sim/my_run/`. `--help` lists every setting.
 
+Runs that call a model go through a gateway whose address is not kept in this public repository: export
+`KT_API_BASE` first. The key is read from a file and never printed.
+
 ## How to add an agent
 
 Write a program: one Python file with a class `Policy` that has `decide(obs)`. What it sees and what it may answer
@@ -69,6 +95,10 @@ is in [PROGRAM_API.md](fastenough/tasks/fire/PROGRAM_API.md). A worked example i
 | `always`, `commit`, `moving` | [tasks/fire/thinkers.py](fastenough/tasks/fire/thinkers.py) | a planner before every command; a planner that plans once; the reflex acting while the planner plans |
 | `model`, `rrara1` | [research/fire/model_agents.py](fastenough/research/fire/model_agents.py) | a language model asked before every command; the rule acting while a model checks it in the background |
 | a program | [tasks/fire/programs.py](fastenough/tasks/fire/programs.py) | a Python file with no model call |
+| the fast rules, `<rule>+batch` | [research/fire/run_tasks.py](fastenough/research/fire/run_tasks.py) | each task's one-line variant of the reflex; `+batch` first picks up items within 3 cells before going home |
+| `oracle` | [research/fire/oracle.py](fastenough/research/fire/oracle.py) | at every decision tries each command and lets a rule finish the room; it replays the true future, so it cheats and is an upper bound |
+| `fair_oracle_K` | [research/fire/oracle.py](fastenough/research/fire/oracle.py) | the same search over K imagined futures that redraw everything not yet known; it knows nothing a program could not, but takes up to hours per room |
+| Liane's method | [research/fire/compile.py](fastenough/research/fire/compile.py) | Opus writes a program from recorded games: of a slow model (`--teacher model`) or of the fair oracle (`--teacher planner`); the program is then tested on rooms it never saw |
 
 Thinking time is charged in ticks, ticks = ceil(seconds x 10) ([clock.py](fastenough/tasks/fire/clock.py)).
 
@@ -79,6 +109,7 @@ Thinking time is charged in ticks, ticks = ceil(seconds x 10) ([clock.py](fasten
 | [results/firelab_sim/](fastenough/research/fire/results/firelab_sim/) | the simulator runs. One folder per run, one row per room and agent in `rows_*.csv`. The saved games are not in git. |
 | [results/firelab_gate/](fastenough/research/fire/results/firelab_gate/) | the rule check's files |
 | [results/firelab_compiled/](fastenough/research/fire/results/firelab_compiled/) | programs written before the game by a model, and their test files |
+| [results/tasks/](fastenough/research/fire/results/tasks/) | all seven tasks: every agent's rows, the oracles, the programs (its [README](fastenough/research/fire/results/tasks/README.md) says which folder is which) |
 
 Scripts in [fastenough/research/fire/scripts/](fastenough/research/fire/scripts/) read these files and play nothing:
 `all_agents_table.py` (every agent on rooms 0 to 49), `gap_table.py` (every run against the reflex),

@@ -1,0 +1,2 @@
+task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
+wind,65,oracle,0.4688,101,5,97,reflex_wind+batch,0.0,58.8

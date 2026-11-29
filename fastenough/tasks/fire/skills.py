@@ -11,6 +11,7 @@ state vector (A74).
 
 from __future__ import annotations
 
+import heapq
 import math
 import time
 from typing import Callable, NamedTuple
@@ -38,15 +39,15 @@ class Skills:
         self.env = env
         self.inner = env.unwrapped._object_centric_env  # pylint: disable=protected-access
         self.fire, self.items = self.inner.fire, self.inner.items
-        nx, ny = self.fire.config.shape
-        solid = {(int(i), int(j)) for i, j in np.argwhere(self.fire.state == BLOCKED)}
-        # Cells the base may centre on: none of the 9 cells around and under it is a wall or furniture.
-        # The rule check's rule; scripts/kinder_probe_clear_cells.py found the simulator allows the same 161.
-        self.open = {
-            (i, j) for i in range(nx) for j in range(ny)
-            if not any((i + a, j + b) in solid for a in (-1, 0, 1) for b in (-1, 0, 1))
-        }
+        self.glass, self.alarm = self.inner.glass, self.inner.alarm  # None outside the glass and alarm tasks
+        self.wind, self.flood, self.extinguisher = self.inner.wind, self.inner.flood, self.inner.extinguisher  # likewise
         self.start()
+
+    @property
+    def open(self) -> set:
+        """Cells the base may centre on: none of the 9 cells around and under it is a wall or furniture (the rule
+        check's rule; scripts/kinder_probe_clear_cells.py found the simulator allows the same 161), nor the shut door."""
+        return self.inner.standable()
 
     def start(self) -> None:
         """Call after every env.reset."""
@@ -69,12 +70,15 @@ class Skills:
     def _finish(self, since: int, done: bool, reason: str) -> Result:
         return Result(self.ticks - since, done, "ok" if done else "episode over" if self.over else reason)
 
-    def route(self, goal: Callable[[Cell], bool], cross: bool = False) -> list[Cell] | None:
+    def route(self, goal: Callable[[Cell], bool], cross: bool = False, glass: bool = False) -> list[Cell] | None:
         """Breadth-first search from the robot's cell: the shortest list of cells to one where goal is true.
 
-        cross=False keeps out of cells that are burning now. None if there is no way.
+        cross=False keeps out of cells that are burning now. glass=False keeps off cells with pieces (glass task);
+        glass=True allows them but steps on as few as it can, then walks as little as it can. None if there is no way.
         """
-        start = self.cell()
+        if (self.glass is not None and self.glass.cells) or self.flood is not None:
+            return self._glass_route(goal, cross, glass)
+        start, opened = self.cell(), self.open
         prev, layer = {start: None}, [start]
         while layer:
             for c in layer:
@@ -88,11 +92,38 @@ class Skills:
             for i, j in layer:
                 for di, dj in NEIGHBOURS:
                     n = (i + di, j + dj)
-                    if n in prev or n not in self.open or (not cross and self.fire.state[n] == BURNING):
+                    if n in prev or n not in opened or (not cross and self.fire.state[n] == BURNING):
                         continue
                     prev[n] = (i, j)
                     nxt.append(n)
             layer = nxt
+        return None
+
+    def _glass_route(self, goal: Callable[[Cell], bool], cross: bool, allow: bool) -> list[Cell] | None:
+        """route() with pieces or water on the floor (Dijkstra): fewest pieces stepped on first, then the shortest time.
+        The robot is slow while it stands in water, so a step from c to n costs half a cell's time in each."""
+        start, opened = self.cell(), self.open
+        pieces = self.glass.cells if self.glass is not None else set()
+        wade = self._step_time
+        best, prev, queue = {start: (0, 0)}, {start: None}, [(0, 0, start)]
+        while queue:
+            hurt, length, c = heapq.heappop(queue)
+            if best.get(c) != (hurt, length):
+                continue
+            if goal(c):
+                path = []
+                while c != start:
+                    path.append(c)
+                    c = prev[c]
+                return path[::-1]
+            for di, dj in NEIGHBOURS:
+                n = (c[0] + di, c[1] + dj)
+                if n not in opened or (not cross and self.fire.state[n] == BURNING) or (not allow and n in pieces):
+                    continue
+                cost = (hurt + (n in pieces), length + wade(c, n))
+                if n not in best or cost < best[n]:
+                    best[n], prev[n] = cost, c
+                    heapq.heappush(queue, (*cost, n))
         return None
 
     def _drive(self, cell: Cell) -> bool:
@@ -110,7 +141,7 @@ class Skills:
                 return False  # the move was reverted: something solid is in the way
         return False
 
-    def walk(self, goal: Callable[[Cell], bool], cross: bool = False, until: float = math.inf) -> Result:
+    def walk(self, goal: Callable[[Cell], bool], cross: bool = False, until: float = math.inf, glass: bool = False) -> Result:
         """Walk until goal(cell) is true. The route is found again after every cell, since the fire moves.
 
         until: a deadline tick. Once the clock has reached it the walk stops at the cell it is on ("deadline").
@@ -119,12 +150,31 @@ class Skills:
         while not self.over and not goal(self.cell()):
             if self.ticks >= until:
                 return self._finish(since, False, "deadline")
-            path = self.route(goal, cross)
+            path = self.route(goal, cross, glass)
             if path is None:
                 return self._finish(since, False, "no route")
             if not self._drive(path[0]):
                 return self._finish(since, False, "blocked")
         return self._finish(since, not self.over, "")
+
+    def _step_time(self, a: Cell, b: Cell) -> float:
+        """Cells of time a step from a to b takes: half of it in each cell, `slow` times longer in a wet one."""
+        if self.flood is None:
+            return 1.0
+        slow = self.inner.fl.flood.slow
+        return ((slow if self.flood.wet[a] else 1.0) + (slow if self.flood.wet[b] else 1.0)) / 2
+
+    def walk_ticks(self, path: list[Cell] | None) -> int | None:
+        """About how many ticks walking `path` takes: 4 a cell, times the flood's slow when leaving a wet cell, times
+        the people's slow with a person along. None for no path."""
+        if path is None:
+            return None
+        per = round(self.fire.config.cell_size / self.inner.fl.max_base_step)
+        cells = [self.cell()] + list(path)
+        slow = sum(self._step_time(a, b) for a, b in zip(cells, cells[1:]))
+        if self.items.people is not None and self.items.with_person():
+            slow *= self.items.people.slow
+        return int(round(per * slow))
 
     def wait(self, ticks: int = 1) -> Result:
         since = self.ticks
@@ -174,7 +224,7 @@ class Skills:
         """Pick item k from here (10 ticks); with no k, the lowest-numbered item in reach. done = it is in the bag."""
         since, near = self.ticks, self.items.in_reach(self.cell())
         k = near[0] if k is None and near else k
-        if k is None or not self.items.start_pick(self.cell(), k):  # by name; a gripper "close" takes the most valuable
+        if k is None or (self.glass and self.glass.job) or not self.items.start_pick(self.cell(), k):  # by name; a gripper "close" takes the most valuable
             return self._finish(since, False, "refused")
         while not self.over and self.items.job:
             self._step()
@@ -191,20 +241,93 @@ class Skills:
             self._step()
         return self._finish(since, all(self.items.where[k] == SAVED for k in carried), "refused")
 
-    def get(self, k: int, cross: bool = False, until: float = math.inf) -> Result:
+    def get(self, k: int, cross: bool = False, until: float = math.inf, glass: bool = False) -> Result:
         """Walk into reach of item k, then pick it. A deadline stops the walk, never a pick that has begun."""
         since = self.ticks
         if self.items.where[k] != FLOOR:
             return self._finish(since, False, "refused")  # already picked
-        walked = self.walk(self.near(k), cross, until)
+        walked = self.walk(self.near(k), cross, until, glass)
         if not walked.done:
             return self._finish(since, False, walked.reason)
         return self._finish(since, self.pick(k).done, "refused")
 
-    def home(self, cross: bool = False, until: float = math.inf) -> Result:
+    def home(self, cross: bool = False, until: float = math.inf, glass: bool = False) -> Result:
         """Walk to the safe strip, then empty the bag there. A deadline stops the walk, never a drop that has begun."""
         since = self.ticks
-        walked = self.walk(self.safe, cross, until)
+        walked = self.walk(self.safe, cross, until, glass)
         if not walked.done:
             return self._finish(since, False, walked.reason)
         return self._finish(since, self.drop().done, "refused")
+
+    # the glass task
+
+    def sweep(self, cell: Cell | None = None) -> Result:
+        """Sweep the pieces off `cell` (or the first cell with pieces in reach) from here. done = they are gone."""
+        since = self.ticks
+        if self.glass is None or self.items.job or not self.glass.start_sweep(self.cell(), cell):
+            return self._finish(since, False, "refused")
+        target = self.glass.job
+        while not self.over and self.glass.job:
+            self._step()
+        return self._finish(since, target not in self.glass.cells, "")
+
+    def clear(self, cell: Cell, cross: bool = False, until: float = math.inf, glass: bool = False) -> Result:
+        """Walk into reach of `cell`, then sweep it. Like get(), but for pieces of glass."""
+        since = self.ticks
+        if self.glass is None or cell not in self.glass.cells:
+            return self._finish(since, False, "refused")
+        r = self.glass.rules.reach
+        walked = self.walk(lambda c: abs(c[0] - cell[0]) <= r and abs(c[1] - cell[1]) <= r, cross, until, glass)
+        if not walked.done:
+            return self._finish(since, False, walked.reason)
+        return self._finish(since, self.sweep(cell).done, "refused")
+
+    # the extinguisher task
+
+    def take(self) -> Result:
+        """Take the extinguisher from here (it lies in this cell or one next to it). done = the robot holds it."""
+        since, ex = self.ticks, self.extinguisher
+        if ex is None or self.items.job or not ex.start_take(self.cell()):
+            return self._finish(since, False, "refused")
+        while not self.over and ex.job:
+            self._step()
+        return self._finish(since, ex.held, "")
+
+    def fetch(self, cross: bool = False, until: float = math.inf) -> Result:
+        """Walk next to the extinguisher, then take it."""
+        since, ex = self.ticks, self.extinguisher
+        if ex is None or ex.held:
+            return self._finish(since, False, "refused")
+        (ci, cj) = ex.cell
+        walked = self.walk(lambda c: abs(c[0] - ci) <= 1 and abs(c[1] - cj) <= 1, cross, until)
+        if not walked.done:
+            return self._finish(since, False, walked.reason)
+        return self._finish(since, self.take().done, "refused")
+
+    def spray(self, cell: Cell) -> Result:
+        """Spray at `cell` from here. done = no cell within the radius of it is burning afterwards (but the fire's source,
+        which never goes out in the main setting)."""
+        since, ex = self.ticks, self.extinguisher
+        if ex is None or self.items.job or not ex.start_spray(self.cell(), tuple(cell)):
+            return self._finish(since, False, "refused")
+        while not self.over and ex.job:
+            self._step()
+        r, (ti, tj) = ex.rules.radius, cell
+        source = self.fire.ignition if ex.rules.source_burns else None
+        still = [c for c in self.fire.burning_cells() if abs(c[0] - ti) <= r and abs(c[1] - tj) <= r and tuple(c) != source]
+        return self._finish(since, not still, "")
+
+    def douse(self, cell: Cell, cross: bool = False, until: float = math.inf) -> Result:
+        """Walk to where `cell` is in spraying reach (fetching the extinguisher first if needed), then spray at it."""
+        since, ex = self.ticks, self.extinguisher
+        if ex is None or (ex.held and ex.charges <= 0):
+            return self._finish(since, False, "refused")
+        if not ex.held:
+            got = self.fetch(cross, until)
+            if not got.done:
+                return self._finish(since, False, got.reason)
+        r, (ti, tj) = ex.rules.reach, cell
+        walked = self.walk(lambda c: abs(c[0] - ti) <= r and abs(c[1] - tj) <= r, cross, until)
+        if not walked.done:
+            return self._finish(since, False, walked.reason)
+        return self._finish(since, self.spray(cell).done, "refused")

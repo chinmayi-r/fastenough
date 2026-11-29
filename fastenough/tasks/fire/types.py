@@ -14,7 +14,13 @@ from kinder.envs.kinematic3d.object_types import Kinematic3DEnvTypeFeatures
 FireCellType = Type("FireCell")
 ItemType = Type("Item")
 StatusType = Type("FireLabStatus")
-JOBS = (None, "pick", "drop")  # the status feature "job" is an index into this
+AlarmType = Type("Alarm")  # the alarm task only (firelab/alarm.py)
+GlassType = Type("Glass")  # the glass task only (firelab/glass.py)
+WindType = Type("Wind")  # the wind task only (wind.py)
+WaterType = Type("WaterCell")  # the flood task only (flood.py): one per grid cell
+PersonType = Type("Person")  # the people task only (people.py)
+ExtinguisherType = Type("Extinguisher")  # the extinguisher task only (extinguisher.py)
+JOBS = (None, "pick", "drop", "sweep", "take", "spray")  # the status feature "job" is an index into this
 
 FIRELAB_TYPE_FEATURES: dict[Type, list[str]] = dict(Kinematic3DEnvTypeFeatures)
 # x, y: the cell centre in metres; state: fastenough.tasks.fire.fire NORMAL / BURNING / BURNT / BLOCKED as a float.
@@ -25,6 +31,20 @@ FIRELAB_TYPE_FEATURES[StatusType] = ["tick", "health", "coverage", "level", "job
 # x, y: centre of the cell the item lay in at reset; value: worth now; start: worth at reset;
 # where: fastenough.tasks.fire.items FLOOR / BAG / SAVED / LOST as a float.
 FIRELAB_TYPE_FEATURES[ItemType] = ["x", "y", "value", "start", "where"]
+# deadline: the hidden tick (full state, for set_state; agents read fastenough.tasks.fire.interface, which hides it until the alarm
+# sounds); door_closed: 1 once the doorway has shut.
+FIRELAB_TYPE_FEATURES[AlarmType] = ["deadline", "door_closed"]
+# x, y: centre of a cell that had pieces at reset; present: 1 until it is swept, then 0 (-1: an unused object). job_item of a sweep is i * ny + j.
+FIRELAB_TYPE_FEATURES[GlassType] = ["x", "y", "present"]
+# first, then: the wind's two directions as indices into wind.DIRECTIONS; turn_at: the hidden tick it turns (full
+# state only; agents read the interface, which shows it after the turn).
+FIRELAB_TYPE_FEATURES[WindType] = ["first", "then", "turn_at"]
+# x, y: the cell centre; wet: 1 once water has reached it.
+FIRELAB_TYPE_FEATURES[WaterType] = ["x", "y", "wet"]
+# as an item: the person is item rules.count + k of fastenough.tasks.fire.items.Items.
+FIRELAB_TYPE_FEATURES[PersonType] = ["x", "y", "value", "start", "where"]
+# x, y: where it lay at reset; held: 1 once the robot has it; charges: sprays left; put_out: cells put out so far.
+FIRELAB_TYPE_FEATURES[ExtinguisherType] = ["x", "y", "held", "charges", "put_out"]
 
 
 def cell_name(i: int, j: int) -> str:
@@ -34,3 +54,15 @@ def cell_name(i: int, j: int) -> str:
 
 def item_name(k: int) -> str:
     return f"item_{k:02d}"
+
+
+def glass_name(k: int) -> str:
+    return f"glass_{k:02d}"
+
+
+def water_name(i: int, j: int) -> str:
+    return f"water_{i:02d}_{j:02d}"
+
+
+def person_name(k: int) -> str:
+    return f"person_{k:02d}"

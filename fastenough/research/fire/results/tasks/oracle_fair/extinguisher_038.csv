@@ -1,0 +1,2 @@
+task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
+extinguisher,38,fair_oracle_4,1.0,500,30,1232,reflex_guard+batch,0.8025,2485.9

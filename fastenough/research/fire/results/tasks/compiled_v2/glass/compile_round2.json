@@ -1,0 +1,17 @@
+{
+ "round": 2,
+ "model": "claude-opus-5-5",
+ "prompt_chars": 127420,
+ "dry_run": false,
+ "usage": {
+  "input_tokens": 111448,
+  "output_tokens": 12589,
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "dollars": 0.6976
+ },
+ "seconds": 108.63,
+ "accepted": true,
+ "policy": "results/tasks/compiled_v2/glass/policy_round2.py",
+ "audit": []
+}

@@ -97,3 +97,37 @@ def test_claude_api_error_and_wordy_answer_and_the_rest():
     assert isinstance(make_model("fake"), Fake)
     with pytest.raises(ValueError):
         make_model("gpt")
+
+
+class _RateLimited(Exception):
+    status_code = 429
+
+
+def _rate_limit_error():
+    return _RateLimited("rate limited")
+
+
+def test_a_429_is_waited_out_only_as_often_as_allowed(monkeypatch):
+    import pytest
+
+    from fastenough.research.fire.models import call_waiting_out_429, rate_wait
+
+    tries, waits = [], []
+
+    def flaky():
+        tries.append(1)
+        if len(tries) < 3:
+            raise _rate_limit_error()
+        return "ok", len(tries)
+
+    monkeypatch.setenv("FIRELAB_RATE_RETRIES", "5")
+    assert call_waiting_out_429(flaky, sleep=waits.append) == ("ok", 3)  # `began` from the attempt that worked
+    assert waits == [60.0, 120.0] and rate_wait(10) == 600.0
+    tries.clear()
+    monkeypatch.setenv("FIRELAB_RATE_RETRIES", "1")
+    with pytest.raises(Exception, match="rate limited"):
+        call_waiting_out_429(flaky, sleep=waits.append)
+    monkeypatch.delenv("FIRELAB_RATE_RETRIES")
+    tries.clear()
+    with pytest.raises(Exception, match="rate limited"):  # default: the first 429 stops, as before
+        call_waiting_out_429(flaky, sleep=waits.append)

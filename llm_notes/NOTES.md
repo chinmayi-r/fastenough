@@ -1786,3 +1786,14 @@ On CR's word ("Plugged in, run it"). Laptop, no model, one process: `python -m f
 - What this shows: the provisional runner in `tasks` reproduces the three baseline numbers without importing anything from `research`. What it does not show: anything about a program on these rooms with this runner (only the 2-room test covers that), and nothing on Della.
 - The run's two files are in the session's scratch folder and are not kept in the repository: no stored result comes from this runner.
 - Still no report from the Della session since the message of 07:47.
+
+## Nov 27 to 29: batching, the fair oracle, programs taught by the planner; pushed to our branch
+
+All on della-tridao, rooms 0-99, written up in `fastenough/research/fire/TASKS.md` section 10 (sections 7 and 8 have the extinguisher change and the first table of all seven tasks).
+- **The extinguisher changed (Nov 26-27, on Liane's yes):** the fire's source never goes out and floor put out can burn again (`source_burns=True`; `--ext-for-good` gives the old setting). Before it, spraying the small starting fire scored about 1.0. Old results are kept in folders ending `_forgood`.
+- **Batching** in every fast rule (`<rule>+batch`): +0.03 to +0.07 on every task. The batched alarm rule (0.637) beats both programs.
+- **The fair oracle** (4 imagined futures, no knowledge of the future) and the **oracle with batched bases**: the batched bases add about 0.01. Knowing the future is worth +0.01 on fire and +0.14 on the alarm.
+- **Programs taught by the planner** (Opus, 2 rounds, 14.92 dollars through Terry's gateway; some 429s waited out, no other errors). They beat the Haiku-taught programs on 6 of 7 tasks; people is the exception (-0.061).
+- **The run took about 5.5 hours** with 180 jobs (Nov 28, 09:53 to about 15:10 EST).
+- **Before the push**, the gateway's address was taken out of the code, because the repository is public. `models.py` and the scripts now need `KT_API_BASE` exported. Nothing else secret was found in the staged files. Saved games and `logs/` are not committed, as before.
+- **Committed as Liane** (git has no identity set here; the author was given per commit, and no config was changed) on branch `seven-tasks` (first pushed as `alarm-and-glass`, renamed the same day because it holds all seven tasks), pushed on Liane's word ("את יכולה לדחוף בבראנץ' משלנו"). `main` is untouched.

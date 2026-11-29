@@ -81,3 +81,64 @@ A walk re-plans after every cell, so it adapts to the fire. A command returns on
 It fetches the most valuable item left, banks after every pick, never walks through fire, and stops when it cannot
 get home. It scores about 0.60 to 0.63 on average. It loses value by walking home after every single pick, by
 never crossing fire even when the health cost would be small, and by ignoring how soon an item or a route will burn.
+
+## 6. Version 2: the alarm and glass tasks (TASKS.md)
+
+The same room, fire, items and score, plus one of two things. `obs["task"]` is "fire", "alarm" or "glass", and
+`rules["api_version"]` is "2". A version 1 program still runs; it just ignores the new keys.
+
+**Alarm.** At a tick drawn uniformly from [`earliest`, `latest`] (you are told the range, not the tick), the doorway
+in the partition (row 5) shuts for good, so the far half of the room (rows 0 to 4) can no longer reach the safe
+strip. `warning` ticks before that the alarm goes off, and from then on the deadline is known. `obs["alarm"]` =
+`{"on", "since", "deadline", "ticks_to_deadline", "passed", "door_open", "door_cells", "earliest", "latest",
+"warning", "effect", "signal"}`. `since`, `deadline` and `ticks_to_deadline` are None until the alarm is on. With
+`effect` "end", the episode ends at the deadline instead, and the bag is lost.
+
+**Glass.** Some cells have broken glass, always including the two cells of the doorway. Each step onto one costs
+`damage` health (standing still on it does not). `obs["glass"]` = `{"cells", "damage", "sweep_ticks", "reach",
+"steps_on", "swept", "home_over_glass"}`. Each item record also has `over_glass` = `{"cells_away", "pieces"}`, the
+route that may step on glass (None if none). Walking commands keep off glass unless their last word is "glass":
+
+| command | what the robot does |
+|---|---|
+| `("get", k, "glass")`, `("home", "glass")`, `("go", (i, j), "glass")` | as before, but may step on glass (as few pieces as it can, then the shortest) |
+| `("get", k, True, "glass")` | may cross fire and glass |
+| `("clear", (i, j))` | walks (off glass) into reach of the glass on cell (i, j) and sweeps it (`sweep_ticks`) |
+| `("sweep", (i, j))` / `("sweep",)` | sweeps glass in reach without walking |
+
+## 7. Version 3: the wind, flood, people and extinguisher tasks (fastenough/research/fire/TASKS.md)
+
+`obs["api_version"]` is "3" and `obs["task"]` may also be "wind", "flood", "people" or "extinguisher". Programs for
+versions 1 and 2 run unchanged. Each new key below is None outside its own task.
+
+**Wind.** The fire spreads `strength` times faster downwind and `strength` times slower upwind. At a tick drawn from
+[`earliest`, `latest`] (you are told the range, not the tick) the wind turns to one of the other three directions.
+`obs["wind"]` = `{"direction", "vector", "strength", "turned", "turned_at", "turns", "earliest", "latest", "sideways", "ember", "jump"}`. Each tick each burning cell throws an ember `jump` cells downwind with chance `ember`, lighting the cell where it lands, even beyond a wall.
+`direction` is the way the fire is pushed: "east" is +i (columns), "north" is +j (rows, towards the safe strip);
+`vector` is the same as [di, dj]. `turned_at` is None until the turn.
+
+**Flood.** Water spreads from a leak, a little like the fire (`spread` per wet neighbour per tick), but never into
+walls or burning cells, and wet floor never catches fire. The robot moves `slow` times slower while it stands in
+water; an item in water loses `item_loss_per_tick` of its starting value per tick. `obs["flood"]` = `{"wet", "leak",
+"slow", "item_loss_per_tick", "spread", "robot_wading"}`; each item also has `in_water`. Routes take the quickest way
+(they wade as little as they can), and `ticks_to_get` and `home["ticks"]` count the wading.
+
+**People.** One person (or more) lies beyond the partition. A person is an item with `"kind": "person"` (ids after
+the items, listed in `obs["people"]["ids"]`) worth `value`. `("get", k)` helps them up in `help_up_ticks`, only with an
+empty bag; then the robot walks `slow` times slower and picks nothing else until it banks with `("home",)`. A person
+in fire loses `loss_per_tick_in_fire` of their value per tick. `obs["people"]` = `{"ids", "value",
+"loss_per_tick_in_fire", "help_up_ticks", "slow", "with_robot"}`; every item has `kind`.
+
+**Extinguisher.** It lies on one cell, near the robot's start in the main setting. `obs["extinguisher"]` = `{"cell", "held", "charges", "reach", "radius",
+"take_ticks", "spray_ticks", "put_out", "cells_away", "source", "regrows"}` (`cells_away` is the walk to it, 0 once
+held, None if no fire-free route). A spray puts out every burning cell within `radius` of the cell aimed at. In the
+main setting (`regrows` true) the fire's first cell, `source`, never goes out, and the cells put out are floor again:
+they no longer hurt the robot or drain items, but they can catch fire again from a burning neighbour. So a spray buys
+time and opens routes; it cannot end the fire. (With `regrows` false, the first setting, `source` is None and cells
+put out are burnt out for good; they still count as burnt floor for the end of the episode.)
+
+| command | what the robot does |
+|---|---|
+| `("take",)` | walks next to the extinguisher and takes it (`take_ticks`); it does not use the bag |
+| `("spray", (i, j))` | takes the extinguisher first if needed, walks to within `reach` of cell (i, j), sprays (`spray_ticks`, one charge) |
+| `("take", True)`, `("spray", (i, j), True)` | the same, but the walk may cross fire |

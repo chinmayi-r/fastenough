@@ -7,6 +7,7 @@ the same items as room `room` there (A72):
   - a pick takes `pick_ticks`, from the item's cell or one next to it, and puts the item in the bag;
   - a drop takes `drop_ticks`, only in the safe strip, and banks everything in the bag;
   - only banked items count. Score = value banked / value on the floor at the start.
+The people task (people.py) adds people after the items: item k is a person when k >= rules.count.
 """
 
 from __future__ import annotations
@@ -41,6 +42,22 @@ class Items:
         self.where: list[int] = []
         self.job: tuple[str, int] | None = None  # ("pick", k) or ("drop", -1) while one is under way
         self.left = 0  # ticks until the job is done
+        self.people = None  # PeopleRules in the people task: items rules.count and up are people
+
+    def is_person(self, k: int) -> bool:
+        return k >= self.rules.count
+
+    def add_people(self, rules, cells: list[tuple[int, int]]) -> None:
+        """Append the people (people.py) after the items, each worth rules.value."""
+        self.people = rules
+        self.cells += list(cells)
+        self.start += [float(rules.value)] * len(cells)
+        self.value += [float(rules.value)] * len(cells)
+        self.where += [FLOOR] * len(cells)
+
+    def with_person(self) -> bool:
+        """The robot has a person with it (in the bag)."""
+        return any(self.where[k] == BAG for k in range(self.rules.count, len(self.where)))
 
     def place(self, floor: list[tuple[int, int]], room: int) -> None:
         """Put the items on distinct cells of `floor` and draw their values, as gate.make_world does."""
@@ -54,7 +71,14 @@ class Items:
         """One tick of fire. `burning` holds the cells that were on fire when the tick began."""
         for k, cell in enumerate(self.cells):
             if self.where[k] == FLOOR and cell in burning:
-                self.value[k] = max(0.0, self.value[k] - self.rules.drain * self.start[k])
+                drain = self.people.drain if self.is_person(k) else self.rules.drain
+                self.value[k] = max(0.0, self.value[k] - drain * self.start[k])
+
+    def soak(self, wet, drain: float) -> None:
+        """One tick of water (flood.py): items lying in a wet cell lose `drain` of their starting value."""
+        for k, cell in enumerate(self.cells):
+            if self.where[k] == FLOOR and not self.is_person(k) and wet[cell]:
+                self.value[k] = max(0.0, self.value[k] - drain * self.start[k])
 
     def in_reach(self, cell: tuple[int, int]) -> list[int]:
         """Items still on the floor that a robot standing in `cell` can pick."""
@@ -67,10 +91,14 @@ class Items:
     def start_pick(self, cell: tuple[int, int], k: int | None = None) -> bool:
         """Begin picking item k, or the most valuable item in reach. False if busy or out of reach."""
         near = self.in_reach(cell)
+        if self.with_person():
+            near = []  # nothing joins a person
+        elif BAG in self.where:
+            near = [q for q in near if not self.is_person(q)]  # a person goes alone
         if self.job or not near or (k is not None and k not in near):
             return False
-        best = max(near, key=lambda q: self.value[q])
-        self.job, self.left = ("pick", best if k is None else k), self.rules.pick_ticks
+        best = max(near, key=lambda q: self.value[q]) if k is None else k
+        self.job, self.left = ("pick", best), self.people.pick_ticks if self.is_person(best) else self.rules.pick_ticks
         return True
 
     def start_drop(self, in_safe: bool) -> bool:
