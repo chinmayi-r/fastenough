@@ -1750,6 +1750,43 @@ CR confirmed in chat that the new clone on Della is `~/fastenough` (beside the H
 
 Sent to the session "Della: cache fix, rule array, clocked sweeps" with the text shown to CR, plus one line saying where to report. The send reached that session; whether it was read is not confirmed, because that route reports nothing back. Nothing is known to have run on Della yet. When its report comes: check the test count (159), the 2-room scores against `first_run.csv`, the 5-room program scores against `della_test_rooms_50_99_typed.csv`, and the list of result files that differ from the typed copies.
 
+## Nov 26 (07:55 to 08:07): the plain runner built, provisional
+
+CR: "build it now, mark as provisional". First CR asked whether a runner was not already there; the answer is in PLAN 10.1 (two exist; the gap opens only when `research` is removed).
+- New: `fastenough/tasks/fire/run.py` (128 lines) and `fastenough/tasks/fire/tests/test_run.py` (82 lines, 4 tests). 210 new lines of code. `run_rooms.py` and `validate.py` are not changed. README: one new line under "How to run it", marked provisional. DESIGN.md: one section. PLAN.md: section 10 marked built, with 10.5.
+- `..env_kinder\Scripts\python.exe -m pytest -p no:cacheprovider -v fastenough/tasks/fire/tests/test_run.py fastenough/test_layers.py` : 6 passed in 76 s.
+- `... -m pytest -p no:cacheprovider -q fastenough` : 163 passed in 381 s (the 159 before and the 4 new).
+- Decided without CR, to review: the planner is named `planner` in this runner (it is `always` with the clock off in the research runner); a program's decision time is recorded and not charged; `--agents` defaults to the reflex.
+- Not run: the runner on the stored rooms 0 to 49 against `first_run.csv` and `run1_off`. Not run: anything on Della; no report has come from the Della session since the message of 07:47.
+- The message to the chat "HAZARD/ThreeDWorld requirements audit" asking about the piles was held there and expired; it was never delivered. CR said its view is not needed.
+
+## Nov 26 (11:27 to 11:33): the plain runner on stored rooms, 3 rooms done and equal; the 50-room check NOT run, the laptop is 14 times slower on battery
+
+On CR's yes ("Yes, run check"). 3 rooms first, to time it: `python -m fastenough.tasks.fire.run --agents random reflex planner --first 0 --rooms 3 --out <scratch folder>`, laptop, no model.
+- **Result, rooms 0 to 2, all 9 rows equal the stored rows** in score and ticks (and health for the planner): random 0.0 / 0.0 / 0.0417 and the reflex 0.625 / 0.619 / 0.7083 as in `first_run.csv`; the planner 0.9844 / 0.981 / 1.0 with 251 / 195 / 355 ticks as the agent `always` in `run1_off`.
+- **Time: 6 min 5 s for 3 rooms.** On Nov 23 the planner run of 50 rooms took 2 min 54 s. So I did not start the 50 rooms: at this speed they would take about 100 minutes, not the 5 to 10 I told CR, and past the 20-minute limit for laptop runs.
+- **Cause, measured.** `run_rooms.reference` times one fixed plan (586 search steps). Stored with the Nov 23 run: 0.0832 s, 0.142 ms per step. Now: 1.1397 s, 1.945 ms per step. The laptop is 13.7 times slower. It is on battery (status 1, discharging) at 44 %.
+- **This also explains A103 (f).** The two test runs of Nov 25 that did not finish were on a low battery (27 % when checked). They were slow, not stuck. Rule from now: before timing anything on the laptop, check that it is plugged in and time the reference plan.
+- Not run: rooms 3 to 49 with the new runner. Still no report from the Della session.
+
+## Nov 26 (14:59 to 15:12): the plain runner on rooms 0 to 49, every row equal to the stored rows
+
+On CR's word ("Plugged in, run it"). Laptop, no model, one process: `python -m fastenough.tasks.fire.run --agents random reflex planner --first 0 --rooms 50 --out <scratch folder>`.
+- **Before the run.** Battery status 2 (on mains), 80 %. The fixed plan of `run_rooms.reference` took 0.1656, 0.1582 and 0.1525 s in three tries (0.26 to 0.28 ms per search step). That is about 1.9 times slower than Nov 23 (0.0832 s) and 7 times faster than this morning on battery. Not explained: why it is still 1.9 times slower on mains; the power plan is "Balanced" and the battery was charging.
+- **Time: 12 min 48 s** for 150 rows. I told CR 5 to 10 minutes, then 10 to 15 after timing the plan.
+- **Result: 150 of 150 rows equal the stored rows** in score, ticks, health and number of commands. Compared by a script that reads both files and plays nothing.
+
+| agent | rooms | mean score, new runner | mean score, stored | rooms that differ | stored file |
+|---|---|---|---|---|---|
+| random | 50 | 0.0408 | 0.0408 | 0 | `first_run.csv` |
+| reflex | 50 | 0.5979 | 0.5979 | 0 | `first_run.csv` |
+| planner | 50 | 0.8157 | 0.8157 | 0 | `run1_off/rows_000.csv`, agent `always`, clock off |
+
+- The new runner's own summary: planner minus reflex +0.2178, interval +0.1228 to +0.3013, ahead in 42 rooms, level in 2, behind in 6; the robot dies in 6 planner rooms and 7 random rooms.
+- What this shows: the provisional runner in `tasks` reproduces the three baseline numbers without importing anything from `research`. What it does not show: anything about a program on these rooms with this runner (only the 2-room test covers that), and nothing on Della.
+- The run's two files are in the session's scratch folder and are not kept in the repository: no stored result comes from this runner.
+- Still no report from the Della session since the message of 07:47.
+
 ## Nov 27 to 29: batching, the fair oracle, programs taught by the planner; pushed to our branch
 
 All on della-tridao, rooms 0-99, written up in `fastenough/research/fire/TASKS.md` section 10 (sections 7 and 8 have the extinguisher change and the first table of all seven tasks).
