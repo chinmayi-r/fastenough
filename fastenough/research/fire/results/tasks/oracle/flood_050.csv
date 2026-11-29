@@ -1,0 +1,11 @@
+task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
+flood,50,oracle,1.0,496,17,179,reflex_wet,0.5508,446.6
+flood,51,oracle,0.7767,500,26,218,reflex_wet,0.7442,502.5
+flood,52,oracle,1.0,500,30,242,reflex_wet,0.8077,694.4
+flood,53,oracle,0.7348,500,26,216,reflex_wet,0.4348,582.7
+flood,54,oracle,0.923,500,16,174,reflex_wet,0.4815,383.2
+flood,55,oracle,1.0,500,31,247,reflex_wet,0.8462,681.5
+flood,56,oracle,0.75,378,8,134,reflex_wet,0.5,322.6
+flood,57,oracle,0.8814,500,35,283,reflex_wet,0.5749,692.0
+flood,58,oracle,0.6087,303,8,124,reflex_wet,0.4783,207.9
+flood,59,oracle,0.5714,309,6,100,reflex_wet,0.381,130.4

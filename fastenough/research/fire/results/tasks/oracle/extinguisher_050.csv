@@ -1,0 +1,11 @@
+task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
+extinguisher,50,oracle,0.9744,456,13,273,reflex_guard,0.5897,393.4
+extinguisher,51,oracle,0.7878,259,60,803,reflex_guard,0.7778,1042.1
+extinguisher,52,oracle,1.0,500,17,263,reflex_guard,0.9677,410.8
+extinguisher,53,oracle,1.0,500,28,306,reflex_guard,0.6667,403.4
+extinguisher,54,oracle,0.7407,359,8,174,reflex_guard,0.4815,173.7
+extinguisher,55,oracle,1.0,308,60,767,reflex_guard,0.8846,885.7
+extinguisher,56,oracle,0.75,289,8,190,reflex_guard,0.5,172.2
+extinguisher,57,oracle,1.0,500,25,311,reflex_guard,0.9143,423.1
+extinguisher,58,oracle,0.8261,348,10,212,reflex_guard,0.4783,281.7
+extinguisher,59,oracle,0.5238,246,6,146,reflex_guard,0.381,142.0

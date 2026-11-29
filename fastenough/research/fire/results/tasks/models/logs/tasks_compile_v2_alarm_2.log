@@ -1,0 +1,17 @@
+{
+ "round": 2,
+ "model": "claude-opus-5-5",
+ "prompt_chars": 116552,
+ "dry_run": false,
+ "usage": {
+  "input_tokens": 105104,
+  "output_tokens": 13606,
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "dollars": 0.6925
+ },
+ "seconds": 125.13,
+ "accepted": true,
+ "policy": "results/tasks/compiled_v2/alarm/policy_round2.py",
+ "audit": []
+}

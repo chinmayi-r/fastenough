@@ -1,0 +1,11 @@
+task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
+wind,50,oracle,0.641,217,7,119,reflex_wind,0.3795,96.6
+wind,51,oracle,0.5556,186,7,111,reflex_wind,0.4639,89.2
+wind,52,oracle,1.0,500,22,202,reflex_wind,0.9677,385.9
+wind,53,oracle,0.963,210,10,148,reflex_wind,0.5926,154.2
+wind,54,oracle,0.8148,283,8,128,reflex_wind,0.4815,162.5
+wind,55,oracle,0.9231,276,10,144,reflex_wind,0.8462,188.7
+wind,56,oracle,0.7,305,9,145,reflex_wind,0.25,170.7
+wind,57,oracle,1.0,500,25,217,reflex_wind,0.9143,451.3
+wind,58,oracle,0.4783,227,7,117,reflex_wind,0.4783,107.0
+wind,59,oracle,0.4286,197,4,80,reflex_wind,0.381,54.4

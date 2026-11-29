@@ -1,0 +1,2 @@
+task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
+people,87,fair_oracle_4,0.4857,236,8,570,reflex_items_first+batch,0.2143,977.7

@@ -1,0 +1,17 @@
+{
+ "round": 1,
+ "model": "claude-opus-5-5",
+ "prompt_chars": 277728,
+ "dry_run": false,
+ "usage": {
+  "input_tokens": 241688,
+  "output_tokens": 26417,
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "dollars": 1.4951
+ },
+ "seconds": 261.67,
+ "accepted": true,
+ "policy": "fastenough/research/fire/results/tasks/compiled_planner/glass/policy_round1.py",
+ "audit": []
+}

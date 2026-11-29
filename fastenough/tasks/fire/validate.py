@@ -27,10 +27,11 @@ from fastenough.tasks.fire.programs import load_program, run_program
 from fastenough.tasks.fire.skills import Skills
 
 
-def play_rooms(program_path, rooms, items: int = 8, values: tuple = (1, 2, 3, 5, 8), with_reflex: bool = True) -> dict:
+def play_rooms(program_path, rooms, items: int = 8, values: tuple = (1, 2, 3, 5, 8), with_reflex: bool = True,
+               task: str = "fire") -> dict:
     """Play each room with the program (and the reflex). Returns the validation record."""
     module = load_program(program_path)  # raises if the audit fails: an unfit program never plays
-    env = FireLab3DEnv(level=2, num_items=items, values=values, realistic_bg=False)
+    env = FireLab3DEnv(level=2, num_items=items, values=values, task=task, realistic_bg=False)
     skills, per_room = Skills(env), {}
     try:
         for room in rooms:
@@ -82,9 +83,10 @@ def main(argv=None) -> int:
     ap.add_argument("--rooms", type=int, default=10, help="number of rooms")
     ap.add_argument("--items", type=int, default=8)
     ap.add_argument("--values", type=int, nargs="+", default=[1, 2, 3, 5, 8])
+    ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher"])
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
-    record = play_rooms(args.program, range(args.first, args.first + args.rooms), args.items, tuple(args.values))
+    record = play_rooms(args.program, range(args.first, args.first + args.rooms), args.items, tuple(args.values), task=args.task)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(record, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in record.items() if k != "rooms"}, indent=1))

@@ -1,0 +1,2 @@
+task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
+glass,2,oracle,0.8583,345,60,1281,reflex_step+batch,0.75,3126.2

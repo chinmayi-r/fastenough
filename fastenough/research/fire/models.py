@@ -9,11 +9,16 @@ Two models stand behind it:
           answer is read: only "end_turn" is read as an answer. A refusal, a cut-off (max_tokens) or an API error
           is recorded as no answer, and no second model is asked in its place (CR, Nov 23).
 A key is given as a file path only; its first line is read, handed to the client, and never printed or stored.
+Or, with no key file, Terry's gateway (Nov 25): the key comes from the environment variable KT_ANTHROPIC_KEY, set
+only inside the command that runs the agent, and the address from KT_API_BASE. Through the gateway a 429 or a
+connection or certificate error stops the run (GatewayStop) instead of being retried, and FIRELAB_BUDGET_USD, if set,
+stops a process once its own spending passes that many dollars.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 import urllib.error
@@ -26,6 +31,61 @@ JEV_URL = "https://api.typesafe.ai/v1/systemone"
 # skill's table cached Nov 3 2026 (thinking is billed as output). Check both on the day of a run.
 # Haiku 5.5: 0.10 and 0.50 for prompts up to 100 000 tokens (same table).
 PRICES = {"jev": (0.042, 0.0), "claude-opus-5-5": (4.0, 20.0), "claude-haiku-5-5": (0.10, 0.50), "fake": (0.0, 0.0)}
+
+
+# The gateway's address is not kept in the repository (it is public): set KT_API_BASE before a run.
+
+
+def gateway_url() -> str:
+    """The gateway's address, from KT_API_BASE. It is not written in the code because the repository is public."""
+    url = os.environ.get("KT_API_BASE")
+    if not url:
+        raise GatewayStop("KT_API_BASE is not set: export the gateway's address before a run")
+    return url
+
+
+class GatewayStop(RuntimeError):
+    """A 429, a connection or certificate error through the gateway, or the spending cap: stop, do not retry."""
+
+
+def rate_retries() -> int:
+    """How many times a 429 from the gateway is waited out before the run stops (FIRELAB_RATE_RETRIES, default 0:
+    stop at the first 429). Liane asked for this on Nov 25 2026; certificate and connection errors still stop at once."""
+    return int(os.environ.get("FIRELAB_RATE_RETRIES") or 0)
+
+
+def rate_wait(attempt: int) -> float:
+    """Seconds to wait before retry number `attempt` (1, 2, ...): 60, 120, 240, 480, then 600."""
+    return min(600.0, 60.0 * 2 ** (attempt - 1))
+
+
+def call_waiting_out_429(make_call, sleep=time.sleep):
+    """make_call() -> (result, began); a 429 (anthropic.RateLimitError) is retried after rate_wait() up to
+    rate_retries() times, then re-raised. `began` comes from the attempt that succeeded, so waiting is not thinking."""
+    attempt = 0
+    while True:
+        try:
+            return make_call()
+        except Exception as e:  # anthropic.RateLimitError carries status_code 429; anything else passes through
+            if getattr(e, "status_code", None) != 429:
+                raise
+            attempt += 1
+            if attempt > rate_retries():
+                raise
+            print(f"gateway 429: waiting {rate_wait(attempt):.0f} s (retry {attempt} of {rate_retries()})", flush=True)
+            sleep(rate_wait(attempt))
+
+
+def anthropic_client(key_file=None):
+    """(client, through_gateway). A key file as before; otherwise the gateway key from the environment."""
+    import anthropic
+
+    if key_file:
+        return anthropic.Anthropic(api_key=read_key(key_file)), False
+    key = os.environ.get("KT_ANTHROPIC_KEY", "").strip()
+    if not key:
+        raise ValueError("no key file and no KT_ANTHROPIC_KEY in the environment")
+    return anthropic.Anthropic(api_key=key, base_url=gateway_url(), max_retries=0), True
 
 
 class Answer(NamedTuple):
@@ -54,6 +114,16 @@ def parse_letter(raw: str, n_options: int) -> int | None:
         if index < n_options:
             return index
     return None
+
+
+def billed_input(usage) -> int:
+    """Input tokens priced as plain input. The gateway caches prompts (Nov 25): cache writes are billed at 2x (1 h)
+    or 1.25x (5 min) and cache reads at 0.1x, and `input_tokens` alone leaves them out."""
+    get = lambda name: int(getattr(usage, name, 0) or 0)
+    detail = getattr(usage, "cache_creation", None)
+    one_hour = int(getattr(detail, "ephemeral_1h_input_tokens", 0) or 0) if detail is not None else 0
+    five_min = get("cache_creation_input_tokens") - one_hour
+    return round(get("input_tokens") + 2.0 * one_hour + 1.25 * five_min + 0.1 * get("cache_read_input_tokens"))
 
 
 def cost_usd(model: str, tokens_in: int, tokens_out: int) -> float:
@@ -99,26 +169,40 @@ class Claude:
     def __init__(self, key_file=None, model: str = "claude-opus-5-5", effort: str = "low", max_tokens: int = 16000, client=None) -> None:
         self.model, self.effort, self.max_tokens = model, effort, max_tokens
         self.errors: tuple = (Exception,)  # with a stand-in client (tests) any failure is "no answer"
+        self.gateway, self.stop_on, self.spent = False, (), 0.0
+        self.budget = float(os.environ.get("FIRELAB_BUDGET_USD") or "inf")
         if client is None:
-            import anthropic  # needed only where this model is run (della-vis1), so not at the top of the file
+            import anthropic  # needed only where this model is run, so not at the top of the file
 
-            client = anthropic.Anthropic(api_key=read_key(key_file))
+            client, self.gateway = anthropic_client(key_file)
             self.errors = (anthropic.APIStatusError, anthropic.APIConnectionError)  # after the SDK's own retries
+            if self.gateway:
+                self.stop_on = (anthropic.RateLimitError, anthropic.APIConnectionError)  # incl. certificate errors
         self.client = client
 
     def ask(self, text: str, options: list, instructions: str) -> Answer:
+        if self.spent >= self.budget:
+            raise GatewayStop(f"spending cap of {self.budget} dollars reached in this process")
         began = time.perf_counter()
-        try:
-            response = self.client.messages.create(
+
+        def call():
+            start = time.perf_counter()
+            return self.client.messages.create(
                 model=self.model, max_tokens=self.max_tokens,  # room for the thinking, which counts against the limit
                 system=instructions + " Answer with the letter of one option and nothing else.",
                 output_config={"effort": self.effort},  # no `thinking` setting: it cannot be disabled on this model
                 messages=[{"role": "user", "content": text}],
-            )
+            ), start
+
+        try:
+            response, began = call_waiting_out_429(call) if self.gateway else call()
         except self.errors as e:
+            if self.stop_on and isinstance(e, self.stop_on):
+                raise GatewayStop(f"{type(e).__name__} {getattr(e, 'status_code', '')}".strip()) from None
             return Answer(None, "", time.perf_counter() - began, 0, 0, "error", f"{type(e).__name__} {getattr(e, 'status_code', '')}".strip())
         seconds = time.perf_counter() - began
-        tokens = int(response.usage.input_tokens), int(response.usage.output_tokens)
+        tokens = billed_input(response.usage), int(response.usage.output_tokens)  # input counted at its billed rate
+        self.spent += cost_usd(self.model, *tokens)
         if response.stop_reason != "end_turn":  # refusal, max_tokens, ...: the content is not read
             return Answer(None, "", seconds, *tokens, str(response.stop_reason), "no answer: " + str(response.stop_reason))
         raw = "".join(block.text for block in response.content if block.type == "text").strip()

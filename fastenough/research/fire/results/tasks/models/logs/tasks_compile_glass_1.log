@@ -1,0 +1,18 @@
+{
+ "round": 1,
+ "model": "claude-opus-5-5",
+ "prompt_chars": 106564,
+ "dry_run": false,
+ "usage": {
+  "input_tokens": 94956,
+  "output_tokens": 16000,
+  "model": "claude-opus-5-5",
+  "stop_reason": "max_tokens",
+  "dollars": 0.6998
+ },
+ "seconds": 177.13,
+ "accepted": false,
+ "audit": [
+  "no program: the reply did not end normally"
+ ]
+}

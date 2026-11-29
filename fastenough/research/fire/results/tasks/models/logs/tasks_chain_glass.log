@@ -1,0 +1,9 @@
+== glass [B] Liane's method
+ 108 |      0.39     -
+ 109 |      0.00     -
+model (measured): 10 rooms, simulator 0.322; per episode: 6.3 thoughts, 0 search steps, measured 24.70 s, declared 1.89 s, charged 249.8 ticks; tokens in 17922, out 4274, 0.0393 dollars for these rooms
+glass round 1: no accepted program
+glass round 2: no accepted program
+glass: no program played
+== glass [A] Opus before every command, 0.15 s declared per call, rooms 0-14
+== glass finished

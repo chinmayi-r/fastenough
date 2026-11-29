@@ -1,0 +1,3 @@
+== done
+      1 firelab.models.GatewayStop: spending cap of 5.4 dollars reached in this process
+      1     raise GatewayStop(f"spending cap of {self.budget} dollars reached in this process")

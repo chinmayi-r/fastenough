@@ -1,0 +1,11 @@
+task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
+people,80,oracle,0.9189,463,60,931,reflex,0.5405,1858.4
+people,81,oracle,0.7069,329,60,717,reflex_items_first,0.6034,1105.4
+people,82,oracle,0.7909,421,60,1383,reflex_items_first,0.7909,2572.9
+people,83,oracle,0.6842,325,10,162,reflex_items_first,0.3947,228.3
+people,84,oracle,0.2467,283,18,164,reflex_items_first,0.0,156.2
+people,85,oracle,0.6875,373,20,190,reflex_items_first,0.5417,286.4
+people,86,oracle,0.8857,447,60,1267,reflex,0.8,2359.3
+people,87,oracle,0.2857,247,6,128,reflex_items_first,0.2286,111.7
+people,88,oracle,0.5556,262,7,135,reflex_items_first,0.1778,126.5
+people,89,oracle,0.5842,303,8,146,reflex_items_first,0.4737,208.0

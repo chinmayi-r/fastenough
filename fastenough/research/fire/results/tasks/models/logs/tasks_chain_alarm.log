@@ -1,0 +1,9 @@
+== alarm [B] Liane's method
+ 108 |      0.61     -
+ 109 |      0.00     -
+model (measured): 10 rooms, simulator 0.316; per episode: 5.9 thoughts, 0 search steps, measured 22.87 s, declared 1.77 s, charged 231.4 ticks; tokens in 14602, out 3804, 0.0336 dollars for these rooms
+alarm round 1: no accepted program
+alarm round 2: no accepted program
+alarm: no program played
+== alarm [A] Opus before every command, 0.15 s declared per call, rooms 0-14
+== alarm finished

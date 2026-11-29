@@ -96,17 +96,32 @@ class FireGrid:
         self.ignition = (i, j)
         return self.ignition
 
-    def step(self) -> int:
-        """Advance one tick with the D4 rule; return the number of newly ignited cells."""
+    def step(self, factors: tuple | None = None, wet: np.ndarray | None = None) -> int:
+        """Advance one tick with the D4 rule; return the number of newly ignited cells.
+
+        factors (the wind task, wind.py): multipliers of p for fire moving east, west, north and south.
+        wet (the flood task, flood.py): cells that cannot catch fire. With neither, the rule is unchanged, and so
+        are the draws: one uniform per cell per tick, whatever the factors.
+        """
         burning = self.state == BURNING
         k = np.zeros(self.state.shape, dtype=np.int8)
-        k[1:, :] += burning[:-1, :]
-        k[:-1, :] += burning[1:, :]
-        k[:, 1:] += burning[:, :-1]
-        k[:, :-1] += burning[:, 1:]
-        p_cell = 1.0 - (1.0 - self.config.p_spread) ** k
+        if factors is None:
+            k[1:, :] += burning[:-1, :]
+            k[:-1, :] += burning[1:, :]
+            k[:, 1:] += burning[:, :-1]
+            k[:, :-1] += burning[:, 1:]
+            p_cell = 1.0 - (1.0 - self.config.p_spread) ** k
+        else:
+            stay = np.ones(self.state.shape)  # chance that no burning neighbour ignites the cell
+            for f, (dst, src) in zip(factors, ((np.s_[1:, :], np.s_[:-1, :]), (np.s_[:-1, :], np.s_[1:, :]),
+                                               (np.s_[:, 1:], np.s_[:, :-1]), (np.s_[:, :-1], np.s_[:, 1:]))):
+                k[dst] += burning[src]
+                stay[dst] *= np.where(burning[src], 1.0 - min(1.0, self.config.p_spread * f), 1.0)
+            p_cell = 1.0 - stay
         draws = self.rng.random(self.state.shape)
         new = (self.state == NORMAL) & (k > 0) & (draws < p_cell)
+        if wet is not None:
+            new &= ~wet
         self.state[new] = BURNING
         self.tick += 1
         return int(new.sum())
