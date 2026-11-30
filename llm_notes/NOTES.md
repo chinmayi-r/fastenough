@@ -2181,3 +2181,11 @@ Della's part is as the Della session reported it. I have not seen its files.
 - **Spent on Della today:** 8.54 dollars. Not run: Opus at its real time, RRARA with Opus.
 - **Laptop, rooms 50 to 99 of the timed task, 18:19 to 18:29, 0.094 dollars:** Jev 0.658 (+0.039 over the reflex, +0.002 to +0.078); first option 0.627 (+0.007, -0.041 to +0.056); RRARA version 1 with Jev 0.619, equal to the reflex. Jev minus the first option +0.032 (-0.010 to +0.073). Tags `timed_jev_rooms_50`, `timed_first_option_rooms_50`, `timed_rrara1_jev_free_rooms_50`.
 - **Deck:** "what the runs say" names the fair oracle's 0.82.
+
+## Nov 30 (18:31 to 18:46): the reflex acting while the plan is made, played in the simulator
+
+- **Built:** `reflex_until` and `run_moving` in `research/fire/timed_planners.py`; agent names `planner_moving_5`, `planner_moving_20`, `planner_moving_cut_5`, `planner_moving_cut_20` in `run_tasks.py` (the number is the ticks a thought takes); one test. About 45 lines and 10 of tests.
+- **Run:** `python -m fastenough.research.fire.run_tasks --task timed --agents planner_moving_5 planner_moving_20 planner_moving_cut_5 planner_moving_cut_20 --first 0 --rooms 50 --out results/tasks/timed_rooms_0/moving_000.csv`, laptop, 18:32 to 18:44.
+- **Simulator against the grid version, rooms 0 to 49:** never cut short 0.662 at 0.5 s and 0.653 at 2 s; walk cut short 0.803 and 0.731. Equal to the grid version in 50 of 50 rooms, all four.
+- This closes A118 f for these two thinking times. The other thinking times and the held-out rooms were played on the grid version only.
+- **Deck:** one sentence added to the caption of the check-1 slide.

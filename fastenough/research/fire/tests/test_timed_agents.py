@@ -44,6 +44,18 @@ def test_the_planners_score_in_the_simulator_what_they_score_on_the_board():
         env.close()
 
 
+def test_the_reflex_acting_while_the_plan_is_made_scores_in_the_simulator_what_it_scores_on_the_board():
+    env = FireLab3DEnv(level=2, task="timed", realistic_bg=False)
+    try:
+        skills = Skills(env)
+        for agent, cut in (("planner_moving_20", False), ("planner_moving_cut_20", True), ("planner_moving_cut_5", True)):
+            row = play(env, skills, "timed", 0, agent)
+            score, ticks, _ = timed_grid.play_moving(*timed_grid.load(0), int(agent.rsplit("_", 1)[1]), cut)
+            assert (row["score"], row["ticks"]) == (round(score, 4), ticks), agent
+    finally:
+        env.close()
+
+
 def test_the_runner_plays_the_twin_room(tmp_path):
     out = tmp_path / "twin.csv"
     assert main(["--task", "timed", "--agents", "reflex_soon", "--rooms", "1", "--timed-exact", "--setting", "twin", "--out", str(out)]) == 0

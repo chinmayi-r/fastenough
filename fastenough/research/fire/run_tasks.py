@@ -51,7 +51,8 @@ from fastenough.tasks.fire.wind import VECTORS, WindRules
 AGENTS = ("random", "reflex", "reflex_alarm", "reflex_step", "reflex_sweep", "reflex_wind", "reflex_wet",
           "reflex_items_first", "reflex_spray", "reflex_guard", "reflex_ratio", "reflex_batch",
           "reflex_ready", "reflex_near", "reflex_soon", "reflex_rate", "reflex_errands",
-          "planner_shown", "planner_shown_bag1", "planner_known")
+          "planner_shown", "planner_shown_bag1", "planner_known",
+          "planner_moving_5", "planner_moving_20", "planner_moving_cut_5", "planner_moving_cut_20")
 COLUMNS = ["setting", "task", "room", "agent", "score", "ticks", "health", "died", "commands", "deadline", "door_shut",
            "trapped", "glass_steps", "glass_swept", "wind_turn", "embers", "wet_cells", "people_saved", "people_value", "sprays",
            "put_out", "swapped", "unfit", "plain_share", "timed_saved", "timed_value", "think_mean", "think_max", "seconds"]
