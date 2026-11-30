@@ -1874,7 +1874,7 @@ On branch `spoil-delicate`.
 - **Calculated** with `python -m fastenough.design.clock_math` (200,000 clocks per setting, about 10 s, laptop, no simulator): shown range 0.77 to 1.51 of the work left at every distance; truth inside 0.85 of the time; total time 0.72, 1.08, 1.63 of nominal at the 10 %, 50 %, 90 % points; most seen 2.53, hard limit 2.8; the slowness now explains 0.43 of the variance of the log time left. CR's own rule (one draw per halving, no memory): range 0.86 to 1.34 right after a draw, one look explains 0.69 there. A rate fixed per batch: 0.89. Fresh noise every tick: range 83 to 125, truth 98 to 103.
 - **Not done:** no item kind is built; none of the task-level targets (checklist part C) is measured; the chunks are not planned. Two small fixes are named in the spec (the stated share inside the range, and the median).
 
-## Nov 30 (00:10): two questions from CR on the timed-items rule; one hole found in the existing tasks
+## Nov 29 (23:55): two questions from CR on the timed-items rule; one hole found in the existing tasks
 
 - **An example.** One ferment item drawn from the rule (stream `[2, 8]`): ready at tick 164.5, sours from 219.2, worth nothing at 352.6, against nominal 140, 220, 300. The shown range was wrong at 2 of 23 looks; across eight drawn items, 0 to 5 of about 22. Script in the session's scratch folder, not kept.
 - **Can the final time be worked out from the ranges?** No: what is shown uses only draws already used, and past looks add nothing (0.3019 against 0.3029 explained, 400,000 clocks). Written as section 10 of `llm_notes/TIMED_ITEMS_SPEC.md`, with four ways to cheat around the display (checklist items 29 to 32).

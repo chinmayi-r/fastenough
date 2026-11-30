@@ -172,7 +172,7 @@ Targets marked * are my proposals for the pass line. None is measured.
 - Not decided: the phase lengths, the mix of kinds, $\delta$, $\eta$, and whether all kinds go into the first build. A first build of melt, bake and plain would already test items 6 to 22.
 - The stir kind is the least certain. "Most urgent first" may already be close to the best play there, which would fail item 20.
 
-## 10. Can the fixed final time be worked out from what is shown? (CR's question, Nov 30)
+## 10. Can the fixed final time be worked out from what is shown? (CR's question, Nov 29)
 
 **From the shown numbers alone: no, neither at once nor over time.**
 - At tick $t$ everything shown (share done, range, value) is a function of the draws $arepsilon_0, \dots, arepsilon_j$ already used. $T$ also depends on $arepsilon_{j+1}, \dots$, which are independent of those and appear in nothing shown until their stage begins. Fixed is not the same as revealed: a shuffled deck is fixed too.
