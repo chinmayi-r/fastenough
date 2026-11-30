@@ -559,3 +559,73 @@ llm_notes/DESIGN.md             one section per chunk
 - Not in the plan: programs written before the game for this task, since that needs new text in `PROGRAM_API.md`, which is a change of conditions; the room-number hole of spec section 10, which is for CR and Liane; the planner and the rule check; task 8, which stays as 11.3 with chunks 11c and 11d.
 - Decided without CR, to review: the name `timed`; the row `keep`; the flag `"ready"`; moving `chain` and `fit` into `tasks`; the mix of 3, 2, 3; dealing the kinds by distance; putting the lit cell out for "no fire".
 - Time, honestly. It is Monday Nov 30 and the meeting is Tuesday Dec 1. Four chunks with a read after each, then two more for task 8, do not fit in one day. What can be ready: 12a and 12b, which is a room where items rise, hold and burn on uncertain clocks and the reflex ruins them, plus the spec. What to show on Tuesday is CR's call.
+
+## 13. The planner for the timed task, as the fire task had one (written Nov 30, 06:20)
+
+CR, Nov 30: "we are not following same steps as we did for fire? did we make brute force planner to show how perfect planner performs with all info then ranges info". We had not. 12.7 left the planner out; that was wrong for a parallel to fire. This section puts it in, before task 8.
+
+### 13.1 What fire did, and the parallel here
+
+| step in fire | where | the same step here |
+|---|---|---|
+| the room as a board of cells and ticks | `gate.py` | a board for the timed room: cells, walking distances, each item's value at a tick |
+| exhaustive search knowing the future | `gate.plan`, `planner_all` | search with every end time known: $S^{\text{known}}$ |
+| search on a forecast of the future | `gate.forecast`, `planner_now` | search over futures drawn to fit what is shown: $S^{\text{range}}$ |
+| the plan played in the simulator, clock off | `planner.py`, `thinkers.py` | the same, through `run_tasks.py` |
+| the gate: random, reflex, planner | 0.041, 0.598, 0.816 | random 0.003, reflex 0.562, then the two planners |
+
+- Here there is no fire, so a walk between two cells always costs the same. The board is simpler than fire's.
+- Liane's oracle stays as a cross-check. It looks one command ahead; this search looks to the end.
+
+### 13.2 The board, in maths
+
+- Time is whole ticks $t = 0, \dots, 500$. Walking costs 4 ticks per cell, a pick 10, a drop 5. $d(c, G)$ is the cells walked from cell $c$ to the nearest cell of a goal set $G$, by the simulator's own breadth-first rule.
+- Item $k$ has full value $v_k$ and is worth $u_k(t) = v_k\,g_k(t)$ if its clock stops at tick $t$: $g = f^2$ while rising, 1 while holding, $1-f$ while falling, 0 after, and 1 always for a plain item.
+- A state is $(t,\ \text{cell},\ \text{items no longer on the floor},\ \text{bag},\ \text{banked})$.
+- Four commands. $a$ is the tick the robot arrives, $r_k$ the first tick item $k$ is no longer rising.
+
+| command | the pick or drop begins at | effect |
+|---|---|---|
+| get $k$ | $a$ | $k$ in the bag at $a + 10$; a bake item is then worth $u_k(a+10)$ for good |
+| get $k$, ready | $\max(a, r_k)$ | the same, later |
+| home | $a$ | at $a + 5$ every bag item is banked; a ferment item at $u_k(a+5)$ |
+| home, ready | $\max(a, \max_{k \in \text{bag}} r_k)$ | the same, later |
+
+- The score is the banked value over $\sum_k v_k$, as in every task.
+
+### 13.3 The two planners
+
+- **All info.** $u_k$ uses the true end times. The search tries every sequence of the four commands and keeps the best. It cuts a branch when even full value for everything left cannot beat the best found, and when the same place with the same items was reached earlier with no less banked and held. The second cut is exact only when nothing left is still rising, so it is used only then.
+- **Ranges only.** At each decision: draw $K$ futures that agree with everything shown now (12d's redraw: the present stage stays, every later stage is drawn again). For each first command, take the mean over the $K$ futures of the best score that starts with it. Do the best first command, look again, repeat. This is the fire planner's "forecast, plan, do one action, repeat", with $K$ sampled futures in place of one forecast.
+- **What neither searches.** Standing somewhere for part of a rise and then picking. Stated, not hidden.
+
+### 13.4 Files and chunks, each under 250 new lines, each in two parts
+
+```
+fastenough/tasks/fire/
+├── timed_planner.py           NEW  13a  Board, State, plan                         about 110
+│                                   13b  board_from, play_plan                      about 50
+│                                   13c  plan_range: K futures, mean per first command   about 40
+└── tests/test_timed_planner.py NEW 13a  hand-made boards; search equals plain enumeration   about 80
+fastenough/research/fire/
+├── run_tasks.py               13b, 13c  agents planner_known, planner_range        about 10
+└── tests/test_timed_agents.py 13b, 13c  the board's score equals the simulator's   about 40
+```
+
+| chunk | what | ends with |
+|---|---|---|
+| 13a | the board and the all-info search, no simulator | tests: on small boards the search equals a plain enumeration of every sequence |
+| 13b | the plan played in the simulator | the board's predicted score equals the simulator's on room 0; then rooms 0 to 49 |
+| 13c | the ranges-only planner | rooms 0 to 49; the gate table |
+
+### 13.5 What the gate should show, from the spec's checklist
+
+- Item 16: $S^{\text{known}}$ at least 0.15 above the reflex. Item 17: $S^{\text{known}} \ge 0.85$. Item 18: $S^{\text{known}} - S^{\text{range}}$ between 0.05 and 0.20. Item 19: $S^{\text{range}}$ at least 0.10 above the reflex. Item 20: the best one-line rule at least 0.05 below $S^{\text{range}}$.
+- If they fail, the settings (lengths, mix, $\sigma$) are what gets changed, with every value tried written down, as 11.5 says.
+
+### 13.6 Decided without CR, to review
+
+- Starting this before she answered, on her "continue as long as possible".
+- The four commands, and leaving partial waits out.
+- $K$: 8 to start, to be set by time.
+- The ranges planner knows the present slowness exactly, as the fair oracle's redraw does. An agent sees it only through rounded numbers.
