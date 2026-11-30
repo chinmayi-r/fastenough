@@ -28,6 +28,10 @@ class State(NamedTuple):
     carry: tuple = ()  # items in the bag whose clocks still run (they are worth what they are worth when banked)
     fixed: float = 0.0  # the value of the rest of the bag, settled when each was picked
     saved: float = 0.0
+    load: int = 0  # how many items are in the bag
+
+
+START = ("start",)  # the robot's cell before its first step: it stands off the centre of its square (Board.origin)
 
 
 class Board:
@@ -42,20 +46,28 @@ class Board:
         self.risen = [next((t for t in ticks if not timed.rising(k, t)), max_ticks + 1) for k in range(n)]
         self.runs_in_bag = [KINDS[kind].stops == "bank" and bool(KINDS[kind].phases) for kind in timed.kinds]
         self._ways: dict = {}
+        self.origin, self.offset = None, (0, 0)  # the square the robot starts on, and how far off its centre, in ticks
 
     def way(self, cell, target) -> tuple | None:
-        """(cells walked, the cell reached) from `cell` into reach of item `target`, or to the safe strip for "home".
-        The simulator finds its route again after every cell (Skills.walk), so this does too. None: no way."""
+        """(ticks walked, the cell reached) from `cell` into reach of item `target`, or to the safe strip for "home".
+        The simulator finds its route again after every cell (Skills.walk), so this does too. None: no way.
+        From START the first step is longer or shorter by the offset: the base drives both axes at once."""
         if (cell, target) not in self._ways:
             if target == "home":
                 goal = lambda c: c in self.safe
             else:
                 (ci, cj), r = self.cells[target], self.reach
                 goal = lambda c: abs(c[0] - ci) <= r and abs(c[1] - cj) <= r
-            steps, c = 0, cell
+            (c, off), steps, first = ((self.origin, self.offset) if cell == START else (cell, (0, 0))), 0, None
             while c is not None and not goal(c):
-                steps, c = steps + 1, self._first_step(c, goal)
-            self._ways[cell, target] = None if c is None else (steps, c)
+                nxt = self._first_step(c, goal)
+                first = first if first is not None or nxt is None else (nxt[0] - c[0], nxt[1] - c[1])
+                steps, c = steps + 1, nxt
+            if c is None or steps == 0:
+                self._ways[cell, target] = None if c is None else (0, cell)
+            else:
+                once = max(abs(self.walk * first[0] - off[0]), abs(self.walk * first[1] - off[1]))
+                self._ways[cell, target] = (self.walk * (steps - 1) + once, c)
         return self._ways[cell, target]
 
     def _first_step(self, start, goal):
@@ -86,16 +98,17 @@ def moves(board: Board, s: State, every: bool = False) -> list:
         way = None if s.gone >> k & 1 or not (every or board.peak[k][s.t] > 0) else board.way(s.cell, k)
         if way is None:
             continue
-        arrive = s.t + board.walk * way[0]
+        arrive = s.t + way[0]
         for wait in (False, True) if every or board.risen[k] > arrive else (False,):
             end = (max(arrive, board.risen[k]) if wait else arrive) + board.pick
             if end > board.max_ticks:
                 continue
             bag = (tuple(sorted(s.carry + (k,))), s.fixed) if board.runs_in_bag[k] else (s.carry, s.fixed + board.u[k][end])
-            out.append((("get", k, "ready") if wait else ("get", k), State(end, way[1], s.gone | 1 << k, *bag, s.saved)))
-    way = board.way(s.cell, "home") if s.carry or s.fixed > 0 else None
+            command = ("get", k, "ready") if wait else ("get", k)
+            out.append((command, State(end, way[1], s.gone | 1 << k, *bag, s.saved, s.load + 1)))
+    way = board.way(s.cell, "home") if s.load and (every or s.carry or s.fixed > 0) else None  # a bag worth nothing: only if asked
     if way is not None:
-        arrive = s.t + board.walk * way[0]
+        arrive = s.t + way[0]
         for wait in (False, True) if every or any(board.risen[k] > arrive for k in s.carry) else (False,):
             end = (max([arrive] + [board.risen[k] for k in s.carry]) if wait else arrive) + board.drop
             if end <= board.max_ticks:
@@ -124,3 +137,21 @@ def plan(board: Board, start: State) -> tuple:
 
     search(start, ())
     return best[0], best[1]
+
+
+def board_from(skills) -> tuple:
+    """(board, state): the simulator's room as it is now (chunk 13b), as fastenough.tasks.fire.planner.board_from does
+    for the fire task. The board holds the room's own clocks, so a plan on it knows every end time."""
+    from fastenough.tasks.fire.items import BAG, FLOOR, SAVED  # pylint: disable=import-outside-toplevel
+    inner, items, rules = skills.inner, skills.items, skills.items.rules
+    per_cell = round(skills.fire.config.cell_size / inner.fl.max_base_step)
+    board = Board(skills.open, {c for c in skills.open if skills.safe(c)}, items.cells, items.start, inner.timed,
+                  rules.reach, per_cell, rules.pick_ticks, rules.drop_ticks, inner.fl.max_ticks)
+    bag = [k for k, where in enumerate(items.where) if where == BAG]
+    pose, (cx, cy) = inner.robot.base.get_pose(), skills.fire.center_of(*skills.cell())
+    board.origin = skills.cell()
+    board.offset = (round((pose.x - cx) / inner.fl.max_base_step), round((pose.y - cy) / inner.fl.max_base_step))
+    return board, State(skills.ticks, START if any(board.offset) else skills.cell(),
+                        sum(1 << k for k, where in enumerate(items.where) if where != FLOOR),
+                        tuple(k for k in bag if board.runs_in_bag[k]),
+                        float(sum(items.value[k] for k in bag if not board.runs_in_bag[k])), float(items.total(SAVED)), len(bag))
