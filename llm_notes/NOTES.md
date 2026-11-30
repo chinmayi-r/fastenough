@@ -2103,3 +2103,11 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - **CR pushed** `spoil-delicate`; checked with `git fetch`: `origin/spoil-delicate` at bd6c160, the same as the laptop.
 - **Sent to the Della session** ("Della: cache fix, rule array, clocked sweeps", which showed as running) on CR's word "Yes, send it": the message of `llm_notes/DELLA_BRIEF_TIMED.md`, with one line added in front (look at `~/fastenough` for work of its own before checking out) and two stops added (missing package or key: stop; a row over 30 minutes: stop). The tool says it reached the session; it does not say it was read.
 - **Nothing has come back yet.**
+
+## Nov 30 (17:34): Della has started; her reports so far, as received, not checked by me
+
+- **CR, about 17:23:** going out; run as much as possible on Della and here. A second message went to the Della session with her words quoted: after the three steps, Opus on rooms 0 to 49 only if the 3 rooms project to 15 dollars or less (cap 15 on the process), then the fair oracle on the timed task, the other planners on rooms 50 to 99 in the simulator, and the whole test set. Not asked for: Opus at its real time, RRARA with Opus.
+- **Della, step 1:** `~/fastenough` had no work of its own; branch checked out at bd6c160, not merged. 12 tests passed. The grid version there prints 0.562, 0.890, 0.959, the same as the laptop. `anthropic` 2.12.0 is in its environment.
+- **Della, step 2, Opus on timed rooms 0 to 2, 0.15 s charged a call:** 0.7688, 0.8818, 0.6891, mean 0.780. 23.3 calls a room, 1.73 s a call measured, 91,140 tokens in and 7,203 out, 0.5086 dollars. Projected for 50 rooms: 8.5 dollars. The same rooms on the laptop: reflex 0.551, Jev 0.613, first option 0.670, planner on what is shown 0.866.
+- **Della, step 3, task 8 with 8 cups, what the rooms allow (fast, slow, choosing):** slow 3, spill 0.005: 0.781, 0.771, 0.852, choosing adds 0.071. Slow 3, spill 0.01: 0.646, 0.771, 0.809, adds 0.038. Slow 4, spill 0.005: 0.781, 0.685, 0.833, adds 0.052. Slow 4, spill 0.01: 0.646, 0.685, 0.769, adds 0.084. 111 s on 16 cores.
+- **Della, running when last heard:** Opus on rooms 0 to 49, the fair oracle on room 0, the planners on rooms 50 to 99, the whole test set.
