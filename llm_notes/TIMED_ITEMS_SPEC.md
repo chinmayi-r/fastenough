@@ -171,3 +171,18 @@ Targets marked * are my proposals for the pass line. None is measured.
 - Not built, not run: the item kinds, the value curves, the room without fire, and every target in part C of the checklist. Those need the task in the simulator and the two oracles.
 - Not decided: the phase lengths, the mix of kinds, $\delta$, $\eta$, and whether all kinds go into the first build. A first build of melt, bake and plain would already test items 6 to 22.
 - The stir kind is the least certain. "Most urgent first" may already be close to the best play there, which would fail item 20.
+
+## 10. Can the fixed final time be worked out from what is shown? (CR's question, Nov 30)
+
+**From the shown numbers alone: no, neither at once nor over time.**
+- At tick $t$ everything shown (share done, range, value) is a function of the draws $arepsilon_0, \dots, arepsilon_j$ already used. $T$ also depends on $arepsilon_{j+1}, \dots$, which are independent of those and appear in nothing shown until their stage begins. Fixed is not the same as revealed: a shuffled deck is fixed too.
+- Over time: the chain is Markov, so past looks add nothing to the present one. Calculated on 400,000 clocks: the present slowness explains 0.3019 of the variance of the log time taken by all later stages; the present plus the last 10 looks, with curves, 0.3029.
+
+**The real ways to cheat are around the display, not through it.** Added to the checklist as part E.
+
+29. *The room number.* Every stream is `default_rng([room, n])` and the repository is public. Whoever knows the room number can redraw every clock. The observation has no room number (`interface.py`, `observe`), but the item cells come from `default_rng([room, 1])`, so a program can try room numbers until the cells match and then redraw stream 8. Programs may import `numpy` (`programs.py`, `ALLOWED_IMPORTS`). **This hole exists today in the fire task and in the seven tasks:** the fire's spread is `default_rng(room)`.
+30. *Reaching into the room.* A program runs in the same Python process. The audit checks import lines only; it is not a wall. `T` must not be reachable from the observation, and the rule "a program uses only `obs`" has to be stated and, for anything published, enforced by running programs in their own process.
+31. *Playing a room twice.* The second time the times are known. Each agent plays each room once; rooms used for preparation are never test rooms. A room can be recognised by its item cells even without its number.
+32. *Undoing the random generator.* The slowness can be read from the share done, so the draws so far are visible. NumPy's generator is not built to resist being run backward. Showing numbers rounded (share done to 0.01, ranges to whole ticks) removes exact draws. Not a practical route for a model playing through text.
+
+Ways to close 29, for CR and Liane to choose: refuse `numpy.random` in the audit (weak); draw the test rooms' clocks with an extra number kept out of the public repository (strong, and the lab can still reproduce); or state the rule and accept it for now.
