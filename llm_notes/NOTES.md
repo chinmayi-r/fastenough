@@ -1832,3 +1832,12 @@ On CR's word ("can you do della and clean up stales adn new package names?"). La
 - So that test fails on a slow machine without any change in behaviour. Not changed; noted for CR.
 
 **Laptop speed, a correction to A103 (f).** At 20:36 the laptop was on battery at 28 % and the fixed plan took 0.087 and 0.091 s, the healthy speed. The test run that followed was 5 times slower than normal and ended at 17 %. At 21:03 on mains the plan took 0.073 s. On Nov 26 it took 1.14 s on battery at 44 %, and 0.16 s on mains. So "on battery" alone does not explain the slow runs, and the plan can be fast at the start of a run that then turns slow. Cause not known. The rule stays: mains power, and time the fixed plan before any timed laptop run.
+
+## Nov 29 (21:48): the old fire copy on the laptop is kept as a backup, and marked
+
+- CR pushed both repositories; both are level with GitHub (checked with `git fetch`, 21:48).
+- CR on the loose folder: "Keep for now", then "just in case something dont work mark it like that till we implement few of the other tasks in dataset".
+- Done: two marker files, nothing else touched. `G:\iw-thinking-fast\firelab\_OLD_COPY_KEPT_AS_BACKUP.md` and `G:\iw-thinking-fast\scripts\_OLD_FIRE_SCRIPTS_KEPT_AS_BACKUP.md` (it lists the 19 scripts). Each says: do not run or edit here; the task lives in `fastenough-repo`; kept in case something in the new repository does not work.
+- **When the backup may go (CR's condition):** after a few of the other tasks of the dataset are implemented in fastenough and work. Deleting is CR's call; the folder is not in git, so it cannot be undone. Not to be raised again before then.
+- My reading of "mark it", to review: I took "it" as the kept old folder. If CR meant something else, the two marker files are the only change and can be removed.
+- Still open for CR: the two old names in `PROGRAM_API.md`; the 30 s limit in `test_agents.py`.
