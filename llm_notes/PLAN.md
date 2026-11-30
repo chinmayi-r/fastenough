@@ -459,3 +459,12 @@ On CR's "ok" to the check. Laptop on mains at 76 %, the fixed plan took 0.075 s 
 ### 11.8 Decisions for CR before 11a
 
 1. Task 3: does the fire stay on? 2. The clock's shape. 3. Does the bag stop the clock? 4. Task 8: the spill model and how many cups. 5. Is the branch `spoil-delicate` on top of hers the right place, and may it be pushed when a chunk is done (CR pushes)?
+
+## 12. Task 3 redesigned as timed items with uncertain clocks (written Nov 29, 23:55; plan only, no task code)
+
+This replaces 11.2 (plain spoiling). 11.3 (the delicate object) stands.
+
+- CR, Nov 29: plain spoiling with the fire on does not make sense as the spoiling task; she asked for the rule in maths, made from scratch and then checked against her own suggestions, with a checklist of everything the task has to fulfil.
+- The whole proposal is in `llm_notes/TIMED_ITEMS_SPEC.md`: the clock (a slowness redrawn every 10 % of the work left, so the time left is the work left times a factor that is the same at every distance), the shown range in closed form, the item kinds (melt, bake, ferment, stir, rot, plain, late) on that one clock, how a room is known to be solvable, and a checklist of 28 items.
+- The clock's numbers are calculated by `fastenough/design/clock_math.py` (200,000 clocks per setting, 10 seconds, no simulator). That file is new on this branch; decided without CR, to review.
+- Not planned yet: the chunks. They wait for CR's read of the spec and her choice of which kinds go into the first build.

@@ -1863,3 +1863,13 @@ On CR's word ("can you do della and clean up stales adn new package names?"). La
 - **The check** (PLAN.md 11.6): on her branch the fire task gives the stored rows, 150 of 150, in 5 min 2 s; her 238 tests pass in 31 min 34 s.
 - **Done:** branch `spoil-delicate` cut from `origin/seven-tasks` at `08535ef` as a git worktree; `origin/main` merged in (one conflict, in NOTES.md, both entries kept); PLAN.md section 11 written; A104.
 - **Not done:** no code for either task. The four choices of task 3 and the four of task 8 are CR's (PLAN.md 11.8).
+
+## Nov 29 (22:45 to 23:55): task 3 rethought with CR; the clock rule written in maths and calculated; no task code
+
+On branch `spoil-delicate`.
+- **What CR said, in order.** Plain spoiling with the fire on does not make sense. The unknown should not be learnable in one look ("see how much fermented in half an hour and extrapolate"). Show a range that narrows; let what can still change be of the size of the range, once per range ("says 1 to 2 minutes, 4 could happen, 20 is stretching it"). Then: write the rule in maths from scratch, set her suggestions aside, come back to them, and list every objective the task must fulfil, for stirring, baking, fermenting and rotting items together.
+- **Tom's brief read again** (PDF, page 2): the floor has two causes, information that only shows up during the run, and computation that must happen in the moment. A rate fixed per batch gives the first without the second.
+- **Related work found by CR:** Gym-Anything-RT (CMU, arXiv 2610.37567), 100 real-time minigames with a twin that differs only in timing and a clock that can be slowed or paused. Only its project page was read. Not in the lit review yet; the vault is CR's.
+- **The rule** (`llm_notes/TIMED_ITEMS_SPEC.md`): log-slowness as an AR(1) chain of bell-curve draws, one per 10 % of the work left, clipped; every draw made at reset, so every ready time is fixed at reset.
+- **Calculated** with `python -m fastenough.design.clock_math` (200,000 clocks per setting, about 10 s, laptop, no simulator): shown range 0.77 to 1.51 of the work left at every distance; truth inside 0.85 of the time; total time 0.72, 1.08, 1.63 of nominal at the 10 %, 50 %, 90 % points; most seen 2.53, hard limit 2.8; the slowness now explains 0.43 of the variance of the log time left. CR's own rule (one draw per halving, no memory): range 0.86 to 1.34 right after a draw, one look explains 0.69 there. A rate fixed per batch: 0.89. Fresh noise every tick: range 83 to 125, truth 98 to 103.
+- **Not done:** no item kind is built; none of the task-level targets (checklist part C) is measured; the chunks are not planned. Two small fixes are named in the spec (the stated share inside the range, and the median).
