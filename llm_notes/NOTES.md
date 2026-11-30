@@ -1797,3 +1797,57 @@ All on della-tridao, rooms 0-99, written up in `fastenough/research/fire/TASKS.m
 - **The run took about 5.5 hours** with 180 jobs (Nov 28, 09:53 to about 15:10 EST).
 - **Before the push**, the gateway's address was taken out of the code, because the repository is public. `models.py` and the scripts now need `KT_API_BASE` exported. Nothing else secret was found in the staged files. Saved games and `logs/` are not committed, as before.
 - **Committed as Liane** (git has no identity set here; the author was given per commit, and no config was changed) on branch `seven-tasks` (first pushed as `alarm-and-glass`, renamed the same day because it holds all seven tasks), pushed on Liane's word ("את יכולה לדחוף בבראנץ' משלנו"). `main` is untouched.
+## Nov 29 (20:29 to 21:10): Della asked again; the package installs; the fire copy removed from the HAZARD clone; the loose folder waits for CR
+
+On CR's word ("can you do della and clean up stales adn new package names?"). Laptop only, no model, no room played except one room built to check its id.
+
+**Della: done, as reported by the Della session (I cannot log in, so none of this is checked by me).** No report had come since Nov 26; the Della session says that message never reached it. The same message was sent again between 20:29 and 20:36 with 163 tests expected in place of 159. Its report:
+- Clone `~/fastenough` at `f1eccff`, on della-vis1. kindergarden cloned again inside it (2.1 GB, at `86c55a4`), no link made. Environment `~/iw-thinking-fast/pyk310`, linked into the clone.
+- **Tests: 163 passed in 165 s** on one core of a compute node (job 18635329).
+- pip changed no package version: `pip freeze` before and after is identical, 68 lines. The editable kinder install now points to `~/fastenough/kindergarden`.
+- Result files copied without overwriting from `~/thinking-fast-hazard/results/firelab_*` (the old clone on Della has no `firelab/results/`): `firelab_sim` 28 files before and 307 after; `firelab_gate` 5 and 5; `firelab_compiled` 7 and 19.
+- Two files differ between Della's originals and the copies in git, and were not overwritten: `firelab_sim/opus_run50_fire/rows_000.csv` and `firelab_sim/opus_run50_fire_measured/rows_000.csv`. Della's hold one process's rows (20 and 10) with CRLF line ends; git's hold all 100 and 50 rows. Every row of Della's files is in git's, word for word.
+- **Check a, rooms 0 and 1:** random 0.0 and 0.0, reflex 0.625 and 0.619, with the same ticks and health as `first_run.csv`. Rows in `results/firelab_sim/della_move_check/` on Della only.
+- **Check b, the kept program on rooms 50 to 54:** 0.5446, 0.7778, 0.9677, 0.7133, 0.5926, and the reflex beside it 0.5446, 0.7267, 0.9677, 0.6667, 0.4815; all equal the typed file, with ticks, health and decisions.
+- /home: 18.5 GiB free before, 16.4 GiB free after.
+- Two things it saw: `git status` there lists `pyk310` and `logs/` as untracked, because the ignore line `pyk310/` does not match a link. Fixed in `.gitignore` in this commit.
+- Left on Della, removable on CR's word: `results/firelab_sim/della_move_check/`, `logs/della_move_check.json`.
+
+**The package (A103 d, and A56).**
+- `uv pip install --python venv_kinder --no-deps -e ./fastenough-repo` with the uv cache on G: installed `fastenough 0.1.0` in editable form, 22 s. It added three entries to `venv_kinder\Lib\site-packages` and a folder `fastenough.egg-info` in the repository, which `.gitignore` already covers. Undo: `uv pip uninstall --python venv_kinder fastenough`.
+- Check, from another folder with no `PYTHONPATH`: `import kinder; kinder.register_all_environments(); gymnasium.make("fastenough.tasks.fire:firelab/FireLab3D-l2-v0", render_mode="rgb_array")`, the same two calls as `prpl-tidybot/src/prpl_tidybot/sim_env.py:36-37`. `fastenough` was not loaded before the call; the call made `fastenough.tasks.fire.env.FireLab3DEnv`, and `reset(seed=0)` gave an observation of 793 numbers. `PROGRAM_API.md` is found through the installed package.
+- What this does not show: prpl-tidybot itself was not run; it is not installed in `venv_kinder`. Only its two calls were repeated.
+
+**Old package names still written in the new repository: three lines, none changed.**
+- `fastenough/tasks/fire/gate.py:11`, a comment that names `firelab/gate_grid.py` and `firelab/gate_clock.py`. The file is closed; CR allowed only its import line to change.
+- `fastenough/tasks/fire/PROGRAM_API.md:4-5`, which name `firelab/interface.py`, `firelab/programs.py` and `firelab/examples/reflex_program.py`. This file is the text a model reads when it writes a program (`research/fire/compile.py`), so changing it changes a condition of those runs. Left for CR to decide.
+
+**The old copies: is everything in them held by fastenough?** Script in the session's scratch folder, reads only.
+
+| old copy | files | same bytes at the matching results path | content in fastenough's git history | not held |
+|---|---|---|---|---|
+| loose folder `G:\iw-thinking-fast\firelab` | 1494 | 1446 | 48 | 0 |
+| HAZARD clone `firelab/` | 80 | 32 | 48 | 0 |
+| 19 fire scripts in the clone's `scripts/` | 19 | | 3 | 16 |
+
+- The 16 scripts differ from fastenough's because their result paths and module names were changed during the move, in fastenough's first commit of them. Their old text is held by the HAZARD repository's own history, where all 19 are tracked. The 19 loose copies in `G:\iw-thinking-fast\scripts` equal the clone's, 19 of 19.
+
+**Removed from the HAZARD clone, commit `151a7c0`, not pushed.** 100 files with `git rm`: `firelab/` (80), 19 fire scripts, `results/slides_nov23/time_planner.py`. They stay in that repository's history up to `524adbb`. Three files changed: `README.md` now links to fastenough and says the four notes files there are not updated any more; `scripts/sync_to_clone.sh` stops with a message, because it would copy the old folder back (the loose copy in `G:\iw-thinking-fast\scripts` got the same change); `scripts/firelab_show.py` stays because it reads a HAZARD frame, now imports `fastenough.tasks.fire` and writes to `results/firelab_show/` (only `--help` was run after the change).
+- To hold until Della passes: pushing `151a7c0`. On Della the old clone is where the saved games are copied from, and a merge of this commit there would delete the tracked files of `firelab/`.
+
+**Not removed: the loose folder `G:\iw-thinking-fast\firelab` (1494 files, 35 MB) and the 19 loose fire scripts in `G:\iw-thinking-fast\scripts`.** That folder is not in git, so deleting it cannot be undone. Asked CR.
+
+**Tests on the laptop after all of the above: 163 passed in 5 min 45 s** (21:03 to 21:09, on mains).
+- A first run, 20:36 to 21:02, gave **162 passed and 1 failed in 25 min 20 s**. The failure was `test_agents.py::test_random_runs_to_the_end_and_its_log_accounts_for_every_tick`, at its time limit: the time inside the simulator's step was 36.3 s against a limit of 30 s. The battery went from 28 % to 17 % during that run. On mains the same file passed (13 tests, 22 s), then the whole suite passed.
+- So that test fails on a slow machine without any change in behaviour. Not changed; noted for CR.
+
+**Laptop speed, a correction to A103 (f).** At 20:36 the laptop was on battery at 28 % and the fixed plan took 0.087 and 0.091 s, the healthy speed. The test run that followed was 5 times slower than normal and ended at 17 %. At 21:03 on mains the plan took 0.073 s. On Nov 26 it took 1.14 s on battery at 44 %, and 0.16 s on mains. So "on battery" alone does not explain the slow runs, and the plan can be fast at the start of a run that then turns slow. Cause not known. The rule stays: mains power, and time the fixed plan before any timed laptop run.
+
+## Nov 29 (21:48): the old fire copy on the laptop is kept as a backup, and marked
+
+- CR pushed both repositories; both are level with GitHub (checked with `git fetch`, 21:48).
+- CR on the loose folder: "Keep for now", then "just in case something dont work mark it like that till we implement few of the other tasks in dataset".
+- Done: two marker files, nothing else touched. `G:\iw-thinking-fast\firelab\_OLD_COPY_KEPT_AS_BACKUP.md` and `G:\iw-thinking-fast\scripts\_OLD_FIRE_SCRIPTS_KEPT_AS_BACKUP.md` (it lists the 19 scripts). Each says: do not run or edit here; the task lives in `fastenough-repo`; kept in case something in the new repository does not work.
+- **When the backup may go (CR's condition):** after a few of the other tasks of the dataset are implemented in fastenough and work. Deleting is CR's call; the folder is not in git, so it cannot be undone. Not to be raised again before then.
+- My reading of "mark it", to review: I took "it" as the kept old folder. If CR meant something else, the two marker files are the only change and can be removed.
+- Still open for CR: the two old names in `PROGRAM_API.md`; the 30 s limit in `test_agents.py`.
