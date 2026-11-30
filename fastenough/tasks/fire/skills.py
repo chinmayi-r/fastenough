@@ -190,8 +190,9 @@ class Skills:
         return len(self.items.cells)
 
     def live(self) -> list[int]:
-        """Items still on the floor with some value left."""
-        return [k for k, place in enumerate(self.items.where) if place == FLOOR and self.items.value[k] > 0]
+        """Items still on the floor with some value left, or still rising (timed task)."""
+        rising = lambda k: self.timed is not None and self.timed.rising(k, self.ticks)
+        return [k for k, place in enumerate(self.items.where) if place == FLOOR and (self.items.value[k] > 0 or rising(k))]
 
     def value(self, k: int) -> float:
         return self.items.value[k]
@@ -242,14 +243,19 @@ class Skills:
             self._step()
         return self._finish(since, all(self.items.where[k] == SAVED for k in carried), "refused")
 
-    def get(self, k: int, cross: bool = False, until: float = math.inf, glass: bool = False) -> Result:
-        """Walk into reach of item k, then pick it. A deadline stops the walk, never a pick that has begun."""
+    def get(self, k: int, cross: bool = False, until: float = math.inf, glass: bool = False, ready: bool = False) -> Result:
+        """Walk into reach of item k, then pick it. A deadline stops the walk, never a pick that has begun.
+        ready (timed task): stand in reach while the item is still rising, and pick it once it is not."""
         since = self.ticks
         if self.items.where[k] != FLOOR:
             return self._finish(since, False, "refused")  # already picked
         walked = self.walk(self.near(k), cross, until, glass)
         if not walked.done:
             return self._finish(since, False, walked.reason)
+        while ready and self.timed is not None and not self.over and self.timed.rising(k, self.ticks):
+            if self.ticks >= until:
+                return self._finish(since, False, "deadline")
+            self._step()
         return self._finish(since, self.pick(k).done, "refused")
 
     def home(self, cross: bool = False, until: float = math.inf, glass: bool = False) -> Result:

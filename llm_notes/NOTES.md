@@ -1922,3 +1922,17 @@ On CR's "Yes, start 12b". Laptop on mains.
 - **One test was wrong and was fixed:** it picked the ferment item of room 0 at tick 138, when the item was already holding, and expected its value to change in the bag. It now picks it while it rises.
 - **A shell mistake:** the first attempt to apply the edits failed to parse and changed nothing; redone with the edit tools.
 - **Not run:** the other 238 tests; any agent on the timed room. No model, no cost.
+
+## Nov 30 (05:07 to 05:28): chunk 12c built, what an agent sees and can say in the timed task
+
+On CR's "Yes, start 12c". Laptop ON BATTERY at 45 %: a room took 18 to 26 seconds to build, against 4.6 earlier.
+- **Built, part 1 (commit 3c47b6e):** `timed.py` (40 lines: `Timed.seen`, `rules_seen`, `rising`, `runs`, `TimedRules.exact`), `interface.py` (3), `skills.py` (1), `text.py` (37), `tests/test_timed_seen.py` (83).
+- **Built, part 2:** `interface.py` (21: `split_ready`, `check`, `do`, `legal`), `skills.py` (10: `get(ready=)`, `live`), `text.py` (5: `say`), `tests/test_timed_ready.py` (61).
+- **Commands, from `fastenough-tasks` with `PYTHONPATH=.`:**
+  - `python -m pytest -p no:cacheprovider -q` on the five `test_timed_*.py` files, `fastenough/test_layers.py`, and `test_interface.py`, `test_text.py`, `test_skills.py`, `test_programs.py` under `fastenough/tasks/fire/tests/`: 53 passed in 6 min 55 s.
+  - `python -m fastenough.tasks.fire.run --agents random reflex --first 0 --rooms 3 --out <scratch>`: 6 of 6 rows equal `results/firelab_sim/first_run.csv`.
+  - A one-off count, no simulator: 1,000 clocks per kind, looks at ticks 0, 20, 40, 60, 90. Truth inside the rounded range: bake 0.809, ferment 0.812. Before rounding: 0.800, 0.806. Median width of a range: 66 ticks for bake, 104 for ferment.
+  - `python -m pytest -p no:cacheprovider -q fastenough/tasks/fire/tests/test_tasks.py fastenough/tasks/fire/tests/test_more_tasks.py`: 43 passed in 2 min 14 s. These are the other seven tasks' tests, which use the menu and the text.
+- **Seen in room 0 at tick 58:** the three bake items are 66 %, 97 % and 67 % through a rise that is 48 % done at nominal speed.
+- **Not changed:** the interface version, still "3" (A109 a).
+- **Not run:** any agent on the timed room other than the example program in one test; the planner. No model, no cost.

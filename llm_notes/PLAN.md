@@ -537,6 +537,7 @@ llm_notes/DESIGN.md             one section per chunk
 - The shown numbers are rounded to whole ticks. The observation of one item gets a key `clock`: kind, phase, share done, ticks to the end of this phase as a range, ticks until it is worth nothing as a range, and the hard limits. A top-level key `timed` holds the rules: nominal lengths per kind, the share of truth the range holds, the limit factor, and whether times are shown exact.
 - Fast rules in 12d: the plain `reflex`, which picks rising items too early; `reflex_ready`, which goes to the most valuable item and waits by it; and three one-line orders through her `reflex_by`: nearest, ends soonest, value per tick left.
 - Left for after the first build: checklist items 23, 24, 26 and 27. Each needs sweeps or model runs.
+- Built in 12c on Nov 30, with three departures from the lines above: the key `clock` gives a range for the end of every phase still to come; the interface version stays 3; the chunk was 261 lines in two parts, not about 140. See DESIGN.md, chunk 12c, and A109.
 
 ### 12.5 Solvable at reset, in this room
 

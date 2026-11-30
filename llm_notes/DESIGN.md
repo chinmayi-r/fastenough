@@ -403,3 +403,45 @@ One section per chunk of PLAN.md. Each says what the code does, where it lives a
 **The fire task is unchanged.** Rooms 0 to 2 with random and the reflex through `tasks/fire/run.py`: 6 of 6 rows equal the stored rows in score, ticks, health and commands.
 
 **Size.** Part 1: 111 lines in `timed.py` and 79 of tests, 190. Part 2: 18 lines in `env.py` and `__init__.py` and 63 of tests, 81.
+
+## Chunk 12c: what an agent sees and can say in the timed task (Nov 30)
+
+**What it is.** The timed task through the interface: the clock of each item in the observation, the rules in the observation and in the text, a twin setting with exact times, and the word `"ready"` on `get`. Two commits, planned as two before writing. Plan: `PLAN.md` 12.2 and 12.4.
+
+| name | where | what it does |
+|---|---|---|
+| `Timed.seen` | `timed.py` | one item's clock as an agent sees it: phase, share done, a range of ticks to the end of every phase still to come, the hard limits |
+| `Timed.rules_seen` | `timed.py` | the rules an agent is told: the kinds in the room, their nominal lengths, what stops each clock, 0.8, 2.8 |
+| `Timed.rising`, `Timed.runs` | `timed.py` | is the item in a rising phase; does its clock run where the item is |
+| `TimedRules.exact` | `timed.py` | the twin: the same clocks, the exact times shown |
+| item key `clock`, top key `timed` | `interface.py`, `Session.observe` | the two above, in the dictionary |
+| `split_ready`, `Session.check`, `Session.do` | `interface.py` | the word `"ready"` on `get` |
+| `Session.legal` | `interface.py` | the menu keeps rising items |
+| `Skills.get(ready=)`, `Skills.live` | `skills.py` | wait in reach while the item rises, then pick; rising items count as live |
+| `clock_words`, `describe`, `say` | `text.py` | the same in words |
+
+**What one item looks like.** Room 0, item 0, tick 58:
+
+```
+"clock": {"kind": "bake", "running": true, "phase": "rise", "done": 0.66, "rising": true,
+          "ends": [{"phase": "rise", "ticks": [26, 51], "limits": [14, 114]},
+                   {"phase": "hold", "ticks": [59, 104], "limits": [28, 226]},
+                   {"phase": "burn", "ticks": [79, 128], "limits": [35, 282]}]}
+```
+
+- `ticks` is the shown range of ticks from now until that phase ends. `limits` is the least and the most any clock could take.
+- The same in the text: "item 0 at (8, 6): worth 0.4 (at best 1), bake, in rise, 66 % of it done: rise ends in 26 to 51 ticks; hold ends in 59 to 104 ticks; burn ends in 79 to 128 ticks".
+
+**Choices.**
+- *Every phase still to come has its range,* not only the present phase and "worth nothing" as the plan said. An item that is rising has a window, and the window's far edge is the end of the hold.
+- *Whole ticks, rounded outward.* The low end is rounded down and the high end up, so rounding never cuts the truth out. The share done is rounded to 0.01. Checklist item 32.
+- *Nothing later than the present stage is used.* `Timed.seen` reads the present slowness and the end of the present stage. A test redraws every later draw and gets the same view. Checklist item 8.
+- *The twin is one setting,* `TimedRules(exact=True)`. The clocks are the same because the setting is not read when they are drawn. The exact number is the count of ticks after which the phase is over. Checklist item 12.
+- *`"ready"` uses only what is shown.* It waits while the present phase is a rising one, which is the key `rising`. It then picks, and the pick takes its 10 ticks.
+- *The menu offers one command per item.* A rising item whose clock stops at the pick is offered as `("get", k, "ready")`. A rising item whose clock runs on in the bag is offered as `("get", k)`: picking it early costs nothing. Rising items are ordered by their best value.
+- *The interface version stays 3.* A106 (f) said 4. See A109 (a).
+- *The other tasks see one new key,* `"timed": None`, as each of Liane's tasks added one. No item of another task has a `clock`.
+
+**Tests.** `tests/test_timed_seen.py`, 3 tests: the view uses no later draw and the twin shows the same clock exactly; ranges are whole ticks inside the limits and the limits always hold the truth; the observation and the text of room 0. `tests/test_timed_ready.py`, 3 tests in the simulator: `"ready"` picks a bake item at full value at the tick it stops rising plus 10, and without the word the item is taken too early; the menu holds all 8 items at tick 0 and the word is illegal off `get` and outside this task; the example program written for the fire task plays the timed room with no error.
+
+**Size.** Part 1: 81 lines of code and 83 of tests, 164. Part 2: 36 of code and 61 of tests, 97. Together 261 inserted lines, of which 18 rewrite a line that was there.

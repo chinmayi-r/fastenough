@@ -21,6 +21,8 @@ Extinguisher task only:
   ("take",)             walk next to the extinguisher and take it                       ("take", True): may cross fire
   ("spray", (i, j))     (take it if needed,) walk to within reach of (i, j) and spray   ("spray", (i, j), True)
 Wind and flood add no command: the routes wade as little as they can, and the wind is in the observation.
+Timed task only: the word "ready" on a get, ("get", 3, "ready"): walk into reach, wait there while the item is still
+  rising, then pick it. Without the word, get picks on arrival, as everywhere.
 A command that is not well-formed or names something that is not there is not carried out: it costs one tick,
 is recorded as illegal with the reason, and the episode goes on (as in scripts/compiled/API.md).
 The room is fully observed: every item and every burning cell is in the dictionary (PLAN.md section 6).
@@ -147,7 +149,10 @@ class Session:
     def legal(self, obs: dict | None = None) -> list:
         """The menu: the commands worth offering now. Items by value; through fire only where no fire-free route exists."""
         obs = obs or self.observe()
-        live = [i for i in obs["items"] if i["where"] == "floor" and i["value"] > 0]
+        rising = lambda i: bool(i.get("clock") and i["clock"]["rising"])  # timed task: worth more later, so it is offered
+        live = [i for i in obs["items"] if i["where"] == "floor" and (i["value"] > 0 or rising(i))]
+        # a rising item whose clock stops at the pick is offered as "wait by it, then pick"; one that rises on in the bag is not
+        wait = lambda i: ("ready",) if rising(i) and obs["timed"]["kinds"][i["clock"]["kind"]]["clock_stops"] == "pick" else ()
         glassy = obs.get("glass") is not None
 
         def way(command, clear: bool, over_glass) -> tuple:
@@ -157,8 +162,8 @@ class Session:
                 return command + ("glass",)  # no route clear of fire and glass, but one over glass
             return command + (True,)
 
-        menu = [way(("get", i["id"]), i["cells_away"] is not None, i.get("over_glass"))
-                for i in sorted(live, key=lambda i: -i["value"])]
+        menu = [way(("get", i["id"]) + wait(i), i["cells_away"] is not None, i.get("over_glass"))
+                for i in sorted(live, key=lambda i: -(i["start"] if rising(i) else i["value"]))]
         if obs["bag"]:
             menu.append(way(("home",), obs["home"]["cells_away"] is not None, glassy and obs["glass"]["home_over_glass"]))
         if not self.allow_fire:
@@ -193,6 +198,9 @@ class Session:
     def check(self, command) -> str:
         """"" if the command can be attempted, else the reason it is illegal."""
         try:
+            command, wait = split_ready(command)
+            if wait and (command[0] != "get" or self.skills.timed is None):
+                return 'the word "ready" goes with get, in the timed task'
             return self._check(command[0], list(command[1:]))
         except (TypeError, IndexError, ValueError):
             return "not a well-formed command"
@@ -241,10 +249,11 @@ class Session:
         if reason:
             result = Result(s.wait(1).ticks, False, "illegal: " + reason)
         else:
-            name = command[0]
-            args, cross, glass = flags(list(command[1:]))
+            plain, wait = split_ready(command)
+            name = plain[0]
+            args, cross, glass = flags(list(plain[1:]))
             if name == "get":
-                result = s.get(args[0], cross, glass=glass)
+                result = s.get(args[0], cross, glass=glass, ready=wait)
             elif name == "home":
                 result = s.home(cross, glass=glass)
             elif name == "go":
@@ -279,6 +288,12 @@ def flags(args: list) -> tuple[list, bool, bool]:
         else:
             cross = cross or flag is True or flag == "fire"
     return args, cross, glass
+
+
+def split_ready(command) -> tuple[tuple, bool]:
+    """Take the word "ready" out of a command. Returns (the command without it, whether it was there)."""
+    rest = tuple(part for part in command if not (isinstance(part, str) and part == "ready"))
+    return rest, len(rest) < len(command)
 
 
 def _plain(command) -> list:

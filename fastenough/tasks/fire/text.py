@@ -7,7 +7,7 @@ whole history; and a small map. Nothing is in the text that is not in fastenough
 
 from __future__ import annotations
 
-from fastenough.tasks.fire.interface import flags
+from fastenough.tasks.fire.interface import flags, split_ready
 
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 INTRO = ("You control a robot in a room where a fire is spreading. Items lie on the floor. Carry them to the safe strip "
@@ -30,12 +30,16 @@ def clock_words(clock: dict) -> str:
 
 def say(command, obs: dict) -> str:
     """One command in words, with its predicted cost in ticks where the observation gives one."""
+    command, wait = split_ready(command)
     name = command[0]
     args, cross, glass = flags(list(command[1:]))
     fire = (", walking through fire" if cross else "") + (", stepping on glass where it must" if glass else "")
     if name == "get":
         item = obs["items"][args[0]]
         cost = f"about {item['ticks_to_get']} ticks" if item["ticks_to_get"] is not None else "no fire-free route, time unknown"
+        if wait:
+            return (f"go to item {args[0]}{fire}, wait by it until it has risen, then pick it (worth {item['value']:.1f} now, "
+                    f"{item['start']:.0f} once risen; {cost} to walk there and pick, and the wait on top)")
         return f"get item {args[0]}{fire} (worth {item['value']:.1f} now; {cost})"
     if name == "home":
         cost = f"about {obs['home']['ticks']} ticks" if obs["home"]["ticks"] is not None else "no fire-free route, time unknown"
