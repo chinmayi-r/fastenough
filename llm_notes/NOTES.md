@@ -1950,3 +1950,14 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
   - A one-off look, room 0 of the timed task, 7 agents, one episode each, 4 to 8 seconds an episode: random 0.000, reflex 0.4839, reflex_ready 0.6875, reflex_near 0.5344, reflex_soon 0.4688, reflex_rate 0.6978, reflex_errands 0.4375; plain items only 0.4375.
 - **Seen in room 0:** the bake items rise by ticks 90, 63 and 96 and are worth nothing by ticks 169, 109 and 165. `reflex_errands` fetches the three plain items first and finds every bake item gone.
 - **Not run:** rooms 0 to 49; the oracle and the fair oracle on the timed task; the twin beyond one episode in a test; the rest of the branch's tests outside the timed files, the oracle and the layer test. No model, no cost.
+
+## Nov 30 (05:45 to 06:35): 50 rooms with the fast rules; CR's redirect; the grid version and the planners
+
+- **Run, on CR's "Yes, run it":** `python -m fastenough.research.fire.run_tasks --task timed --agents random reflex reflex_ready reflex_near reflex_soon reflex_rate reflex_errands --first F --rooms 10 --out results/tasks/timed_rooms_0/timed_F.csv` for F = 0, 10, 20, 30, 40. Laptop on mains, 05:45 to 06:18, 33 minutes. Summary: `python fastenough/research/fire/scripts/timed_summary.py`. Means: random 0.003, reflex 0.562, reflex_ready 0.626, reflex_rate 0.601, reflex_near 0.479, reflex_soon 0.411, reflex_errands 0.409, plain items only 0.361. Six rooms had one swap, none an item too far.
+- **CR, 06:17 and 06:21:** we were not following the fire steps; stop replicating Liane; look at the Nov 23 slides and the meeting notes and plan the same deck for this task. Read: `Update Mon Nov 23 (slides).pdf` in the Drive folder Meeting slides, and Granola's summaries of Nov 17, 23 and 25. Plan written: `llm_notes/SLIDES_PLAN_TIMED.md`.
+- **Stopped:** the probe of Liane's oracle on room 0, started 06:15, killed 06:23 unfinished.
+- **Built:** `tasks/fire/timed_planner.py`, `design/timed_grid.py`, `design/timed_rooms.json`, tests `tasks/fire/tests/test_timed_planner.py` and `design/test_timed_grid.py`. 9 tests pass with the layer test, 15 seconds.
+- **Commands:** `python -m fastenough.design.timed_grid --save` builds the simulator once and saves 50 rooms. `python -m fastenough.design.timed_grid --workers 8` plays the 50 boards with no simulator: reflex 0.562 in 2.3 s, planner_known 0.959 in 3.8 s, planner_range 0.917 in 53.2 s.
+- **Found on the way:** the board's reflex first scored 0.569 against the simulator's 0.562. Cause: the robot's start pose is 0.1 m left of its square's centre, and the reflex goes home with a worthless bag. After both were put on the board: 50 of 50 rooms equal.
+- **A heredoc with quotes failed again** and changed nothing; the patch was redone from a file.
+- **Not run:** the planners in the simulator; random on the board; any setting other than the starting ones; any model. No cost.

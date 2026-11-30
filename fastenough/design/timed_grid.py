@@ -13,6 +13,8 @@ from __future__ import annotations
 import argparse
 import json
 import time
+from functools import partial
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -47,7 +49,7 @@ def load(room: int, rules: TimedRules = TimedRules(), path: Path = ROOMS) -> tup
     timed = Timed(rules)
     timed.place(room, cells_away(start, opened, cells))
     board = Board(opened, {tuple(c) for c in r["safe"]}, cells, r["values"], timed)
-    board.origin, board.offset = start, tuple(r["offset"])
+    board.origin, board.offset, board.room = start, tuple(r["offset"]), room
     return board, State(0, START if any(board.offset) else start)
 
 
@@ -79,7 +81,24 @@ def known(board: Board, s: State):
     return commands[0] if commands else None
 
 
-AGENTS = {"reflex": reflex, "planner_known": known}
+def ranged(board: Board, s: State, futures: int = 8):
+    """The planner that sees only what an agent is shown. It draws `futures` futures that agree with the present
+    stage of every clock, scores each command by the best that can follow it in each future, and does the command
+    with the best mean. Then it looks again. Within one future it plans as if it knew that future."""
+    total: dict = {}
+    for n in range(futures):
+        f = board.future(s, [board.room, s.t, n])
+        for command, after in moves(f, s, every=True):
+            total[command] = total.get(command, 0.0) + plan(f, after)[0] - s.saved
+    best = max(total, key=total.get, default=None)  # the first listed on a tie: a plain get before a "ready" one
+    return best if best is not None and total[best] > 1e-9 else None
+
+
+AGENTS = {"reflex": reflex, "planner_known": known, "planner_range": ranged}
+
+
+def score(room: int, name: str) -> float:
+    return play(*load(room), AGENTS[name])[0]
 
 
 def main(argv=None) -> int:
@@ -87,13 +106,15 @@ def main(argv=None) -> int:
     ap.add_argument("--save", action="store_true")
     ap.add_argument("--rooms", type=int, default=50)
     ap.add_argument("--agents", nargs="+", default=list(AGENTS))
+    ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args(argv)
     if args.save:
         save(range(args.rooms))
     scores = {}
     for name in args.agents:
         began = time.perf_counter()
-        scores[name] = np.array([play(*load(room), AGENTS[name])[0] for room in range(args.rooms)])
+        with Pool(args.workers) as pool:
+            scores[name] = np.array(pool.map(partial(score, name=name), range(args.rooms)))
         gap = scores[name] - scores["reflex"]
         lo, hi = paired_interval(gap) if gap.any() else (0.0, 0.0)
         print(f"{name:14s} {scores[name].mean():.3f}  gap to the reflex {gap.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]  ahead in "

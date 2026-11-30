@@ -76,3 +76,18 @@ Sources: `Update Mon Nov 23 (slides).pdf`; Granola summaries of Nov 17, Nov 23 a
 - If the conditions fail, may I change the lengths, the mix and $\sigma$ on the board, as fire's rules were searched?
 - Model runs for this deck: yes or no, and the budget.
 - Neither planner searches "stand for part of a rise, then pick". Leave it out, or add it?
+
+## 7. Where it stands (Nov 30, 06:35)
+
+- Steps 1 to 3 of section 5 are done on the grid version. Steps 4 to 8 are not started.
+- The board is the simulator for the reflex: 50 of 50 rooms equal.
+
+| bar for the three-conditions slide | mean, 50 rooms | where |
+|---|---|---|
+| random | 0.003 | simulator |
+| reflex | 0.562 | board and simulator |
+| planner that sees only the ranges | 0.917 | board |
+| planner that knows every end time | 0.959 | board |
+
+- Fire's slide had 0.04, 0.60 and 0.85 on its grid version.
+- Not knowing the exact times costs 0.042 at these settings. That is small. If the task's own slide is to show a real cost, the uncertainty has to go up, and that is a change of settings.

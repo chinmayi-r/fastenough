@@ -485,3 +485,16 @@ The design and its checklist are in `llm_notes/TIMED_ITEMS_SPEC.md`; the build i
 | `reflex_errands` | 0.438 | 425 | 2 | 0.0 |
 
 - Room 0's clocks are fast: its three bake items are worth nothing by ticks 109, 165 and 169, against 180 at nominal speed.
+
+**The three conditions, on the grid version** (`python -m fastenough.design.timed_grid`, Nov 30; rooms 0 to 49, clock off, thinking time not charged, starting settings). The board's reflex equals the simulator's in 50 of 50 rooms.
+
+| agent | mean score | gap to the reflex, 95 % interval |
+|---|---|---|
+| random, in the simulator | 0.003 | |
+| reflex | 0.562 | |
+| planner that sees only the ranges, 8 drawn futures | 0.917 | +0.355, +0.307 to +0.404 |
+| planner that knows every end time | 0.959 | +0.398, +0.351 to +0.444 |
+
+- The planners have not been played in the simulator yet.
+
+**The fast rules in the simulator**, rooms 0 to 49 (`results/tasks/timed_rooms_0`, laptop, Nov 30): random 0.003, reflex 0.562, `reflex_ready` 0.626, `reflex_rate` 0.601, `reflex_near` 0.479, `reflex_soon` 0.411, `reflex_errands` 0.409, plain items only 0.361.

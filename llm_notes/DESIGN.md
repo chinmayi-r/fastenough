@@ -486,3 +486,39 @@ One section per chunk of PLAN.md. Each says what the code does, where it lives a
 **Room 0, one room, not a result.** Reflex 0.484, `reflex_ready` 0.688, `reflex_near` 0.534, `reflex_soon` 0.469, `reflex_rate` 0.698, `reflex_errands` 0.438, plain items only 0.438, random 0.000. The table is in `research/fire/TASKS.md` section 11.
 
 **Size.** Part 1: 43 lines in `run_tasks.py` and 38 of tests, 81. Part 2: 22 lines in `timed.py`, 3 in `oracle.py` and 68 of tests, 93. Together 174.
+
+## Chunk 13: the grid version of the timed task and its two planners (Nov 30)
+
+**What it is.** What the fire task had before any model ran: the room as a board, a search on it, and the three conditions. Three commits, 13a to 13c. Plan: `PLAN.md` section 13 and `SLIDES_PLAN_TIMED.md`.
+
+| name | where | what it does |
+|---|---|---|
+| `Board` | `tasks/fire/timed_planner.py` | the floor, the items, and a table of what each item is worth at each tick |
+| `Board.way` | the same | ticks walked and the cell reached, by the simulator's own route rule |
+| `State`, `moves` | the same | a state, and the commands open in it with the state each leads to |
+| `plan` | the same | exhaustive search: the most value that can be banked, and the commands |
+| `Board.future` | the same | the same room with every later stage of every clock drawn again |
+| `board_from` | the same | the board of the simulator's room as it is now |
+| `save`, `load` | `design/timed_grid.py` | the 50 rooms saved once from the simulator; a board from the file alone |
+| `reflex`, `known`, `ranged` | the same | the reflex, the planner with exact times, the planner with ranges, on the board |
+
+**The search.** Four commands: get, get and wait until risen, home, home and wait until the bag has risen. Two cuts, both exact. A branch is cut when everything left at its best cannot beat the best found. A state is cut when the same place and items were reached no later with no less, and being earlier is used only when nothing left is still rising. A test compares the search with trying every sequence on 40 small boards.
+
+**The planner with ranges.** At each decision it draws $K = 8$ futures. Each keeps the stage every clock is in and draws every later stage again. Each command is scored by the best that can follow it in each future. The command with the best mean is done, and it looks again.
+
+**Is the board the simulator?** The reflex on the board equals the reflex in the simulator in 50 of 50 rooms, in score. Two things had to be put on the board for that: the robot starts half a square left of the centre of its square, so a first step right takes 6 ticks and a first step left 2; and the reflex walks home with a bag even when it is worth nothing.
+
+**Rooms 0 to 49 on the board.** Clock off, thinking time not charged.
+
+| agent | mean score | gap to the reflex, 95 % interval | rooms ahead |
+|---|---|---|---|
+| random, in the simulator | 0.003 | | |
+| reflex | 0.562 | | |
+| planner with ranges, $K = 8$ | 0.917 | +0.355, +0.307 to +0.404 | 50 of 50 |
+| planner with exact times | 0.959 | +0.398, +0.351 to +0.444 | 50 of 50 |
+
+- The three conditions hold with the starting settings. No setting was changed.
+- Knowing the exact times is worth 0.042 over seeing ranges. The spec's checklist item 18 asked for 0.05 to 0.20, so that one is just missed.
+- One plan with exact times takes about 0.03 seconds. The 50 rooms take 4 seconds with exact times and 53 seconds with ranges, on 8 processes.
+
+**Size.** 13a: 113 lines and 69 of tests. 13b: about 100 and 15. 13c: about 45 and 31. Each commit under 250.

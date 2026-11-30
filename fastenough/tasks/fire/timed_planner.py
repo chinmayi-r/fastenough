@@ -14,8 +14,10 @@ is still rising: the item for a get, the bag for a home. Standing through part o
 
 from __future__ import annotations
 
+import copy
 from typing import NamedTuple
 
+from fastenough.tasks.fire.items import BAG, FLOOR, SAVED
 from fastenough.tasks.fire.timed import KINDS, Timed
 
 NEIGHBOURS = ((1, 0), (-1, 0), (0, 1), (0, -1))  # the order of fastenough.tasks.fire.skills.Skills.route
@@ -37,12 +39,17 @@ START = ("start",)  # the robot's cell before its first step: it stands off the 
 class Board:
     """The timed room without a simulator. `timed` holds the kinds and the clocks, so the board knows every end time."""
 
-    def __init__(self, open_cells, safe, cells, start, timed: Timed, reach=1, walk=4, pick=10, drop=5, max_ticks=500) -> None:
+    def __init__(self, open_cells, safe, cells, start, timed: Timed, reach=1, walk=4, pick=10, drop=5, max_ticks=500,
+                 since: int = 0) -> None:
+        """since: the tick the board is made at. Nothing before it is worked out (a future drawn mid-episode)."""
         self.open, self.safe, self.cells, self.start = set(open_cells), set(safe), list(cells), list(start)
         self.reach, self.walk, self.pick, self.drop, self.max_ticks = reach, walk, pick, drop, max_ticks
-        ticks, n = range(max_ticks + 1), len(self.cells)
-        self.u = [[timed.value(k, t, self.start[k]) for t in ticks] for k in range(n)]  # worth, if its clock stops at t
-        self.peak = [[max(row[t:]) for t in ticks] for row in self.u]  # the most it can still be worth from t on
+        ticks, n, self.timed = range(since, max_ticks + 1), len(self.cells), timed
+        self.u = [[0.0] * since + [timed.value(k, t, self.start[k]) for t in ticks] for k in range(n)]  # worth, if its clock stops at t
+        self.peak = [row[:] for row in self.u]  # the most it can still be worth from t on
+        for row in self.peak:
+            for t in range(max_ticks - 1, since - 1, -1):
+                row[t] = max(row[t], row[t + 1])
         self.risen = [next((t for t in ticks if not timed.rising(k, t)), max_ticks + 1) for k in range(n)]
         self.runs_in_bag = [KINDS[kind].stops == "bank" and bool(KINDS[kind].phases) for kind in timed.kinds]
         self._ways: dict = {}
@@ -69,6 +76,17 @@ class Board:
                 once = max(abs(self.walk * first[0] - off[0]), abs(self.walk * first[1] - off[1]))
                 self._ways[cell, target] = (self.walk * (steps - 1) + once, c)
         return self._ways[cell, target]
+
+    def future(self, s: "State", seed) -> "Board":
+        """The same room at state s with another future (chunk 13c): every clock that still runs keeps the stage it is
+        in, which is what an agent is shown, and gets every later stage drawn again from `seed` (Timed.redraw)."""
+        timed = copy.deepcopy(self.timed)
+        where = [BAG if k in s.carry else SAVED if s.gone >> k & 1 else FLOOR for k in range(len(self.cells))]
+        timed.redraw(s.t, where, seed)
+        other = Board(self.open, self.safe, self.cells, self.start, timed, self.reach, self.walk, self.pick, self.drop,
+                      self.max_ticks, since=s.t)
+        other.origin, other.offset, other._ways = self.origin, self.offset, self._ways  # the floor is the same floor
+        return other
 
     def _first_step(self, start, goal):
         """The first cell of the breadth-first route from `start` to a goal cell (Skills.route). None: no route."""
@@ -142,7 +160,6 @@ def plan(board: Board, start: State) -> tuple:
 def board_from(skills) -> tuple:
     """(board, state): the simulator's room as it is now (chunk 13b), as fastenough.tasks.fire.planner.board_from does
     for the fire task. The board holds the room's own clocks, so a plan on it knows every end time."""
-    from fastenough.tasks.fire.items import BAG, FLOOR, SAVED  # pylint: disable=import-outside-toplevel
     inner, items, rules = skills.inner, skills.items, skills.items.rules
     per_cell = round(skills.fire.config.cell_size / inner.fl.max_base_step)
     board = Board(skills.open, {c for c in skills.open if skills.safe(c)}, items.cells, items.start, inner.timed,
