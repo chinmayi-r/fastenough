@@ -589,3 +589,31 @@ One section per chunk of PLAN.md. Each says what the code does, where it lives a
 - With no clock under it, always slow scores 1.000 at slow factor 2. The task list's "no pressure by itself", measured.
 
 **Size.** About 45 lines changed in `timed_planner.py`, 95 in `delicate_grid.py`, 40 of tests. Under 250.
+
+## Chunk 16: the reflex acts while the plan is made (Nov 30)
+
+**What it is.** The third line of the fire task's check 1 (`gate.thinker` with `moving=True`), on the timed board. It is also RRARA's shape with a planner in the slow seat. Board only.
+
+| name | where | what it does |
+|---|---|---|
+| `steps` | `design/timed_grid.py` | a walk one cell at a time, with the ticks of each step |
+| `body` | the same | the reflex acts until a thought ends. `cut=False`: a command under way is finished. `cut=True`: a walk stops where it is, and no pick or drop begins after the thought has ended |
+| `play_moving` | the same | a thought of `charge` ticks is made on what is shown when it begins, from the state the planner expects when it ends; the reflex acts meanwhile; then the plan's first command is done, and the next thought begins |
+| `planner_shown_moving`, `planner_shown_moving_cut` | the same | the two agent names |
+
+**The four ways of using a plan that takes time.**
+
+| seconds charged per plan | 0 | 0.5 | 1 | 2 | 3 | 5 | 10 |
+|---|---|---|---|---|---|---|---|
+| stand and think before every command | 0.890 | 0.826 | 0.755 | 0.619 | 0.448 | 0.275 | 0.024 |
+| plan once, then follow the plan | 0.834 | 0.820 | 0.796 | 0.805 | 0.828 | 0.848 | 0.763 |
+| the reflex acts meanwhile, its walk cut short | 0.890 | 0.803 | 0.782 | 0.731 | 0.683 | 0.659 | 0.621 |
+| the reflex acts meanwhile, never cut short | 0.890 | 0.662 | 0.666 | 0.653 | 0.668 | 0.657 | 0.613 |
+
+- Rooms 0 to 49, board, reflex 0.562. Held-out rooms 50 to 99, reflex 0.619: walk cut short 0.905, 0.836, 0.801, 0.732, 0.705, 0.669, 0.630; never cut short 0.905, 0.669, 0.667, 0.651, 0.670, 0.654, 0.637.
+
+- **Which way is best depends on how long a plan takes.** Under 1 s: stand and think. From 1 s: plan once. Acting meanwhile with the walk cut short is never the best, but it is the only one of the four that looks again during the run and never falls below the reflex.
+- **Never cutting a command short loses most of the planner's gain at any thinking time above zero.** The reflex's command runs whole during every thought, so about every other command is the reflex's. Here that cannot be undone: the reflex picks a rising item on arrival, which stops its clock at a low value. In the fire task a wrong move cost time; here it destroys value.
+- This is the rule of RRARA version 1 on Nov 23 (a command under way is never interrupted, A89), and the Nov 23 result had the same shape: RRARA version 1 stayed close to the reflex.
+
+**Size.** About 55 lines in `timed_grid.py`, 9 of tests.

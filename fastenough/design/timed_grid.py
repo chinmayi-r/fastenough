@@ -162,6 +162,68 @@ class Once:
         return self.todo.pop(0) if self.todo else None
 
 
+def steps(board: Board, cell, target) -> list | None:
+    """The walk from `cell` into reach of item `target`, or to the safe strip for "home", one cell at a time:
+    [(the cell stepped onto, the ticks that step takes)]. The same route as Board.way. None: no way."""
+    if target == "home":
+        goal = lambda c: c in board.safe
+    else:
+        (ci, cj), r = board.cells[target], board.reach
+        goal = lambda c: abs(c[0] - ci) <= r and abs(c[1] - cj) <= r
+    (c, off), out = ((board.origin, board.offset) if cell == START else (cell, (0, 0))), []
+    while not goal(c):
+        nxt = board._first_step(c, goal)  # pylint: disable=protected-access
+        if nxt is None:
+            return None
+        out.append((nxt, max(abs(board.walk * (nxt[0] - c[0]) - off[0]), abs(board.walk * (nxt[1] - c[1]) - off[1]))))
+        c, off = nxt, (0, 0)
+    return out
+
+
+def body(board: Board, s: State, until: int, cut: bool = False) -> tuple:
+    """What the robot does during a thought when it does not stand: the reflex acts until the clock reaches `until`.
+    cut False: a command under way is finished, so the state returned may be later than `until` (RRARA version 1's
+    rule). cut True: a walk stops at the cell it is on when the clock reaches `until`, and a pick or drop that has not
+    begun by then does not begin; one that has begun is finished (the fire task's gate.act with a deadline).
+    With nothing to do it stands. Returns (state, the commands done whole)."""
+    done = []
+    while s.t < until:
+        command = reflex(board, s)
+        after = dict(moves(board, s, every=True)).get(command)
+        if after is None:
+            return s._replace(t=min(until, board.max_ticks)), done
+        if cut:
+            t, cell = s.t, s.cell
+            for nxt, ticks in steps(board, s.cell, "home" if command[0] == "home" else command[1]) or []:
+                if t >= until:
+                    break
+                t, cell = t + ticks, nxt
+            if t >= until:  # the thought ended on the way, or on arrival: no pick or drop begins
+                return s._replace(t=min(t, board.max_ticks), cell=cell), done
+        s, done = after, done + [command]
+    return s, done
+
+
+def play_moving(board: Board, s: State, charge: int = 0, cut: bool = False) -> tuple:
+    """The reflex acts while the plan is made (the fire task's gate.thinker with moving=True; RRARA's shape with a
+    planner as the slow part). A thought takes `charge` ticks. It is made on what is shown when it begins, from the
+    state the planner expects the robot to be in when it ends. Meanwhile the reflex acts on the real board. Then the
+    plan's first command is done, if it can still be done, and the next thought begins. `cut`: see body.
+    Returns (score, ticks, commands)."""
+    done = []
+    while s.t < board.max_ticks:
+        seen, began = forecast(board, s), s.t
+        commands = plan(seen, body(seen, s, s.t + charge, cut)[0])[1]
+        s, acted = body(board, s, s.t + charge, cut) if charge else (s, [])
+        after = dict(moves(board, s, every=True)).get(commands[0]) if commands else None
+        if after is not None:
+            s, acted = after, acted + [commands[0]]
+        done += acted
+        if not acted and s.t == began:
+            break  # nothing planned that can be done, the reflex had nothing to do, and no time passed
+    return s.saved / sum(board.start), s.t, done
+
+
 def rule(board: Board, s: State, bag: int = 3):
     """A simple rule that waits and fills the bag: on the forecast, get the item whose pick would finish soonest,
     waiting for it to rise; go home when `bag` items are carried or nothing is left, waiting there for the bag to rise."""
@@ -175,11 +237,14 @@ def rule(board: Board, s: State, bag: int = 3):
 AGENTS = {"reflex": reflex, "planner_known": known, "planner_range": ranged,
           "planner_shown": shown, "planner_shown_low": partial(shown, at=0.0), "planner_shown_bag1": partial(shown, max_bag=1),
           "planner_known_bag1": lambda b, s: (plan(b, s, 1)[1] or (None,))[0], "rule_wait_bag3": rule,
-          "rule_wait_bag1": partial(rule, bag=1), "planner_shown_once": Once}
+          "rule_wait_bag1": partial(rule, bag=1), "planner_shown_once": Once,
+          "planner_shown_moving": partial(play_moving, cut=False), "planner_shown_moving_cut": partial(play_moving, cut=True)}
 
 
 def score(room: int, name: str, charge: int = 0) -> float:
     choose = AGENTS[name]
+    if getattr(choose, "func", None) is play_moving:  # it plays the room itself: the reflex acts during every thought
+        return choose(*load(room), charge)[0]
     return play(*load(room), choose() if isinstance(choose, type) else choose, charge)[0]
 
 

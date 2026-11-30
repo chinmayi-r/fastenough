@@ -3,7 +3,7 @@
 Run: python -m pytest -p no:cacheprovider -q fastenough/design/test_timed_grid.py
 """
 
-from fastenough.design.timed_grid import Once, known, load, play, ranged, reflex, shown
+from fastenough.design.timed_grid import Once, body, known, load, play, play_moving, ranged, reflex, shown
 from fastenough.tasks.fire.timed_planner import START, moves, plan
 
 
@@ -38,3 +38,17 @@ def test_thinking_time_is_charged_before_every_command_or_once():
     assert once[0] > every[0]  # charged once, 30 ticks in all, it keeps more than thinking before every command
     board, s = load(0)
     assert Once()(board, s._replace(t=30)) == shown(board, s._replace(t=30))  # the first command is the planner's
+
+
+def test_the_reflex_acts_while_the_plan_is_made():
+    board, s = load(0)
+    assert play_moving(board, s) == play(board, s, shown)  # a thought that takes no time: the planner alone
+    assert play_moving(board, s, charge=600)[0] == play(board, s, reflex)[0]  # a thought longer than the room: the reflex alone
+    after, done = body(board, s, 5)
+    assert len(done) == 1 and after.t > 5  # a command under way is finished, past the end of the thought
+    stopped, none = body(board, s, 5, cut=True)
+    assert none == [] and 5 <= stopped.t < after.t and stopped.gone == 0 and stopped.cell != after.cell  # the walk is cut, nothing is picked
+    assert play_moving(board, s, cut=True) == play(board, s, shown) and play_moving(board, s, 600, cut=True)[0] == play(board, s, reflex)[0]
+    mid = [play_moving(*load(room), charge=30)[0] for room in range(6)]
+    stood = [play(*load(room), shown, charge=30)[0] for room in range(6)]
+    assert sum(mid) > sum(stood)  # at 3 s a thought, acting meanwhile keeps more than standing

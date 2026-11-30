@@ -2060,3 +2060,21 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - **Memory:** one board worker died with `MemoryError` while the saving run still held the simulator; the laptop had 1.7 GB free of 15.7. The row it belonged to was complete. Later runs used 3 workers and one simulator process.
 - **The trick check, also from Liane's work:** the 16 rooms of 0 to 49 where the planner with exact times scores full marks have 16 different orders of commands, 1 to 3 trips home, and 0 to 47 ticks stood waiting. No single trick. In 15 of 16 a plain item is fetched first, while the timed items rise.
 - **Not run on rooms 50 to 99:** Jev, the first-option control, the other fast rules, the planners with a bag of 1 or exact times in the simulator.
+
+## Nov 30 (16:12 to 16:25): the reflex acts while the plan is made, on the timed board
+
+- **CR, 16:11:** "what next? do that".
+- **Built:** `steps`, `body`, `play_moving` in `design/timed_grid.py`; agents `planner_shown_moving` and `planner_shown_moving_cut`; one test. 5 board tests pass in 11 s.
+- **Run:** `python -m fastenough.design.timed_grid --workers 3 --charge C --agents reflex planner_shown_moving planner_shown_moving_cut --out results/tasks/timed_rooms_0/board_scores.csv` for C = 0, 5, 10, 20, 30, 50, 100, and the same with `--first 50` into `timed_rooms_50/board_scores.csv`. 3 minutes. The first pass, with the never-cut agent alone, is in the same files; later rows of the same agent, charge and room replace earlier ones when read.
+
+| seconds charged per plan | 0 | 0.5 | 1 | 2 | 3 | 5 | 10 |
+|---|---|---|---|---|---|---|---|
+| stand and think before every command | 0.890 | 0.826 | 0.755 | 0.619 | 0.448 | 0.275 | 0.024 |
+| plan once, then follow the plan | 0.834 | 0.820 | 0.796 | 0.805 | 0.828 | 0.848 | 0.763 |
+| the reflex acts meanwhile, its walk cut short | 0.890 | 0.803 | 0.782 | 0.731 | 0.683 | 0.659 | 0.621 |
+| the reflex acts meanwhile, never cut short | 0.890 | 0.662 | 0.666 | 0.653 | 0.668 | 0.657 | 0.613 |
+
+- Rooms 0 to 49, board, reflex 0.562. Held-out rooms 50 to 99, reflex 0.619: walk cut short 0.905, 0.836, 0.801, 0.732, 0.705, 0.669, 0.630; never cut short 0.905, 0.669, 0.667, 0.651, 0.670, 0.654, 0.637.
+
+- **Deck:** the check-1 chart has four lines; the slide's text is rewritten. CR had edited the deck in between; her version of that slide was read first and was the same as mine.
+- **Not run:** the same in the simulator.
