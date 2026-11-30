@@ -1851,3 +1851,15 @@ On CR's word ("can you do della and clean up stales adn new package names?"). La
 - **When the backup may go (CR's condition):** after a few of the other tasks of the dataset are implemented in fastenough and work. Deleting is CR's call; the folder is not in git, so it cannot be undone. Not to be raised again before then.
 - My reading of "mark it", to review: I took "it" as the kept old folder. If CR meant something else, the two marker files are the only change and can be removed.
 - Still open for CR: the two old names in `PROGRAM_API.md`; the 30 s limit in `test_agents.py`.
+
+## Nov 29 (21:50 to 22:40): tasks 3 and 8 are owed for Tuesday; Liane's branch checked; plan written (PLAN.md section 11), no code
+
+**On branch `spoil-delicate`, in the second working folder `G:\iw-thinking-fast\fastenough-tasks`. `main` does not have this entry.**
+
+- **What CR owes.** Task list doc `Benchmark Tasks for Kinder Dataset` and the Nov 25 meeting with Liane (Granola, transcript read): CR does task 3, objects that spoil, and task 8, delicate object in hand; Liane does alarm and glass, maybe the hidden room. Target: five tasks before the next meeting, to run some ablations on all of them. CR, Nov 29: "by tuesday meeting ill do 3 and 8". No Tuesday meeting with Tom or Liane is on CR's calendar for Dec 1.
+- **No code for 3 or 8 existed** on `main` or on Liane's branch (searched for spoil, delicate, spill, melt).
+- **Liane's branch `origin/seven-tasks`**, pushed Nov 29 11:31 by her own session: seven tasks, all inside `fastenough/tasks/fire/`, switched by a `task` setting. It changes `env.py`, `skills.py`, `interface.py`, `items.py`, `fire.py`, `text.py`, `types.py`, `validate.py`, `PROGRAM_API.md` of the fire task; 40 code and text files, 3,640 lines added, plus about 2,000 result files.
+- **CR's questions and what was agreed.** Why would 3 and 8 collide: because her tasks are not separate folders, they edit the fire task's files, and 3 and 8 need the same files. Are two ways fine: no conflict in git, but her runner picks a task by name from the fire room's list, so tasks in their own folders would not run in her ablations. CR: "ok" to planning 3 and 8 her way on her branch, starting with a check.
+- **The check** (PLAN.md 11.6): on her branch the fire task gives the stored rows, 150 of 150, in 5 min 2 s; her 238 tests pass in 31 min 34 s.
+- **Done:** branch `spoil-delicate` cut from `origin/seven-tasks` at `08535ef` as a git worktree; `origin/main` merged in (one conflict, in NOTES.md, both entries kept); PLAN.md section 11 written; A104.
+- **Not done:** no code for either task. The four choices of task 3 and the four of task 8 are CR's (PLAN.md 11.8).

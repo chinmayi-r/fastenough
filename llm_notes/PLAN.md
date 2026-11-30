@@ -360,3 +360,102 @@ Open questions if CR wants it now: the name `planner` against `always`; whether 
 ### 10.5 Built on Nov 26, provisional
 
 CR, after reading 10.4: "build it now, mark as provisional". Built as planned in 10.2, with one difference: `--agents` defaults to the reflex, so a program plays beside the reflex without naming it. The two open questions of 10.4 are answered for now, provisionally and by me: the name is `planner`; a program's decision time is recorded and not charged. The check of 10.3 on the stored rooms is not run. DESIGN.md has the section.
+
+## 11. Tasks 3 and 8: objects that spoil, and a delicate object in hand (written Nov 29, 22:30; plan only, no code)
+
+Why now: on Nov 25 CR told Liane she would do task 3 and task 8 of the task list before the next meeting (Tuesday, Dec 1). Neither has code. Liane's branch `seven-tasks` (pushed Nov 29) holds seven tasks: fire, alarm, glass, wind, flood, people, extinguisher.
+
+### 11.1 Where and how it is built
+
+- **Branch `spoil-delicate`**, cut from `origin/seven-tasks` at `08535ef`, in a second working folder `G:\iw-thinking-fast\fastenough-tasks`. `main` and `seven-tasks` are not touched. Decided without CR, to review.
+- **Liane's pattern, which both tasks follow** (CR, Nov 29: "ok" to building them her way). Read from her branch:
+  - one rules file per task in `fastenough/tasks/fire/`, which knows only cells and ticks (`glass.py`, `alarm.py`);
+  - one name in `TASKS` and one field in `FireLabConfig`, switched on by `level_config(task=...)` (`env.py:69-119`);
+  - the room asks the rules once per tick in `step` (`env.py`, `ObjectCentricFireLab3DEnv.step`);
+  - new keys in the observation and new commands or flags in `interface.py` (`legal`, `_check`, `do`, `flags`);
+  - one fast rule per task in `research/fire/run_tasks.py` (`run_agent`, and `VARIANT` for the oracle's base);
+  - an id `firelab/FireLab3D-<task>-v0` in `__init__.py`, tests, and a section in `research/fire/TASKS.md`.
+- **The strong reference is her oracle** (`research/fire/oracle.py`): it tries every command on the menu by replaying the room and lets a fast rule finish. It needs nothing task-specific beyond the menu, so a new task gets it without new code. The planner and the rule check (`planner.py`, `gate.py`) know only the fire task, and `gate.py` is closed.
+- Random streams taken: fire `room`, items 1, glass 2, alarm 3, wind 4, flood 5, people 6, extinguisher 7. Spoil takes 8, delicate 9, so the fire and the items of room n stay the same as in every other task.
+
+### 11.2 Task 3, objects that spoil: the choices
+
+The doc: "Ice melts, soup cools ... LLM alone: every clock keeps running while it thinks. Reflex alone: it goes to the nearest object, not the one that spoils first." Kind of pressure: each object has its own clock.
+
+| choice | options | what each one gives | lean |
+|---|---|---|---|
+| 1. the fire | (a) stays, clocks are added; (b) off, clocks only | (a) same rooms as the other seven tasks, and where the fire goes is still unknown until the run. (b) is the pure kind, but everything is known at tick 0, so a program written before the run can solve it exactly. That is the open concern at the end of the task list doc. | (a) |
+| 2. shape of a clock | (a) a deadline: full value, then zero; (b) a share of the starting value lost every tick from tick 0; (c) fresh for `fresh` ticks, then falling to zero over `spoil` ticks | (c) holds both: (a) is `spoil = 1`, (b) is `fresh = 0`. Two numbers per item, drawn per room. A sharp deadline is what Shperberg's deadline-aware scoring assumes (CLAUDE.md, plan step 4), so (a) or (c) makes this the task where that method can be tried as written. | (c) |
+| 3. the bag | (a) the bag stops the clock, as it stops the fire; (b) only the safe strip stops it | (b) makes a long tour with a full bag cost value. Liane measured that batching adds 0.03 to 0.07 on all seven tasks; under (b) that may not hold here. A task where a result does not carry over is what the Nov 25 meeting asked to look for. | (b) |
+| 4. what the agent sees | (a) every item's clock from the start; (b) only when close | (b) is task 12 (hidden room) mixed in | (a) |
+
+- Fast rule: `reflex_spoil`, the reflex with items ranked by value over ticks left, through her `reflex_by`.
+- The lean column is my reading, not a decision. The defaults for `fresh` and `spoil` are chosen by measurement (11.5).
+
+### 11.3 Task 8, a delicate object in hand: the choices
+
+The doc: "A full cup spills unless the robot slows down. Needs a spill model. LLM alone: no pressure by itself ... Reflex alone: one fixed speed is either too slow or it spills." Kind of pressure: going fast is punished.
+
+What exists: the room already slows the robot by dividing its move (`slow` in `step`, used for wading and for walking with a person). The robot has one speed otherwise: 0.05 m per tick, 4 ticks per cell.
+
+| choice | options | what each one gives | lean |
+|---|---|---|---|
+| 1. what is delicate | (a) some of the 8 items are full cups, drawn per room; (b) one special object, like a person in the people task | (a) keeps the score and the items of the fire task; `cups` is a setting | (a), 3 cups |
+| 2. spill model | (a) each tick moved at full speed with a cup in the bag, the cup loses a share `spill` of its starting value; nothing at slow speed; (b) spill on starts, stops and turns; (c) a chance that the cup breaks | (a) is one number and has no chance in it. (b) needs real motion: the base here slides and has no acceleration, so it would be made up. (c) is task 13 (no second try) mixed in. | (a) |
+| 3. how the agent picks a speed | (a) a flag `"slow"` on `get`, `home`, `go`, as her `"glass"` flag; (b) a command that sets the speed until changed | (a) fits `flags()` and the menu; the menu offers `home` twice when a cup is in the bag | (a), slow = 2 times longer |
+| 4. the clock under it | (a) the fire; (b) the alarm or another task at the same time | the doc says this task has no pressure without a clock. Her room can hold two tasks at once, but `level_config` takes one name. | (a) now |
+
+- Fast rules: the plain `reflex` (always fast, spills) and `reflex_slow` (slow whenever a cup is in the bag). The doc's claim to test: both fixed speeds lose to choosing per trip.
+
+### 11.4 Files and chunks (each chunk under 250 new lines; map shown again before each)
+
+```
+fastenough/tasks/fire/
+├── spoil.py                 NEW  11a  SpoilRules, Spoil: place, tick, left          about 70 lines
+├── delicate.py              NEW  11c  DelicateRules, Delicate: place, moved         about 60 lines
+├── items.py                 11a  one hook: value lost by spoiling; 11c: by spilling    about 20
+├── env.py                   11a, 11c  TASKS, FireLabConfig, level_config, step, info, state    about 25 each
+├── skills.py                11c  slow walking in _drive, walk, walk_ticks              about 25
+├── interface.py             11a  observation keys; 11c: the flag "slow", menu, check    about 10 and 25
+├── text.py                  11a, 11c  what a model is told                             about 8 each
+├── types.py  __init__.py    11a, 11c  a type and an id each
+└── tests/test_spoil.py      NEW  11a   tests/test_delicate.py  NEW  11c               about 80 each
+fastenough/research/fire/
+├── run_tasks.py             11b  reflex_spoil; 11d  reflex_slow; VARIANT; row fields    about 20 each
+└── TASKS.md                 11b, 11d  one section per task: rules, settings, the three conditions
+llm_notes/DESIGN.md          one section per chunk
+```
+
+| chunk | what | ends with |
+|---|---|---|
+| 11a | spoil rules in the room, seen in the observation | tests; the fire task's scores unchanged |
+| 11b | spoil's fast rule, the runner, the measurement | the three conditions on rooms 0 to 49 |
+| 11c | cups, spilling, the slow flag | tests; the fire task's scores unchanged |
+| 11d | delicate's fast rules, the measurement | the three conditions on rooms 0 to 49 |
+
+To read at build time, not known yet: how the state vector carries a new number per item without changing the fire task's vector (her glass adds objects; spoil adds numbers to items).
+
+### 11.5 The three conditions, and how settings are chosen
+
+- Before any comparison of agents: random scores badly; the reflex does not score well; the oracle scores clearly higher than the reflex, with an interval that leaves out zero.
+- The settings (`fresh`, `spoil`, `spill`, `cups`, `slow`) are chosen so that these hold, as the fire's spread and the room layout were. Every value tried goes into TASKS.md with its numbers, and the chosen set gets an A-number. Then it is frozen. This is Liane's point of Nov 25: set the task with one baseline, freeze it, and only then look at the others.
+- Runs: the fast rules on 50 rooms take minutes on the laptop. The oracle is heavy (her full run took 5.5 hours over 180 jobs on a cluster), so it goes to Della through the Della session. Each run is asked for first: what, where, how long.
+
+### 11.6 The check of Liane's branch on the laptop (Nov 29)
+
+On CR's "ok" to the check. Laptop on mains at 76 %, the fixed plan took 0.075 s before the run. Her branch at `08535ef`, with `PYTHONPATH` set to the second working folder.
+- **The fire task is unchanged on her branch: 150 of 150 rows equal the stored rows** in score, ticks, health and commands. `python -m fastenough.tasks.fire.run --agents random reflex planner --first 0 --rooms 50`, 5 min 2 s. Means 0.0408, 0.5979, 0.8157, as on `main`.
+- **Her tests: 238 passed in 31 min 34 s** (22:00 to 22:32). That is 75 more tests than `main`'s 163, and it includes the layer test, so her `tasks` files import nothing from `research`. I told CR nothing about a length for this; it is past the 20 minutes I keep laptop runs to. The laptop was on battery at 63 % when it ended; I did not time the fixed plan again, so I cannot say how much of the 31 minutes is the tests and how much the laptop.
+- Not run here: any of her six new tasks' rooms, her runner `run_tasks.py`, her oracle. Her numbers in TASKS.md are from her cluster and are not repeated on the laptop.
+
+### 11.7 Not in this plan
+
+- Merging `seven-tasks` or this branch into `main`; pulling the shared room out of the fire folder so that each task has its own folder.
+- Model agents and clocked runs on the two tasks. They cost money, and the three conditions come first.
+- Programs written before the game for the two tasks: that needs new text in `PROGRAM_API.md`, which a model reads, so it is a change of conditions and is CR's call.
+- The planner and the rule check for the new tasks.
+- Time, honestly: four chunks, each needing CR's read before the next. All four by Tuesday is tight. The order puts task 3 whole first (11a, 11b), then task 8.
+
+### 11.8 Decisions for CR before 11a
+
+1. Task 3: does the fire stay on? 2. The clock's shape. 3. Does the bag stop the clock? 4. Task 8: the spill model and how many cups. 5. Is the branch `spoil-delicate` on top of hers the right place, and may it be pushed when a chunk is done (CR pushes)?
