@@ -498,3 +498,14 @@ The design and its checklist are in `llm_notes/TIMED_ITEMS_SPEC.md`; the build i
 - The planners have not been played in the simulator yet.
 
 **The fast rules in the simulator**, rooms 0 to 49 (`results/tasks/timed_rooms_0`, laptop, Nov 30): random 0.003, reflex 0.562, `reflex_ready` 0.626, `reflex_rate` 0.601, `reflex_near` 0.479, `reflex_soon` 0.411, `reflex_errands` 0.409, plain items only 0.361.
+
+**The planners in the simulator**, rooms 0 to 49 (`results/tasks/timed_rooms_0/planners_0*.csv`, laptop, Nov 30; `python fastenough/research/fire/scripts/timed_summary.py`). Thinking time not charged.
+
+| agent | simulator | board | rooms with the same score |
+|---|---|---|---|
+| `planner_shown` | 0.890 | 0.890 | 50 of 50 |
+| `planner_shown_bag1` | 0.728 | 0.728 | 50 of 50 |
+| `planner_known` | 0.959 | 0.959 | 50 of 50 |
+
+- A decision took 0.11 s on average and 0.78 s at most.
+- With thinking time charged before every command, on the board: 0.826 at 0.5 s, 0.755 at 1 s, 0.619 at 2 s, 0.448 at 3 s, 0.275 at 5 s, 0.024 at 10 s. The reflex is 0.562.

@@ -21,6 +21,7 @@ Timed task: five rules that wait by a rising item until it has risen, then pick 
   reflex_ready  the item worth most at its best      reflex_near  the nearest item      reflex_soon  the item that ends soonest
   reflex_rate   the most value per tick left         reflex_errands  anything that is not rising first, then as reflex_soon
   "Ends" and "ticks left" are read off what an agent is shown, never off the clock itself. The plain reflex picks on arrival.
+  planner_shown, planner_shown_bag1, planner_known: the board's planners, one command at a time (timed_planners.py)
 
 Run:    python -m fastenough.research.fire.run_tasks --task alarm --agents random reflex reflex_alarm --first 0 --rooms 50 --out fastenough/research/fire/results/tasks/alarm_000.csv
 """
@@ -49,10 +50,11 @@ from fastenough.tasks.fire.wind import VECTORS, WindRules
 
 AGENTS = ("random", "reflex", "reflex_alarm", "reflex_step", "reflex_sweep", "reflex_wind", "reflex_wet",
           "reflex_items_first", "reflex_spray", "reflex_guard", "reflex_ratio", "reflex_batch",
-          "reflex_ready", "reflex_near", "reflex_soon", "reflex_rate", "reflex_errands")
+          "reflex_ready", "reflex_near", "reflex_soon", "reflex_rate", "reflex_errands",
+          "planner_shown", "planner_shown_bag1", "planner_known")
 COLUMNS = ["setting", "task", "room", "agent", "score", "ticks", "health", "died", "commands", "deadline", "door_shut",
            "trapped", "glass_steps", "glass_swept", "wind_turn", "embers", "wet_cells", "people_saved", "people_value", "sprays",
-           "put_out", "swapped", "unfit", "plain_share", "timed_saved", "timed_value", "seconds"]
+           "put_out", "swapped", "unfit", "plain_share", "timed_saved", "timed_value", "think_mean", "think_max", "seconds"]
 
 
 def beyond_door(skills: Skills, cell) -> bool:
@@ -322,6 +324,9 @@ def run_agent(skills: Skills, agent: str, room: int = 0) -> list:
         return run_agent(Batching(skills), agent[: -len("+batch")], room)
     if agent == "random":
         return random_agent(skills, 10_000 + room)
+    if agent.startswith("planner_"):  # timed task only
+        from fastenough.research.fire.timed_planners import run  # pylint: disable=import-outside-toplevel
+        return run(skills, agent)
     if agent == "reflex":
         log = reflex(skills)
     elif agent == "reflex_alarm":
@@ -389,6 +394,9 @@ def play(env, skills: Skills, task: str, room: int, agent: str) -> dict:
     if inner.extinguisher is not None:
         ex = inner.extinguisher
         row.update(sprays=ex.rules.charges - ex.charges, put_out=ex.put_out)
+    thought = [entry[4] for entry in log if len(entry) == 5]  # seconds per decision, where the agent logs them
+    if thought:
+        row.update(think_mean=round(sum(thought) / len(thought), 4), think_max=round(max(thought), 4))
     if inner.timed is not None:  # plain_share: the score of fetching the plain items and nothing else
         timed = [k for k, kind in enumerate(inner.timed.kinds) if kind != "plain"]
         row.update(swapped=inner.timed.swapped, unfit=inner.timed.unfit,

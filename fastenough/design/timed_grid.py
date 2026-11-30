@@ -11,6 +11,7 @@ Report: python -m fastenough.design.timed_grid               (no simulator)
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import time
 from functools import partial
@@ -57,10 +58,11 @@ def load(room: int, rules: TimedRules = TimedRules(), path: Path = ROOMS) -> tup
 def play(board: Board, s: State, choose, charge: int = 0) -> tuple:
     """Play to the end with choose(board, state) -> a command or None. Returns (score, ticks, commands).
     charge: ticks the robot stands still before every command, as thinking time. The agent decides for the state it
-    will be in when the thought ends, as the fire task's thinker does."""
+    will be in when the thought ends, as the fire task's thinker does. An agent that thinks once (class Once) is
+    charged once, before its first command."""
     done = []
     while True:
-        s = s._replace(t=min(s.t + charge, board.max_ticks))
+        s = s._replace(t=min(s.t + (0 if done and isinstance(choose, Once) else charge), board.max_ticks))
         command = choose(board, s)
         after = dict(moves(board, s, every=True)).get(command)
         if after is None:
@@ -144,6 +146,19 @@ def shown(board: Board, s: State, at: float = 0.5, max_bag=None):
     return commands[0] if commands else None
 
 
+class Once:
+    """Plan once, then follow the plan: the best plan on the forecast of the first state it is asked about, done
+    command by command with no second look. The fire task's check 1 had the same line ("plan once")."""
+
+    def __init__(self) -> None:
+        self.todo = None
+
+    def __call__(self, board: Board, s: State):
+        if self.todo is None:
+            self.todo = list(plan(forecast(board, s), s)[1])
+        return self.todo.pop(0) if self.todo else None
+
+
 def rule(board: Board, s: State, bag: int = 3):
     """A simple rule that waits and fills the bag: on the forecast, get the item whose pick would finish soonest,
     waiting for it to rise; go home when `bag` items are carried or nothing is left, waiting there for the bag to rise."""
@@ -157,11 +172,12 @@ def rule(board: Board, s: State, bag: int = 3):
 AGENTS = {"reflex": reflex, "planner_known": known, "planner_range": ranged,
           "planner_shown": shown, "planner_shown_low": partial(shown, at=0.0), "planner_shown_bag1": partial(shown, max_bag=1),
           "planner_known_bag1": lambda b, s: (plan(b, s, 1)[1] or (None,))[0], "rule_wait_bag3": rule,
-          "rule_wait_bag1": partial(rule, bag=1)}
+          "rule_wait_bag1": partial(rule, bag=1), "planner_shown_once": Once}
 
 
 def score(room: int, name: str, charge: int = 0) -> float:
-    return play(*load(room), AGENTS[name], charge)[0]
+    choose = AGENTS[name]
+    return play(*load(room), choose() if isinstance(choose, type) else choose, charge)[0]
 
 
 def main(argv=None) -> int:
@@ -171,6 +187,7 @@ def main(argv=None) -> int:
     ap.add_argument("--agents", nargs="+", default=list(AGENTS))
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--charge", type=int, default=0, help="ticks of thinking before every command (not for the reflex)")
+    ap.add_argument("--out", help="a csv to add the score of every room to: room, agent, charge, score")
     args = ap.parse_args(argv)
     if args.save:
         save(range(args.rooms))
@@ -180,6 +197,11 @@ def main(argv=None) -> int:
         with Pool(args.workers) as pool:
             charge = 0 if name == "reflex" else args.charge
             scores[name] = np.array(pool.map(partial(score, name=name, charge=charge), range(args.rooms)))
+        if args.out:
+            new = not Path(args.out).exists()
+            with open(args.out, "a", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerows(([["room", "agent", "charge", "score"]] if new else [])
+                                        + [[room, name, charge, round(float(v), 4)] for room, v in enumerate(scores[name])])
         gap = scores[name] - scores["reflex"]
         lo, hi = paired_interval(gap) if gap.any() else (0.0, 0.0)
         print(f"{name:20s} {scores[name].mean():.3f}  gap to the reflex {gap.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]  ahead in "

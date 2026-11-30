@@ -5,6 +5,7 @@ Run: python -m pytest -p no:cacheprovider -q fastenough/research/fire/tests/test
 
 import csv
 
+from fastenough.design import timed_grid
 from fastenough.research.fire.oracle import FairOracle
 from fastenough.research.fire.run_tasks import AGENTS, COLUMNS, TIMED_RANKS, VARIANT, main, play
 from fastenough.tasks.fire.env import FireLab3DEnv
@@ -26,6 +27,19 @@ def test_the_rules_play_room_0_and_the_rule_that_waits_banks_the_best_bake_item_
             bake[agent] = [items.value[k] for k in saved if timed.kinds[k] == "bake"]
         assert bake["reflex"] == [] and bake["reflex_ready"] == [8.0]  # item 7, worth 8 once risen: waited for, banked whole
         assert rows["reflex_ready"]["score"] > rows["reflex"]["score"] > rows["reflex"]["plain_share"]
+    finally:
+        env.close()
+
+
+def test_the_planners_score_in_the_simulator_what_they_score_on_the_board():
+    env = FireLab3DEnv(level=2, task="timed", realistic_bg=False)
+    try:
+        skills = Skills(env)
+        for agent in ("planner_known", "planner_shown", "planner_shown_bag1"):
+            row = play(env, skills, "timed", 0, agent)
+            score, ticks, commands = timed_grid.play(*timed_grid.load(0), timed_grid.AGENTS[agent])
+            assert (row["score"], row["ticks"], row["commands"]) == (round(score, 4), ticks, len(commands)), agent
+            assert row["think_max"] >= row["think_mean"] > 0
     finally:
         env.close()
 

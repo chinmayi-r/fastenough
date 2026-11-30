@@ -3,7 +3,7 @@
 Run: python -m pytest -p no:cacheprovider -q fastenough/design/test_timed_grid.py
 """
 
-from fastenough.design.timed_grid import known, load, play, ranged, reflex
+from fastenough.design.timed_grid import Once, known, load, play, ranged, reflex, shown
 from fastenough.tasks.fire.timed_planner import START, moves, plan
 
 
@@ -29,3 +29,12 @@ def test_the_two_planners_beat_the_reflex_and_knowing_the_times_is_worth_somethi
     exact, ranges, rule = (play(*load(0), agent)[0] for agent in (known, ranged, reflex))
     assert exact == best and exact >= ranges > rule  # replanning at every command changes nothing when all is known
     assert ranged(board, s) in [command for command, _ in moves(board, s, every=True)]
+
+
+def test_thinking_time_is_charged_before_every_command_or_once():
+    free, every = play(*load(0), shown), play(*load(0), shown, charge=30)
+    once = play(*load(0), Once(), charge=30)
+    assert every[0] < free[0] and every[1] >= 30 * len(every[2])  # 30 ticks stood still before each command
+    assert once[0] > every[0]  # charged once, 30 ticks in all, it keeps more than thinking before every command
+    board, s = load(0)
+    assert Once()(board, s._replace(t=30)) == shown(board, s._replace(t=30))  # the first command is the planner's

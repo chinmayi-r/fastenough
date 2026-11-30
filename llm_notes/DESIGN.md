@@ -522,3 +522,49 @@ One section per chunk of PLAN.md. Each says what the code does, where it lives a
 - One plan with exact times takes about 0.03 seconds. The 50 rooms take 4 seconds with exact times and 53 seconds with ranges, on 8 processes.
 
 **Size.** 13a: 113 lines and 69 of tests. 13b: about 100 and 15. 13c: about 45 and 31. Each commit under 250.
+
+## Chunk 14: the planners in the simulator, the two checks, the pictures and the deck (Nov 30)
+
+**What it is.** Steps 5 to 7 of `SLIDES_PLAN_TIMED.md`: the board's planners played in the simulator, the two checks the fire deck had, and the slides. Two commits, 14a and 14b.
+
+| name | where | what it does |
+|---|---|---|
+| `do` | `research/fire/timed_planners.py` | one of the board's four commands done in the simulator; "home, ready" is walk, stand while the bag rises, drop |
+| `run` | the same | asks a planner for one command on the board of the room as it is now, does it, asks again; keeps the seconds each decision took |
+| `planner_shown`, `planner_shown_bag1`, `planner_known` | `research/fire/run_tasks.py` | three agent names; two new columns `think_mean`, `think_max` |
+| `Once` | `design/timed_grid.py` | plan once on the first forecast, then follow the plan |
+| `play(..., charge)` | the same | thinking time charged before every command; once only for `Once` |
+| `--out` | the same | adds every room's score to a csv: room, agent, charge, score |
+| board against simulator | `research/fire/scripts/timed_summary.py` | for every agent played in both: rooms with the same score, and the seconds per decision |
+
+**Is the board the simulator?** Rooms 0 to 49, score per room.
+
+| agent | board | simulator | rooms equal |
+|---|---|---|---|
+| reflex | 0.562 | 0.562 | 50 of 50 |
+| planner on what is shown | 0.890 | 0.890 | 50 of 50 |
+| the same, bank after every pick | 0.728 | 0.728 | 50 of 50 |
+| planner that knows every end time | 0.959 | 0.959 | 50 of 50 |
+
+- One difference was found and fixed. A drop that ends exactly on tick 500 counted on the board and not in the simulator, where the episode ends first. Room 27, bank after every pick, lost 0.125 to it. The board now needs a drop to end before the last tick (`timed_planner.py`, `moves`).
+
+**Check 1: thinking time charged, on the board.** Seconds charged per plan against mean score.
+
+| | 0 s | 0.5 s | 1 s | 2 s | 3 s | 5 s | 10 s |
+|---|---|---|---|---|---|---|---|
+| think before every command | 0.890 | 0.826 | 0.755 | 0.619 | 0.448 | 0.275 | 0.024 |
+| plan once, then follow the plan | 0.834 | 0.820 | 0.796 | 0.805 | 0.828 | 0.848 | 0.763 |
+
+- The reflex is 0.562. Thinking before every command is level with it at 2 s and below it at 3 s.
+- Planning once does not fall with the charge up to 5 s. The timed items are still rising in the first seconds, so standing still at the start loses little, and a later forecast has narrower ranges. In the fire task planning once fell from 0.85 to 0.72 at 2 s.
+
+**Check 2: seconds for one plan.** `results/slides_dec01/time_planner.py`, laptop, 10 rooms per size, one plan at tick 0 on what is shown. Rooms with other than 8 items are made for timing only.
+
+| items | 6 | 8 | 10 | 12 | 14 |
+|---|---|---|---|---|---|
+| middle | 0.03 s | 0.11 s | 0.46 s | 3.2 s | 17.5 s |
+| most | 0.07 s | 0.17 s | 3.9 s | 41 s | over 120 s in 1 room |
+
+- In the simulator at 8 items a decision took 0.11 s on average and 0.78 s at most. The timing ran while the simulator used two cores.
+
+**Size.** 14a: 49 lines new file, 13 in the runner, 12 of tests. 14b: about 40 in `timed_grid.py`, 14 in the summary script, 9 of tests. Picture scripts and slides are outside the repository, in `G:/iw-thinking-fast/results/slides_dec01`.

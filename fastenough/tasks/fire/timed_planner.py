@@ -129,7 +129,7 @@ def moves(board: Board, s: State, every: bool = False, max_bag: int | None = Non
         arrive = s.t + way[0]
         for wait in (False, True) if every or any(board.risen[k] > arrive for k in s.carry) else (False,):
             end = (max([arrive] + [board.risen[k] for k in s.carry]) if wait else arrive) + board.drop
-            if end <= board.max_ticks:
+            if end < board.max_ticks:  # a drop that would end on the last tick is not banked: the episode ends first
                 banked = s.saved + s.fixed + sum(board.u[k][end] for k in s.carry)
                 out.append((("home", "ready") if wait else ("home",), State(end, way[1], s.gone, (), 0.0, banked)))
     return out

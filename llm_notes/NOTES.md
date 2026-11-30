@@ -1968,3 +1968,17 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - `python -m fastenough.design.timed_grid --workers 8 --agents reflex rule_wait_bag1 rule_wait_bag3 planner_shown_bag1 planner_known_bag1 planner_shown_low planner_shown planner_range planner_known`: 0.562, 0.582, 0.581, 0.727, 0.824, 0.895, 0.890, 0.917, 0.959. About 75 seconds.
 - `--charge 5, 10, 20, 30, 50, 100 --agents reflex planner_shown planner_known`: planner_shown 0.825, 0.759, 0.619, 0.448, 0.271, 0.024; planner_known 0.894, 0.794, 0.656, 0.512, 0.223, 0.049.
 - 9 tests pass. Not run: anything in the simulator.
+
+## Nov 30 (12:18 to 12:45): the planners in the simulator, the two checks, pictures, the deck
+
+- **CR, 12:17:** "didn't I say run long as possible". I had stopped at a question that blocked nothing. Went on with steps 5 to 7 of the slides plan.
+- **Simulator, 3 rooms first:** `python -m fastenough.research.fire.run_tasks --task timed --agents planner_shown planner_shown_bag1 planner_known --first 0 --rooms 3 --out <scratch>/three.csv`, 73 s.
+- **Simulator, rooms 0 to 49:** the same with `--first 0 --rooms 25 --out results/tasks/timed_rooms_0/planners_000.csv` and `--first 25 --rooms 25 --out .../planners_025.csv`, side by side, 12:22 to 12:29. `planners_025.csv` played again 12:34 to 12:43 after the fix.
+- **Summary:** `python fastenough/research/fire/scripts/timed_summary.py`. Simulator means: planner_shown 0.890, planner_shown_bag1 0.728, planner_known 0.959. Board against simulator: equal in 50, 50 and 50 of 50 rooms.
+- **Found:** room 27, bank after every pick: the board banked a drop ending on tick 500, the simulator did not. Traced with a command-by-command print of both. Fixed in `timed_planner.moves`.
+- **Board scores per room:** `python -m fastenough.design.timed_grid --workers 8 --out results/tasks/timed_rooms_0/board_scores.csv`, then the same with `--charge C --agents reflex planner_shown planner_shown_once planner_known` for C = 5, 10, 20, 30, 50, 100. 4 minutes.
+- **Seconds per plan:** `python G:/iw-thinking-fast/results/slides_dec01/time_planner.py`, 3 minutes.
+- **Pictures:** `python G:/iw-thinking-fast/results/slides_dec01/make_pictures.py` and `make_sim_picture.py` (one room built, one render).
+- **Deck:** "Update Tue Dec 1", 12 slides, files in `G:/iw-thinking-fast/results/slides_dec01/project`.
+- **Tests:** 8 on the board in 15 s; the simulator test of the three planners in 45 s.
+- **Not run:** any model; random on the board; rooms with more than 8 items; any setting other than the starting ones.

@@ -110,3 +110,27 @@ All on the grid version, rooms 0 to 49, starting settings. `python -m fastenough
 
 - "What is shown" is the observation's key `clock` and nothing else: the phase, the share done to 0.01, the ranges in whole ticks. One forecast is made from it, as fire's planner made one forecast of the fire.
 - Thinking time charged before every command, planner on what is shown: 0 s 0.890, 0.5 s 0.825, 1 s 0.759, 2 s 0.619, 3 s 0.448, 5 s 0.271, 10 s 0.024. The reflex is 0.562. Fire's planner at 2 s scored 0.34 against a reflex of 0.60.
+
+## 9. Steps 5 to 7 done (Nov 30, 12:45)
+
+- **Step 5, the planners in the simulator:** done. The board's score equals the simulator's in 50 of 50 rooms for the planner on what is shown and for the planner with exact times, and in 50 of 50 for the one that banks after every pick.
+- **Step 6, the two checks:** done on the board. Numbers in DESIGN.md, chunk 14.
+- **Step 7, pictures and deck:** done. 12 slides, same builder and look as Nov 23. Files in `G:/iw-thinking-fast/results/slides_dec01`.
+- **Step 4, CR's choice of third bar:** not made. The deck uses the planner on what is shown with any bag, 0.890. The other chart is saved beside it.
+- **Step 8, language models:** not started. Needs her yes, 3 rooms first, and the cost.
+
+| slide of the Nov 23 deck | slide of this deck | state |
+|---|---|---|
+| What I planned | What I planned | written |
+| The fire task | The timed task | picture and six rules |
+| none | What an item is worth over time | this task's own slide |
+| The same room in the simulator | the same | picture |
+| Three conditions | the same | 0.00, 0.56, 0.89; simulator the same |
+| Two checks | the same | both measured |
+| Agents without a model | the same | six rows |
+| Agents with a model | the same | every row "not run" |
+| Every agent on one chart | the same | agents without a model only |
+| What the runs say | the same | seven lines |
+| Next week | Next | candidates only, for CR to edit |
+
+- **The result fire did not have:** one long thought at the start is almost free here. Planning once scores 0.80 to 0.85 with 0 to 5 s charged. If the task should punish that too, something has to be running out from the first tick. That is a change of settings and is CR's call.
