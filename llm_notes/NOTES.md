@@ -1982,3 +1982,14 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - **Deck:** "Update Tue Dec 1", 12 slides, files in `G:/iw-thinking-fast/results/slides_dec01/project`.
 - **Tests:** 8 on the board in 15 s; the simulator test of the three planners in 45 s.
 - **Not run:** any model; random on the board; rooms with more than 8 items; any setting other than the starting ones.
+
+## Nov 30 (12:46 to 13:30): task 8 on the grid version
+
+- **Built:** cups on the board (`timed_planner.py`), `design/delicate_grid.py`, `design/test_delicate_grid.py`. 11 board tests pass in 32 s.
+- **Run 1, 12:48 to 12:55:** `python -m fastenough.design.delicate_grid`. Six agents, two clocks under the cups, five spill rates, slow factor 2. Rows in SLIDES_PLAN_DELICATE.md 4.1.
+- **Run 2, started 12:56, stopped 13:07 with no row:** the same with `--slow 3 4`. The laptop was about 6 times slow, on mains at 79 %. Stopped by process id.
+- **Run 3, 13:08 to 13:22:** `python -m fastenough.design.delicate_grid --lean --under timed --slow 2 3 4 6 --spill 0.005 0.01 0.02 --workers 6`, then `--under none --slow 2 4 --spill 0.01`. `--lean` plays the two reflexes and works out what each room allows; no planner plans again before every command.
+- **Run 4, 13:18 to 13:21:** `--lean --under timed --slow 3 4 --spill 0.005 0.01 --cups 5`. Then `--cups 8`, stopped unfinished at 13:29. I stopped it by ending every python process on the laptop, which was wider than needed; none other was running.
+- **Rows:** `fastenough/research/fire/results/tasks/delicate_board_trial.txt`.
+- **CR, 13:25:** can it run on Della. Not from here today: the Della session shows offline in the session list, and the branch `spoil-delicate` is not on GitHub (28 commits, CR pushes). Nothing was sent anywhere.
+- **Not run:** anything in the simulator for task 8; the fire as the clock under it; the planners on what is shown at slow factors above 2; 8 cups; any model.

@@ -136,6 +136,7 @@ def forecast(board: Board, s: State, at: float = 0.5) -> Board:
     other = Board(board.open, board.safe, board.cells, board.start, Shown(board, s, at), board.reach, board.walk,
                   board.pick, board.drop, board.max_ticks, since=s.t)
     other.origin, other.offset, other._ways = board.origin, board.offset, board._ways  # pylint: disable=protected-access
+    other.cups, other.spill, other.slow, other.speed = board.cups, board.spill, board.slow, board.speed  # task 8's trial
     return other
 
 

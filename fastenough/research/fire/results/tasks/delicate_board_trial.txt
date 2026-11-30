@@ -1,0 +1,28 @@
+Mon Nov 30 13:08:49 EST 2026
+mean score over the rooms; gap = planner minus the better of the two reflexes, with its 95 % interval
+allows = the most the room allows with every time known, at one speed or choosing; choice = choosing minus the better single speed
+under   spill slow         reflex    reflex_slow   gap   | allows fast, slow, choose | choice
+timed   0.005    2          0.531          0.529   +0.000 [+0.000, +0.000] over reflex | 0.889 0.905 0.928 | +0.022 over one speed for all rooms, +0.012 over the better speed of each room, more than 0.01 in 19 rooms
+timed   0.010    2          0.499          0.529   +0.000 [+0.000, +0.000] over reflex_slow | 0.837 0.905 0.915 | +0.010 over one speed for all rooms, +0.009 over the better speed of each room, more than 0.01 in 17 rooms
+timed   0.020    2          0.441          0.529   +0.000 [+0.000, +0.000] over reflex_slow | 0.759 0.905 0.908 | +0.003 over one speed for all rooms, +0.002 over the better speed of each room, more than 0.01 in 4 rooms
+timed   0.005    3          0.531          0.485   +0.000 [+0.000, +0.000] over reflex | 0.889 0.877 0.918 | +0.029 over one speed for all rooms, +0.013 over the better speed of each room, more than 0.01 in 21 rooms
+timed   0.010    3          0.499          0.485   +0.000 [+0.000, +0.000] over reflex | 0.837 0.877 0.899 | +0.022 over one speed for all rooms, +0.012 over the better speed of each room, more than 0.01 in 22 rooms
+timed   0.020    3          0.441          0.485   +0.000 [+0.000, +0.000] over reflex_slow | 0.759 0.877 0.883 | +0.006 over one speed for all rooms, +0.006 over the better speed of each room, more than 0.01 in 11 rooms
+timed   0.005    4          0.531          0.462   +0.000 [+0.000, +0.000] over reflex | 0.889 0.845 0.909 | +0.020 over one speed for all rooms, +0.015 over the better speed of each room, more than 0.01 in 22 rooms
+timed   0.010    4          0.499          0.462   +0.000 [+0.000, +0.000] over reflex | 0.837 0.845 0.883 | +0.038 over one speed for all rooms, +0.018 over the better speed of each room, more than 0.01 in 22 rooms
+timed   0.020    4          0.441          0.462   +0.000 [+0.000, +0.000] over reflex_slow | 0.759 0.845 0.858 | +0.013 over one speed for all rooms, +0.011 over the better speed of each room, more than 0.01 in 19 rooms
+timed   0.005    6          0.531          0.424   +0.000 [+0.000, +0.000] over reflex | 0.889 0.782 0.898 | +0.009 over one speed for all rooms, +0.008 over the better speed of each room, more than 0.01 in 15 rooms
+timed   0.010    6          0.499          0.424   +0.000 [+0.000, +0.000] over reflex | 0.837 0.782 0.857 | +0.020 over one speed for all rooms, +0.015 over the better speed of each room, more than 0.01 in 19 rooms
+timed   0.020    6          0.441          0.424   +0.000 [+0.000, +0.000] over reflex | 0.759 0.782 0.811 | +0.029 over one speed for all rooms, +0.018 over the better speed of each room, more than 0.01 in 21 rooms
+none    0.010    2          0.823          0.870   +0.000 [+0.000, +0.000] over reflex_slow | 0.893 1.000 1.000 | +0.000 over one speed for all rooms, +0.000 over the better speed of each room, more than 0.01 in 0 rooms
+none    0.010    4          0.823          0.763   +0.000 [+0.000, +0.000] over reflex | 0.893 0.989 0.996 | +0.006 over one speed for all rooms, +0.006 over the better speed of each room, more than 0.01 in 9 rooms
+Mon Nov 30 13:17:18 EST 2026
+cups 5
+timed   0.005    3          0.508          0.457   +0.000 [+0.000, +0.000] over reflex | 0.847 0.823 0.891 | +0.044 over one speed for all rooms, +0.032 over the better speed of each room, more than 0.01 in 40 rooms
+timed   0.010    3          0.455          0.457   +0.000 [+0.000, +0.000] over reflex_slow | 0.759 0.823 0.858 | +0.035 over one speed for all rooms, +0.032 over the better speed of each room, more than 0.01 in 32 rooms
+timed   0.005    4          0.508          0.419   +0.000 [+0.000, +0.000] over reflex | 0.847 0.772 0.879 | +0.032 over one speed for all rooms, +0.028 over the better speed of each room, more than 0.01 in 34 rooms
+timed   0.010    4          0.455          0.419   +0.000 [+0.000, +0.000] over reflex | 0.759 0.772 0.836 | +0.065 over one speed for all rooms, +0.045 over the better speed of each room, more than 0.01 in 37 rooms
+cups 8
+timed   0.005    3          0.478          0.407   +0.000 [+0.000, +0.000] over reflex | 0.781 0.771 0.852 | +0.071 over one speed for all rooms, +0.048 over the better speed of each room, more than 0.01 in 45 rooms
+timed   0.010    3          0.399          0.407   +0.000 [+0.000, +0.000] over reflex_slow | 0.646 0.771 0.809 | +0.038 over one speed for all rooms, +0.038 over the better speed of each room, more than 0.01 in 32 rooms
+timed   0.005    4          0.478          0.371   +0.000 [+0.000, +0.000] over reflex | 0.781 0.685 0.833 | +0.052 over one speed for all rooms, +0.047 over the better speed of each room, more than 0.01 in 44 rooms

@@ -10,6 +10,11 @@ This is the same for the timed task. There is no fire here, so a walk between tw
 
 Four commands: ("get", k), ("get", k, "ready"), ("home",), ("home", "ready"). "ready" waits until nothing it concerns
 is still rising: the item for a get, the bag for a home. Standing through part of a rise is not searched.
+
+Cups (task 8, a delicate object in hand; a trial on the board only, llm_notes/SLIDES_PLAN_DELICATE.md): Board.cups
+names the items that spill. A cup in the bag loses `spill` of its best value for every tick the robot walks at full
+speed. With a cup in the bag every command is also offered with the word "slow" last: the walk takes `slow` times
+longer and spills nothing. With no cups the board is the timed board, unchanged.
 """
 
 from __future__ import annotations
@@ -31,6 +36,7 @@ class State(NamedTuple):
     fixed: float = 0.0  # the value of the rest of the bag, settled when each was picked
     saved: float = 0.0
     load: int = 0  # how many items are in the bag
+    cups: tuple = ()  # cups in the bag: (item, ticks walked at full speed with it, its value when picked or None if its clock still runs)
 
 
 START = ("start",)  # the robot's cell before its first step: it stands off the centre of its square (Board.origin)
@@ -54,6 +60,13 @@ class Board:
         self.runs_in_bag = [KINDS[kind].stops == "bank" and bool(KINDS[kind].phases) for kind in timed.kinds]
         self._ways: dict = {}
         self.origin, self.offset = None, (0, 0)  # the square the robot starts on, and how far off its centre, in ticks
+        self.cups, self.spill, self.slow = frozenset(), 0.0, 2  # task 8: which items spill, how much per fast tick, how slow is slow
+        self.speed = "choose"  # with a cup in the bag: "choose" offers both speeds, "fast" or "slow" only that one
+
+    def cup_value(self, cup: tuple, t: int) -> float:
+        """What a cup in the bag is worth if banked at tick t: its value less what has spilled, never below nothing."""
+        k, fast, settled = cup
+        return max(0.0, (self.u[k][t] if settled is None else settled) - self.spill * fast * self.start[k])
 
     def way(self, cell, target) -> tuple | None:
         """(ticks walked, the cell reached) from `cell` into reach of item `target`, or to the safe strip for "home".
@@ -86,6 +99,7 @@ class Board:
         other = Board(self.open, self.safe, self.cells, self.start, timed, self.reach, self.walk, self.pick, self.drop,
                       self.max_ticks, since=s.t)
         other.origin, other.offset, other._ways = self.origin, self.offset, self._ways  # the floor is the same floor
+        other.cups, other.spill, other.slow, other.speed = self.cups, self.spill, self.slow, self.speed
         return other
 
     def _first_step(self, start, goal):
@@ -112,26 +126,39 @@ def moves(board: Board, s: State, every: bool = False, max_bag: int | None = Non
     """The commands open in state s, as (command, the state after it). every: also the commands that gain nothing
     here (an item worth nothing, a wait with nothing rising), so that the list is the same in every future."""
     out, full = [], max_bag is not None and s.load >= max_bag  # max_bag 1: bank after every pick, as the reflex does
+    speeds = ((1, ()), (board.slow, ("slow",)))  # a slow walk only with a cup in the bag
+    speeds = speeds[:1] if not s.cups or board.speed == "fast" else speeds[1:] if board.speed == "slow" else speeds
     for k in range(len(board.cells)):
         way = None if full or s.gone >> k & 1 or not (every or board.peak[k][s.t] > 0) else board.way(s.cell, k)
         if way is None:
             continue
-        arrive = s.t + way[0]
-        for wait in (False, True) if every or board.risen[k] > arrive else (False,):
-            end = (max(arrive, board.risen[k]) if wait else arrive) + board.pick
-            if end > board.max_ticks:
-                continue
-            bag = (tuple(sorted(s.carry + (k,))), s.fixed) if board.runs_in_bag[k] else (s.carry, s.fixed + board.u[k][end])
-            command = ("get", k, "ready") if wait else ("get", k)
-            out.append((command, State(end, way[1], s.gone | 1 << k, *bag, s.saved, s.load + 1)))
-    way = board.way(s.cell, "home") if s.load and (every or s.carry or s.fixed > 0) else None  # a bag worth nothing: only if asked
+        for times, word in speeds:
+            arrive = s.t + way[0] * times
+            cups = s.cups if word else tuple((q, fast + way[0], v) for q, fast, v in s.cups)
+            for wait in (False, True) if every or board.risen[k] > arrive else (False,):
+                end = (max(arrive, board.risen[k]) if wait else arrive) + board.pick
+                if end > board.max_ticks:
+                    continue
+                if k in board.cups:  # a cup: carried apart, so that what it spills is its own
+                    bag = (s.carry, s.fixed, s.saved, s.load + 1,
+                           tuple(sorted(cups + ((k, 0, None if board.runs_in_bag[k] else board.u[k][end]),), key=lambda c: c[0])))
+                elif board.runs_in_bag[k]:
+                    bag = (tuple(sorted(s.carry + (k,))), s.fixed, s.saved, s.load + 1, cups)
+                else:
+                    bag = (s.carry, s.fixed + board.u[k][end], s.saved, s.load + 1, cups)
+                out.append((("get", k) + (("ready",) if wait else ()) + word, State(end, way[1], s.gone | 1 << k, *bag)))
+    worth = s.carry or s.fixed > 0 or s.cups
+    way = board.way(s.cell, "home") if s.load and (every or worth) else None  # a bag worth nothing: only if asked
     if way is not None:
-        arrive = s.t + way[0]
-        for wait in (False, True) if every or any(board.risen[k] > arrive for k in s.carry) else (False,):
-            end = (max([arrive] + [board.risen[k] for k in s.carry]) if wait else arrive) + board.drop
-            if end < board.max_ticks:  # a drop that would end on the last tick is not banked: the episode ends first
-                banked = s.saved + s.fixed + sum(board.u[k][end] for k in s.carry)
-                out.append((("home", "ready") if wait else ("home",), State(end, way[1], s.gone, (), 0.0, banked)))
+        rising = [k for k in s.carry] + [q for q, _, v in s.cups if v is None]
+        for times, word in speeds:
+            arrive = s.t + way[0] * times
+            cups = s.cups if word else tuple((q, fast + way[0], v) for q, fast, v in s.cups)
+            for wait in (False, True) if every or any(board.risen[k] > arrive for k in rising) else (False,):
+                end = (max([arrive] + [board.risen[k] for k in rising]) if wait else arrive) + board.drop
+                if end < board.max_ticks:  # a drop that would end on the last tick is not banked: the episode ends first
+                    banked = s.saved + s.fixed + sum(board.u[k][end] for k in s.carry) + sum(board.cup_value(c, end) for c in cups)
+                    out.append((("home",) + (("ready",) if wait else ()) + word, State(end, way[1], s.gone, (), 0.0, banked)))
     return out
 
 
@@ -143,10 +170,12 @@ def plan(board: Board, start: State, max_bag: int | None = None) -> tuple:
         if s.saved > best[0]:
             best[:] = [s.saved, done]
         left = [k for k in range(n) if not s.gone >> k & 1]
-        if s.saved + s.fixed + sum(board.peak[k][s.t] for k in left) + sum(board.peak[k][s.t] for k in s.carry) <= best[0]:
+        cups = sum(max(0.0, (board.peak[q][s.t] if v is None else v) - board.spill * fast * board.start[q]) for q, fast, v in s.cups)
+        if s.saved + s.fixed + cups + sum(board.peak[k][s.t] for k in left) + sum(board.peak[k][s.t] for k in s.carry) <= best[0]:
             return  # even the most that everything left could still be worth cannot beat the best found
-        rising = any(board.risen[k] > s.t for k in left) or any(board.risen[k] > s.t for k in s.carry)
-        seen = labels.setdefault((s.cell, s.gone, s.carry), [])
+        rising = (any(board.risen[k] > s.t for k in left) or any(board.risen[k] > s.t for k in s.carry)
+                  or any(v is None and board.risen[q] > s.t for q, _, v in s.cups))
+        seen = labels.setdefault((s.cell, s.gone, s.carry, s.cups), [])
         if any(f >= s.fixed and v >= s.saved and (t == s.t or (t < s.t and not still)) for t, f, v, still in seen):
             return  # the same place and items, no later, with no less: and being earlier cannot hurt once nothing rises
         seen.append((s.t, s.fixed, s.saved, rising))

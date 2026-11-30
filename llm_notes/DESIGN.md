@@ -568,3 +568,24 @@ One section per chunk of PLAN.md. Each says what the code does, where it lives a
 - In the simulator at 8 items a decision took 0.11 s on average and 0.78 s at most. The timing ran while the simulator used two cores.
 
 **Size.** 14a: 49 lines new file, 13 in the runner, 12 of tests. 14b: about 40 in `timed_grid.py`, 14 in the summary script, 9 of tests. Picture scripts and slides are outside the repository, in `G:/iw-thinking-fast/results/slides_dec01`.
+
+## Chunk 15: task 8 on the grid version, a trial (Nov 30)
+
+**What it is.** The first step of the fire order for task 8, a delicate object in hand: rules tried on a board before anything is built in the simulator. Plan and numbers: `SLIDES_PLAN_DELICATE.md`. Nothing in the simulator.
+
+| name | where | what it does |
+|---|---|---|
+| `Board.cups`, `spill`, `slow`, `speed` | `tasks/fire/timed_planner.py` | which items are cups, the share of its best value a cup loses per tick walked fast, how many times slower slow walking is, and whether the search may choose |
+| `State.cups` | the same | the cups in the bag: item, ticks walked fast with it, its value when picked |
+| the word `"slow"` | `moves`, the same | offered last on every command while a cup is in the bag |
+| `load`, `reflex_slow`, `one_speed`, `allows` | `design/delicate_grid.py` | a saved room with cups; the reflex that walks slow with a cup; a planner held to one speed; the most a room allows at one speed or choosing |
+
+**The rule, in maths.** A cup $k$ picked at value $v_k$ and carried for $F_k$ ticks of full-speed walking is banked at $\max(0,\ v_k - s\,F_k\,V_k)$, with $s$ the spill rate and $V_k$ its best value. A slow walk of $c$ cells takes $4c\,m$ ticks, with $m$ the slow factor, and adds nothing to $F_k$.
+
+**What the trial says.** Rooms 0 to 49, timed clocks under the cups, every time known.
+
+- Choosing the speed per trip adds 0.003 to 0.038 over the better fixed speed with 3 cups, and 0.032 to 0.065 with 5.
+- It adds the most where the two fixed speeds tie.
+- With no clock under it, always slow scores 1.000 at slow factor 2. The task list's "no pressure by itself", measured.
+
+**Size.** About 45 lines changed in `timed_planner.py`, 95 in `delicate_grid.py`, 40 of tests. Under 250.
