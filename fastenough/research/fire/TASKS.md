@@ -509,3 +509,22 @@ The design and its checklist are in `llm_notes/TIMED_ITEMS_SPEC.md`; the build i
 
 - A decision took 0.11 s on average and 0.78 s at most.
 - With thinking time charged before every command, on the board: 0.826 at 0.5 s, 0.755 at 1 s, 0.619 at 2 s, 0.448 at 3 s, 0.275 at 5 s, 0.024 at 10 s. The reflex is 0.562.
+
+**Held-out rooms 50 to 99** (Nov 30; `results/tasks/timed_rooms_50`). No rule or number was looked at on these rooms before.
+
+| agent | rooms 0 to 49 | rooms 50 to 99, held out | where |
+|---|---|---|---|
+| random | 0.003 | 0.005 | simulator |
+| reflex | 0.562 | 0.619 | board and simulator, equal in 50 of 50 both times |
+| reflex that waits | 0.626 | 0.648 | simulator |
+| rule: soonest first, bag of 3 | 0.581 | 0.596 | board |
+| planner on what is shown, bank after every pick | 0.728 | 0.740 | board |
+| planner on what is shown, plans once | 0.834 | 0.847 | board |
+| planner on what is shown | 0.890 | 0.905 | board and simulator, equal in 50 of 50 both times |
+| planner, 8 drawn futures | 0.917 | 0.919 | board |
+| planner with exact times | 0.959 | 0.965 | board |
+
+- Gap, planner on what is shown minus reflex: +0.328 (+0.282 to +0.378) on rooms 0 to 49, +0.286 (+0.243 to +0.331) on rooms 50 to 99. Ahead in 49 and in 48 of 50 rooms.
+- Thinking charged before every command, rooms 50 to 99: 0.780 at 1 s, 0.614 at 2 s, 0.446 at 3 s, 0.299 at 5 s. Rooms 0 to 49 had 0.755, 0.619, 0.448, 0.275. The reflex is 0.619 there, so the planner is level with it at 2 s on both sets.
+- Planning once, rooms 50 to 99: 0.842, 0.825, 0.859, 0.861 at 1, 2, 3, 5 s. Flat, as on rooms 0 to 49.
+- **What does not carry over:** the reflex that waits. It was ahead of the reflex by 0.064 (+0.017 to +0.110) on rooms 0 to 49 and is ahead by 0.029 (-0.009 to +0.068) on the held-out rooms. The simple rules are behind the reflex there (-0.024 and -0.034, intervals hold zero).

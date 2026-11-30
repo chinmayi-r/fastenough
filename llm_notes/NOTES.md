@@ -2031,3 +2031,32 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - **Read only:** `research/fire/TASKS.md` sections 1 to 10, her rows under `results/tasks`, `oracle.py`, the observation in `interface.py`. Her numbers worked out again from her rows; they match her tables.
 - **Written:** `llm_notes/AUDIT_SEVEN_TASKS.md`. Missing on all six new tasks: a grid version, a planner, thinking time charged, a picture. With the fair oracle, wind's gap to the reflex is +0.138, under the 0.15 line. Model agents: Opus on the alarm (15 rooms) and the glass (7 rooms) only.
 - **Not run:** anything of hers. Nothing of hers changed.
+
+## Nov 30 (14:52 to 15:05): the timed task on held-out rooms 50 to 99
+
+- **CR:** "Yes, rooms 50-99". The idea is Liane's: test on rooms no rule and no setting was looked at on.
+- **Saved:** `python -m fastenough.design.timed_grid --save --first 50 --rooms 50 ...`. `design/timed_rooms.json` now holds rooms 0 to 99; rooms 0 to 49 in it are unchanged (compared with the committed file). `timed_grid` takes `--first`.
+- **Board:** `python -m fastenough.design.timed_grid --first 50 --workers 3 --out results/tasks/timed_rooms_50/board_scores.csv`, then `--charge C --agents reflex planner_shown planner_shown_once` for C = 10, 20, 30, 50. 3 minutes.
+- **Simulator:** `python -m fastenough.research.fire.run_tasks --task timed --agents random reflex reflex_ready planner_shown --first 50 --rooms 50 --out results/tasks/timed_rooms_50/timed_050.csv`. One process, 14:56 to 15:04.
+- **Summary:** `python fastenough/research/fire/scripts/timed_summary.py fastenough/research/fire/results/tasks/timed_rooms_50`.
+
+| agent | rooms 0 to 49 | rooms 50 to 99, held out | where |
+|---|---|---|---|
+| random | 0.003 | 0.005 | simulator |
+| reflex | 0.562 | 0.619 | board and simulator, equal in 50 of 50 both times |
+| reflex that waits | 0.626 | 0.648 | simulator |
+| rule: soonest first, bag of 3 | 0.581 | 0.596 | board |
+| planner on what is shown, bank after every pick | 0.728 | 0.740 | board |
+| planner on what is shown, plans once | 0.834 | 0.847 | board |
+| planner on what is shown | 0.890 | 0.905 | board and simulator, equal in 50 of 50 both times |
+| planner, 8 drawn futures | 0.917 | 0.919 | board |
+| planner with exact times | 0.959 | 0.965 | board |
+
+- Gap, planner on what is shown minus reflex: +0.328 (+0.282 to +0.378) on rooms 0 to 49, +0.286 (+0.243 to +0.331) on rooms 50 to 99. Ahead in 49 and in 48 of 50 rooms.
+- Thinking charged before every command, rooms 50 to 99: 0.780 at 1 s, 0.614 at 2 s, 0.446 at 3 s, 0.299 at 5 s. Rooms 0 to 49 had 0.755, 0.619, 0.448, 0.275. The reflex is 0.619 there, so the planner is level with it at 2 s on both sets.
+- Planning once, rooms 50 to 99: 0.842, 0.825, 0.859, 0.861 at 1, 2, 3, 5 s. Flat, as on rooms 0 to 49.
+- **What does not carry over:** the reflex that waits. It was ahead of the reflex by 0.064 (+0.017 to +0.110) on rooms 0 to 49 and is ahead by 0.029 (-0.009 to +0.068) on the held-out rooms. The simple rules are behind the reflex there (-0.024 and -0.034, intervals hold zero).
+
+- **Memory:** one board worker died with `MemoryError` while the saving run still held the simulator; the laptop had 1.7 GB free of 15.7. The row it belonged to was complete. Later runs used 3 workers and one simulator process.
+- **The trick check, also from Liane's work:** the 16 rooms of 0 to 49 where the planner with exact times scores full marks have 16 different orders of commands, 1 to 3 trips home, and 0 to 47 ticks stood waiting. No single trick. In 15 of 16 a plain item is fetched first, while the timed items rise.
+- **Not run on rooms 50 to 99:** Jev, the first-option control, the other fast rules, the planners with a bag of 1 or exact times in the simulator.

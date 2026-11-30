@@ -117,3 +117,30 @@ Going the other way, three things from this branch her tasks do not have:
 - Whether each fast rule is the best simple rule for its task.
 - Whether the fair oracle redraws exactly what an agent cannot know in each task. I read the docstring and the function names, not each branch.
 - I ran nothing of hers. Her 238 tests passed here on Nov 29.
+
+## 9. Whose question is the more relevant one (CR asked, Nov 30, 14:55)
+
+Not a pick. What each question measures, and where the two meet in the numbers.
+
+- **CR's question:** can this task show at all that thinking is worth its time? Three conditions, then thinking time charged. It is the entry test. HAZARD failed it, and that is why the work left HAZARD.
+- **Liane's question:** how much of the gain can be had with no thinking during the run, by a rule or by a program written before it?
+- In the words of Tom's brief: hers is the preparation budget $X$, CR's is the online budget $Y$ while the world moves.
+
+**Where they meet.** The number the project needs is the part of the gain that only thinking during the run can get: the best agent that looks again during the run, minus the best agent that does all its thinking before it starts. Neither question gives that alone. Together they do.
+
+| task | reflex | best with no thinking during the run | best that looks again during the run | what is left for thinking during the run |
+|---|---|---|---|---|
+| fire | 0.613 | 0.698 program | 0.836 fair oracle | 0.138 |
+| alarm | 0.548 | 0.637 batched rule | 0.686 fair oracle | 0.049 |
+| glass | 0.463 | 0.730 program | 0.740 fair oracle | 0.010 |
+| wind | 0.517 | 0.662 program | 0.682 fair oracle | 0.020 |
+| flood | 0.520 | 0.693 program | 0.729 fair oracle | 0.036 |
+| people | 0.370 | 0.592 program | 0.562 fair oracle | none: the program is ahead |
+| extinguisher | 0.613 | 0.739 program | 0.864 fair oracle | 0.125 |
+| timed, rooms 0 to 49 | 0.562 | 0.834 one plan at the start | 0.890 planner on what is shown | 0.056 |
+
+- Her rows are rooms 0 to 99 from her section 10. The timed row is from the board. "One plan at the start" sees the room at tick 0, which a program written before the run does not, so that row is kinder to "no thinking during the run" than hers.
+- **The result neither of us had stated:** on most of these tasks, most of what thinking gains can be had before the run. What is left for thinking during the run is 0.01 to 0.05 on five of the eight, and 0.13 to 0.14 only on fire and the extinguisher.
+- Two cautions. Her fair oracle is a lower bound, one command ahead, so "what is left" may be larger than shown. And the best rule or program is picked on the test rooms, so the middle column is a little high.
+- So the two questions are not rivals. CR's decides whether a task belongs in a dataset about thinking time. Hers gives the bar that thinking during the run has to beat. A task can pass CR's gate and still leave almost nothing above Liane's bar: glass passes with +0.30 and leaves 0.01.
+- Not judged here: which of the two Tom wants to see on Dec 1.

@@ -6,6 +6,7 @@ room is rebuilt from that file and the room number alone, with any settings, and
 
 Save:   python -m fastenough.design.timed_grid --save        (builds the simulator once, 50 resets)
 Report: python -m fastenough.design.timed_grid               (no simulator)
+Rooms 50 to 99, held out (no rule and no setting was looked at on them): add --first 50 to either line.
 """
 
 from __future__ import annotations
@@ -29,16 +30,17 @@ ROOMS = Path(__file__).with_name("timed_rooms.json")
 
 
 def save(rooms=range(50), path: Path = ROOMS) -> None:
-    """Write the floor, the safe strip, the item cells and values and the robot's start cell of each room."""
+    """Write the floor, the safe strip, the item cells and values and the robot's start cell of each room. Rooms
+    already in the file and not asked for again are kept."""
     from fastenough.tasks.fire.env import FireLab3DEnv  # pylint: disable=import-outside-toplevel
     from fastenough.tasks.fire.skills import Skills  # pylint: disable=import-outside-toplevel
     env = FireLab3DEnv(level=2, task="timed", realistic_bg=False)
-    skills, out = Skills(env), {}
+    skills, out = Skills(env), (json.loads(path.read_text(encoding="utf-8")) if path.exists() else {})
     for room in rooms:
         env.reset(seed=room)
         skills.start()
         board = board_from(skills)[0]
-        out[room] = {"open": sorted(board.open), "safe": sorted(board.safe), "cells": board.cells, "values": board.start,
+        out[str(room)] = {"open": sorted(board.open), "safe": sorted(board.safe), "cells": board.cells, "values": board.start,
                      "start": board.origin, "offset": board.offset}
     env.close()
     path.write_text(json.dumps(out), encoding="utf-8")
@@ -185,24 +187,26 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--save", action="store_true")
     ap.add_argument("--rooms", type=int, default=50)
+    ap.add_argument("--first", type=int, default=0, help="the first room")
     ap.add_argument("--agents", nargs="+", default=list(AGENTS))
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--charge", type=int, default=0, help="ticks of thinking before every command (not for the reflex)")
     ap.add_argument("--out", help="a csv to add the score of every room to: room, agent, charge, score")
     args = ap.parse_args(argv)
+    rooms = range(args.first, args.first + args.rooms)
     if args.save:
-        save(range(args.rooms))
+        save(rooms)
     scores = {}
     for name in args.agents:
         began = time.perf_counter()
         with Pool(args.workers) as pool:
             charge = 0 if name == "reflex" else args.charge
-            scores[name] = np.array(pool.map(partial(score, name=name, charge=charge), range(args.rooms)))
+            scores[name] = np.array(pool.map(partial(score, name=name, charge=charge), rooms))
         if args.out:
             new = not Path(args.out).exists()
             with open(args.out, "a", newline="", encoding="utf-8") as f:
                 csv.writer(f).writerows(([["room", "agent", "charge", "score"]] if new else [])
-                                        + [[room, name, charge, round(float(v), 4)] for room, v in enumerate(scores[name])])
+                                        + [[room, name, charge, round(float(v), 4)] for room, v in zip(rooms, scores[name])])
         gap = scores[name] - scores["reflex"]
         lo, hi = paired_interval(gap) if gap.any() else (0.0, 0.0)
         print(f"{name:20s} {scores[name].mean():.3f}  gap to the reflex {gap.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]  ahead in "
