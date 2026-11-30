@@ -1995,7 +1995,7 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - **Not run:** anything in the simulator for task 8; the fire as the clock under it; the planners on what is shown at slow factors above 2; 8 cups; any model.
 - **Deck, 13:33:** a 13th slide, "Task 8, a delicate object in hand: first numbers", from section 4.2 of SLIDES_PLAN_DELICATE.md; the plan slide and the next slide now say task 8 has first numbers on a grid version and is not built in the simulator. Layout checked on a local preview page (`results/slides_dec01/make_preview.py`): every slide ends inside its margins. The deck itself could not be opened from here, since the browser pane is not signed in.
 
-## Nov 30 (13:37 to 13:45): 3 rooms with a model on the timed task
+## Nov 30 (13:37 to 13:43): 3 rooms with a model on the timed task
 
 - **CR, 13:36:** "Yes, 3 rooms" (Jev and Opus, to get the cost).
 - **Dry run, no network:** `python -m fastenough.research.fire.run_rooms --task timed --tag timed_fake_check --first 0 --rooms 1 --agents model --model fake --call-time declared --seconds-per-call 0.15 --no-board`. Read the text of the first decision. Folder removed afterwards.
