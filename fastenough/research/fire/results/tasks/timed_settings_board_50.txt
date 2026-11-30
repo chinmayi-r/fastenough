@@ -1,0 +1,13 @@
+Mon Nov 30 18:16:02 EST 2026
+mean score over the rooms; gap = planner on what is shown minus the reflex, 95 % interval; 'not knowing' = exact times minus shown
+setting                                reflex  shown  exact   once  shown,2s   gap                     not knowing  full marks, exact
+as the task is now                     0.619  0.905  0.965  0.847  0.614     +0.286 [+0.243, +0.331]  +0.060       12
+calmer clocks, sigma 0.25              0.602  0.927  0.952  0.904  0.638     +0.324 [+0.282, +0.371]  +0.026       5
+wilder clocks, sigma 0.85              0.646  0.881  0.973  0.797  0.593     +0.235 [+0.193, +0.276]  +0.092       13
+short holds: bake 20, ferment 40       0.526  0.845  0.925  0.767  0.569     +0.319 [+0.269, +0.365]  +0.080       5
+long holds: bake 80, ferment 160       0.728  0.935  0.999  0.869  0.691     +0.207 [+0.168, +0.248]  +0.064       47
+fast rise: bake 60, ferment 70         0.539  0.888  0.937  0.866  0.619     +0.349 [+0.303, +0.394]  +0.050       7
+slow rise: bake 200, ferment 240       0.679  0.924  0.993  0.818  0.659     +0.245 [+0.209, +0.280]  +0.069       29
+fewer timed items: 2 bake, 1 ferment   0.750  0.946  0.997  0.891  0.675     +0.196 [+0.163, +0.234]  +0.051       38
+more timed items: 4 bake, 3 ferment    0.488  0.838  0.910  0.762  0.558     +0.350 [+0.303, +0.398]  +0.071       2
+Mon Nov 30 18:19:06 EST 2026

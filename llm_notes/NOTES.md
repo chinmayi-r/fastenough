@@ -2158,3 +2158,11 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - **Also from Della:** the planners on rooms 50 to 99 in the simulator: one item per trip 0.7404, exact times 0.9655, the same as the grid version (0.740, 0.965). The whole test set of the branch: 285 passed in 266 s (a first try with 8 GB of memory was killed; 32 GB passed). The fair oracle on timed room 0: 0.7901 in 15 minutes; rooms 1 to 49 queued.
 - **Deck:** the model slide, the all-agents chart, "what the runs say", the plan and the next slide now carry Opus and RRARA with Jev. Layout checked on the local preview.
 - **Not run:** Opus charged its real time; RRARA with Opus.
+
+## Nov 30 (18:16 to 18:19): the settings table on the held-out rooms
+
+- `python -m fastenough.design.timed_settings --first 50 --workers 3`, 3 minutes. Rows in `research/fire/results/tasks/timed_settings_board_50.txt`.
+- Every row passes on rooms 50 to 99 too: the gap planner minus reflex runs from +0.196 (fewer timed items) to +0.350 (fast rise; more timed items).
+- What not knowing costs, by uncertainty: 0.026, 0.060, 0.092 at sigma 0.25, 0.55, 0.85. Rooms 0 to 49 gave 0.031, 0.069, 0.105.
+- The same line was sent to Della as a check that both machines agree; not back yet.
+- Also sent to Della, no cost: task 8 on the grid version with every agent at slow factors 3 and 4, which the laptop could not finish.
