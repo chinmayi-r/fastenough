@@ -362,3 +362,44 @@ One section per chunk of PLAN.md. Each says what the code does, where it lives a
 **Tests.** `tests/test_timed_clock.py`, 12 tests, 3 seconds: stages add up; end times fixed by the room and unchanged by looking; phases follow each other and the share done runs from 0 to 1; hard limits never broken; median within 2 %; truth inside the range; the range the same share far and near, and one look explains under half; `Clock.shown` equals the formula and has no width in the last stage.
 
 **Size.** 135 lines for the file, 39 new in `clock_math.py`, 117 for the tests: 291, over the 250 limit. Split into two commits, 174 and 117.
+
+## Chunk 12b: the kinds of item, and the timed task in the room (Nov 30)
+
+**What it is.** The second half of `fastenough/tasks/fire/timed.py`, and the timed task switched on in the room. Two commits: the rules alone, then the room. Plan: `PLAN.md` 12.1 to 12.5.
+
+| name | where | what it does |
+|---|---|---|
+| `Kind`, `KINDS` | `timed.py` | bake, ferment, keep, plain: the phases, the shape of the value in each phase, and what stops the clock |
+| `TimedRules` | `timed.py` | the clock's settings and the mix: 3 bake, 2 ferment, the rest plain |
+| `cells_away` | `timed.py` | the walk from the robot's start until each item is in reach |
+| `Timed.fits` | `timed.py` | can a kind at that distance be collected on its fastest clock |
+| `Timed.place` | `timed.py` | deals the kinds, swaps the ones too far away, draws every clock |
+| `Timed.value`, `Timed.tick` | `timed.py` | what an item is worth at a tick; writes it into the room's items |
+| `TASKS`, `FireLabConfig.timed`, `level_config` | `env.py` | the task's name and its switch |
+| `_reset_objects`, `step` | `env.py` | puts the fire out, places the clocks, asks for the values once per tick |
+
+**Choices.**
+- *The value lives where it always lived.* `Items.value` holds one number per item. `Timed.tick` writes it; nothing else in the room changed. The score, the bag and the bank are the fire task's.
+- *What stops a clock is one word per kind.* `"pick"`: the clock runs only on the floor. `"bank"`: it runs on in the bag. The room calls `Timed.tick` just before a pick or a drop takes effect, so the value at that tick is the one that is fixed.
+- *An item's draws do not depend on its kind.* Row $k$ of 256 draws is item $k$'s, whatever it is dealt. Changing the mix does not move the other items' clocks.
+- *No fire.* The lit cell is drawn as in every task and then set back to normal. The items lie where the fire task has them.
+- *Nothing new in the saved state.* The values are already in the item row. The clocks follow from the room number.
+- *Too far away means a swap, not a new cell.* A timed kind dealt to an item it cannot fit swaps with the first plain item near enough. `swapped` and `unfit` are kept so that a run can report them.
+- *The fit rule.* $4D + 10 \le \text{nominal ticks} / 2.8$ for a kind that stops when picked. For a kind that runs on in the bag the walk is counted twice and the 5 ticks of the drop are added. The walk back is taken to be as long as the walk out, which is rough: the robot starts at cell (9, 7), in the middle of the room, and the safe strip is rows 11 to 14.
+
+**Counted on rooms 0 to 49.** Resets only, no episode, 5.7 seconds.
+
+| | |
+|---|---|
+| furthest a kind may lie from the start | bake 13 cells, ferment 11, keep 7 |
+| cells from the start to an item, 400 items | least 0, median 6, most 14 |
+| rooms that needed a swap | 6 of 50, one swap each |
+| timed items left too far away | 0 |
+
+- The room is small next to the clocks: a median walk of 6 cells is 24 ticks, and a rise is 120 or 140. Whether that makes the wait too long is for the measurement in 12d.
+
+**Tests.** `tests/test_timed_kinds.py`, 6 tests, rules alone: the mix is dealt and fixed by the room; an item's draws do not depend on its kind; a kind too far away swaps; `cells_away`; the value follows the table; the bag stops bake and not ferment. `tests/test_timed_room.py`, 2 tests in the simulator: the id, no burning cell in 50 ticks, the fire task's cells and values for rooms 0 and 7; a ferment item rises in the bag and is fixed when banked, a bake item is fixed when picked, and the score is their sum over the total.
+
+**The fire task is unchanged.** Rooms 0 to 2 with random and the reflex through `tasks/fire/run.py`: 6 of 6 rows equal the stored rows in score, ticks, health and commands.
+
+**Size.** Part 1: 111 lines in `timed.py` and 79 of tests, 190. Part 2: 18 lines in `env.py` and `__init__.py` and 63 of tests, 81.

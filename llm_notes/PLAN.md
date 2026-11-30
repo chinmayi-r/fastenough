@@ -543,7 +543,7 @@ llm_notes/DESIGN.md             one section per chunk
 - The spec's rule: item $k$ at $D_k$ cells from the start can be collected before it is worth nothing even on its fastest clock, $4D_k + 10 \le e^{-x_{\max}} \times (\text{nominal ticks until it is worth nothing})$. For bake that is $180 / 2.8 = 64$ ticks, so $D_k \le 13$. For ferment $300 / 2.8 = 107$, so $D_k \le 24$.
 - The item cells cannot move, since they are the fire task's. So the kinds are dealt to fit: the deal comes from stream 8, and a kind that lands on a cell too far away swaps with a plain item that is near enough.
 - $D_k$ is a walk around the partition, so the room measures it at reset over the cells the robot can stand on (`env.py:236`) and hands it to `Timed.place`.
-- Not known yet: how many of rooms 0 to 49 need a swap, and whether any room has too few near cells for 3 bake items. 12b counts this before the mix is frozen.
+- Counted in 12b on Nov 30: 6 of rooms 0 to 49 need one swap, and no room keeps a timed item too far away. The robot starts at cell (9, 7), and items are 0 to 14 cells away with a median of 6. For ferment the walk is counted twice, so its limit is 11 cells. See DESIGN.md, chunk 12b, and A108.
 
 ### 12.6 Runs, each asked for first
 

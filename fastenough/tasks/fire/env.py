@@ -41,11 +41,12 @@ from kinder.envs.kinematic3d.prpl3d import (
 )
 from fastenough.tasks.fire.alarm import Alarm, AlarmRules
 from fastenough.tasks.fire.extinguisher import Extinguisher, ExtinguisherRules
-from fastenough.tasks.fire.fire import BLOCKED, BURNING, FireGrid, FireGridConfig
+from fastenough.tasks.fire.fire import BLOCKED, BURNING, NORMAL, FireGrid, FireGridConfig
 from fastenough.tasks.fire.flood import Flood, FloodRules
 from fastenough.tasks.fire.glass import Glass, GlassRules
 from fastenough.tasks.fire.items import FLOOR, SAVED, ItemRules, Items
 from fastenough.tasks.fire.people import PeopleRules, place_people
+from fastenough.tasks.fire.timed import Timed, TimedRules, cells_away
 from fastenough.tasks.fire.types import (
     FIRELAB_TYPE_FEATURES,
     JOBS,
@@ -66,7 +67,7 @@ from fastenough.tasks.fire.types import (
 )
 from fastenough.tasks.fire.wind import DIRECTIONS, Wind, WindRules
 
-TASKS = ("fire", "alarm", "glass", "wind", "flood", "people", "extinguisher")
+TASKS = ("fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "timed")
 
 
 @dataclass(frozen=True)
@@ -94,6 +95,7 @@ class FireLabConfig:
     flood: FloodRules | None = None  # the flood task (flood.py)
     people: PeopleRules | None = None  # the people task (people.py)
     extinguisher: ExtinguisherRules | None = None  # the extinguisher task (extinguisher.py)
+    timed: TimedRules | None = None  # the timed task (timed.py): items on uncertain clocks, and no fire
 
 
 # One partition across the room at y = -0.4 with a doorway from x = -0.3 to 0.5 (gate.LAYOUTS["one_wide"]).
@@ -116,6 +118,7 @@ def level_config(
     return dataclasses.replace(
         LEVEL2, items=rules, alarm=on("alarm", AlarmRules), glass=on("glass", GlassRules), wind=on("wind", WindRules),
         flood=on("flood", FloodRules), people=on("people", PeopleRules), extinguisher=on("extinguisher", ExtinguisherRules),
+        timed=on("timed", TimedRules),
     )
 
 
@@ -163,7 +166,8 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         self.fl = firelab_config
         on = [t for t, rules in (("alarm", firelab_config.alarm), ("glass", firelab_config.glass), ("wind", firelab_config.wind),
                                  ("flood", firelab_config.flood), ("people", firelab_config.people),
-                                 ("extinguisher", firelab_config.extinguisher)) if rules is not None]
+                                 ("extinguisher", firelab_config.extinguisher), ("timed", firelab_config.timed))
+              if rules is not None]
         self.task = "+".join(on) if on else "fire"  # the task's name (two at once are allowed: "alarm+glass")
         self.fire = FireGrid(firelab_config.grid)
         self.blocked_links = self._block_furniture()
@@ -178,6 +182,7 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         self._tick = 0
         rules = firelab_config.items
         self.items = Items(rules) if rules else None
+        self.timed = Timed(firelab_config.timed) if firelab_config.timed else None
         n = rules.count if rules else 0
         self._item_objs = [Object(item_name(k), ItemType) for k in range(n)]
         blue = (0.1, 0.3, 0.9, 1.0)  # one 10 cm box per item, to see it and (if switched on) to bump into it
@@ -357,6 +362,13 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
                         hi, hj = self.fire.cell_of(home.x, home.y)
                         spots = [c for c in spots if max(abs(c[0] - hi), abs(c[1] - hj)) <= 2] or spots
                     self.extinguisher.place(spots, self.room)
+                if self.timed is not None:  # no fire in this task: the cell was drawn, so the items lie where
+                    self.fire.state[lit] = NORMAL  # every task has them, and now it is put out
+                    home, rules = self.config.robot_base_home_pose, self.items.rules
+                    away = cells_away(self.fire.cell_of(home.x, home.y), self.standable(), self.items.cells, rules.reach)
+                    per_cell = round(self.fire.config.cell_size / self.fl.max_base_step)
+                    self.timed.place(self.room, away, walk=per_cell, pick=rules.pick_ticks, drop=rules.drop_ticks)
+                    self.timed.tick(0, self.items)
                 self._show_items()
             if self.wind is not None:
                 self.wind.place(self.room)
@@ -543,6 +555,8 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         it.burn(burning)
         if self.flood is not None:
             it.soak(self.flood.wet, self.fl.flood.drain)
+        if self.timed is not None:
+            self.timed.tick(self._tick, it)  # before a pick or a drop takes effect: that fixes the value
         it.tick(running=not (terminated or truncated))
         self._show_items()
         info.update(score=it.score(), saved=it.total(SAVED), job=it.job, job_left=it.left)

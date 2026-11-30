@@ -1909,3 +1909,16 @@ On CR's "Yes, start 12a". Laptop on mains at 78 %.
 - **Not met:** the spec's "to within 0.01 at every distance". A107 (b).
 - **Not run:** the other 238 tests; any room. No file of the seven tasks was changed.
 - **Over the limit:** 291 new lines. Two commits.
+
+## Nov 30 (03:50 to 03:56): chunk 12b built, the kinds and the timed task in the room
+
+On CR's "Yes, start 12b". Laptop on mains.
+- **Built:** `timed.py` part 2 (111 lines: `Kind`, `KINDS`, `TimedRules`, `cells_away`, `Timed`); `env.py` (17 new lines) and `__init__.py` (1); `tests/test_timed_kinds.py` (79), `tests/test_timed_room.py` (63).
+- **Commands, from `fastenough-tasks` with `PYTHONPATH=.`:**
+  - `python -m pytest -p no:cacheprovider -q fastenough/tasks/fire/tests/test_timed_room.py fastenough/tasks/fire/tests/test_timed_kinds.py fastenough/tasks/fire/tests/test_timed_clock.py fastenough/test_layers.py`: 22 passed in 17.96 s.
+  - `python -m fastenough.tasks.fire.run --agents random reflex --first 0 --rooms 3 --out <scratch>`: 30 s; 6 of 6 rows equal `results/firelab_sim/first_run.csv`.
+  - A one-off script that resets the timed room for rooms 0 to 49, no episode: 5.7 s. The room builds in 4.6 s.
+- **Found:** the robot starts at cell (9, 7). Items are 0 to 14 cells away, median 6. Six rooms need one swap; none keeps a timed item too far.
+- **One test was wrong and was fixed:** it picked the ferment item of room 0 at tick 138, when the item was already holding, and expected its value to change in the bag. It now picks it while it rises.
+- **A shell mistake:** the first attempt to apply the edits failed to parse and changed nothing; redone with the edit tools.
+- **Not run:** the other 238 tests; any agent on the timed room. No model, no cost.
