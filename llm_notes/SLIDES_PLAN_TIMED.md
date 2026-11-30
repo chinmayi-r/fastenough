@@ -77,7 +77,7 @@ Sources: `Update Mon Nov 23 (slides).pdf`; Granola summaries of Nov 17, Nov 23 a
 - Model runs for this deck: yes or no, and the budget.
 - Neither planner searches "stand for part of a rise, then pick". Leave it out, or add it?
 
-## 7. Where it stands (Nov 30, 06:35)
+## 7. Where it stands (Nov 30, 06:33)
 
 - Steps 1 to 3 of section 5 are done on the grid version. Steps 4 to 8 are not started.
 - The board is the simulator for the reflex: 50 of 50 rooms equal.
