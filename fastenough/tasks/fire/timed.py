@@ -22,6 +22,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from fastenough.tasks.fire.items import BAG, FLOOR
+
 
 @dataclass(frozen=True)
 class ClockRules:
@@ -133,3 +135,112 @@ class Clock:
         low, high = self._fits[j, p]
         least, most = self.limits(tick, p)
         return max(known + low, least), min(known + high, most)
+
+
+# Part 2 (chunk 12b): the kinds of item, and every item of one room. Still no simulator behind it.
+
+RISE, HOLD, FALL = "rise", "hold", "fall"  # how the value moves through a phase: v f^2, then v, then v (1 - f)
+
+
+@dataclass(frozen=True)
+class Kind:
+    """One kind of item: its phases as (name, nominal ticks, shape), and what stops its clock."""
+
+    phases: tuple = ()
+    stops: str = "pick"  # "pick": the clock stops once the item is in the bag; "bank": it runs on in the bag
+
+    @property
+    def lengths(self) -> tuple:
+        return tuple(ticks for _, ticks, _ in self.phases)
+
+
+KINDS = {
+    "bake": Kind((("rise", 120, RISE), ("hold", 40, HOLD), ("burn", 20, FALL)), "pick"),
+    "ferment": Kind((("rise", 140, RISE), ("hold", 80, HOLD), ("sour", 80, FALL)), "bank"),
+    "keep": Kind((("hold", 150, HOLD), ("spoil", 60, FALL)), "bank"),  # good for a while, then it goes bad (A106 b)
+    "plain": Kind(),  # an errand: worth its value whenever it is fetched
+}
+
+
+@dataclass(frozen=True)
+class TimedRules:
+    """The settings of the timed task (PLAN.md 12.1, A106). Items the mix does not name are plain."""
+
+    clock: ClockRules = ClockRules()
+    mix: tuple = (("bake", 3), ("ferment", 2))
+    draws: int = 256  # normal draws kept per item; the longest kind, ferment, uses 134
+
+
+def cells_away(start, open_cells, cells, reach: int = 1) -> list:
+    """Cells the robot walks from `start`, over `open_cells`, until each of `cells` is in reach. None: it cannot.
+    The same four moves and the same reach as fastenough.tasks.fire.skills.Skills.route and Skills.near."""
+    steps, layer = {tuple(start): 0}, [tuple(start)]
+    while layer:
+        nxt = []
+        for i, j in layer:
+            for n in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+                if n in open_cells and n not in steps:
+                    steps[n] = steps[i, j] + 1
+                    nxt.append(n)
+        layer = nxt
+    return [min((d for (a, b), d in steps.items() if abs(a - i) <= reach and abs(b - j) <= reach), default=None)
+            for i, j in cells]
+
+
+class Timed:
+    """The kind and the clock of every item in one room. The room asks it once per tick what each item is worth."""
+
+    def __init__(self, rules: TimedRules = TimedRules()) -> None:
+        self.rules = rules
+        self.kinds: list[str] = []
+        self.clocks: list[Clock | None] = []  # None for a plain item
+        self.swapped = self.unfit = 0  # timed kinds moved to a nearer item when dealt; and those left too far away
+
+    def fits(self, kind: str, away: int | None, walk: int = 4, pick: int = 10, drop: int = 5) -> bool:
+        """Can an item of `kind`, `away` cells from the start, be collected before it is worth nothing, even on its
+        fastest clock? A kind whose clock runs on in the bag must be carried back and banked by then as well."""
+        k = KINDS[kind]
+        if not k.phases or away is None:
+            return not k.phases
+        trip = walk * away + pick + (walk * away + drop if k.stops == "bank" else 0)
+        return trip <= sum(k.lengths) / self.rules.clock.limit
+
+    def place(self, room: int, away: list, **costs) -> None:
+        """Deal the kinds to the items and draw every clock, from the task's own stream. `away`: cells from the robot's
+        start to each item (cells_away). A timed kind dealt to an item too far away for it swaps with the first plain
+        item that is near enough."""
+        rng, n = np.random.default_rng([room, 8]), len(away)  # fire: room; items 1; glass 2; ... extinguisher 7
+        deal = [kind for kind, count in self.rules.mix for _ in range(count)]
+        assert len(deal) <= n, "the mix names more items than the room has"
+        kinds = ["plain"] * n
+        for kind, k in zip(deal, rng.permutation(n)):
+            kinds[int(k)] = kind
+        eps = rng.normal(size=(n, self.rules.draws))  # every draw of every clock: row k is item k's, whatever its kind
+        self.swapped = 0
+        for k in range(n):
+            if not self.fits(kinds[k], away[k], **costs):
+                near = [q for q in range(n) if kinds[q] == "plain" and self.fits(kinds[k], away[q], **costs)]
+                if near:
+                    kinds[k], kinds[near[0]], self.swapped = "plain", kinds[k], self.swapped + 1
+        self.kinds = kinds
+        self.unfit = sum(not self.fits(kind, away[k], **costs) for k, kind in enumerate(kinds))
+        self.clocks = [Clock(self.rules.clock, KINDS[kind].lengths, eps[k]) if KINDS[kind].phases else None
+                       for k, kind in enumerate(kinds)]
+
+    def value(self, k: int, tick: float, start: float) -> float:
+        """What item k, worth `start` at its best, is worth if its clock stops at `tick`."""
+        clock, phases = self.clocks[k], KINDS[self.kinds[k]].phases
+        if clock is None:
+            return start
+        p = clock.phase(tick)
+        if p == len(phases):
+            return 0.0
+        f, shape = clock.done(tick), phases[p][2]
+        return start * (f * f if shape == RISE else 1.0 if shape == HOLD else 1.0 - f)
+
+    def tick(self, tick: int, items) -> None:
+        """Write what each item is worth at `tick` into the room's items, for the items whose clock still runs."""
+        for k, kind in enumerate(self.kinds):
+            runs = items.where[k] == FLOOR or (items.where[k] == BAG and KINDS[kind].stops == "bank")
+            if self.clocks[k] is not None and runs:
+                items.value[k] = self.value(k, tick, items.start[k])
