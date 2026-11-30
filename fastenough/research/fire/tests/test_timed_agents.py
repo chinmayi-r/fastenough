@@ -1,0 +1,38 @@
+"""Tests for the timed task, chunk 12d: the fast rules (part 1) and the fair oracle's redraw (part 2).
+
+Run: python -m pytest -p no:cacheprovider -q fastenough/research/fire/tests/test_timed_agents.py   (PYTHONPATH = repo root)
+"""
+
+import csv
+
+import pytest
+
+from fastenough.research.fire.run_tasks import AGENTS, COLUMNS, TIMED_RANKS, VARIANT, main, play
+from fastenough.tasks.fire.env import FireLab3DEnv
+from fastenough.tasks.fire.items import SAVED
+from fastenough.tasks.fire.skills import Skills
+
+
+def test_the_rules_play_room_0_and_the_rule_that_waits_banks_the_best_bake_item_whole():
+    env = FireLab3DEnv(level=2, task="timed", realistic_bg=False)
+    try:
+        skills = Skills(env)
+        assert VARIANT["timed"] == "reflex_ready" and set(TIMED_RANKS) < set(AGENTS)
+        timed, items, rows, bake = skills.inner.timed, skills.items, {}, {}
+        for agent in ("reflex", *TIMED_RANKS):
+            rows[agent] = row = play(env, skills, "timed", 0, agent)
+            assert set(row) < set(COLUMNS) and (row["unfit"], row["swapped"], row["plain_share"]) == (0, 0, 0.4375)
+            saved = [k for k, kind in enumerate(timed.kinds) if kind != "plain" and items.where[k] == SAVED]
+            assert row["timed_saved"] == len(saved) and row["timed_value"] == round(sum(items.value[k] for k in saved), 3)
+            bake[agent] = [items.value[k] for k in saved if timed.kinds[k] == "bake"]
+        assert bake["reflex"] == [] and bake["reflex_ready"] == [8.0]  # item 7, worth 8 once risen: waited for, banked whole
+        assert rows["reflex_ready"]["score"] > rows["reflex"]["score"] > rows["reflex"]["plain_share"]
+    finally:
+        env.close()
+
+
+def test_the_runner_plays_the_twin_room(tmp_path):
+    out = tmp_path / "twin.csv"
+    assert main(["--task", "timed", "--agents", "reflex_soon", "--rooms", "1", "--timed-exact", "--setting", "twin", "--out", str(out)]) == 0
+    (row,) = list(csv.DictReader(out.open()))
+    assert (row["setting"], row["task"], row["agent"], row["unfit"]) == ("twin", "timed", "reflex_soon", "0") and float(row["score"]) > 0

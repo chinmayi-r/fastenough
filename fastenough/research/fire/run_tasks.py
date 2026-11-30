@@ -17,6 +17,10 @@ planners forecast only the fire; so for the new tasks this smaller runner is use
                 (extinguisher task; it fetches the extinguisher the first time)
   reflex_guard  takes the extinguisher first; then, before each fetch, sprays the fire that is within 2 cells of the
                 most valuable item still on the floor (extinguisher task)
+Timed task: five rules that wait by a rising item until it has risen, then pick it and bank it. They differ in the order:
+  reflex_ready  the item worth most at its best      reflex_near  the nearest item      reflex_soon  the item that ends soonest
+  reflex_rate   the most value per tick left         reflex_errands  anything that is not rising first, then as reflex_soon
+  "Ends" and "ticks left" are read off what an agent is shown, never off the clock itself. The plain reflex picks on arrival.
 
 Run:    python -m fastenough.research.fire.run_tasks --task alarm --agents random reflex reflex_alarm --first 0 --rooms 50 --out fastenough/research/fire/results/tasks/alarm_000.csv
 """
@@ -40,13 +44,15 @@ from fastenough.tasks.fire.glass import GlassRules
 from fastenough.tasks.fire.items import SAVED
 from fastenough.tasks.fire.people import PeopleRules
 from fastenough.tasks.fire.skills import Skills
+from fastenough.tasks.fire.timed import TimedRules
 from fastenough.tasks.fire.wind import VECTORS, WindRules
 
 AGENTS = ("random", "reflex", "reflex_alarm", "reflex_step", "reflex_sweep", "reflex_wind", "reflex_wet",
-          "reflex_items_first", "reflex_spray", "reflex_guard", "reflex_ratio", "reflex_batch")
+          "reflex_items_first", "reflex_spray", "reflex_guard", "reflex_ratio", "reflex_batch",
+          "reflex_ready", "reflex_near", "reflex_soon", "reflex_rate", "reflex_errands")
 COLUMNS = ["setting", "task", "room", "agent", "score", "ticks", "health", "died", "commands", "deadline", "door_shut",
            "trapped", "glass_steps", "glass_swept", "wind_turn", "embers", "wet_cells", "people_saved", "people_value", "sprays",
-           "put_out", "seconds"]
+           "put_out", "swapped", "unfit", "plain_share", "timed_saved", "timed_value", "seconds"]
 
 
 def beyond_door(skills: Skills, cell) -> bool:
@@ -119,9 +125,10 @@ def reflex_glass(skills: Skills, mode: str, log: list | None = None) -> list:
     return log
 
 
-def reflex_by(skills: Skills, rank, log: list | None = None) -> list:
+def reflex_by(skills: Skills, rank, log: list | None = None, ready: bool = False) -> list:
     """The reflex with another order: bank after every pick, never into fire, and fetch the live item with the
-    highest rank(k) (the nearer one on a tie). rank = value gives the reflex itself."""
+    highest rank(k) (the nearer one on a tie). rank = value gives the reflex itself. ready (timed task): wait by a
+    rising item until it has risen, then pick it."""
     log = [] if log is None else log
     skip: set[int] = set()
     while not skills.over:
@@ -137,11 +144,18 @@ def reflex_by(skills: Skills, rank, log: list | None = None) -> list:
         here = skills.cell()
         far = lambda k: abs(skills.item_cell(k)[0] - here[0]) + abs(skills.item_cell(k)[1] - here[1])
         k = max(todo, key=lambda q: (rank(q), -far(q)))
-        result = skills.get(k)
+        result = skills.get(k, ready=ready)
         log.append(("get", k, skills.ticks, result))
         if not result.done and not skills.over:
             skip.add(k)
     return log
+
+
+def ticks_left(skills: Skills, k: int) -> float:
+    """Timed task: about how many ticks until item k is worth nothing, as an agent is shown it (the middle of the
+    range). For an item with no running clock: the ticks left in the episode."""
+    seen = skills.timed.seen(k, skills.ticks, skills.items.where[k])
+    return sum(seen["ends"][-1]["ticks"]) / 2 if seen["running"] else skills.inner.fl.max_ticks - skills.ticks
 
 
 def cells_from_robot(skills: Skills, k: int) -> int:
@@ -326,13 +340,27 @@ def run_agent(skills: Skills, agent: str, room: int = 0) -> list:
         log = reflex_batch(skills)
     elif agent == "reflex_guard":
         log = reflex_guard(skills) if skills.extinguisher is not None else reflex(skills)
+    elif agent in TIMED_RANKS:
+        log = reflex_by(skills, lambda k: TIMED_RANKS[agent](skills, k), ready=True) if skills.timed is not None else reflex(skills)
     else:
         log = reflex_spray(skills) if skills.extinguisher is not None else reflex(skills)
     return log
 
 
+def best(skills: Skills, k: int) -> float:
+    """What item k is worth at its best from here on: its full value while it rises, else what it is worth now."""
+    return skills.items.start[k] if skills.timed.rising(k, skills.ticks) else skills.value(k)
+
+
+TIMED_RANKS = {  # the timed task's rules: what each fetches first (reflex_by fetches the highest)
+    "reflex_ready": best,
+    "reflex_near": lambda s, k: -cells_from_robot(s, k),
+    "reflex_soon": lambda s, k: -ticks_left(s, k),
+    "reflex_rate": lambda s, k: best(s, k) / max(1.0, ticks_left(s, k)),
+    "reflex_errands": lambda s, k: (not s.timed.rising(k, s.ticks), -ticks_left(s, k)),
+}
 VARIANT = {"fire": None, "alarm": "reflex_alarm", "glass": "reflex_step", "wind": "reflex_wind", "flood": "reflex_wet",
-           "people": "reflex_items_first", "extinguisher": "reflex_guard"}  # each task's fast-rule variant
+           "people": "reflex_items_first", "extinguisher": "reflex_guard", "timed": "reflex_ready"}  # each task's fast-rule variant
 
 
 def play(env, skills: Skills, task: str, room: int, agent: str) -> dict:
@@ -361,6 +389,12 @@ def play(env, skills: Skills, task: str, room: int, agent: str) -> dict:
     if inner.extinguisher is not None:
         ex = inner.extinguisher
         row.update(sprays=ex.rules.charges - ex.charges, put_out=ex.put_out)
+    if inner.timed is not None:  # plain_share: the score of fetching the plain items and nothing else
+        timed = [k for k, kind in enumerate(inner.timed.kinds) if kind != "plain"]
+        row.update(swapped=inner.timed.swapped, unfit=inner.timed.unfit,
+                   plain_share=round(1 - sum(it.start[k] for k in timed) / sum(it.start), 4),
+                   timed_saved=sum(it.where[k] == SAVED for k in timed),
+                   timed_value=round(sum(it.value[k] for k in timed if it.where[k] == SAVED), 3))
     return row
 
 
@@ -397,6 +431,7 @@ def main(argv=None) -> int:
     ap.add_argument("--ext-radius", type=int, default=ExtinguisherRules.radius)
     ap.add_argument("--ext-anywhere", action="store_true", help="the extinguisher lies anywhere (the first setting), not by the start")
     ap.add_argument("--ext-for-good", action="store_true", help="sprays put fire out for good, the source too (the first setting)")
+    ap.add_argument("--timed-exact", action="store_true", help="the twin of the timed task: the same clocks, exact times shown")
     args = ap.parse_args(argv)
     cfg = level_config(2, num_items=args.items, task=args.task)
     if cfg.glass:
@@ -418,6 +453,8 @@ def main(argv=None) -> int:
         cfg = dataclasses.replace(cfg, extinguisher=ExtinguisherRules(charges=args.ext_charges, spray_ticks=args.ext_spray_ticks,
                                                                       radius=args.ext_radius, near_start=not args.ext_anywhere,
                                                                       source_burns=not args.ext_for_good))
+    if cfg.timed:
+        cfg = dataclasses.replace(cfg, timed=TimedRules(exact=args.timed_exact))
     env = FireLab3DEnv(firelab_config=cfg, realistic_bg=False)
     skills = Skills(env)
     out = Path(args.out)
