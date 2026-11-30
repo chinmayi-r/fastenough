@@ -29,7 +29,9 @@ def test_a_way_is_the_simulators_walk_around_the_wall():
     b = board(["plain"], [(5, 1)], [1.0])
     assert b.way((2, 1), 0) == (3, (4, 0)) and b.way((4, 1), 0) == (0, (4, 1))  # under the wall; already in reach
     assert b.way((2, 1), "home") == (2, (2, 3)) and b.way((2, 3), "home") == (0, (2, 3))
-    assert Board(OPEN - {(3, 0), (3, 3)}, SAFE, [(5, 1)], [1.0], Timed()).way((2, 1), 0) is None  # walled off
+    b.open -= {(3, 0), (3, 3)}  # the wall now runs from side to side
+    b._ways.clear()  # pylint: disable=protected-access
+    assert b.way((2, 1), 0) is None
 
 
 def test_the_plan_waits_for_a_bake_item_and_carries_a_ferment_item_while_it_rises():
