@@ -1994,3 +1994,15 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - **CR, 13:25:** can it run on Della. Not from here today: the Della session shows offline in the session list, and the branch `spoil-delicate` is not on GitHub (28 commits, CR pushes). Nothing was sent anywhere.
 - **Not run:** anything in the simulator for task 8; the fire as the clock under it; the planners on what is shown at slow factors above 2; 8 cups; any model.
 - **Deck, 13:33:** a 13th slide, "Task 8, a delicate object in hand: first numbers", from section 4.2 of SLIDES_PLAN_DELICATE.md; the plan slide and the next slide now say task 8 has first numbers on a grid version and is not built in the simulator. Layout checked on a local preview page (`results/slides_dec01/make_preview.py`): every slide ends inside its margins. The deck itself could not be opened from here, since the browser pane is not signed in.
+
+## Nov 30 (13:37 to 13:45): 3 rooms with a model on the timed task
+
+- **CR, 13:36:** "Yes, 3 rooms" (Jev and Opus, to get the cost).
+- **Dry run, no network:** `python -m fastenough.research.fire.run_rooms --task timed --tag timed_fake_check --first 0 --rooms 1 --agents model --model fake --call-time declared --seconds-per-call 0.15 --no-board`. Read the text of the first decision. Folder removed afterwards.
+- **Jev, 13:38 to 13:39:** `... --tag timed_jev_3rooms --first 0 --rooms 3 --agents model --model jev --key-file <the laptop's Jev key file> --call-time measured --no-board`. Scores 0.60, 0.75, 0.49. 0.0039 dollars.
+- **Opus, 13:39:** stopped at once, `No module named 'anthropic'` in `venv_kinder`. Installed with `uv pip install --python venv_kinder/Scripts/python.exe --target G:/iw-thinking-fast/pydeps_anthropic anthropic` (cache on G).
+- **Opus, 13:40 to 13:41:** `PYTHONPATH="<repo>;G:/iw-thinking-fast/pydeps_anthropic" FIRELAB_BUDGET_USD=3 ... --tag timed_opus_3rooms --model claude-opus-5-5 --key-file <the laptop's Anthropic key file> --call-time declared --seconds-per-call 0.15 --no-board`. Every call: AuthenticationError 401. Score 0.000 in the three rooms is the agent waiting, not a result. Folder removed so that no one reads it as one.
+- **Control, 13:43:** the same with `--model fake --tag timed_first_option_3rooms`: 0.70, 0.64, 0.67.
+- **The same three rooms, other agents (from the stored rows):** reflex 0.551, reflex that waits 0.601, planner on what is shown 0.866, exact times 0.970.
+- **Prices used:** Jev 0.042 dollars per million input tokens; Opus 5.5 4 dollars in and 20 out per million, checked against the claude-api table cached Nov 3.
+- **Not run:** Opus; any model on more than 3 rooms; RRARA version 1 on this task.
