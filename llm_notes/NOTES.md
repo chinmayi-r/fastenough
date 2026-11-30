@@ -2137,3 +2137,24 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - Her Opus on the rooms it played: alarm, rooms 0 to 14, 0.640 against Jev 0.538 on the same rooms (+0.102, -0.007 to +0.216); glass, rooms 0 to 6, 0.620 against Jev 0.465 (+0.155, -0.140 to +0.406).
 - Jev: 10.6 to 47.4 calls a room, 0.14 to 0.17 s a call, real time charged. Cost 0.509 dollars for the six tasks.
 
+
+## Nov 30 (18:05 to 18:15): Opus on the timed task (Della), RRARA version 1 with Jev (laptop)
+
+- **RRARA version 1 with Jev, laptop:** 3 rooms first (`--tag timed_rrara1_jev_3rooms`, 0.48, 0.70, 0.50, 0.002 dollars), then `run_rooms --task timed --tag timed_rrara1_jev_ACC_rooms_0 --first 0 --rooms 50 --agents rrara1 --model jev --key-file <the laptop's Jev key file> --accounting ACC --call-time measured --no-board` for ACC = free and strict. The Nov 23 run on fire was "measured-free". 18:05 to 18:13.
+- **Opus, Della, as the Della session reported it:** `FIRELAB_BUDGET_USD=15 run_rooms --task timed --tag timed_opus_rooms_0 --first 0 --rooms 50 --agents model --model claude-opus-5-5 --key-file <Della's key file> --call-time declared --seconds-per-call 0.15 --no-board` on della-vis1, 37 minutes. 21.7 calls a room, 39.78 s of real call time a room (1.83 s a call), 1,404,967 tokens in and 120,789 out, 8.0356 dollars. With the 3 rooms: 8.54 dollars in all today.
+- **Opus by room, 0 to 49, as reported, rounded there to two places:** 0.79 0.88 0.68 0.71 0.73 0.73 0.90 0.82 0.77 0.95 | 0.81 0.85 0.86 0.84 0.90 0.71 0.75 0.84 0.91 0.93 | 0.62 0.75 0.78 0.73 0.87 0.82 0.80 0.86 0.86 0.80 | 0.89 0.67 0.76 0.84 0.93 0.96 0.51 0.86 0.92 0.69 | 0.82 0.90 0.83 0.74 0.85 0.85 0.61 0.75 0.75 0.87. The rows themselves are on Della, committed there or to be, not pushed. The gaps below use these rounded scores.
+
+| agent with a language model, timed task, rooms 0 to 49 | mean | gap to the reflex, 95 % interval | where | cost |
+|---|---|---|---|---|
+| Opus before every command, 0.15 s charged a call | 0.805 | +0.243, +0.187 to +0.295 | Della | 8.04 dollars |
+| Jev before every command, real time charged | 0.650 | +0.088, +0.039 to +0.135 | laptop | 0.056 |
+| first option on the menu, no model | 0.641 | +0.079, +0.020 to +0.137 | laptop | 0 |
+| RRARA version 1 with Jev, the checker's time not counted | 0.554 | -0.008, -0.020 to +0.003 | laptop | 0.037 |
+| RRARA version 1 with Jev, the checker's time counted | 0.556 | -0.006, -0.018 to +0.005 | laptop | 0.037 |
+
+- Opus against the others, paired by room: planner on what is shown -0.085 (-0.111 to -0.062), ahead in 4 rooms and behind in 43; the planner held to one item per trip +0.077 (+0.035 to +0.122); Jev +0.155 (+0.123 to +0.189); the first option +0.164 (+0.134 to +0.195).
+- RRARA with Jev: Jev called the reflex's command valid in 406 of 468 checks; 43 replacements were used, 19 were no longer on the menu.
+
+- **Also from Della:** the planners on rooms 50 to 99 in the simulator: one item per trip 0.7404, exact times 0.9655, the same as the grid version (0.740, 0.965). The whole test set of the branch: 285 passed in 266 s (a first try with 8 GB of memory was killed; 32 GB passed). The fair oracle on timed room 0: 0.7901 in 15 minutes; rooms 1 to 49 queued.
+- **Deck:** the model slide, the all-agents chart, "what the runs say", the plan and the next slide now carry Opus and RRARA with Jev. Layout checked on the local preview.
+- **Not run:** Opus charged its real time; RRARA with Opus.
