@@ -1879,3 +1879,12 @@ On branch `spoil-delicate`.
 - **An example.** One ferment item drawn from the rule (stream `[2, 8]`): ready at tick 164.5, sours from 219.2, worth nothing at 352.6, against nominal 140, 220, 300. The shown range was wrong at 2 of 23 looks; across eight drawn items, 0 to 5 of about 22. Script in the session's scratch folder, not kept.
 - **Can the final time be worked out from the ranges?** No: what is shown uses only draws already used, and past looks add nothing (0.3019 against 0.3029 explained, 400,000 clocks). Written as section 10 of `llm_notes/TIMED_ITEMS_SPEC.md`, with four ways to cheat around the display (checklist items 29 to 32).
 - **Found while checking, not changed:** a program may import `numpy` (`fastenough/tasks/fire/programs.py`, `ALLOWED_IMPORTS`), and every stream is seeded by the room number in a public repository. A program can find the room number from the item cells and redraw the fire's spread. This is in the fire task and all seven tasks today. Nothing suggests any written program does it; no program file was checked for it. To raise with CR and Liane.
+
+## Nov 29 (23:59): the written programs checked for ways to see the future: none found
+
+On CR's word ("Yes, check them"). Read-only, text search with grep over both working folders.
+- **Files:** 33 program files, 10,218 lines: the kept fire program `results/firelab_compiled/v1/policy_round2.py`, the example `tasks/fire/examples/reflex_program.py`, and on Liane's branch 30 programs under `results/tasks/compiled_v2`, `compiled_more` and `compiled_planner` (all seven tasks).
+- **Every import line in them:** `import heapq` (25 files), `from collections import deque` (24), `import math` (14). No file imports `numpy`.
+- **No hit** for: random, default_rng, RandomState, seed, rng, shuffle, choice; `__import__`, importlib, eval, exec, open, globals, locals, getattr, setattr, `__class__`, `__dict__`, `__globals__`, `__builtins__`, gc, sys, inspect, os, subprocess, socket, pickle, compile; skills, `.inner`, `.env`, reset, replay, ignition. The word "room" appears once, in a comment.
+- **So:** no written program redraws the room's random streams or reaches outside the observation. The hole of spec section 10, item 29, is open but unused.
+- **Not checked:** programs that exist only on Liane's cluster and were not committed; the programs of the HAZARD work, which are a different benchmark; and whether the observation itself shows something it should not in any of the seven tasks.
