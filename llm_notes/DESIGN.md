@@ -617,3 +617,35 @@ One section per chunk of PLAN.md. Each says what the code does, where it lives a
 - This is the rule of RRARA version 1 on Nov 23 (a command under way is never interrupted, A89), and the Nov 23 result had the same shape: RRARA version 1 stayed close to the reflex.
 
 **Size.** About 55 lines in `timed_grid.py`, 9 of tests.
+
+## Chunk 17: the timed task's settings tried on the grid version (Nov 30)
+
+**What it is.** One row per setting, the same rooms and agents, as Liane's tasks have for theirs and as the fire task's rules were searched. Nothing in the task changes.
+
+| name | where | what it does |
+|---|---|---|
+| `SETTINGS` | `design/timed_settings.py` | nine settings: the task, two values of $\sigma$, holds, rises, the mix |
+| `use` | the same | puts a setting in force in the process: lengths into `timed.KINDS`, $\sigma$ and the mix into the rules |
+| `one`, `main` | the same | one agent in one room under one setting; the table |
+
+Rooms 0 to 49, board, thinking time not charged except in the column that says so.
+
+| setting | reflex | planner on what is shown | gap, 95 % interval | exact times | not knowing costs | plan once | shown, 2 s charged | full marks with exact times |
+|---|---|---|---|---|---|---|---|---|
+| the task as it is | 0.562 | 0.890 | +0.328, +0.282 to +0.378 | 0.959 | 0.069 | 0.834 | 0.619 | 16 of 50 |
+| calmer clocks, $\sigma = 0.25$ | 0.554 | 0.920 | +0.365, +0.328 to +0.401 | 0.951 | 0.031 | 0.890 | 0.650 | 12 |
+| wilder clocks, $\sigma = 0.85$ | 0.596 | 0.860 | +0.265, +0.218 to +0.314 | 0.965 | 0.105 | 0.795 | 0.617 | 20 |
+| short holds: bake 20, ferment 40 | 0.497 | 0.840 | +0.343, +0.305 to +0.380 | 0.924 | 0.085 | 0.751 | 0.582 | 3 |
+| long holds: bake 80, ferment 160 | 0.682 | 0.925 | +0.243, +0.197 to +0.288 | 0.996 | 0.072 | 0.857 | 0.670 | 42 |
+| fast rise: bake 60, ferment 70 | 0.531 | 0.881 | +0.350, +0.318 to +0.380 | 0.938 | 0.056 | 0.852 | 0.580 | 6 |
+| slow rise: bake 200, ferment 240 | 0.660 | 0.901 | +0.242, +0.196 to +0.285 | 0.988 | 0.087 | 0.780 | 0.626 | 29 |
+| fewer timed items: 2 bake, 1 ferment | 0.699 | 0.929 | +0.230, +0.196 to +0.267 | 0.990 | 0.061 | 0.893 | 0.662 | 39 |
+| more timed items: 4 bake, 3 ferment | 0.483 | 0.813 | +0.330, +0.284 to +0.377 | 0.901 | 0.087 | 0.757 | 0.529 | 1 |
+
+- **Every row passes the three conditions.** The smallest gap is +0.230.
+- **$\sigma$ sets what not knowing costs:** 0.031, 0.069, 0.105 at $\sigma$ = 0.25, 0.55, 0.85. For each $\sigma$ the shown range was calculated again to hold the truth 80 % of the time.
+- **Short holds and more timed items make the room hard even with exact times:** full marks in 3 rooms and in 1, against 16.
+- **Looking again matters most when the rise is slow:** planning once scores 0.780 there against 0.901 for the planner that looks again, a difference of 0.121. As the task is, the difference is 0.056.
+- **Charged 2 s before every command, the planner is close to the reflex in every row:** from 0.037 below it to 0.096 above.
+
+**Size.** 80 lines and 28 of tests.

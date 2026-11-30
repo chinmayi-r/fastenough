@@ -528,3 +528,18 @@ The design and its checklist are in `llm_notes/TIMED_ITEMS_SPEC.md`; the build i
 - Thinking charged before every command, rooms 50 to 99: 0.780 at 1 s, 0.614 at 2 s, 0.446 at 3 s, 0.299 at 5 s. Rooms 0 to 49 had 0.755, 0.619, 0.448, 0.275. The reflex is 0.619 there, so the planner is level with it at 2 s on both sets.
 - Planning once, rooms 50 to 99: 0.842, 0.825, 0.859, 0.861 at 1, 2, 3, 5 s. Flat, as on rooms 0 to 49.
 - **What does not carry over:** the reflex that waits. It was ahead of the reflex by 0.064 (+0.017 to +0.110) on rooms 0 to 49 and is ahead by 0.029 (-0.009 to +0.068) on the held-out rooms. The simple rules are behind the reflex there (-0.024 and -0.034, intervals hold zero).
+
+**Other settings, tried on the grid version** (`python -m fastenough.design.timed_settings`, Nov 30, rooms 0 to 49). The task itself is the first row and was not changed.
+
+| setting | reflex | planner on what is shown | gap, 95 % interval | exact times | not knowing costs | plan once | shown, 2 s charged | full marks with exact times |
+|---|---|---|---|---|---|---|---|---|
+| the task as it is | 0.562 | 0.890 | +0.328, +0.282 to +0.378 | 0.959 | 0.069 | 0.834 | 0.619 | 16 of 50 |
+| calmer clocks, $\sigma = 0.25$ | 0.554 | 0.920 | +0.365, +0.328 to +0.401 | 0.951 | 0.031 | 0.890 | 0.650 | 12 |
+| wilder clocks, $\sigma = 0.85$ | 0.596 | 0.860 | +0.265, +0.218 to +0.314 | 0.965 | 0.105 | 0.795 | 0.617 | 20 |
+| short holds: bake 20, ferment 40 | 0.497 | 0.840 | +0.343, +0.305 to +0.380 | 0.924 | 0.085 | 0.751 | 0.582 | 3 |
+| long holds: bake 80, ferment 160 | 0.682 | 0.925 | +0.243, +0.197 to +0.288 | 0.996 | 0.072 | 0.857 | 0.670 | 42 |
+| fast rise: bake 60, ferment 70 | 0.531 | 0.881 | +0.350, +0.318 to +0.380 | 0.938 | 0.056 | 0.852 | 0.580 | 6 |
+| slow rise: bake 200, ferment 240 | 0.660 | 0.901 | +0.242, +0.196 to +0.285 | 0.988 | 0.087 | 0.780 | 0.626 | 29 |
+| fewer timed items: 2 bake, 1 ferment | 0.699 | 0.929 | +0.230, +0.196 to +0.267 | 0.990 | 0.061 | 0.893 | 0.662 | 39 |
+| more timed items: 4 bake, 3 ferment | 0.483 | 0.813 | +0.330, +0.284 to +0.377 | 0.901 | 0.087 | 0.757 | 0.529 | 1 |
+

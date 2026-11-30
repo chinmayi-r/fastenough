@@ -2061,7 +2061,7 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - **The trick check, also from Liane's work:** the 16 rooms of 0 to 49 where the planner with exact times scores full marks have 16 different orders of commands, 1 to 3 trips home, and 0 to 47 ticks stood waiting. No single trick. In 15 of 16 a plain item is fetched first, while the timed items rise.
 - **Not run on rooms 50 to 99:** Jev, the first-option control, the other fast rules, the planners with a bag of 1 or exact times in the simulator.
 
-## Nov 30 (16:12 to 16:25): the reflex acts while the plan is made, on the timed board
+## Nov 30 (16:12 to 16:21): the reflex acts while the plan is made, on the timed board
 
 - **CR, 16:11:** "what next? do that".
 - **Built:** `steps`, `body`, `play_moving` in `design/timed_grid.py`; agents `planner_shown_moving` and `planner_shown_moving_cut`; one test. 5 board tests pass in 11 s.
@@ -2078,3 +2078,22 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 
 - **Deck:** the check-1 chart has four lines; the slide's text is rewritten. CR had edited the deck in between; her version of that slide was read first and was the same as mine.
 - **Not run:** the same in the simulator.
+
+## Nov 30 (16:22 to 16:29): the timed task's settings on the grid version
+
+- **Built:** `design/timed_settings.py`, `design/test_timed_settings.py` (2 tests).
+- **Run:** `python -m fastenough.design.timed_settings --workers 3`, 16:22 to 16:28. Rows saved in `research/fire/results/tasks/timed_settings_board.txt`.
+
+| setting | reflex | planner on what is shown | gap, 95 % interval | exact times | not knowing costs | plan once | shown, 2 s charged | full marks with exact times |
+|---|---|---|---|---|---|---|---|---|
+| the task as it is | 0.562 | 0.890 | +0.328, +0.282 to +0.378 | 0.959 | 0.069 | 0.834 | 0.619 | 16 of 50 |
+| calmer clocks, $\sigma = 0.25$ | 0.554 | 0.920 | +0.365, +0.328 to +0.401 | 0.951 | 0.031 | 0.890 | 0.650 | 12 |
+| wilder clocks, $\sigma = 0.85$ | 0.596 | 0.860 | +0.265, +0.218 to +0.314 | 0.965 | 0.105 | 0.795 | 0.617 | 20 |
+| short holds: bake 20, ferment 40 | 0.497 | 0.840 | +0.343, +0.305 to +0.380 | 0.924 | 0.085 | 0.751 | 0.582 | 3 |
+| long holds: bake 80, ferment 160 | 0.682 | 0.925 | +0.243, +0.197 to +0.288 | 0.996 | 0.072 | 0.857 | 0.670 | 42 |
+| fast rise: bake 60, ferment 70 | 0.531 | 0.881 | +0.350, +0.318 to +0.380 | 0.938 | 0.056 | 0.852 | 0.580 | 6 |
+| slow rise: bake 200, ferment 240 | 0.660 | 0.901 | +0.242, +0.196 to +0.285 | 0.988 | 0.087 | 0.780 | 0.626 | 29 |
+| fewer timed items: 2 bake, 1 ferment | 0.699 | 0.929 | +0.230, +0.196 to +0.267 | 0.990 | 0.061 | 0.893 | 0.662 | 39 |
+| more timed items: 4 bake, 3 ferment | 0.483 | 0.813 | +0.330, +0.284 to +0.377 | 0.901 | 0.087 | 0.757 | 0.529 | 1 |
+
+- **Deck:** a 14th slide, "Other settings, tried on the grid version"; the next slide and the "what the runs say" slide rewritten for the four ways of using thinking time. Layout checked on the local preview: every slide ends inside its margins.
