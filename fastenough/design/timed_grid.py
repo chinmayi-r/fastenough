@@ -20,7 +20,8 @@ from pathlib import Path
 import numpy as np
 
 from fastenough.tasks.fire.gate import paired_interval
-from fastenough.tasks.fire.timed import Timed, TimedRules, cells_away
+from fastenough.tasks.fire.items import BAG, FLOOR, SAVED
+from fastenough.tasks.fire.timed import FALL, HOLD, KINDS, RISE, Timed, TimedRules, cells_away
 from fastenough.tasks.fire.timed_planner import START, Board, State, board_from, moves, plan
 
 ROOMS = Path(__file__).with_name("timed_rooms.json")
@@ -53,10 +54,13 @@ def load(room: int, rules: TimedRules = TimedRules(), path: Path = ROOMS) -> tup
     return board, State(0, START if any(board.offset) else start)
 
 
-def play(board: Board, s: State, choose) -> tuple:
-    """Play to the end with choose(board, state) -> a command or None. Returns (score, ticks, commands)."""
+def play(board: Board, s: State, choose, charge: int = 0) -> tuple:
+    """Play to the end with choose(board, state) -> a command or None. Returns (score, ticks, commands).
+    charge: ticks the robot stands still before every command, as thinking time. The agent decides for the state it
+    will be in when the thought ends, as the fire task's thinker does."""
     done = []
     while True:
+        s = s._replace(t=min(s.t + charge, board.max_ticks))
         command = choose(board, s)
         after = dict(moves(board, s, every=True)).get(command)
         if after is None:
@@ -94,11 +98,70 @@ def ranged(board: Board, s: State, futures: int = 8):
     return best if best is not None and total[best] > 1e-9 else None
 
 
-AGENTS = {"reflex": reflex, "planner_known": known, "planner_range": ranged}
+class Shown:
+    """The clocks as an agent is shown them at one tick, made into one forecast: every phase ends at the point `at`
+    of its shown range (0 the low end, 0.5 the middle, 1 the high end). Built from Timed.seen alone, which is the
+    observation's key `clock`: the phase, the share done to 0.01, the ranges in whole ticks."""
+
+    def __init__(self, board: Board, s: State, at: float = 0.5) -> None:
+        self.kinds, self.t, n = board.timed.kinds, s.t, len(board.cells)
+        where = [BAG if k in s.carry else SAVED if s.gone >> k & 1 else FLOOR for k in range(n)]
+        self.seen = [board.timed.seen(k, s.t, where[k]) for k in range(n)]
+        self.ends = [[s.t + e["ticks"][0] + at * (e["ticks"][1] - e["ticks"][0]) for e in seen["ends"]] for seen in self.seen]
+        self.now = [board.u[k][s.t] for k in range(n)]  # what a stopped or plain item is worth, as shown
+
+    def shape(self, k: int, t: float) -> tuple:
+        """(how the value moves, the share of the phase done) at tick t on the forecast."""
+        seen, ends, phases = self.seen[k], self.ends[k], KINDS[self.kinds[k]].phases
+        for q, end in enumerate(ends):
+            if t < end:
+                since, done = (self.t, seen["done"]) if q == 0 else (ends[q - 1], 0.0)
+                return phases[len(phases) - len(ends) + q][2], done + (1 - done) * (t - since) / max(end - since, 1e-9)
+        return "over", 1.0
+
+    def value(self, k: int, t: float, start: float) -> float:
+        if not self.seen[k]["running"]:
+            return self.now[k]
+        shape, f = self.shape(k, t)
+        return start * (f * f if shape == RISE else 1.0 if shape == HOLD else 1 - f if shape == FALL else 0.0)
+
+    def rising(self, k: int, t: float) -> bool:
+        return self.seen[k]["running"] and self.shape(k, t)[0] == RISE
 
 
-def score(room: int, name: str) -> float:
-    return play(*load(room), AGENTS[name])[0]
+def forecast(board: Board, s: State, at: float = 0.5) -> Board:
+    """The board an agent could draw for itself at state s: the same floor, the clocks as Shown forecasts them."""
+    other = Board(board.open, board.safe, board.cells, board.start, Shown(board, s, at), board.reach, board.walk,
+                  board.pick, board.drop, board.max_ticks, since=s.t)
+    other.origin, other.offset, other._ways = board.origin, board.offset, board._ways  # pylint: disable=protected-access
+    return other
+
+
+def shown(board: Board, s: State, at: float = 0.5, max_bag=None):
+    """The planner held to what an agent is shown: one forecast, the best plan on it, its first command, look again.
+    The fire task's planner did the same with one forecast of the fire."""
+    commands = plan(forecast(board, s, at), s, max_bag)[1]
+    return commands[0] if commands else None
+
+
+def rule(board: Board, s: State, bag: int = 3):
+    """A simple rule that waits and fills the bag: on the forecast, get the item whose pick would finish soonest,
+    waiting for it to rise; go home when `bag` items are carried or nothing is left, waiting there for the bag to rise."""
+    listed = dict(moves(forecast(board, s), s))
+    gets = [c for c in listed if c[0] == "get" and (len(c) == 3 or ("get", c[1], "ready") not in listed)]
+    if gets and s.load < bag:
+        return min(gets, key=lambda c: listed[c].t)
+    return ("home", "ready") if ("home", "ready") in listed else ("home",) if s.load else None
+
+
+AGENTS = {"reflex": reflex, "planner_known": known, "planner_range": ranged,
+          "planner_shown": shown, "planner_shown_low": partial(shown, at=0.0), "planner_shown_bag1": partial(shown, max_bag=1),
+          "planner_known_bag1": lambda b, s: (plan(b, s, 1)[1] or (None,))[0], "rule_wait_bag3": rule,
+          "rule_wait_bag1": partial(rule, bag=1)}
+
+
+def score(room: int, name: str, charge: int = 0) -> float:
+    return play(*load(room), AGENTS[name], charge)[0]
 
 
 def main(argv=None) -> int:
@@ -107,6 +170,7 @@ def main(argv=None) -> int:
     ap.add_argument("--rooms", type=int, default=50)
     ap.add_argument("--agents", nargs="+", default=list(AGENTS))
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--charge", type=int, default=0, help="ticks of thinking before every command (not for the reflex)")
     args = ap.parse_args(argv)
     if args.save:
         save(range(args.rooms))
@@ -114,11 +178,13 @@ def main(argv=None) -> int:
     for name in args.agents:
         began = time.perf_counter()
         with Pool(args.workers) as pool:
-            scores[name] = np.array(pool.map(partial(score, name=name), range(args.rooms)))
+            charge = 0 if name == "reflex" else args.charge
+            scores[name] = np.array(pool.map(partial(score, name=name, charge=charge), range(args.rooms)))
         gap = scores[name] - scores["reflex"]
         lo, hi = paired_interval(gap) if gap.any() else (0.0, 0.0)
-        print(f"{name:14s} {scores[name].mean():.3f}  gap to the reflex {gap.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]  ahead in "
-              f"{int((gap > 0.005).sum())} of {args.rooms}  ({time.perf_counter() - began:.1f} s)", flush=True)
+        print(f"{name:20s} {scores[name].mean():.3f}  gap to the reflex {gap.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]  ahead in "
+              f"{int((gap > 0.005).sum())}, behind in {int((gap < -0.005).sum())} of {args.rooms}; full marks in "
+              f"{int((scores[name] > 0.999).sum())}, least {scores[name].min():.2f}  ({time.perf_counter() - began:.1f} s)", flush=True)
     return 0
 
 

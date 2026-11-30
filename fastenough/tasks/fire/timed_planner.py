@@ -108,12 +108,12 @@ class Board:
         return None
 
 
-def moves(board: Board, s: State, every: bool = False) -> list:
+def moves(board: Board, s: State, every: bool = False, max_bag: int | None = None) -> list:
     """The commands open in state s, as (command, the state after it). every: also the commands that gain nothing
     here (an item worth nothing, a wait with nothing rising), so that the list is the same in every future."""
-    out = []
+    out, full = [], max_bag is not None and s.load >= max_bag  # max_bag 1: bank after every pick, as the reflex does
     for k in range(len(board.cells)):
-        way = None if s.gone >> k & 1 or not (every or board.peak[k][s.t] > 0) else board.way(s.cell, k)
+        way = None if full or s.gone >> k & 1 or not (every or board.peak[k][s.t] > 0) else board.way(s.cell, k)
         if way is None:
             continue
         arrive = s.t + way[0]
@@ -135,7 +135,7 @@ def moves(board: Board, s: State, every: bool = False) -> list:
     return out
 
 
-def plan(board: Board, start: State) -> tuple:
+def plan(board: Board, start: State, max_bag: int | None = None) -> tuple:
     """Exhaustive search from `start`. Returns (the most value banked by the end, the commands of that plan in order)."""
     best, labels, n = [start.saved, ()], {}, len(board.cells)
 
@@ -150,7 +150,7 @@ def plan(board: Board, start: State) -> tuple:
         if any(f >= s.fixed and v >= s.saved and (t == s.t or (t < s.t and not still)) for t, f, v, still in seen):
             return  # the same place and items, no later, with no less: and being earlier cannot hurt once nothing rises
         seen.append((s.t, s.fixed, s.saved, rising))
-        for command, after in sorted(moves(board, s), key=lambda m: -(m[1].saved + m[1].fixed)):
+        for command, after in sorted(moves(board, s, max_bag=max_bag), key=lambda m: -(m[1].saved + m[1].fixed)):
             search(after, done + (command,))
 
     search(start, ())

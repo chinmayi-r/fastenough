@@ -1961,3 +1961,10 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - **Found on the way:** the board's reflex first scored 0.569 against the simulator's 0.562. Cause: the robot's start pose is 0.1 m left of its square's centre, and the reflex goes home with a worthless bag. After both were put on the board: 50 of 50 rooms equal.
 - **A heredoc with quotes failed again** and changed nothing; the patch was redone from a file.
 - **Not run:** the planners in the simulator; random on the board; any setting other than the starting ones; any model. No cost.
+
+## Nov 30 (06:33 to 06:40): more agents on the grid version, on CR's worry about 0.9
+
+- Added to `design/timed_grid.py`: `Shown`, `forecast`, `shown`, `rule`, a bag limit in `timed_planner.moves` and `plan`, `--charge`.
+- `python -m fastenough.design.timed_grid --workers 8 --agents reflex rule_wait_bag1 rule_wait_bag3 planner_shown_bag1 planner_known_bag1 planner_shown_low planner_shown planner_range planner_known`: 0.562, 0.582, 0.581, 0.727, 0.824, 0.895, 0.890, 0.917, 0.959. About 75 seconds.
+- `--charge 5, 10, 20, 30, 50, 100 --agents reflex planner_shown planner_known`: planner_shown 0.825, 0.759, 0.619, 0.448, 0.271, 0.024; planner_known 0.894, 0.794, 0.656, 0.512, 0.223, 0.049.
+- 9 tests pass. Not run: anything in the simulator.

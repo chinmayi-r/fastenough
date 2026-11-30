@@ -91,3 +91,22 @@ Sources: `Update Mon Nov 23 (slides).pdf`; Granola summaries of Nov 17, Nov 23 a
 
 - Fire's slide had 0.04, 0.60 and 0.85 on its grid version.
 - Not knowing the exact times costs 0.042 at these settings. That is small. If the task's own slide is to show a real cost, the uncertainty has to go up, and that is a change of settings.
+
+## 8. CR's worry: is 0.9 too easy, is the reflex too weak, does the planner see too much (Nov 30, 06:40)
+
+All on the grid version, rooms 0 to 49, starting settings. `python -m fastenough.design.timed_grid --agents ... [--charge N]`.
+
+| agent | what it may use | mean | full marks in |
+|---|---|---|---|
+| reflex | fire's rule, unchanged | 0.562 | 0 rooms |
+| rule: wait for the rise, soonest pick first, bank after every pick | what is shown | 0.582 | 0 |
+| rule: the same, bag of 3 | what is shown | 0.581 | 0 |
+| planner, bank after every pick | what is shown | 0.727 | 0 |
+| planner, bank after every pick | exact times | 0.824 | 0 |
+| planner, low end of every range | what is shown | 0.895 | 1 |
+| planner, middle of every range | what is shown | 0.890 | 4 |
+| planner, 8 drawn futures | the present speed of each clock, exactly | 0.917 | 6 |
+| planner | exact times | 0.959 | 16 |
+
+- "What is shown" is the observation's key `clock` and nothing else: the phase, the share done to 0.01, the ranges in whole ticks. One forecast is made from it, as fire's planner made one forecast of the fire.
+- Thinking time charged before every command, planner on what is shown: 0 s 0.890, 0.5 s 0.825, 1 s 0.759, 2 s 0.619, 3 s 0.448, 5 s 0.271, 10 s 0.024. The reflex is 0.562. Fire's planner at 2 s scored 0.34 against a reflex of 0.60.
