@@ -2166,3 +2166,18 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - What not knowing costs, by uncertainty: 0.026, 0.060, 0.092 at sigma 0.25, 0.55, 0.85. Rooms 0 to 49 gave 0.031, 0.069, 0.105.
 - The same line was sent to Della as a check that both machines agree; not back yet.
 - Also sent to Della, no cost: task 8 on the grid version with every agent at slow factors 3 and 4, which the laptop could not finish.
+
+## Nov 30 (18:30): Della finished; the fair oracle on the timed task; held-out model runs on the laptop
+
+Della's part is as the Della session reported it. I have not seen its files.
+
+- **The fair oracle on timed rooms 0 to 49 (4 drawn futures, clock off):** mean 0.8225. 21 minutes of compute a room on average, 9 to 33 minutes. By room: 0.79 0.87 0.75 0.49 0.94 0.83 0.91 0.91 0.79 0.90 | 0.59 0.87 0.67 0.88 0.63 0.86 0.82 0.96 0.92 0.80 | 0.67 0.81 0.72 0.78 0.97 0.73 0.89 0.90 0.81 0.88 | 0.89 0.80 0.76 0.93 0.93 0.96 0.95 0.93 0.93 0.76 | 1.00 0.88 0.86 0.50 0.89 0.92 0.64 0.76 0.56 0.95.
+- **Paired with the laptop's rows, from those rounded scores:** over the reflex +0.261 (+0.211 to +0.308), ahead in 47 rooms; under the planner on what is shown by 0.067 (0.041 to 0.096); level with Opus, +0.018 (-0.015 to +0.051).
+- **So a method that shares no code with the board planner also puts a thinker far above the reflex on this task.** It is lower than the planner, as expected of a search that looks one command ahead.
+- **The settings table on rooms 50 to 99, Della:** all nine rows equal the laptop's to three places.
+- **Task 8 with every agent, slow factor 3 and 4, 3 cups (Della, about 2 minutes a line on 16 cores):** the planner on what is shown that chooses its speed scores 0.826, 0.813, 0.799 at slow 3 and 0.832, 0.805, 0.780 at slow 4 (spill 0.005, 0.01, 0.02); held to slow it scores 0.802 and 0.786; held to fast 0.821, 0.777, 0.712. With 5 cups, slow 4, spill 0.01: fast 0.704, slow 0.712, choosing 0.761. With no clock under it, slow 4: fast 0.893, slow 0.989, choosing 0.996.
+- **Della's state:** `~/fastenough` on `spoil-delicate` at b669583, which is bd6c160 plus one commit of result files (Opus rows, the fair oracle's 50 files, the planners on rooms 50 to 99), authored there under CR's name. Not pushed. The laptop's branch has later commits of its own on bd6c160, also not pushed. The two will need merging once CR pushes them.
+- **Della's own note, to raise with CR:** it took the quotes of CR's words that I passed on as her go-ahead for today's runs, which otherwise fell under her Nov 23 instruction to start nothing on Della.
+- **Spent on Della today:** 8.54 dollars. Not run: Opus at its real time, RRARA with Opus.
+- **Laptop, rooms 50 to 99 of the timed task, 18:19 to 18:29, 0.094 dollars:** Jev 0.658 (+0.039 over the reflex, +0.002 to +0.078); first option 0.627 (+0.007, -0.041 to +0.056); RRARA version 1 with Jev 0.619, equal to the reflex. Jev minus the first option +0.032 (-0.010 to +0.073). Tags `timed_jev_rooms_50`, `timed_first_option_rooms_50`, `timed_rrara1_jev_free_rooms_50`.
+- **Deck:** "what the runs say" names the fair oracle's 0.82.

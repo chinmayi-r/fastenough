@@ -1,0 +1,5 @@
+Mon Nov 30 18:19:14 EST 2026
+model (measured): 50 rooms, simulator 0.658; per episode: 18.3 thoughts, 0 search steps, measured 2.30 s, declared 5.48 s, charged 35.2 ticks; tokens in 27146, out 779, 0.0570 dollars for these rooms
+model (declared): 50 rooms, simulator 0.627; per episode: 19.4 thoughts, 0 search steps, measured 0.00 s, declared 2.91 s, charged 38.8 ticks
+rrara1 (measured-free): 50 rooms, simulator 0.619; per episode: 10.6 thoughts, 0 search steps, measured 1.32 s, declared 3.17 s, charged 20.3 ticks; tokens in 18430, out 614, 0.0387 dollars for these rooms
+Mon Nov 30 18:29:41 EST 2026
