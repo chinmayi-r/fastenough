@@ -322,3 +322,43 @@ One section per chunk of PLAN.md. Each says what the code does, where it lives a
 **Tests.** Rooms 3 and 4 with 6 items: one row per room and agent with every column; the reflex and the planner score and take the same ticks as when called directly; the example program equals the reflex with nothing illegal; the summary's means and gaps; the command writes both files, refuses a folder that holds a run, and refuses to run with nothing to play.
 
 **Checked on the stored rooms (Nov 26, 15:12).** Rooms 0 to 49 with 8 items: all 150 rows equal the stored rows in score, ticks, health and number of commands (`first_run.csv` for random and the reflex, `run1_off` for the planner). Means 0.0408, 0.5979, 0.8157. Not checked: a program on these rooms with this runner; anything on Della.
+
+## Chunk 12a: the clock of a timed item (Nov 30)
+
+**NOT MET AS WRITTEN: checklist item 6.** The spec asks that the truth is inside the shown range the stated share "to within 0.01, at every distance". With one $z$ it is 0.80 on average and between 0.76 and 0.82 at a single distance. The test holds one look to 0.04. CR's call: A107 (b).
+
+**What it is.** `fastenough/tasks/fire/timed.py`: the clock alone. No room, no simulator, no item kinds yet. Spec: `llm_notes/TIMED_ITEMS_SPEC.md` sections 2 and 3.
+
+| name | what it does |
+|---|---|
+| `ClockRules` | the seven settings: stage size $\gamma$, memory $\ell$, spread $\sigma$, hard limit, cover, $z$, shift |
+| `stages` | the work of every stage of every phase, and which phase each stage is in |
+| `chain` | $x$ for every stage from the draws; works on one clock or on many at once |
+| `fit` | the log-normal fit to the time of the later stages, given $x$ now |
+| `Clock` | one item: `stage`, `phase`, `ends`, `work_left`, `done`, `limits`, `shown` |
+
+**Choices.**
+- *One chain per item, through all its phases.* A bake item has 114 stages: 47 for the rise, 37 for the hold, 30 for the burn. The end tick of every stage is one `cumsum`, done when the clock is built.
+- *The shift sits inside the clip.* $x_n = \mathrm{clip}(c + \rho(x_{n-1} - c) + \sigma\sqrt{1-\rho^2}\,\varepsilon_n, \pm x_{\max})$ with $c = -0.0796$. So the median phase lasts its nominal time and the hard limits stay $w / 2.8$ and $2.8\,w$.
+- *$z$ and the shift are calculated, not chosen.* `clock_math.calibrate` draws 100,000 bake clocks, halves a bracket for the shift, then takes $z$ as the 0.80 point of how far the truth lies from the fitted centre. It gave $c = -0.0796$ and $z = 1.1362$. The spec's first $z$ was 1.2816.
+- *The shown range is cut at the hard limits.* The truth is always inside the limits, so the cut cannot push it out of the range.
+- *A look costs a table look-up.* The two factors of a range depend on the stage and the milestone only. They are worked out once and kept.
+- *`ends` is the truth.* The room, the oracle and the tests may call it. Nothing an agent sees will: that is chunk 12c.
+- *Late arrivals need no start tick.* They will be one more phase in front, "arrive", as the spec lists them.
+
+**The numbers after the two fixes.** 20,000 bake clocks, seed 7.
+
+| | before, spec section 4 | now |
+|---|---|---|
+| shown range as a share of the work left | 0.77 to 1.51 | 0.74 to 1.34 |
+| high end over low end | 1.96 | 1.82 |
+| truth inside, mean over looks | 0.85 | 0.80 |
+| median phase time over nominal | 1.08 | 1.00 |
+| how much one look explains | 0.43 | 0.44 |
+
+- The range is the same share at 120, 52, 22 and 10 ticks of work left. Under 4 ticks left it widens.
+- Other lengths, 100,000 clocks each, other seeds: ferment (140, 80, 80) asks for $c = -0.083$, $z = 1.137$; keep (150, 60) asks for $c = -0.085$, $z = 1.146$. One pair of numbers is used for all kinds.
+
+**Tests.** `tests/test_timed_clock.py`, 12 tests, 3 seconds: stages add up; end times fixed by the room and unchanged by looking; phases follow each other and the share done runs from 0 to 1; hard limits never broken; median within 2 %; truth inside the range; the range the same share far and near, and one look explains under half; `Clock.shown` equals the formula and has no width in the last stage.
+
+**Size.** 135 lines for the file, 39 new in `clock_math.py`, 117 for the tests: 291, over the 250 limit. Split into two commits, 174 and 117.

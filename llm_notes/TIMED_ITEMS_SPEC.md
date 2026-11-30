@@ -77,6 +77,7 @@ What the table says:
 - **Fresh noise every tick is useless**, as argued: the range says 83 to 125 and the truth is 98 to 103.
 
 Two things to fix at build, both small:
+- Done in chunk 12a, Nov 30: $z = 1.1362$ and a shift of $-0.0796$; the numbers in force are in `DESIGN.md`, chunk 12a, and one result is short of checklist item 6 (A107 b). What was owed:
 - The truth is inside 0.85 of the time, not the 0.80 that $z = 1.2816$ aims at, because the clip is not in the formula. $z$ gets set by this calculation so that the stated share is true to within 0.01.
 - The median total time is $1.08\,W$, not $W$, because $\mathbb E[e^x] > 1$. Shift $x$ by a constant so that the median is $W$.
 

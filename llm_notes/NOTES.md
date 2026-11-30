@@ -1897,3 +1897,15 @@ On CR's word ("Yes, check them"). Read-only, text search with grep over both wor
 - **Four chunks:** 12a the clock alone, 12b the kinds in the room, 12c what an agent sees and the flag `"ready"`, 12d the fast rules and the fair oracle's branch. Each under 250 new lines by estimate.
 - **Nothing was run.** No test, no room, no calculation in this entry.
 - **Open:** A106. Time: four chunks and task 8 do not fit before the Tuesday Dec 1 meeting; 12a and 12b can.
+
+## Nov 30 (03:30 to 03:35): chunk 12a built, the clock of a timed item; one checklist line not met
+
+On CR's "Yes, start 12a". Laptop on mains at 78 %.
+- **Built:** `fastenough/tasks/fire/timed.py` (135 lines), `tests/test_timed_clock.py` (117 lines); `design/clock_math.py` now imports `chain` and `fit` from it and has `calibrate` (39 new lines).
+- **Commands, from `fastenough-tasks` with `PYTHONPATH=.`:**
+  - `python -m fastenough.design.clock_math`: 35 seconds. Prints shift $-0.0796$, $z$ 1.1362, then the spec's three comparisons.
+  - `python -m pytest -p no:cacheprovider -q fastenough/tasks/fire/tests/test_timed_clock.py fastenough/test_layers.py`: 14 passed in 3.05 s.
+- **Result:** the median phase lasts 1.000, 1.005, 1.009 of nominal for rise, hold, burn. The shown range is 0.74 to 1.34 of the work left. The truth is inside it 0.800 on average over 41 looks, least 0.772, most 0.819.
+- **Not met:** the spec's "to within 0.01 at every distance". A107 (b).
+- **Not run:** the other 238 tests; any room. No file of the seven tasks was changed.
+- **Over the limit:** 291 new lines. Two commits.
