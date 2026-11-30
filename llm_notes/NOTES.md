@@ -2006,3 +2006,21 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - **The same three rooms, other agents (from the stored rows):** reflex 0.551, reflex that waits 0.601, planner on what is shown 0.866, exact times 0.970.
 - **Prices used:** Jev 0.042 dollars per million input tokens; Opus 5.5 4 dollars in and 20 out per million, checked against the claude-api table cached Nov 3.
 - **Not run:** Opus; any model on more than 3 rooms; RRARA version 1 on this task.
+
+## Nov 30 (14:19 to 14:33): Jev on the 50 rooms of the timed task
+
+- **CR, 14:18:** "Yes, Jev 50 rooms".
+- **Run:** `python -m fastenough.research.fire.run_rooms --task timed --tag timed_jev_rooms_0 --first 0 --rooms 50 --agents model --model jev --key-file <the laptop's Jev key file> --call-time measured --no-board`. Laptop, 14:19 to 14:26. 0.0564 dollars.
+- **Control, no model, 14:26 to 14:32:** the same with `--model fake --tag timed_first_option_rooms_0 --call-time declared --seconds-per-call 0.15`. The stand-in always takes option A of the menu. I added this to CR's yes on my own: it costs nothing and Jev's number cannot be read without it.
+- **Summary:** `python fastenough/research/fire/scripts/timed_models_summary.py timed_jev_rooms_0 timed_first_option_rooms_0`.
+
+| agent, rooms 0 to 49 | mean | gap to the reflex, 95 % interval | ahead, level, behind |
+|---|---|---|---|
+| Jev before every command, real call time charged | 0.650 | +0.088, +0.039 to +0.135 | 28, 8, 14 |
+| first option on the menu, no model, 0.15 s charged | 0.641 | +0.079, +0.020 to +0.137 | 31, 1, 18 |
+
+- Jev minus the first option: +0.009, interval -0.027 to +0.047. Jev is level with the menu's own order.
+- Jev against the reflex that waits (0.626): +0.025, interval -0.009 to +0.056. Against the planner on what is shown (0.890): -0.240.
+- Jev: 18.2 calls a room, 8.2 of them "wait", 0.14 s a call, 37 ticks charged a room, 26,868 input tokens a room by its own count.
+- **Deck:** the slide "Agents with a language model" now has the Jev row, the control row, and Opus and RRARA as not run.
+- **Not run:** Opus (no working key on the laptop), RRARA version 1 on this task.
