@@ -12,8 +12,9 @@ __pycache__/
 *.egg-info/
 
 # the simulator environment on Della lives inside the clone (scripts/della_firelab_setup.sh)
-pyk310/
+pyk310
 kindergarden/
+logs/
 .cache/
 .conda_pkgs/
 

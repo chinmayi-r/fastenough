@@ -49,6 +49,8 @@ python -m fastenough.tasks.fire.run --program fastenough/tasks/fire/examples/ref
 python -m fastenough.research.fire.run_rooms --tag my_run --agents random reflex --first 0 --rooms 5
 ```
 
+- In place of `PYTHONPATH`, `pip install -e .` at the top of the repository also works. Then a room can be made
+  from any folder by its id, `fastenough.tasks.fire:firelab/FireLab3D-l2-v0`.
 - The second line plays the three baselines and writes `rows.csv` and `summary.json` into the folder you name.
   **This runner is provisional:** it was built from the fire task alone, and its settings and files may change.
 - The third line plays a program beside the reflex in the same rooms.
