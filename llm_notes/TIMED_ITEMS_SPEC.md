@@ -1,6 +1,6 @@
 # Timed items: the rule in maths, the item kinds, and the checklist
 
-Written Nov 29, 2026, 23:50. A proposal for task 3 of the task list. No task code exists. What is calculated and what is not is said in section 9.
+Written Nov 29, 2026, 23:40. A proposal for task 3 of the task list. No task code exists. What is calculated and what is not is said in section 9.
 
 ## 1. How I got here: three rules tried, two thrown away
 

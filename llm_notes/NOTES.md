@@ -1864,7 +1864,7 @@ On CR's word ("can you do della and clean up stales adn new package names?"). La
 - **Done:** branch `spoil-delicate` cut from `origin/seven-tasks` at `08535ef` as a git worktree; `origin/main` merged in (one conflict, in NOTES.md, both entries kept); PLAN.md section 11 written; A104.
 - **Not done:** no code for either task. The four choices of task 3 and the four of task 8 are CR's (PLAN.md 11.8).
 
-## Nov 29 (22:45 to 23:55): task 3 rethought with CR; the clock rule written in maths and calculated; no task code
+## Nov 29 (22:45 to 23:40): task 3 rethought with CR; the clock rule written in maths and calculated; no task code
 
 On branch `spoil-delicate`.
 - **What CR said, in order.** Plain spoiling with the fire on does not make sense. The unknown should not be learnable in one look ("see how much fermented in half an hour and extrapolate"). Show a range that narrows; let what can still change be of the size of the range, once per range ("says 1 to 2 minutes, 4 could happen, 20 is stretching it"). Then: write the rule in maths from scratch, set her suggestions aside, come back to them, and list every objective the task must fulfil, for stirring, baking, fermenting and rotting items together.

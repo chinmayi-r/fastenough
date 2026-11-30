@@ -460,7 +460,7 @@ On CR's "ok" to the check. Laptop on mains at 76 %, the fixed plan took 0.075 s 
 
 1. Task 3: does the fire stay on? 2. The clock's shape. 3. Does the bag stop the clock? 4. Task 8: the spill model and how many cups. 5. Is the branch `spoil-delicate` on top of hers the right place, and may it be pushed when a chunk is done (CR pushes)?
 
-## 12. Task 3 redesigned as timed items with uncertain clocks (written Nov 29, 23:55; plan only, no task code)
+## 12. Task 3 redesigned as timed items with uncertain clocks (written Nov 29, 23:40; plan only, no task code)
 
 This replaces 11.2 (plain spoiling). 11.3 (the delicate object) stands.
 
