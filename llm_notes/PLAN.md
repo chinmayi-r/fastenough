@@ -467,4 +467,93 @@ This replaces 11.2 (plain spoiling). 11.3 (the delicate object) stands.
 - CR, Nov 29: plain spoiling with the fire on does not make sense as the spoiling task; she asked for the rule in maths, made from scratch and then checked against her own suggestions, with a checklist of everything the task has to fulfil.
 - The whole proposal is in `llm_notes/TIMED_ITEMS_SPEC.md`: the clock (a slowness redrawn every 10 % of the work left, so the time left is the work left times a factor that is the same at every distance), the shown range in closed form, the item kinds (melt, bake, ferment, stir, rot, plain, late) on that one clock, how a room is known to be solvable, and a checklist of 28 items.
 - The clock's numbers are calculated by `fastenough/design/clock_math.py` (200,000 clocks per setting, 10 seconds, no simulator). That file is new on this branch; decided without CR, to review.
-- Not planned yet: the chunks. They wait for CR's read of the spec and her choice of which kinds go into the first build.
+- The chunks are planned in 12.1 to 12.7 below, written Nov 30 at 01:40. Plan only, no task code.
+
+### 12.1 The first build: bake, ferment and plain
+
+CR, Nov 30: "yes" to bake, ferment and plain, with melt out. How we got there, in her questions:
+- Melt alone is a race, like the fire. With melt and plain the best play is "clock first, plain last", a one-line rule.
+- Plain items earn their place only next to an item with a window. The robot reaches a rising item early and must choose: wait there, or run an errand and come back. The walk and the shown range decide whether the errand fits.
+- Her last remark: an item that is good for a while and then goes bad is ferment without the rise, or fruit that rots. That is the row `keep` below. It costs one row in a table and no code, so it is in the table with a count of 0. Decided without CR, to review.
+
+| kind | phases, nominal ticks | value if collected now | the clock stops | starting mix of 8 |
+|---|---|---|---|---|
+| bake | rise 120, hold 40, burn 20 | $v f^2$, then $v$, then $v(1-f)$, then 0 | when picked | 3 |
+| ferment | rise 140, hold 80, sour 80 | as bake | when banked: it runs on in the bag | 2 |
+| plain | none | $v$ | | 3 |
+| keep | hold 150, spoil 60 | $v$, then $v(1-f)$, then 0 | when banked | 0 |
+
+- $v$ is the item's value from the fire task's draw, $f$ the share done of the present phase. The score rule is unchanged.
+- Every number in the table is a starting value. The mix and the lengths are set by measurement and then frozen, as in 11.5.
+- Not in the first build: late arrivals, which come next. Stir, and rot that harms its neighbours, come after that. Melt is dropped.
+- The task's name is `timed`, with the id `firelab/FireLab3D-timed-v0` and random stream 8. Decided without CR, to review. The task list calls it "objects that spoil".
+
+### 12.2 What her code fixes about the build
+
+Read on this branch on Nov 30.
+
+- **No fire.** `FireGrid.reset` always lights one cell (`fire.py:83-97`), and the items go on the floor without that cell (`env.py:344-346`). So the cell is still drawn and the items are still placed, and then the cell is put out. Room $n$ keeps the item cells and values of room $n$ in every other task. With no burning cell `FireGrid.step` lights nothing (`fire.py:106-113`).
+- **Value.** The room holds one number per item, `Items.value` (`items.py:41`). The clock writes it once per tick while the item's clock runs. A pick takes effect in `Items.tick` (`items.py:122-123`), which the room calls after the clock, so the value is fixed at the tick the pick completes.
+- **No new state.** The item row is `x, y, value, start, where` (`types.py:33`, `env.py:398-400`). Every stage time is fixed at reset from the room number, so the value follows from the tick and nothing is added to the row. The oracle replays from reset (`oracle.py:54-63`), so it needs nothing either. Limit: a saved state loaded into a room made with another seed gets the wrong clocks. The wind and flood generators have the same limit today.
+- **The menu.** `Session.legal` drops items worth 0 (`interface.py:147`), and so does `Skills.live` (`skills.py:191-193`). A rising item is worth 0 at tick 0. In this task the menu keeps an item that is still rising.
+- **Taking it when ready.** `Skills.get` picks on arrival (`skills.py:244-250`), which gives $v f^2$ to a robot that comes early. A flag `"ready"` on `get` means: walk into reach, wait there while the item rises, then pick. It follows her `"glass"` flag (`interface.py:268-278`). Without the flag, `get` picks at once. Waiting somewhere else is `wait`, as today.
+- **Layers.** `tasks` may not import `design` (`test_layers.py:13`). So `chain` and `fit` move from `design/clock_math.py` into the task's file, and `clock_math.py` imports them.
+- **The fair oracle** redraws each task's unknown future in `FairOracle.redraw` (`oracle.py:111-129`). This task needs one branch there: redraw every $\varepsilon$ after the present stage, keep the present slowness.
+
+### 12.3 Files
+
+```
+fastenough/tasks/fire/
+├── timed.py                    NEW  12a  ClockRules, chain, fit, Clock: ends, work_left, phase, shown, limits   about 130
+│                                    12b  KINDS, TimedRules, Timed: place, tick, seen                            about 90
+│                                    12d  Timed.redraw                                                           about 15
+├── env.py                      12b  TASKS, FireLabConfig.timed, level_config, _reset_objects, step, info        about 30
+├── __init__.py                 12b  the id                                                                      1
+├── interface.py                12c  observe, legal, flags, _check, do, API_VERSION                              about 45
+├── skills.py                   12c  Skills.get with ready                                                       about 12
+├── text.py                     12c  describe, say                                                               about 15
+└── tests/
+    ├── test_timed_clock.py     NEW  12a                                                                         about 80
+    ├── test_timed_room.py      NEW  12b                                                                         about 70
+    └── test_timed_interface.py NEW  12c                                                                         about 70
+fastenough/design/clock_math.py 12a  imports chain and fit; finds z and the shift                                about 25
+fastenough/research/fire/
+├── run_tasks.py                12d  reflex_ready, three one-line rules, VARIANT, AGENTS, row fields             about 45
+├── oracle.py                   12d  FairOracle.redraw, one branch                                               about 5
+└── TASKS.md                    12d  section 11: rules, settings, numbers
+llm_notes/DESIGN.md             one section per chunk
+```
+
+### 12.4 Chunks, each under 250 new lines, map shown again before each
+
+| chunk | what | new lines | ends with | checklist items it settles |
+|---|---|---|---|---|
+| 12a | the clock alone, no room | about 235 | tests on 20,000 clocks: every end time fixed at reset; truth inside the shown range the stated share, to within 0.01; hard limit never broken; median total time within 2 % of nominal; range the same share at every distance | 2, 3, 4, 6, 7, 9, 10, 11 |
+| 12b | the kinds, in the room | about 190 | tests: no cell burns; item cells and values equal the fire task's for the same room; a bake item's value follows the table; the bag stops bake and not ferment; the fire task's rows unchanged on 3 rooms | 1, 5 |
+| 12c | what an agent sees and can say | about 140 | tests: the observation holds phase, share done, shown range and hard limits, and no end time; the twin setting shows exact times; `"ready"` waits and picks at full value; old programs still run | 8, 12, 13 |
+| 12d | fast rules, the fair oracle's branch, the write-up | about 130 | the fast rules on rooms 0 to 49, then the oracle | 14, 15, 16, 20, 21, 25, then 17, 18, 19, 22 |
+
+- 12a also does the two fixes owed from the spec: $z$ is set by calculation so that the stated share is true, and $x$ is shifted by a constant so that the median total time is $W$.
+- The shown numbers are rounded to whole ticks. The observation of one item gets a key `clock`: kind, phase, share done, ticks to the end of this phase as a range, ticks until it is worth nothing as a range, and the hard limits. A top-level key `timed` holds the rules: nominal lengths per kind, the share of truth the range holds, the limit factor, and whether times are shown exact.
+- Fast rules in 12d: the plain `reflex`, which picks rising items too early; `reflex_ready`, which goes to the most valuable item and waits by it; and three one-line orders through her `reflex_by`: nearest, ends soonest, value per tick left.
+- Left for after the first build: checklist items 23, 24, 26 and 27. Each needs sweeps or model runs.
+
+### 12.5 Solvable at reset, in this room
+
+- The spec's rule: item $k$ at $D_k$ cells from the start can be collected before it is worth nothing even on its fastest clock, $4D_k + 10 \le e^{-x_{\max}} \times (\text{nominal ticks until it is worth nothing})$. For bake that is $180 / 2.8 = 64$ ticks, so $D_k \le 13$. For ferment $300 / 2.8 = 107$, so $D_k \le 24$.
+- The item cells cannot move, since they are the fire task's. So the kinds are dealt to fit: the deal comes from stream 8, and a kind that lands on a cell too far away swaps with a plain item that is near enough.
+- $D_k$ is a walk around the partition, so the room measures it at reset over the cells the robot can stand on (`env.py:236`) and hands it to `Timed.place`.
+- Not known yet: how many of rooms 0 to 49 need a swap, and whether any room has too few near cells for 3 bake items. 12b counts this before the mix is frozen.
+
+### 12.6 Runs, each asked for first
+
+- 12a: the tests draw clocks only. Seconds on the laptop.
+- 12b, 12c: tests that build the room. Minutes on the laptop. The whole test file set took 31 minutes on Nov 29, so only the new files and the three fire rooms are run per chunk, and the whole set once at the end.
+- 12d: five fast rules on rooms 0 to 49. My guess is under 10 minutes on the laptop, not measured. The oracle and the fair oracle go to Della through the Della session.
+- No model runs and no cost in this plan.
+
+### 12.7 Not in this plan, and what is decided without CR
+
+- Not in the plan: programs written before the game for this task, since that needs new text in `PROGRAM_API.md`, which is a change of conditions; the room-number hole of spec section 10, which is for CR and Liane; the planner and the rule check; task 8, which stays as 11.3 with chunks 11c and 11d.
+- Decided without CR, to review: the name `timed`; the row `keep`; the flag `"ready"`; moving `chain` and `fit` into `tasks`; the mix of 3, 2, 3; dealing the kinds by distance; putting the lit cell out for "no fire".
+- Time, honestly. It is Monday Nov 30 and the meeting is Tuesday Dec 1. Four chunks with a read after each, then two more for task 8, do not fit in one day. What can be ready: 12a and 12b, which is a room where items rise, hold and burn on uncertain clocks and the reflex ruins them, plus the spec. What to show on Tuesday is CR's call.

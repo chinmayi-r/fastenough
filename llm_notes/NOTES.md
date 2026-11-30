@@ -1888,3 +1888,12 @@ On CR's word ("Yes, check them"). Read-only, text search with grep over both wor
 - **No hit** for: random, default_rng, RandomState, seed, rng, shuffle, choice; `__import__`, importlib, eval, exec, open, globals, locals, getattr, setattr, `__class__`, `__dict__`, `__globals__`, `__builtins__`, gc, sys, inspect, os, subprocess, socket, pickle, compile; skills, `.inner`, `.env`, reset, replay, ignition. The word "room" appears once, in a comment.
 - **So:** no written program redraws the room's random streams or reaches outside the observation. The hole of spec section 10, item 29, is open but unused.
 - **Not checked:** programs that exist only on Liane's cluster and were not committed; the programs of the HAZARD work, which are a different benchmark; and whether the observation itself shows something it should not in any of the seven tasks.
+
+## Nov 30 (01:40): the first build of the timed task chosen with CR; chunks planned (PLAN.md 12.1 to 12.7), no code
+
+- **Why not melt, in CR's questions.** Melt is a race, like the fire. With melt and plain items the best play is "clock first, plain last", so plain items never matter. Plain items matter next to an item with a window, where the robot arrives early and chooses between waiting and an errand.
+- **CR: "yes"** to bake, ferment and plain. She added that an item good for a while before it melts is ferment without the rise, or fruit that rots. That became the table row `keep`, with a count of 0.
+- **Read on Liane's branch for the plan:** `env.py` (settings, reset, step, the saved state), `items.py`, `alarm.py`, `fire.py:20-119`, `interface.py`, `oracle.py`, `run_tasks.py:118-157` and `300-365`, `agents.py:22-54`, `skills.py:179-260`, `test_layers.py`. The cited lines are in PLAN 12.2.
+- **Four chunks:** 12a the clock alone, 12b the kinds in the room, 12c what an agent sees and the flag `"ready"`, 12d the fast rules and the fair oracle's branch. Each under 250 new lines by estimate.
+- **Nothing was run.** No test, no room, no calculation in this entry.
+- **Open:** A106. Time: four chunks and task 8 do not fit before the Tuesday Dec 1 meeting; 12a and 12b can.
