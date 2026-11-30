@@ -12,6 +12,20 @@ from fastenough.tasks.fire.interface import flags
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 INTRO = ("You control a robot in a room where a fire is spreading. Items lie on the floor. Carry them to the safe strip "
          "and bank them there: only banked items count, each at the value it has when you pick it up.")
+TIMED_INTRO = ("You control a robot in a room. Items lie on the floor. Some are on a clock: they rise in value, hold it for "
+               "a while, then lose it. Carry items to the safe strip and bank them there: only banked items count, each "
+               "at the value it has when its clock stops.")
+SHAPES = {"rise": "its value times the square of the share of the phase done", "hold": "its full value",
+          "fall": "its value times the share of the phase still to come"}
+
+
+def clock_words(clock: dict) -> str:
+    """One item's clock in words: the kind, the phase and the share done, and when each phase ends."""
+    if not clock["running"]:
+        return f", {clock['kind']}" + ("" if clock["kind"] == "plain" else ", its clock is not running")
+    ends = "; ".join(f"{e['phase']} ends in " + (f"{e['ticks'][0]}" if e["ticks"][0] == e["ticks"][1] else
+                     f"{e['ticks'][0]} to {e['ticks'][1]}") + " ticks" for e in clock["ends"])
+    return f", {clock['kind']}, in {clock['phase']}, {100 * clock['done']:.0f} % of it done: {ends}"
 
 
 def say(command, obs: dict) -> str:
@@ -68,16 +82,19 @@ def room_map(obs: dict) -> str:
 
 def describe(obs: dict, options: list, history: list | None = None, note: str = "") -> str:
     """The full text: the state, the history, the map, an optional note, and the lettered options."""
-    c, r = obs["costs"], obs["robot"]
-    lines = [INTRO, ""]
-    lines.append(f"Time: tick {obs['tick']}; at most {obs['ticks_left']} ticks are left (one tick is 0.1 s). The episode also ends "
-                 f"when {100 * obs['end_share']:.0f} % of the floor burns; {100 * obs['burning_share']:.0f} % burns now.")
+    c, r, timed = obs["costs"], obs["robot"], obs.get("timed")
+    lines = [TIMED_INTRO if timed else INTRO, ""]
+    burns = "" if timed else (f" The episode also ends when {100 * obs['end_share']:.0f} % of the floor burns; "
+                              f"{100 * obs['burning_share']:.0f} % burns now.")
+    lines.append(f"Time: tick {obs['tick']}; at most {obs['ticks_left']} ticks are left (one tick is 0.1 s)." + burns)
     here = f"You: cell ({r['cell'][0]}, {r['cell'][1]}), health {obs['health']:.0f} of {obs['max_health']:.0f}."
     if r["in_fire"]:
         here += f" You are standing IN FIRE and lose {c['health_loss_per_tick']:.0f} health per tick."
     lines.append(here + " At health 0 the episode ends and the bag is lost.")
     bag = f"{len(obs['bag'])} item(s) worth {obs['bag_value']:.1f}, not banked yet" if obs["bag"] else "empty"
     lines.append(f"Bag: {bag}. Banked so far: {obs['banked_value']:.1f} of {obs['total_value']:.1f}.")
+    lines += [f"  in the bag, item {i['id']}: worth {i['value']:.1f} now (at best {i['start']:.0f})" + clock_words(i["clock"])
+              for i in obs["items"] if timed and i["where"] == "bag" and i["clock"]["running"]]
     lines.append(f"Costs: walking {c['ticks_per_cell']} ticks per cell, a pick {c['pick_ticks']} ticks, banking {c['drop_ticks']} ticks. "
                  f"An item on a burning cell loses {100 * c['item_loss_per_tick']:.0f} % of its starting value per tick. "
                  f"In fire you lose {c['health_loss_per_tick']:.0f} health per tick."
@@ -123,12 +140,28 @@ def describe(obs: dict, options: list, history: list | None = None, note: str = 
                      f"away, puts out the fire within {ex['radius']} cell of it, in {ex['spray_ticks']} ticks"
                      + (f". The fire's source at ({ex['source'][0]}, {ex['source'][1]}) never goes out, and floor put out can"
                         f" catch fire again: a spray buys time, it cannot end the fire." if ex.get("regrows") else " for good."))
+    for kind, k in (timed or {"kinds": {}})["kinds"].items():
+        if k["phases"]:
+            stops = "when you pick it up" if k["clock_stops"] == "pick" else "when you bank it: it runs on in your bag"
+            lines.append(f"Timed, {kind}: " + ", then ".join(f"{name} for about {ticks} ticks, worth {SHAPES[shape]}"
+                                                               for name, ticks, shape in k["phases"])
+                         + f", then worth nothing. Its clock stops {stops}.")
+    if timed and timed["exact"]:
+        lines.append("  Every clock runs faster or slower than that, and its speed drifts. You are shown the exact number "
+                     "of ticks until each phase ends.")
+    elif timed:
+        lines.append(f"  Every clock runs faster or slower than that, and its speed drifts. For each phase you are shown a "
+                     f"range of ticks until it ends. The true time is inside the range about {100 * timed['range_holds_truth']:.0f} % "
+                     f"of the time. It is never under 1/{timed['limit']:g} or over {timed['limit']:g} times the time left at "
+                     f"the nominal speed.")
     lines += ["", "Items on the floor:"]
     for item in obs["items"]:
         if item["where"] != "floor":
             continue
         what = "PERSON" if item.get("kind") == "person" else "item"
         text = f"  {what} {item['id']} at ({item['cell'][0]}, {item['cell'][1]}): worth {item['value']:.1f} (started at {item['start']:.0f})"
+        if timed:
+            text = text.replace("started at", "at best") + clock_words(item["clock"])
         if item.get("in_water"):
             text += f", IN WATER: loses {flood['item_loss_per_tick'] * item['start']:.2f} per tick"
         if item["burning"]:

@@ -41,6 +41,7 @@ class Skills:
         self.fire, self.items = self.inner.fire, self.inner.items
         self.glass, self.alarm = self.inner.glass, self.inner.alarm  # None outside the glass and alarm tasks
         self.wind, self.flood, self.extinguisher = self.inner.wind, self.inner.flood, self.inner.extinguisher  # likewise
+        self.timed = self.inner.timed  # likewise: the clocks of the timed task
         self.start()
 
     @property

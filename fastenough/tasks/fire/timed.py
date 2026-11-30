@@ -169,6 +169,7 @@ class TimedRules:
     clock: ClockRules = ClockRules()
     mix: tuple = (("bake", 3), ("ferment", 2))
     draws: int = 256  # normal draws kept per item; the longest kind, ferment, uses 134
+    exact: bool = False  # the twin of a room (checklist item 12): the same clocks, but the exact times are shown
 
 
 def cells_away(start, open_cells, cells, reach: int = 1) -> list:
@@ -238,9 +239,45 @@ class Timed:
         f, shape = clock.done(tick), phases[p][2]
         return start * (f * f if shape == RISE else 1.0 if shape == HOLD else 1.0 - f)
 
+    def runs(self, k: int, where: int) -> bool:
+        """Does item k's clock run while the item is at `where` (floor, bag, saved or lost)?"""
+        return self.clocks[k] is not None and (where == FLOOR or (where == BAG and KINDS[self.kinds[k]].stops == "bank"))
+
     def tick(self, tick: int, items) -> None:
         """Write what each item is worth at `tick` into the room's items, for the items whose clock still runs."""
-        for k, kind in enumerate(self.kinds):
-            runs = items.where[k] == FLOOR or (items.where[k] == BAG and KINDS[kind].stops == "bank")
-            if self.clocks[k] is not None and runs:
+        for k in range(len(self.kinds)):
+            if self.runs(k, items.where[k]):
                 items.value[k] = self.value(k, tick, items.start[k])
+
+    # Chunk 12c: what an agent is told. Only the present stage is used, never a later draw (checklist item 8).
+
+    def rising(self, k: int, tick: float) -> bool:
+        """Is item k in a phase where waiting makes it worth more?"""
+        clock, phases = self.clocks[k], KINDS[self.kinds[k]].phases
+        return clock is not None and clock.phase(tick) < len(phases) and phases[clock.phase(tick)][2] == RISE
+
+    def seen(self, k: int, tick: int, where: int) -> dict:
+        """Item k's clock as an agent sees it at `tick`: the present phase, the share of it done, and for the end of
+        every phase still to come a range of whole ticks from now, with the hard limits. With rules.exact (the twin)
+        the range is the one true number: the phase is over that many ticks from now, and not one tick sooner."""
+        kind, clock = self.kinds[k], self.clocks[k]
+        phases = KINDS[kind].phases
+        if not self.runs(k, where) or clock.phase(tick) == len(phases):  # plain, stopped, or worth nothing by now
+            return {"kind": kind, "running": False, "phase": None, "done": None, "rising": False, "ends": []}
+        p, ends = clock.phase(tick), []
+        for q in range(p, len(phases)):
+            (low, high), (least, most) = clock.shown(tick, q), clock.limits(tick, q)
+            if self.rules.exact:
+                low = high = math.ceil(clock.ends(q)) - tick
+            ends.append({"phase": phases[q][0], "ticks": [math.floor(low), math.ceil(high)],
+                         "limits": [math.floor(least), math.ceil(most)]})
+        return {"kind": kind, "running": True, "phase": phases[p][0], "done": round(clock.done(tick), 2),
+                "rising": phases[p][2] == RISE, "ends": ends}
+
+    def rules_seen(self) -> dict:
+        """The rules an agent is told: each kind in the room with its phases as [name, ticks at nominal speed, how the
+        value moves], what stops its clock, the share of the time a range holds the truth, and the limit factor."""
+        c = self.rules.clock
+        return {"kinds": {kind: {"phases": [list(phase) for phase in KINDS[kind].phases], "clock_stops": KINDS[kind].stops}
+                          for kind in sorted(set(self.kinds))},
+                "range_holds_truth": c.cover, "limit": c.limit, "exact": self.rules.exact}

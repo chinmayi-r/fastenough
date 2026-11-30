@@ -77,6 +77,8 @@ class Session:
                 listed[-1]["kind"] = "person" if items.is_person(k) else "item"
             if flood is not None:
                 listed[-1]["in_water"] = bool(on_floor and not items.is_person(k) and flood.wet[items.cells[k]])
+            if s.timed is not None:
+                listed[-1]["clock"] = s.timed.seen(k, s.ticks, items.where[k])
         last = self.history[-1] if self.history else None
         return {
             "api_version": API_VERSION, "tick": s.ticks, "ticks_left": fl.max_ticks - s.ticks, "fire_routes_allowed": self.allow_fire,
@@ -123,6 +125,7 @@ class Session:
                 "source": None if not ex.rules.source_burns or s.inner.fire.ignition is None else list(s.inner.fire.ignition),
                 "regrows": ex.rules.source_burns,
             },
+            "timed": None if s.timed is None else s.timed.rules_seen(),
         }
 
     def _ext_away(self) -> int | None:
