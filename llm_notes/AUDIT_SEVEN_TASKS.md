@@ -148,3 +148,25 @@ Not a pick. What each question measures, and where the two meet in the numbers.
 **Correction to the fire row (CR asked, Nov 30, 15:18).** The fire row above uses Liane's fair oracle, 0.836, so that her seven tasks share one method. It is not the best agent that thinks during the run on fire. CR's own planners on rooms 0 to 49, time not charged: 0.82 seeing the current fire, 0.94 with the cautious forecast (0.93 on 50 new rooms). Opus before every command at 0.15 s a call: 0.86. With 0.94, what is left for thinking during the run on fire is 0.94 minus 0.70, about 0.24, not 0.14. No language model is in that column for any task.
 
 **Why the written programs are not the brute-force planner (read from the files, same day).** (a) The writer is told to: `compile.py:40` says "Prefer simple rules that cannot crash", and with the planner as teacher `compile.py:45-46` says the planner "is far too slow to run on the robot; the program should capture what it does, in rules that run in milliseconds". (b) Nothing forbids a search: `programs.py:25` allows `itertools` and `numpy`, and there is no time limit on a decision. (c) None of the five fire programs has one: no `itertools`, no loop over orders of items; 99 to 357 lines of rules; 1 to 3 ms a decision. (d) The observation does not give the fire's spread rate, so a program that searched would have to guess it; the planner-taught fire program guesses 9 ticks a cell. (e) Not tried: asking the writer for a search. So whether Opus would write one is not known. (f) A program that searches is thinking during the run. With the clock off its time is not charged, so it would blur the line between the two columns of the table.
+
+## 10. Jev and the first-option control on her six tasks (Nov 30, 18:04)
+
+Run on CR's "Yes, six tasks". This fills two rows of the checklist in section 3 for all six: Jev before every command, and the control from the timed task.
+
+| task | reflex | first option, no model | Jev before every command | Jev minus reflex, 95 % interval | her program from Haiku's games | her program from the planner's games | her fair oracle |
+|---|---|---|---|---|---|---|---|
+| alarm | 0.501 | 0.123 | 0.528 | +0.027, -0.029 to +0.082 | 0.581 | 0.592 | 0.665 |
+| glass | 0.458 | 0.310 | 0.586 | +0.128, +0.075 to +0.184 | 0.643 | 0.733 | 0.756 |
+| wind | 0.505 | 0.292 | 0.583 | +0.078, +0.037 to +0.123 | 0.615 | 0.656 | 0.643 |
+| flood | 0.526 | 0.308 | 0.561 | +0.036, -0.001 to +0.075 | 0.583 | 0.635 | 0.723 |
+| people | 0.339 | 0.000 | 0.382 | +0.042, -0.016 to +0.100 | 0.585 | 0.509 | 0.543 |
+| extinguisher | 0.598 | 0.414 | 0.697 | +0.099, +0.056 to +0.147 | 0.702 | 0.724 | 0.857 |
+| timed, for comparison | 0.562 | 0.641 | 0.650 | +0.088, +0.039 to +0.135 | not written | not written | room 0 only so far |
+
+- Rooms 0 to 49, simulator. Jev and the control are from the laptop, Nov 30. The other columns are Liane's stored rows.
+- **On her six tasks the first option is far below the reflex.** It takes the most valuable item whatever is in the bag, so it banks late, and the fire or the door ends the run first. So there the menu's order is not a rule that helps, and the worry I raised in section 6 does not apply to her Opus numbers.
+- **On the timed task it is the other way round,** because nothing ends the run early: collecting everything before banking works there.
+- **Jev is clearly ahead of the reflex on glass, wind and the extinguisher,** and level with it on the alarm, the flood and people.
+- **Jev is below her written programs on every task.**
+- Her Opus on the rooms it played: alarm, rooms 0 to 14, 0.640 against Jev 0.538 on the same rooms (+0.102, -0.007 to +0.216); glass, rooms 0 to 6, 0.620 against Jev 0.465 (+0.155, -0.140 to +0.406).
+- Jev: 10.6 to 47.4 calls a room, 0.14 to 0.17 s a call, real time charged. Cost 0.509 dollars for the six tasks.

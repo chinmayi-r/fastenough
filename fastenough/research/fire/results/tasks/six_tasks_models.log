@@ -1,0 +1,26 @@
+Mon Nov 30 16:43:23 EST 2026
+== jev wind 16:43
+model (measured): 50 rooms, simulator 0.583; per episode: 10.6 thoughts, 0 search steps, measured 1.68 s, declared 3.17 s, charged 22.0 ticks; tokens in 14272, out 612, 0.0300 dollars for these rooms
+== jev flood 16:48
+model (measured): 50 rooms, simulator 0.561; per episode: 12.2 thoughts, 0 search steps, measured 1.65 s, declared 3.65 s, charged 24.1 ticks; tokens in 16092, out 619, 0.0338 dollars for these rooms
+== jev people 16:55
+model (measured): 50 rooms, simulator 0.382; per episode: 10.6 thoughts, 0 search steps, measured 1.63 s, declared 3.17 s, charged 21.8 ticks; tokens in 16405, out 723, 0.0344 dollars for these rooms
+== jev alarm 17:00
+model (measured): 50 rooms, simulator 0.528; per episode: 46.3 thoughts, 0 search steps, measured 7.65 s, declared 13.88 s, charged 96.5 ticks; tokens in 85141, out 2588, 0.1788 dollars for these rooms
+== jev extinguisher 17:12
+model (measured): 50 rooms, simulator 0.697; per episode: 16.5 thoughts, 0 search steps, measured 2.65 s, declared 4.95 s, charged 34.0 ticks; tokens in 26915, out 1252, 0.0565 dollars for these rooms
+== jev glass 17:18
+model (measured): 50 rooms, simulator 0.586; per episode: 47.4 thoughts, 0 search steps, measured 6.63 s, declared 14.21 s, charged 95.4 ticks; tokens in 83468, out 3020, 0.1753 dollars for these rooms
+== first option wind 17:28
+model (declared): 50 rooms, simulator 0.292; per episode: 9.6 thoughts, 0 search steps, measured 0.00 s, declared 1.43 s, charged 19.1 ticks
+== first option flood 17:30
+model (declared): 50 rooms, simulator 0.308; per episode: 10.6 thoughts, 0 search steps, measured 0.00 s, declared 1.59 s, charged 21.2 ticks
+== first option people 17:41
+model (declared): 50 rooms, simulator 0.000; per episode: 75.1 thoughts, 0 search steps, measured 0.00 s, declared 11.27 s, charged 150.2 ticks
+== first option alarm 17:45
+model (declared): 50 rooms, simulator 0.123; per episode: 43.4 thoughts, 0 search steps, measured 0.00 s, declared 6.51 s, charged 86.8 ticks
+== first option extinguisher 17:51
+model (declared): 50 rooms, simulator 0.414; per episode: 12.2 thoughts, 0 search steps, measured 0.00 s, declared 1.83 s, charged 24.4 ticks
+== first option glass 17:56
+model (declared): 50 rooms, simulator 0.310; per episode: 38.0 thoughts, 0 search steps, measured 0.00 s, declared 5.71 s, charged 76.1 ticks
+Mon Nov 30 18:04:12 EST 2026

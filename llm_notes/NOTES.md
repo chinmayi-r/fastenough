@@ -2111,3 +2111,29 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - **Della, step 2, Opus on timed rooms 0 to 2, 0.15 s charged a call:** 0.7688, 0.8818, 0.6891, mean 0.780. 23.3 calls a room, 1.73 s a call measured, 91,140 tokens in and 7,203 out, 0.5086 dollars. Projected for 50 rooms: 8.5 dollars. The same rooms on the laptop: reflex 0.551, Jev 0.613, first option 0.670, planner on what is shown 0.866.
 - **Della, step 3, task 8 with 8 cups, what the rooms allow (fast, slow, choosing):** slow 3, spill 0.005: 0.781, 0.771, 0.852, choosing adds 0.071. Slow 3, spill 0.01: 0.646, 0.771, 0.809, adds 0.038. Slow 4, spill 0.005: 0.781, 0.685, 0.833, adds 0.052. Slow 4, spill 0.01: 0.646, 0.685, 0.769, adds 0.084. 111 s on 16 cores.
 - **Della, running when last heard:** Opus on rooms 0 to 49, the fair oracle on room 0, the planners on rooms 50 to 99, the whole test set.
+
+## Nov 30 (16:39 to 18:04): Jev and the first-option control on Liane's six tasks
+
+- **CR:** "Yes, six tasks".
+- **3 rooms first:** `run_rooms --task T --tag six_jev_3rooms_T --first 0 --rooms 3 --agents reflex model --model jev --key-file <the laptop's Jev key file> --call-time measured --no-board` for the six tasks. The reflex gave Liane's stored scores on rooms 0 to 2 of every task. 0.030 dollars, which projected to 0.51 for 50 rooms, against the 0.40 I had said.
+- **50 rooms:** the same with `--rooms 50 --agents model --tag six_jev_T`, 16:43 to 17:28; then `--model fake --call-time declared --seconds-per-call 0.15 --tag six_first_option_T`, 17:28 to 18:04. One run at a time: the laptop had 0.6 GB of memory free.
+- **Summary:** `python fastenough/research/fire/scripts/six_tasks_models_summary.py`. Progress lines in `results/tasks/six_tasks_models.log`.
+
+| task | reflex | first option, no model | Jev before every command | Jev minus reflex, 95 % interval | her program from Haiku's games | her program from the planner's games | her fair oracle |
+|---|---|---|---|---|---|---|---|
+| alarm | 0.501 | 0.123 | 0.528 | +0.027, -0.029 to +0.082 | 0.581 | 0.592 | 0.665 |
+| glass | 0.458 | 0.310 | 0.586 | +0.128, +0.075 to +0.184 | 0.643 | 0.733 | 0.756 |
+| wind | 0.505 | 0.292 | 0.583 | +0.078, +0.037 to +0.123 | 0.615 | 0.656 | 0.643 |
+| flood | 0.526 | 0.308 | 0.561 | +0.036, -0.001 to +0.075 | 0.583 | 0.635 | 0.723 |
+| people | 0.339 | 0.000 | 0.382 | +0.042, -0.016 to +0.100 | 0.585 | 0.509 | 0.543 |
+| extinguisher | 0.598 | 0.414 | 0.697 | +0.099, +0.056 to +0.147 | 0.702 | 0.724 | 0.857 |
+| timed, for comparison | 0.562 | 0.641 | 0.650 | +0.088, +0.039 to +0.135 | not written | not written | room 0 only so far |
+
+- Rooms 0 to 49, simulator. Jev and the control are from the laptop, Nov 30. The other columns are Liane's stored rows.
+- **On her six tasks the first option is far below the reflex.** It takes the most valuable item whatever is in the bag, so it banks late, and the fire or the door ends the run first. So there the menu's order is not a rule that helps, and the worry I raised in section 6 does not apply to her Opus numbers.
+- **On the timed task it is the other way round,** because nothing ends the run early: collecting everything before banking works there.
+- **Jev is clearly ahead of the reflex on glass, wind and the extinguisher,** and level with it on the alarm, the flood and people.
+- **Jev is below her written programs on every task.**
+- Her Opus on the rooms it played: alarm, rooms 0 to 14, 0.640 against Jev 0.538 on the same rooms (+0.102, -0.007 to +0.216); glass, rooms 0 to 6, 0.620 against Jev 0.465 (+0.155, -0.140 to +0.406).
+- Jev: 10.6 to 47.4 calls a room, 0.14 to 0.17 s a call, real time charged. Cost 0.509 dollars for the six tasks.
+
