@@ -2097,3 +2097,9 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 | more timed items: 4 bake, 3 ferment | 0.483 | 0.813 | +0.330, +0.284 to +0.377 | 0.901 | 0.087 | 0.757 | 0.529 | 1 |
 
 - **Deck:** a 14th slide, "Other settings, tried on the grid version"; the next slide and the "what the runs say" slide rewritten for the four ways of using thinking time. Layout checked on the local preview: every slide ends inside its margins.
+
+## Nov 30 (17:23): the branch is pushed; the Della message is sent
+
+- **CR pushed** `spoil-delicate`; checked with `git fetch`: `origin/spoil-delicate` at bd6c160, the same as the laptop.
+- **Sent to the Della session** ("Della: cache fix, rule array, clocked sweeps", which showed as running) on CR's word "Yes, send it": the message of `llm_notes/DELLA_BRIEF_TIMED.md`, with one line added in front (look at `~/fastenough` for work of its own before checking out) and two stops added (missing package or key: stop; a row over 30 minutes: stop). The tool says it reached the session; it does not say it was read.
+- **Nothing has come back yet.**
