@@ -538,6 +538,7 @@ llm_notes/DESIGN.md             one section per chunk
 - Fast rules in 12d: the plain `reflex`, which picks rising items too early; `reflex_ready`, which goes to the most valuable item and waits by it; and three one-line orders through her `reflex_by`: nearest, ends soonest, value per tick left.
 - Left for after the first build: checklist items 23, 24, 26 and 27. Each needs sweeps or model runs.
 - Built in 12c on Nov 30, with three departures from the lines above: the key `clock` gives a range for the end of every phase still to come; the interface version stays 3; the chunk was 261 lines in two parts, not about 140. See DESIGN.md, chunk 12c, and A109.
+- Built in 12d on Nov 30: five rules, one more than above (`reflex_errands`, for checklist item 21), and the fair oracle's redraw. The runs of 12.6 are not started. See DESIGN.md, chunk 12d, and A110.
 
 ### 12.5 Solvable at reset, in this room
 

@@ -1936,3 +1936,17 @@ On CR's "Yes, start 12c". Laptop ON BATTERY at 45 %: a room took 18 to 26 second
 - **Seen in room 0 at tick 58:** the three bake items are 66 %, 97 % and 67 % through a rise that is 48 % done at nominal speed.
 - **Not changed:** the interface version, still "3" (A109 a).
 - **Not run:** any agent on the timed room other than the example program in one test; the planner. No model, no cost.
+
+## Nov 30 (05:28 to 05:45): chunk 12d built, fast rules for the timed task and the fair oracle's redraw
+
+On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on rooms 0 to 49 is NOT run.
+- **Built, part 1 (commit 5722cda):** `research/fire/run_tasks.py` (43 lines: `reflex_by(ready=)`, `ticks_left`, `best`, `TIMED_RANKS`, `VARIANT`, `AGENTS`, `COLUMNS`, row fields, `--timed-exact`), `research/fire/tests/test_timed_agents.py` (38).
+- **Built, part 2:** `tasks/fire/timed.py` (22: `chain(after=)`, `Clock.redraw`, `Timed.redraw`), `research/fire/oracle.py` (3), `tasks/fire/tests/test_timed_redraw.py` (54), one more test in `test_timed_agents.py` (14). `research/fire/TASKS.md` section 11.
+- **Commands, from `fastenough-tasks` with `PYTHONPATH=.`:**
+  - `python -m pytest -p no:cacheprovider -q` on the six `test_timed_*.py` files under `tasks/fire/tests`, `research/fire/tests/test_timed_agents.py` and `fastenough/test_layers.py`: 34 passed in 1 min 57 s.
+  - `python -m pytest -p no:cacheprovider -q fastenough/research/fire/tests/test_oracle.py`: 5 passed in 6 min 4 s.
+  - `python -m fastenough.research.fire.run_tasks --task wind --agents reflex reflex_wind --first 0 --rooms 3 --out <scratch>`: 6 of 6 rows equal `results/tasks/all_tasks_rooms_0/wind_000.csv` in every column but seconds.
+  - `python -m fastenough.tasks.fire.run --agents random reflex --first 0 --rooms 3 --out <scratch>`: 6 of 6 rows equal `results/firelab_sim/first_run.csv`.
+  - A one-off look, room 0 of the timed task, 7 agents, one episode each, 4 to 8 seconds an episode: random 0.000, reflex 0.4839, reflex_ready 0.6875, reflex_near 0.5344, reflex_soon 0.4688, reflex_rate 0.6978, reflex_errands 0.4375; plain items only 0.4375.
+- **Seen in room 0:** the bake items rise by ticks 90, 63 and 96 and are worth nothing by ticks 169, 109 and 165. `reflex_errands` fetches the three plain items first and finds every bake item gone.
+- **Not run:** rooms 0 to 49; the oracle and the fair oracle on the timed task; the twin beyond one episode in a test; the rest of the branch's tests outside the timed files, the oracle and the layer test. No model, no cost.

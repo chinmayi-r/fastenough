@@ -435,3 +435,53 @@ Rooms 0-99 per task, seconds per room, mean (max). The fair oracle took fire 534
 glass 3554 (8452), wind 723 (1989), flood 1689 (3349), people 4279 (15715) and extinguisher 2055 (6637). The batched
 oracle took 152 to 1569 per room. The whole run took about 5.5 hours with 180 jobs, on a machine shared with another
 user.
+
+## 11. Timed items: things that rise, hold and go off on clocks nobody can read exactly (`fastenough/tasks/fire/timed.py`; CR, Nov 30)
+
+Task 3 of the list, "objects that spoil". Id `firelab/FireLab3D-timed-v0`, task name `timed`. There is no fire in this task.
+The design and its checklist are in `llm_notes/TIMED_ITEMS_SPEC.md`; the build is in `llm_notes/DESIGN.md`, chunks 12a to 12d.
+
+**Rules.** Room n has the fire task's floor, item cells and item values. Five of the eight items are on a clock:
+
+| kind | phases, ticks at nominal speed | worth, if its clock stops now | its clock stops | in a room |
+|---|---|---|---|---|
+| bake | rise 120, hold 40, burn 20 | $v f^2$, then $v$, then $v(1-f)$, then 0 | when picked | 3 |
+| ferment | rise 140, hold 80, sour 80 | as bake | when banked: it runs on in the bag | 2 |
+| plain | none | $v$ | | 3 |
+
+- $v$ is the item's value and $f$ the share of the present phase that is done.
+- Every clock runs faster or slower than nominal, and its speed drifts. All of it is drawn at reset from stream 8.
+- An agent sees, for each item, the phase, the share done, and a range of ticks until each phase ends. The truth is inside the range about 80 % of the time, and never under 1/2.8 or over 2.8 times the nominal time left.
+- The twin setting, `--timed-exact`, has the same clocks and shows the exact times.
+- One new word: `("get", k, "ready")` walks to item k, waits there while it rises, then picks it.
+
+**Fast rules** (`run_tasks.py`). All bank after every pick. All but the reflex wait by a rising item.
+
+| agent | fetches first |
+|---|---|
+| `reflex` | the item worth most now; picks on arrival |
+| `reflex_ready` | the item worth most at its best |
+| `reflex_near` | the nearest item |
+| `reflex_soon` | the item that ends soonest |
+| `reflex_rate` | the most value per tick left |
+| `reflex_errands` | anything that is not rising, then as `reflex_soon` |
+
+- "Ends" and "ticks left" are the middle of the shown range to the item being worth nothing. No rule reads the clock itself.
+- The row field `plain_share` is the score of fetching the plain items and nothing else.
+
+**Run.** `python -m fastenough.research.fire.run_tasks --task timed --agents random reflex reflex_ready reflex_near reflex_soon reflex_rate reflex_errands --first 0 --rooms 50 --out <file>`
+
+**Numbers.** NOT RUN on rooms 0 to 49. The oracle and the fair oracle are NOT RUN. One room only, room 0, on the laptop on Nov 30. One room is not a result:
+
+| agent | score | ticks | timed items banked | their value, of 18 |
+|---|---|---|---|---|
+| random | 0.000 | 500 | 0 | 0.0 |
+| plain items only | 0.438 | | 0 | 0.0 |
+| `reflex` | 0.484 | 314 | 1 | 1.5 |
+| `reflex_ready` | 0.688 | 370 | 1 | 8.0 |
+| `reflex_near` | 0.534 | 461 | 3 | 3.1 |
+| `reflex_soon` | 0.469 | 500 | 4 | 6.0 |
+| `reflex_rate` | 0.698 | 494 | 3 | 8.3 |
+| `reflex_errands` | 0.438 | 425 | 2 | 0.0 |
+
+- Room 0's clocks are fast: its three bake items are worth nothing by ticks 109, 165 and 169, against 180 at nominal speed.

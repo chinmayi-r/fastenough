@@ -17,7 +17,7 @@ between it and the reflex is a lower bound on what thinking could gain. Clock of
 The fair oracle (--samples K, class FairOracle; TASKS.md section 10) does the same search without the room's future:
 it replays the room's real past up to the decision, then redraws everything not yet known there (the fire's spread,
 the embers, the flood's spread, the alarm's deadline if the alarm has not gone off, the wind's turn if it has not
-turned) from K fresh streams, and keeps the command with the best mean final score over those K futures (the same K
+turned, every later stage of every running clock in the timed task) from K fresh streams, and keeps the command with the best mean final score over those K futures (the same K
 for every command at a decision). The episode it plays is the real one. Its gap to the oracle is what knowing the
 future is worth; its gap to the reflex is what looking ahead can gain without it.
 
@@ -127,6 +127,8 @@ class FairOracle(Oracle):
             r, rng = env.alarm.rules, np.random.default_rng(seed + [4])
             low = max(r.earliest, tick + r.warning + 1)  # not gone off yet: it goes off after now
             env.alarm.deadline = int(rng.integers(low, max(r.latest, low) + 1))
+        if env.timed is not None:  # the stage each clock is in is known and stays; every later stage is drawn again
+            env.timed.redraw(tick, env.items.where, seed + [5])
 
     def trial(self, room: int, prefix: list, command, base: str, sample: int) -> float:
         """The final score of: the real `prefix`, then (in redrawn future `sample`) `command` if any, then `base`."""

@@ -5,8 +5,7 @@ Run: python -m pytest -p no:cacheprovider -q fastenough/research/fire/tests/test
 
 import csv
 
-import pytest
-
+from fastenough.research.fire.oracle import FairOracle
 from fastenough.research.fire.run_tasks import AGENTS, COLUMNS, TIMED_RANKS, VARIANT, main, play
 from fastenough.tasks.fire.env import FireLab3DEnv
 from fastenough.tasks.fire.items import SAVED
@@ -36,3 +35,17 @@ def test_the_runner_plays_the_twin_room(tmp_path):
     assert main(["--task", "timed", "--agents", "reflex_soon", "--rooms", "1", "--timed-exact", "--setting", "twin", "--out", str(out)]) == 0
     (row,) = list(csv.DictReader(out.open()))
     assert (row["setting"], row["task"], row["agent"], row["unfit"]) == ("twin", "timed", "reflex_soon", "0") and float(row["score"]) > 0
+
+
+def test_the_fair_oracle_redraws_the_clocks_and_not_what_an_agent_sees():
+    oracle = FairOracle("timed", ("reflex_ready",), samples=2)
+    try:
+        session, clocks = oracle.replay(0, [("wait", 20)]), [c for c in oracle.skills.inner.timed.clocks if c is not None]
+        seen, ends = session.observe(), [c.ends(2) for c in clocks]
+        oracle.redraw(0, 1, 0)
+        assert session.observe() == seen and all(c.ends(2) != end for c, end in zip(clocks, ends))
+        first = oracle.trial(0, [("wait", 20)], None, "reflex_ready", 0)
+        assert oracle.trial(0, [("wait", 20)], None, "reflex_ready", 0) == first  # a future is fixed by its numbers
+        assert oracle.finish(0, [], "reflex_ready") == 0.6875  # the real room again: no redraw outlives a reset
+    finally:
+        oracle.env.close()

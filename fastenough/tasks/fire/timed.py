@@ -53,11 +53,13 @@ def stages(lengths, gamma: float) -> tuple[np.ndarray, np.ndarray]:
     return np.array(work), np.array(phase)
 
 
-def chain(eps: np.ndarray, rules: ClockRules) -> np.ndarray:
-    """x for every stage, from the draws `eps`. The last axis runs over stages; other axes are separate clocks."""
+def chain(eps: np.ndarray, rules: ClockRules, after=None) -> np.ndarray:
+    """x for every stage, from the draws `eps`. The last axis runs over stages; other axes are separate clocks.
+    `after`: the x of the stage just before the first one drawn here. Without it the chain starts afresh."""
     xmax, step = math.log(rules.limit), rules.sigma * math.sqrt(1 - rules.rho**2)
     x = np.empty(eps.shape)
-    x[..., 0] = np.clip(rules.shift + rules.sigma * eps[..., 0], -xmax, xmax)
+    first = rules.sigma * eps[..., 0] if after is None else rules.rho * (after - rules.shift) + step * eps[..., 0]
+    x[..., 0] = np.clip(rules.shift + first, -xmax, xmax)
     for n in range(1, eps.shape[-1]):
         x[..., n] = np.clip(rules.shift + rules.rho * (x[..., n - 1] - rules.shift) + step * eps[..., n], -xmax, xmax)
     return x
@@ -135,6 +137,16 @@ class Clock:
         low, high = self._fits[j, p]
         least, most = self.limits(tick, p)
         return max(known + low, least), min(known + high, most)
+
+    def redraw(self, tick: float, eps) -> None:
+        """Another future (chunk 12d, for the fair oracle): every stage after the one running at `tick` gets a new
+        slowness from the draws `eps`, carried on from the present one. The past and the present stage stay, and so
+        does everything an agent is shown at `tick`."""
+        j = self.stage(tick)
+        if j + 1 < len(self.work):
+            self.x[j + 1:] = chain(np.asarray(eps, dtype=float)[: len(self.work) - j - 1], self.rules, after=self.x[j])
+            self.end = np.cumsum(self.work * np.exp(self.x))
+            self._fits.clear()
 
 
 # Part 2 (chunk 12b): the kinds of item, and every item of one room. Still no simulator behind it.
@@ -273,6 +285,13 @@ class Timed:
                          "limits": [math.floor(least), math.ceil(most)]})
         return {"kind": kind, "running": True, "phase": phases[p][0], "done": round(clock.done(tick), 2),
                 "rising": phases[p][2] == RISE, "ends": ends}
+
+    def redraw(self, tick: int, where: list, seed) -> None:
+        """Another future for every clock that still runs, from the stream `seed`. Row k of the draws is item k's."""
+        eps = np.random.default_rng(seed).normal(size=(len(self.kinds), self.rules.draws))
+        for k, clock in enumerate(self.clocks):
+            if self.runs(k, where[k]):
+                clock.redraw(tick, eps[k])
 
     def rules_seen(self) -> dict:
         """The rules an agent is told: each kind in the room with its phases as [name, ticks at nominal speed, how the

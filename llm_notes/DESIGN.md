@@ -445,3 +445,44 @@ One section per chunk of PLAN.md. Each says what the code does, where it lives a
 **Tests.** `tests/test_timed_seen.py`, 3 tests: the view uses no later draw and the twin shows the same clock exactly; ranges are whole ticks inside the limits and the limits always hold the truth; the observation and the text of room 0. `tests/test_timed_ready.py`, 3 tests in the simulator: `"ready"` picks a bake item at full value at the tick it stops rising plus 10, and without the word the item is taken too early; the menu holds all 8 items at tick 0 and the word is illegal off `get` and outside this task; the example program written for the fire task plays the timed room with no error.
 
 **Size.** Part 1: 81 lines of code and 83 of tests, 164. Part 2: 36 of code and 61 of tests, 97. Together 261 inserted lines, of which 18 rewrite a line that was there.
+
+## Chunk 12d: fast rules for the timed task, and another future for the fair oracle (Nov 30)
+
+**What it is.** Five rules that need no model, the fields a row of results gets, and the one branch the fair oracle needs to imagine other futures. Two commits, planned as two before writing. Plan: `PLAN.md` 12.2 and 12.4. The measurement itself is not run.
+
+| name | where | what it does |
+|---|---|---|
+| `reflex_by(ready=)` | `research/fire/run_tasks.py` | Liane's rule with one more word: wait by a rising item, then pick |
+| `ticks_left`, `best` | `run_tasks.py` | about how long until an item is worth nothing, as shown; what it is worth at its best |
+| `TIMED_RANKS` | `run_tasks.py` | the five rules, one line each: what each fetches first |
+| `VARIANT`, `AGENTS`, `COLUMNS`, `play` | `run_tasks.py` | the task's fast rule is `reflex_ready`; row fields `swapped`, `unfit`, `plain_share`, `timed_saved`, `timed_value` |
+| `--timed-exact` | `run_tasks.py`, `main` | plays the twin room |
+| `chain(after=)` | `tasks/fire/timed.py` | a chain carried on from a given slowness |
+| `Clock.redraw`, `Timed.redraw` | `timed.py` | every stage after the present one is drawn again |
+| `FairOracle.redraw` | `research/fire/oracle.py` | one branch that calls it, with stream number 5 |
+
+**The five rules.** Each is `reflex_by` with `ready=True` and a rank; the highest rank is fetched first.
+
+| rule | rank of item $k$ |
+|---|---|
+| `reflex_ready` | $b_k$: the full value $v_k$ while it rises, else its value now |
+| `reflex_near` | $-D_k$, the cells from the robot |
+| `reflex_soon` | $-L_k$, where $L_k$ is the middle of the shown range of ticks until it is worth nothing |
+| `reflex_rate` | $b_k / L_k$ |
+| `reflex_errands` | first whether it is not rising, then $-L_k$ |
+
+- For an item with no running clock $L_k$ is the ticks left in the episode.
+- `reflex_errands` is one rule more than the plan had. Checklist item 21 sets a rule that waits against one that does something else and comes back.
+
+**Choices.**
+- *The rules read what an agent reads.* `ticks_left` calls `Timed.seen`, the same function the observation uses. No rule calls `Clock.ends`.
+- *A redraw keeps what is known.* The stage a clock is in has its end already shown, so it stays. Every later stage gets a new slowness, carried on from the present one by the same chain. The chain is Markov, so this is the exact law of the future given what is seen.
+- *A redraw does not outlive a reset.* `Timed.place` builds new clocks at every reset, and the oracle replays from reset.
+- *Only running clocks are redrawn.* A bake item in the bag has stopped.
+- *The oracle needs no other change.* It searches the menu and finishes with the bases `reflex` and `reflex_ready`.
+
+**Tests.** `tasks/fire/tests/test_timed_redraw.py`, 3 tests, no simulator: a redraw keeps the past and everything shown and changes every later end; on over 1,000 clocks the redrawn truth is inside the shown range 0.8 of the time to within 0.04, as the room's own truth is; a stopped clock is not redrawn. `research/fire/tests/test_timed_agents.py`, 3 tests in the simulator: the six agents play room 0 and `reflex_ready` banks the bake item worth 8 whole, where the reflex banks no bake item; the runner plays the twin; the fair oracle's redraw changes every clock's end and nothing in the observation, and the real room scores 0.6875 again afterwards.
+
+**Room 0, one room, not a result.** Reflex 0.484, `reflex_ready` 0.688, `reflex_near` 0.534, `reflex_soon` 0.469, `reflex_rate` 0.698, `reflex_errands` 0.438, plain items only 0.438, random 0.000. The table is in `research/fire/TASKS.md` section 11.
+
+**Size.** Part 1: 43 lines in `run_tasks.py` and 38 of tests, 81. Part 2: 22 lines in `timed.py`, 3 in `oracle.py` and 68 of tests, 93. Together 174.
