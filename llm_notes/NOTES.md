@@ -2024,3 +2024,10 @@ On CR's "Yes, start 12d". Laptop on mains, battery at 44 %. The measurement on r
 - Jev: 18.2 calls a room, 8.2 of them "wait", 0.14 s a call, 37 ticks charged a room, 26,868 input tokens a room by its own count.
 - **Deck:** the slide "Agents with a language model" now has the Jev row, the control row, and Opus and RRARA as not run.
 - **Not run:** Opus (no working key on the laptop), RRARA version 1 on this task.
+
+## Nov 30 (14:37): Liane's seven tasks held to the fire steps
+
+- **CR:** her tasks may not be complete; go through each against the same checklist, say what differs and what to borrow.
+- **Read only:** `research/fire/TASKS.md` sections 1 to 10, her rows under `results/tasks`, `oracle.py`, the observation in `interface.py`. Her numbers worked out again from her rows; they match her tables.
+- **Written:** `llm_notes/AUDIT_SEVEN_TASKS.md`. Missing on all six new tasks: a grid version, a planner, thinking time charged, a picture. With the fair oracle, wind's gap to the reflex is +0.138, under the 0.15 line. Model agents: Opus on the alarm (15 rooms) and the glass (7 rooms) only.
+- **Not run:** anything of hers. Nothing of hers changed.

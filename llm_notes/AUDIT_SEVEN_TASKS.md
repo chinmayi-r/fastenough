@@ -1,0 +1,119 @@
+# Liane's seven tasks against the fire steps
+
+Written Nov 30, 14:37, on CR's ask: go through everything Liane did, hold each task to the same checklist as the timed task, say what differs and what is worth borrowing. Read-only. Nothing of hers was changed or run.
+
+## 1. In short
+
+- **Her tasks were built to answer a different question.** Hers: does the new hazard cost the reflex, and can a one-line rule get it back? The fire steps ask: does the task pass the three conditions, and does thinking time matter on it?
+- **Against the fire steps, the same four things are missing on all six new tasks:** a grid version, a planner, any run with thinking time charged, and a picture.
+- **The third condition was first shown with an oracle that knows the future** (her section 7). That is not an agent. Her later fair oracle (section 10) does not know the future. With it, wind is under the 0.15 line and the alarm is just over it.
+- **Model agents ran on two of the six, on few rooms:** Opus on the alarm, 15 rooms, and on the glass, 7 rooms. No Jev, no RRARA, no Opus at its real time. Nothing on wind, flood, people, extinguisher.
+- **Three things she did that the fire work did not:** rooms held out for testing, a fair oracle that needs no board, and every setting tried written in a table.
+
+## 2. Sources
+
+- Her write-up: `fastenough/research/fire/TASKS.md` sections 1 to 10.
+- Her rows: `fastenough/research/fire/results/tasks/` (`all_tasks_rooms_0`, `oracle`, `oracle_fair`, `compiled_*`). I worked the numbers in section 4 out again from these files. They match her tables.
+- Her code: `research/fire/oracle.py`, `research/fire/run_tasks.py`, `tasks/fire/interface.py:105-126`.
+- The gate: random at most 0.25; unlimited-time agent minus reflex at least 0.15; reflex not near the top (CR, Nov 17 and Nov 23).
+
+## 3. The checklist, task by task
+
+"Yes" means I found it in her files. The fire and timed columns are for comparison.
+
+| step of the fire work | fire | timed | alarm | glass | wind | flood | people | extinguisher |
+|---|---|---|---|---|---|---|---|---|
+| rules written on one page | yes | yes | yes | yes | yes | yes | yes | yes |
+| a picture of the task | yes | yes | no | no | no | no | no | no |
+| a grid version, no simulator | yes | yes | no | no | no | no | no | no |
+| settings tried in a table, then frozen | yes | first settings, none tried | yes | yes | yes | yes | yes | yes, changed once after strong agents were seen |
+| random at most 0.25 | 0.04 | 0.003 | 0.05 | 0.14 | 0.02 | 0.02 | 0.02 | 0.04 |
+| reflex not near the top | 0.60 | 0.56 | 0.50 | 0.46 | 0.51 | 0.53 | 0.34 | 0.60 |
+| a planner that sees only what an agent sees | yes | yes | no, fair oracle | no, fair oracle | no, fair oracle | no, fair oracle | no, fair oracle | no, fair oracle |
+| its gap to the reflex at least 0.15 | +0.22 | +0.33 | +0.16 | +0.30 | **+0.14** | +0.20 | +0.20 | +0.26 |
+| the same in the simulator | yes | yes | simulator only | simulator only | simulator only | simulator only | simulator only | simulator only |
+| check 1: thinking time charged | yes | yes | no | no | no | no | no | no |
+| check 2: seconds per plan | yes | yes | run time only | run time only | run time only | run time only | run time only | run time only |
+| agents without a model, same 50 rooms | yes | yes | yes | yes | yes | yes | yes | yes |
+| Jev before every command | yes | yes | no | no | no | no | no | no |
+| Opus, 0.15 s charged | yes | no | 15 rooms | 7 rooms | no | no | no | no |
+| Opus, real time charged | yes | no | no | no | no | no | no | no |
+| RRARA version 1 | yes | no | no | no | no | no | no | no |
+| one chart of every agent | yes | yes | tables | tables | tables | tables | tables | tables |
+| failed runs kept | yes | yes | yes | yes | yes | yes | yes | yes |
+| rooms held out for testing | partly | no | yes | yes | yes | yes | yes | yes |
+| choices in the assumptions log | yes | yes | no | no | no | no | no | no |
+| the fire task still gives the same rows | | yes | yes | yes | yes | yes | yes | yes |
+
+## 4. The third condition, from her rows
+
+Rooms 0 to 49, clock off. Gap is to the plain reflex, paired by room, bootstrap 95 % interval.
+
+| task | random | reflex | fair oracle | gap | oracle that knows the future | gap | fair oracle, seconds a room |
+|---|---|---|---|---|---|---|---|
+| fire | 0.041 | 0.598 | 0.820 | +0.222, +0.180 to +0.266 | 0.826 | +0.228 | 533 |
+| alarm | 0.046 | 0.501 | 0.665 | +0.163, +0.082 to +0.238 | 0.808 | +0.307 | 2,226 |
+| glass | 0.141 | 0.458 | 0.756 | +0.297, +0.210 to +0.382 | 0.810 | +0.351 | 3,636 |
+| wind | 0.019 | 0.505 | 0.643 | **+0.138**, +0.065 to +0.205 | 0.731 | +0.226 | 712 |
+| flood | 0.015 | 0.526 | 0.723 | +0.197, +0.155 to +0.241 | 0.762 | +0.236 | 1,700 |
+| people | 0.019 | 0.339 | 0.543 | +0.203, +0.129 to +0.272 | 0.614 | +0.274 | 4,230 |
+| extinguisher | 0.041 | 0.598 | 0.857 | +0.260, +0.207 to +0.313 | 0.905 | +0.307 | 2,118 |
+
+- **Wind does not reach 0.15 with an agent that cannot see the future.** With the oracle that can, it does.
+- **Alarm and people reach it on the mean, but the interval goes under 0.15.**
+- **People:** a written program scores 0.585 on these rooms, above the fair oracle's 0.543. So the fair oracle is not an upper reference there.
+- **Against her best fast rule with batching, rooms 0 to 99, from her table:** fire +0.16, alarm +0.05, glass +0.11, wind +0.13, flood +0.17, people +0.08, extinguisher +0.19. The gate is defined against the reflex, so this is beside the gate, but it is what a cheap rule already gets.
+- She says herself that the alarm is the weakest task and needs to bite harder (her section 7 and 9).
+
+## 5. What differs between her way and the fire way
+
+| | the fire way | her way |
+|---|---|---|
+| the question | three conditions, then thinking time | how much the hazard costs the reflex, and whether a one-line rule recovers it |
+| where settings are tried | a grid version, seconds per 50 rooms | the simulator on a cluster, thousands of rows |
+| the strong reference | a search over every order of commands on a board | an oracle: replay the simulator, try each command once, let a fast rule finish |
+| what it knows | only what an agent sees | first version: the true future. Fair version: 4 drawn futures |
+| what it costs | 0.1 s a plan at 8 items | 9 to 70 minutes a room |
+| how strong | the best play on its forecast | a lower bound: one command ahead, then a rule |
+| thinking time | charged from 0 to 10 s | never charged |
+| the method tested | agents that think during the run | a program written before the run |
+| rooms | 0 to 49 | train 100 to 109, validate 110 to 119, test 0 to 99 |
+| fast rules | the reflex and a few orders | one variant per hazard, and a batching wrapper on each |
+| where choices are recorded | ASSUMPTIONS.md with a number | TASKS.md |
+
+- Her oracle needs no model of the task, so every new task gets it with no new code. That is its strength. A board has to be written per task.
+- Her oracle cannot be charged thinking time in any useful way: it takes minutes to hours per room.
+
+## 6. Ideas of hers that could be borrowed
+
+Not picked. Each with what it would give and what it costs.
+
+| idea | what it would give for the timed task | cost |
+|---|---|---|
+| rooms held out for testing | the fast rules were written looking at room 0, and the deck's numbers are all rooms 0 to 49. Rooms 50 to 99 would show whether they carry over | 50 more rooms saved from the simulator, then seconds on the board |
+| a table of every setting tried | a row per $\sigma$, hold length and mix, with reflex and planner. This is the "property on the axis" from Nov 25 | minutes on the board per row |
+| the batching wrapper `+batch` | whether "pick up what is within 3 cells before going home" helps the timed rules. My own bag-of-3 rule did not help: 0.581 against 0.582 | 5 minutes in the simulator |
+| the fair oracle as a second opinion | an independent check of the board planner's 0.89 by a method that shares no code with it. The timed branch is already written | 20 to 30 minutes a room, so Della |
+| oracle minus fair oracle | what knowing the future is worth. We have this already: 0.96 against 0.89 | none |
+| the trick check | her extinguisher scored 1.0 because one spray at the start ended the fire. A strong agent at full marks was the warning. Our exact-times planner has full marks in 16 of 50 rooms; not checked for a trick | reading 16 plans |
+| a program written before the run | her method on the timed task | new text in `PROGRAM_API.md`, which is a condition |
+| old settings kept in `_forgood` folders | a way to keep results when a setting changes | none |
+
+Going the other way, three things from this branch her tasks do not have:
+- **The first-option control.** On the timed task a stand-in that always takes option A scores 0.641, level with Jev at 0.650. Her menu has the same order. Her Opus numbers on the alarm and the glass have not been compared with it.
+- **Thinking time charged.**
+- **A grid version**, where one exists for fire and timed only.
+
+## 7. Open points that touch her tasks
+
+- A program may import `numpy`, and every stream is seeded by the room number in a public repository. A program could redraw the future. Found Nov 29, in fire and all seven tasks. The 33 committed programs were searched and none does it.
+- Her "best rule" per task is picked on the test rooms. She says so.
+- The extinguisher's setting was changed after the program and the oracle found the trick. The old results are kept.
+
+## 8. Not checked
+
+- Her code line by line. I read the oracle, the runner's agent list and the observation.
+- Anything that exists only on her cluster: saved games, logs, programs not committed.
+- Whether each fast rule is the best simple rule for its task.
+- Whether the fair oracle redraws exactly what an agent cannot know in each task. I read the docstring and the function names, not each branch.
+- I ran nothing of hers. Her 238 tests passed here on Nov 29.
