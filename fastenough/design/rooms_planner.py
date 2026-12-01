@@ -20,6 +20,7 @@ the middle of the ticks still possible. These are choices, written as A123 in AS
 
 from __future__ import annotations
 
+import functools
 import heapq
 import math
 from dataclasses import dataclass
@@ -94,13 +95,28 @@ def stand(w: Seen, s: State, n: int) -> State:
     return s._replace(t=s.t + n, hp=s.hp - w.fl.health_loss_per_tick * in_fire)
 
 
+@functools.lru_cache(maxsize=None)
+def step_ticks(slow_a: float, slow_b: float, cell: float = 0.2, step: float = 0.05) -> int:
+    """Ticks to drive from the centre of one cell to the centre of the next, when the base moves 1/slow_a as far a
+    tick while its centre is in the first cell and 1/slow_b in the second. This is Skills._drive on env.step, counted:
+    the drive asks for what is left, at most `step`, and the env divides it by the slow. So where the second cell is
+    slow the last 5 cm are closed by halves until less than 0.1 mm is left: 15 ticks a cell in water or with a
+    person, not 8 (A125). 4 where nothing is slow."""
+    done, ticks = 0.0, 0
+    while cell - done >= 1e-4:
+        done += min(cell - done, step) / (slow_a if done < cell / 2 - 1e-9 else slow_b)
+        ticks += 1
+    return ticks
+
+
 def reach(w: Seen, s: State, cross: bool, glass: bool) -> tuple:
     """From where the robot is, the best way to every cell at once: (cost of each cell, the cell before it). A cost is
     (pieces stepped on, tick of arrival), fewest pieces first, as Skills.route. A cell is kept out of if it burns when
     the robot would get there (unless cross), has pieces (unless glass), or is behind the shut door. Wading and
     walking with a person are slower."""
     fl = w.fl
-    per = round(fl.grid.cell_size / fl.max_base_step) * (fl.people.slow if s.person else 1.0)
+    with_person = fl.people.slow if s.person else 1.0
+    per = step_ticks(with_person, with_person, fl.grid.cell_size, fl.max_base_step)
     slow, wet, burn = (fl.flood.slow if fl.flood is not None else 1.0), w.wet, w.burn
     pieces, nbrs, door, shut = w.glass - s.swept, w.nbrs, w.door, w.door_cells
     best, prev = {s.pos: (0, s.t)}, {s.pos: None}
@@ -121,9 +137,9 @@ def reach(w: Seen, s: State, cross: bool, glass: bool) -> tuple:
         hurt, t, c = heapq.heappop(queue)
         if best[c] != (hurt, t):
             continue
-        wade = slow if wet and wet.get(c, INF) <= t else 1.0
+        wade = with_person * (slow if wet and wet.get(c, INF) <= t else 1.0)
         for n in nbrs.get(c, ()):
-            at = t + per * (wade + (slow if wet and wet.get(n, INF) <= t else 1.0)) / 2
+            at = t + step_ticks(wade, with_person * (slow if wet and wet.get(n, INF) <= t else 1.0), fl.grid.cell_size, fl.max_base_step)
             if (not cross and burn.get(n, INF) <= at) or (at >= door and n in shut) or (at - per / 2 >= door and c in shut):
                 continue
             if n in pieces:

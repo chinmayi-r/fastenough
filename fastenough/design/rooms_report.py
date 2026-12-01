@@ -1,7 +1,8 @@
-"""The three conditions for the fire room's tasks, from stored rows (DESIGN.md, chunk 19). It plays nothing.
+"""The three conditions and the charged-thinking check for the fire room's tasks, from stored rows (DESIGN.md, chunk 19).
 
-Reads the grid version's rows (results/tasks/board_rooms_0), the planners' rows (results/tasks/board_planners) and
-Liane's fair oracle (results/tasks/oracle_fair), and prints one line per task on the rooms every agent has played.
+It plays nothing. It reads the grid version's rows (results/tasks/board_rooms_0), the planners' rows
+(results/tasks/board_planners_v2) and Liane's fair oracle (results/tasks/oracle_fair), and prints one block per task
+on the rooms every agent in the line has played.
 Run:  python -m fastenough.design.rooms_report
 """
 
@@ -16,9 +17,11 @@ from fastenough.tasks.fire.gate import paired_interval
 
 R = Path(__file__).resolve().parents[1] / "research" / "fire" / "results" / "tasks"
 TASKS = ("alarm", "glass", "wind", "flood", "people")
+PLANNERS = {"careful": "the careful planner on what is shown", "average": "the same on the average forecast",
+            "known": "the planner that knows the future"}
 
 
-def rows(pattern: str, agent: str | None = None, folder: str = "board_planners", charge: int = 0) -> dict:
+def rows(folder: str, pattern: str, agent: str | None = None, charge: int = 0) -> dict:
     out = {}
     for path in sorted((R / folder).glob(pattern)):
         with path.open(newline="") as f:
@@ -28,29 +31,41 @@ def rows(pattern: str, agent: str | None = None, folder: str = "board_planners",
     return out
 
 
-def line(task: str) -> str:
-    board = {a: rows(f"{task}.csv", a, "board_rooms_0") for a in ("random", "reflex")}
-    plans = {"shown": rows(f"{task}_planner_shown_c1.0_r*.csv"), "careful": rows(f"{task}_planner_shown_c1.5_r*.csv"),
-             "known": rows(f"{task}_planner_known_c1.0_r*.csv")}
-    fair = rows(f"{task}_0*.csv", None, "oracle_fair")
-    rooms = sorted(set(board["reflex"]) & set.intersection(*(set(p) for p in plans.values() if p)) if any(plans.values()) else [])
-    if not rooms:
-        return f"{task}: no planner rows yet"
-    score = lambda table: np.array([float(table[k]["score"]) for k in rooms])
-    reflex = score(board["reflex"])
-    cells = [f"{task:6s} rooms {len(rooms):2d}", f"random {score(board['random']).mean():.3f}", f"reflex {reflex.mean():.3f}"]
-    for name, table in plans.items():
-        if table:
-            s = score(table)
-            lo, hi = paired_interval(s - reflex)
-            capped = sum(int(table[k]["capped"]) for k in rooms)
-            think = max(float(table[k]["think_max"]) for k in rooms)
-            cells.append(f"{name} {s.mean():.3f} gap {(s - reflex).mean():+.3f} [{lo:+.3f}, {hi:+.3f}] capped {capped} slowest plan {think:.0f} s")
-    if all(k in fair for k in rooms):
-        cells.append(f"her fair oracle {score(fair).mean():.3f}")
-    return " | ".join(cells)
+def scores(table: dict, rooms: list) -> np.ndarray:
+    return np.array([float(table[k]["score"]) for k in rooms])
+
+
+def gap(a: np.ndarray, b: np.ndarray) -> str:
+    lo, hi = paired_interval(a - b)
+    return f"{(a - b).mean():+.3f} [{lo:+.3f}, {hi:+.3f}]"
+
+
+def report(task: str) -> list:
+    reflex, random = rows("board_rooms_0", f"{task}.csv", "reflex"), rows("board_rooms_0", f"{task}.csv", "random")
+    fair, careful = rows("oracle_fair", f"{task}_0*.csv"), rows("board_planners_v2", f"{task}_careful.csv")
+    out = [f"{task}: random {scores(random, sorted(random)).mean():.3f}, reflex {scores(reflex, sorted(reflex)).mean():.3f}, "
+           f"her fair oracle {scores(fair, sorted(reflex)).mean():.3f} (rooms 0 to 49)"]
+    for name, what in PLANNERS.items():
+        table = rows("board_planners_v2", f"{task}_{name}.csv")
+        rooms = sorted(set(table) & set(reflex))
+        if rooms:
+            s = scores(table, rooms)
+            out.append(f"  {what}: {s.mean():.3f} on {len(rooms)} rooms; minus reflex {gap(s, scores(reflex, rooms))}; "
+                       f"minus her fair oracle {gap(s, scores(fair, rooms))}; rooms at 0: {int((s == 0).sum())}; "
+                       f"plans cut at the cap: {sum(int(table[k]['capped']) for k in rooms)}; "
+                       f"a plan {np.mean([float(table[k]['think_mean']) for k in rooms]):.2f} s on average, "
+                       f"{max(float(table[k]['think_max']) for k in rooms):.1f} s at most")
+    for charge in (10, 20, 50):
+        table = rows("board_planners_v2", f"{task}_charged.csv", None, charge)
+        rooms = sorted(set(table) & set(reflex) & set(careful))
+        if rooms:
+            s = scores(table, rooms)
+            out.append(f"  careful planner charged {charge / 10:g} s a decision: {s.mean():.3f} on {len(rooms)} rooms "
+                       f"(not charged {scores(careful, rooms).mean():.3f}, reflex {scores(reflex, rooms).mean():.3f}); "
+                       f"minus reflex {gap(s, scores(reflex, rooms))}")
+    return out
 
 
 if __name__ == "__main__":
     for t in TASKS:
-        print(line(t))
+        print("\n".join(report(t)))
