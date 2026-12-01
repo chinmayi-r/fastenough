@@ -17,8 +17,11 @@ Written Dec 1, 00:33, on CR's ask. Meeting with Tom and Liane: today, Dec 1, 11:
 - [x] **A grid version for all six of Liane's tasks,** one file, made from her own rule code. Equal to the simulator in 1,200 of 1,200 stored episodes, fire included.
 - [x] **A planner for five of the six.** Not the extinguisher.
 - [x] **A picture from above of each of the six:** `results/six_tasks_dec01/six_rooms.png`.
-- [~] **The third condition with a planner, rooms 0 to 24 only:** alarm +0.31, wind +0.24, flood +0.25, people +0.36. Glass is playing. Rooms 25 to 49 are not run.
-- [~] **Thinking time charged,** partly in: on wind and flood 1 s a decision takes the planner down to the reflex or below.
+- [x] **The third condition with a planner, rooms 0 to 49:** alarm +0.26, wind +0.24, flood +0.27, people +0.34. All four pass. Glass +0.43 on 26 rooms.
+- [x] **Thinking time charged, rooms 0 to 49:** at 2 s a decision the planner is at the reflex or below on alarm, wind and flood. People: 42 rooms.
+- [x] **One slide in the deck** on what was added to her six tasks, and plain titles on every slide. Deck version 32.
+- **Found on the way: walking in water or with a person takes 15 ticks a cell, not the 8 an agent is told (A125).** Liane has not been told.
+- [ ] **Waiting on Della:** glass, the average forecast, rooms 50 to 99. The brief is queued; the Della session is offline.
 - **Found on the way: the alarm's door holds the robot in the simulator.** Section 4.3. Liane has not been told.
 - The laptop was on battery and slept from about 06:40 to 08:50.
 
@@ -93,9 +96,9 @@ This is the fire order and the Nov 23 deck. Sections 3 to 11 use these letters.
 |---|---|---|---|---|---|---|---|---|
 | A rules, pictures | done | from above | from above | from above | from above | from above | from above | done |
 | B grid version | done | done | done | done | done | done | done | done |
-| C3 planner gap | +0.22 | +0.31, 25 rooms | playing | +0.24, 25 rooms | +0.25, 25 rooms | +0.36, 25 rooms | no planner | +0.33 |
+| C3 planner gap | +0.22 | +0.26 | +0.43, 26 rooms | +0.24 | +0.27 | +0.34 | no planner | +0.33 |
 | E2 fair oracle gap | +0.22 | +0.16 | +0.30 | **+0.14** | +0.20 | +0.20 | +0.26 | +0.26 |
-| D two checks | done | playing | no | partly | partly | playing | no | done |
+| D two checks | done | done | no | done | done | 42 rooms | no | done |
 | F1 Jev | 0.68 | 0.53 | 0.59 | 0.58 | 0.56 | 0.38 | 0.70 | 0.65 |
 | F2 control | 0.41 | 0.12 | 0.31 | 0.29 | 0.31 | 0.00 | 0.41 | 0.64 |
 | F3 Opus 0.15 s | 0.86 | 15 rooms | 7 rooms | no | no | no | no | 0.81 |
@@ -108,7 +111,7 @@ This is the fire order and the Nov 23 deck. Sections 3 to 11 use these letters.
 
 - The fire and timed rows are yours. The six middle columns are Liane's tasks, read from her files.
 - The timed task's Opus numbers and its fair oracle are as reported.
-- The planner gaps of the six are for the careful planner on the grid version, rooms 0 to 24, against the reflex. "From above" means a picture from the grid version; no picture from the simulator.
+- The planner gaps of the six are for the careful planner on the grid version, rooms 0 to 49, against the reflex. "From above" means a picture from the grid version; no picture from the simulator.
 
 ## 3. Fire. Task 1 on the list. Yours.
 

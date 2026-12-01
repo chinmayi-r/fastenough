@@ -2321,3 +2321,51 @@ CR's words, 05:50: "cant you do till jevall nos?;". I read them as: fill every r
 - Alarm and people charged: started 08:53, not in yet.
 
 **Not run yet:** glass; the planner that knows the future, on all five; rooms 25 to 49; any of this in the simulator; the reflex acting while the plan is made.
+
+## Dec 1 (09:00 to 10:00): the planner on rooms 0 to 49, walking times, the deck, Della
+
+**1. Walking in water or with a person takes about twice the ticks an agent is told (A125).** Found at 09:33. The planner that knows the future scored 0 on flood rooms: on room 0 it planned a walk of 106 ticks that took 218. Counted on the grid version: 15 ticks wet to wet, 13 dry to wet, 6 wet to dry, 4 dry to dry; 15 a cell with a person. The observation says 8, 6, 6, 4. The planner now uses the counted ticks (`rooms_planner.step_ticks`). Nothing of Liane's was changed.
+
+**2. The laptop went on mains at about 09:32.** One plan then takes 0.2 to 0.6 s on average, where it took 2 to 3.5 s on battery.
+
+**3. The planner again, rooms 0 to 49, with the counted ticks.** `bash logs/board_planners_v2_dec01.sh` and `logs/board_planners_v2b_dec01.sh`, laptop, grid version, no simulator, no model, no cost. 09:34 to 09:40. Rows `results/tasks/board_planners_v2/`. Report: `python -m fastenough.design.rooms_report`. The rows of the morning are kept in `results/tasks/board_planners/`; for flood and people they used 8 ticks a cell and are a first version only.
+
+| task | random | reflex | careful planner | rooms | minus reflex, 95 % interval | Liane's fair oracle | planner minus fair oracle | rooms at 0 | plans cut at the cap |
+|---|---|---|---|---|---|---|---|---|---|
+| alarm | 0.046 | 0.501 | 0.758 | 50 | +0.257, +0.194 to +0.317 | 0.665 | +0.093, +0.014 to +0.179 | 0 | 1 |
+| glass | 0.129 | 0.470 | 0.904 | 26 | +0.434, +0.361 to +0.513 | 0.703 | +0.201, +0.118 to +0.296 | 0 | 4 |
+| wind | 0.019 | 0.505 | 0.746 | 50 | +0.240, +0.151 to +0.323 | 0.643 | +0.103, +0.009 to +0.189 | 5 | 2 |
+| flood | 0.015 | 0.526 | 0.795 | 50 | +0.269, +0.208 to +0.326 | 0.723 | +0.072, +0.021 to +0.119 | 1 | 0 |
+| people | 0.019 | 0.339 | 0.681 | 50 | +0.342, +0.268 to +0.409 | 0.543 | +0.138, +0.090 to +0.189 | 0 | 14 |
+
+- Careful: fire and water 1.5 times faster in the forecast; for the alarm, the door assumed at the earliest tick still possible.
+- **Alarm, wind, flood and people pass the third condition on 50 rooms.** Wind's interval starts at +0.151.
+- Glass is on 26 rooms: its run was stopped at 09:40 when CR said to use Della for the rest.
+- The planner that knows the future, 50 rooms: alarm 0.934, wind 0.860, flood 0.836, people 0.765 (43 plans cut at the cap); glass 0.913 on 37 rooms. It is not always above the careful planner room by room, because the simulator finds its route again after every cell and the plan does not.
+- The average forecast: alarm 0.72 on 50 rooms is not in a file that is kept; flood, people, glass were stopped part way; wind not run. Not reported.
+
+**Thinking time charged, careful planner, the robot standing while it thinks.**
+
+| task | rooms | reflex | not charged | 1 s a decision | 2 s | 5 s | 2 s minus reflex, 95 % interval |
+|---|---|---|---|---|---|---|---|
+| alarm | 50 | 0.501 | 0.758 | 0.613 | 0.467 | 0.238 | -0.034, -0.100 to +0.031 |
+| wind | 50 | 0.505 | 0.746 | 0.501 | 0.398 | 0.100 | -0.107, -0.187 to -0.025 |
+| flood | 50 | 0.526 | 0.795 | 0.637 | 0.448 | 0.233 | -0.077, -0.170 to +0.016 |
+| people | 42 | 0.348 | 0.680 | 0.538 | 0.468 | 0.181 | +0.120, +0.037 to +0.202 |
+
+- On alarm, wind and flood the planner is at the reflex or below it at 2 s a decision. On people it is still above at 2 s and below at 5 s.
+- One plan on mains: alarm 0.22 s on average and 4.2 at most; wind 0.24 and 4.9; flood 0.45 and 10.9; people 0.64 and 9.7; glass 1.7 and 24.5.
+
+**4. CR, 09:35 and 09:39.** "why do you rely so much on my comuter to run stuff why dont you ever use della?" and then "pushed, use della for the rest. dont keep asking me to push cant you do it youself this is so finiky?"
+- origin/spoil-delicate was at 7c9dd81 after her push.
+- I stopped every run on the laptop at 09:40. Two launch scripts had outlived the stop and were killed by process id at 09:43.
+- Brief sent to the session "Della: cache fix, rule array, clocked sweeps" at 09:41 with her words quoted: glass and the average forecast on rooms 0 to 49, then rooms 50 to 99 for the grid version and the planners. **That session is offline, so the brief is queued and nothing is running on Della.**
+- From now on I push `spoil-delicate` myself, on her word.
+
+**5. The deck, version 32.** On CR's "keep focusing on my 2 tasks, and add hers after ... few bullets on what i added and table thats all" and "titles have fourishes again".
+- New slide before "Next": "Additions to Liane's six tasks", written by `results/slides_dec01/make_six_slide.py` from the rows. Its first line says the tasks, their rules and the fair oracle are Liane's.
+- Titles made plain labels: "Plan for this week", "Value of an item over time", "The room in the simulator", "Thinking time charged, and time for one plan", "Other settings on the grid version", "Agents without a language model", "All agents on the same 50 rooms", "Results", "Task 8: a delicate object in hand".
+- On "Results", five bold lead-ins that stated a conclusion were replaced by labels. On the thinking-time slide the two sub-headings were made labels and two short sentences were cut. No number changed.
+- Layout checked on the local preview: every slide ends at 943 of 1080 or above.
+- The two faults found in Liane's simulator are not on any slide.
+- Script for the meeting: `llm_notes/SCRIPT_DEC01.md`.
