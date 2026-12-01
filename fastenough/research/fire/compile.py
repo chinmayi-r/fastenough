@@ -77,7 +77,7 @@ def render_game(path, max_decisions: int = 25) -> str:
 
 
 def build_prompt(api_doc: str, example_src: str, games_text: str, previous_src: str | None = None, validation: dict | None = None,
-                 full_text: str | None = None, task: str = "fire", teacher: str = "model") -> str:
+                 full_text: str | None = None, task: str = "fire", teacher: str = "model", review_text: str | None = None) -> str:
     parts = ["# The API a program plays through\n\n" + api_doc,
              "# A worked example that loads and plays (the reflex)\n\n```python\n" + example_src.rstrip() + "\n```"]
     if full_text:
@@ -89,8 +89,13 @@ def build_prompt(api_doc: str, example_src: str, games_text: str, previous_src: 
     if validation:
         parts.append("# How the previous program scored in each validation room (the reflex's score in the same room beside it)\n\n"
                      + json.dumps(validation, indent=1))
+    if review_text:
+        parts.append("# Where the planner disagreed with the previous program (training rooms)\n\nThe previous program "
+                     "played these rooms. Before each of its commands the planner scored every command on the menu from "
+                     "that same state. Shown: the decisions where the planner's choice was expected to do better, the "
+                     "largest first. Fix the rules that led to these choices without breaking what worked.\n\n" + review_text)
     if task != "fire":
-        parts.append(f"# The task\n\nThe program will play the {task} task (section 6 of the API). Use what it adds.")
+        parts.append(f"# The task\n\nThe program will play the {task} task (sections 6 to 8 of the API). Use what it adds.")
     parts.append("# Task\n\nWrite the next program. Keep what worked and fix what the recorded outcomes show going wrong "
                  "(value lost to fire, a bag lost because the way home closed or the episode ended, health lost, time spent "
                  "standing or walking for little). Return the whole module in one ```python block.")
@@ -130,14 +135,14 @@ def call_writer(prompt: str, key_file, model: str = WRITER, system: str = SYSTEM
 
 def compile_round(out_dir, round_no: int, games_text: str, key_file=None, previous_src: str | None = None,
                   validation: dict | None = None, full_text: str | None = None, model: str = WRITER, dry_run: bool = False,
-                  caller=None, task: str = "fire", teacher: str = "model") -> dict:
+                  caller=None, task: str = "fire", teacher: str = "model", review_text: str | None = None) -> dict:
     """Write prompt_round<N>.md, then (unless dry_run) reply_round<N>.md, policy_round<N>.py and compile_round<N>.json.
 
     `caller(prompt) -> text` stands in for the model in tests.
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    prompt = build_prompt(API_DOC.read_text(encoding="utf-8"), EXAMPLE.read_text(encoding="utf-8"), games_text, previous_src, validation, full_text, task, teacher)
+    prompt = build_prompt(API_DOC.read_text(encoding="utf-8"), EXAMPLE.read_text(encoding="utf-8"), games_text, previous_src, validation, full_text, task, teacher, review_text)
     (out_dir / f"prompt_round{round_no}.md").write_text(prompt, encoding="utf-8")
     record = {"round": round_no, "model": model, "prompt_chars": len(prompt), "dry_run": dry_run}
     if not dry_run:
@@ -167,9 +172,11 @@ def main(argv=None) -> int:
     ap.add_argument("--key-file", default=None, help="path of the key file (never printed)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst"])
+    ap.add_argument("--review", nargs="*", default=None, help="critic.py's review_NNN.json files of the previous program")
     ap.add_argument("--teacher", default="model", choices=["model", "planner"],
                     help="whose games: a slow model's (run_rooms.py) or the fair oracle's (oracle.py --games)")
     args = ap.parse_args(argv)
+    from fastenough.research.fire.critic import render_reviews  # pylint: disable=import-outside-toplevel  # (critic imports KEEP from here)
     games = sorted(Path(args.games).glob("room_*_model.jsonl"))
     if not games:
         print("no saved games found in", args.games, file=sys.stderr)
@@ -179,7 +186,8 @@ def main(argv=None) -> int:
         args.out, args.round, "\n\n".join(render_game(g, args.max_decisions) for g in games), key_file=args.key_file,
         previous_src=Path(args.previous).read_text(encoding="utf-8") if args.previous else None,
         validation=json.loads(Path(args.validation).read_text(encoding="utf-8")) if args.validation else None,
-        full_text=first_call["text"], model=args.model, dry_run=args.dry_run, task=args.task, teacher=args.teacher)
+        full_text=first_call["text"], model=args.model, dry_run=args.dry_run, task=args.task, teacher=args.teacher,
+        review_text=render_reviews(args.review) if args.review else None)
     print(json.dumps(record, indent=1))
     return 0 if args.dry_run or record.get("accepted") else 1
 

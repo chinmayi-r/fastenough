@@ -54,3 +54,24 @@ def test_the_fair_oracle_plays_the_real_room_and_saves_its_game(tmp_path):
     assert PLANNER in system_for("planner") and PLANNER not in system_for("model")
     assert "games of the planner" in build_prompt("api", "x = 1", "games", teacher="planner")
     oracle.env.close()
+
+
+def test_the_fair_oracle_redraws_an_unseen_burst_and_keeps_a_seen_one():
+    from fastenough.research.fire.oracle import FairOracle
+    oracle = FairOracle("burst", ("reflex+batch",), samples=2)
+    oracle.replay(1, [])
+    flood = oracle.skills.inner.flood
+    truth = (flood.leak, flood.start_at)
+    drawn = set()
+    for k in range(6):
+        oracle.replay(1, [])
+        oracle.redraw(1, 0, k)
+        assert flood.start_at > oracle.skills.inner._tick and not flood.wet.any() and flood.leak in flood.floor
+        drawn.add((flood.leak, flood.start_at))
+    assert len(drawn - {truth}) > 0  # the future burst is not the real one
+    oracle.replay(1, [])
+    assert (flood.leak, flood.start_at) == truth  # a replay is the real room again
+    oracle.skills.wait(truth[1] + 5 - oracle.skills.ticks)  # after the burst, where and when are known
+    oracle.redraw(1, 1, 0)
+    assert (flood.leak, flood.start_at) == truth and flood.wet[truth[0]]
+    oracle.env.close()
