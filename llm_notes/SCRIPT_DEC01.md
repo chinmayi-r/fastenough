@@ -83,14 +83,14 @@ Everything on it is said on slides 6, 7, 9 and 12. Use it only as a summary if T
 
 If asked about cost: Opus 13.3 dollars, Jev 6 cents.
 
-### 13 to 16. Task 8, a delicate object in hand. Must say, about one minute for the four slides.
+### 13 to 16. Task 8, a delicate object in hand. Must say, about one minute for the four slides: the task, the room in the simulator, three conditions, thinking time charged.
 
 "Task 8 is the timed task with 3 of the 8 items made cups. A cup spills when the robot walks at full speed. Walking slowly is 4 times slower and spills nothing. The robot chooses the speed for every walk."
 
-- Slide 14, the value of a cup: "At full speed a cup loses 4% of its value per square, so after 25 squares nothing is left."
+- Slide 14, the simulator picture: "This is the same room in the simulator. The yellow cubes are the cups." If asked: the cup rule is not in the simulator yet, the scores are from the grid version.
 - Slide 15: "Random scores 0.02. The reflex scores 0.50. The planner scores 0.80. The gap is 0.31, and the 95% interval is 0.26 to 0.35. So it passes the three conditions on the grid version."
 - Slide 16: "Charged 1 second a plan the planner scores 0.67, at 2 seconds 0.56, and at 3 seconds 0.43, which is below the reflex."
-- Say this too: "It is on the grid version only. It is not built in the simulator. The 3 cups, the 1% and the 4 times are first settings."
+- Say this too: "The 3 cups, the 1% and the 4 times are first settings."
 
 ### 17. Task 8: one fixed speed against a speed chosen per trip. Skip.
 

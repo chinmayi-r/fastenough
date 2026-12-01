@@ -2397,3 +2397,10 @@ Task 14 on the timed task, plans allowed per run: 1 plan 0.834, 2 plans 0.835, 3
 
 - **Deck, version 34, 22 slides.** New after "Agents with a language model": task 8 (task, three conditions, thinking time charged), the Nov 30 task 8 slide retitled "Task 8: one fixed speed against a speed chosen per trip", task 3 second version (the same three slides), task 14 (one slide). Written by `results/slides_dec01/make_variant_pictures.py` and `make_variant_slides.py` from the rows. Layout checked on the local preview only. No simulator slide for any of them: none is built in the simulator.
 - Script updated: `llm_notes/SCRIPT_DEC01.md`.
+
+## Dec 1 (10:12 to 10:20): the same four slides for each new task, and simulator pictures
+
+- CR, 10:13: "for each of the new tasks i did can you repeat the 3 slides agoin and same format to be familiar? is it a big addition to make a sim pic? ... even pic only if you can". And "ok 12 is just 3 new slides right?".
+- **Task 12 not built.** I had offered it in 20 minutes and took that back: with the hidden items beyond the wall and the robot starting beside the doorway, "look first" costs about a second and the task is the timed task again. A sound version needs hidden items that cost walking to find and a planner with a belief about what it has not seen.
+- Simulator pictures: `results/slides_dec01/make_variant_sim_pictures.py` renders the timed task's room 0 in kinder with the 3 cups yellow and the 5 spoiling items purple. Only the colour is changed; the script checks the item cells equal the board's. The cup rule and the spoil mix are not in the simulator, and each caption says the scores are from the grid version.
+- Deck version 36, 24 slides. Task 8 and the spoil version each have: the task, the room in the simulator, three conditions, thinking time charged. The two value slides of 10:02 are out of the order (files kept). "Grid version only. It is not built in the simulator." is off the two task slides; the simulator slide's caption carries it.
