@@ -2189,3 +2189,10 @@ Della's part is as the Della session reported it. I have not seen its files.
 - **Simulator against the grid version, rooms 0 to 49:** never cut short 0.662 at 0.5 s and 0.653 at 2 s; walk cut short 0.803 and 0.731. Equal to the grid version in 50 of 50 rooms, all four.
 - This closes A118 f for these two thinking times. The other thinking times and the held-out rooms were played on the grid version only.
 - **Deck:** one sentence added to the caption of the check-1 slide.
+
+## Nov 30 (20:10): CR's yes to Opus at its real time and RRARA with Opus, sent to Della
+
+- **What I asked:** "Shall I ask Della to run Opus at its real time and RRARA with Opus, about 8 to 12 dollars more, which could bring the day's total to about 20: yes, run both, or not now?" **Her answer:** "Yes, run both".
+- **Sent to the Della session, with her words quoted:** 3 rooms of each first (`--tag timed_opus_measured_3rooms --agents model --call-time measured`, and `--tag timed_rrara1_opus_3rooms --agents rrara1 --accounting free`, both `--model claude-opus-5-5 --no-board`, rooms 0 to 2), then a cost report, then rooms 0 to 49 of each if both fit.
+- **The cap, my arithmetic and not her words:** 9.31 dollars spent today on both machines, so the new runs, trials included, stop at 10.50 dollars. If only one fits, Opus at its real time runs and RRARA with Opus stops. Free accounting only; no strict run, no other rooms, no push.
+- Nothing has come back yet.
