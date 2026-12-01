@@ -19,3 +19,7 @@ kindergarden/
 
 # saved games stay out of git for now (A84); the rows files are kept
 fastenough/research/fire/results/firelab_sim/*/games/
+
+# saved games and run logs stay out of git, as before (README)
+fastenough/research/fire/results/tasks/planner_games/*/*.jsonl
+/logs/

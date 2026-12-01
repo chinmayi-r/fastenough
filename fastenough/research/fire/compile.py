@@ -166,7 +166,7 @@ def main(argv=None) -> int:
     ap.add_argument("--model", default=WRITER)
     ap.add_argument("--key-file", default=None, help="path of the key file (never printed)")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher"])
+    ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst"])
     ap.add_argument("--teacher", default="model", choices=["model", "planner"],
                     help="whose games: a slow model's (run_rooms.py) or the fair oracle's (oracle.py --games)")
     args = ap.parse_args(argv)

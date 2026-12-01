@@ -1797,3 +1797,11 @@ All on della-tridao, rooms 0-99, written up in `fastenough/research/fire/TASKS.m
 - **The run took about 5.5 hours** with 180 jobs (Nov 28, 09:53 to about 15:10 EST).
 - **Before the push**, the gateway's address was taken out of the code, because the repository is public. `models.py` and the scripts now need `KT_API_BASE` exported. Nothing else secret was found in the staged files. Saved games and `logs/` are not committed, as before.
 - **Committed as Liane** (git has no identity set here; the author was given per commit, and no config was changed) on branch `seven-tasks` (first pushed as `alarm-and-glass`, renamed the same day because it holds all seven tasks), pushed on Liane's word ("את יכולה לדחוף בבראנץ' משלנו"). `main` is untouched.
+
+## Dec 1: two composed tasks (combo, burst) and the plan after the meeting with Tom and Chinmayi
+
+On Liane's word ("תוסיפי משימה מורכבת כמו שהצעתי או שתיים"). Two tasks:
+- `combo`: alarm, glass and people at once.
+- `burst`: the fire task until a pipe bursts at a hidden tick in 100-300; nothing about water is shown before it.
+
+What was added: `env.py` `COMPOSED`, `flood.py` `onset`, the fair oracle's redraw of an unseen burst, PROGRAM_API section 8, 8 tests. The fast rules were measured on rooms 0-49 on the laptop (TASKS.md section 11). Combo: every rule keeps about 0.33. Burst: the reflex 0.526 against 0.598 on the same rooms of the fire task. The experiment plan agreed at the meeting is in TASKS.md section 11, with experiment 5 (a program that keeps learning) added on Liane's word. Not run yet: the oracles and the programs on the new tasks.

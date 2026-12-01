@@ -123,6 +123,11 @@ class FairOracle(Oracle):
                 env.wind.then = others[int(rng.integers(len(others)))]
         if env.flood is not None:
             env.flood.rng = np.random.default_rng(seed + [3])
+            r = env.flood.rules
+            if r.onset is not None and not env.flood.started(tick):  # the burst task: when and where are unknown
+                rng = np.random.default_rng(seed + [5])
+                env.flood.leak = env.flood.floor[int(rng.integers(len(env.flood.floor)))]
+                env.flood.start_at = int(rng.integers(max(r.onset[0], tick + 1), max(r.onset[1], tick + 1) + 1))
         if env.alarm is not None and not env.alarm.on(tick):
             r, rng = env.alarm.rules, np.random.default_rng(seed + [4])
             low = max(r.earliest, tick + r.warning + 1)  # not gone off yet: it goes off after now

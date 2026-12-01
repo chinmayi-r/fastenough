@@ -75,7 +75,7 @@ class Session:
                 listed[-1]["over_glass"] = self._over_glass(s.near(k)) if on_floor else None
             if people is not None:
                 listed[-1]["kind"] = "person" if items.is_person(k) else "item"
-            if flood is not None:
+            if flood is not None and flood.started(s.ticks):
                 listed[-1]["in_water"] = bool(on_floor and not items.is_person(k) and flood.wet[items.cells[k]])
         last = self.history[-1] if self.history else None
         return {
@@ -107,7 +107,7 @@ class Session:
                 "home_over_glass": self._over_glass(s.safe),
             },
             "wind": None if s.wind is None else s.wind.seen(s.ticks),
-            "flood": None if flood is None else {
+            "flood": None if flood is None or not flood.started(s.ticks) else {
                 "wet": sorted([int(i), int(j)] for i, j in zip(*flood.wet.nonzero())), "leak": list(flood.leak),
                 "slow": s.inner.fl.flood.slow, "item_loss_per_tick": s.inner.fl.flood.drain, "spread": s.inner.fl.flood.p_spread,
                 "robot_wading": bool(flood.wet[cell]),

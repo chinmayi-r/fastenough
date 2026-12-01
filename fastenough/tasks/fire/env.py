@@ -66,7 +66,13 @@ from fastenough.tasks.fire.types import (
 )
 from fastenough.tasks.fire.wind import DIRECTIONS, Wind, WindRules
 
-TASKS = ("fire", "alarm", "glass", "wind", "flood", "people", "extinguisher")
+TASKS = ("fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst")
+# The two composed tasks (Dec 1, TASKS.md section 11): "combo" has three hazards at once whose fast rules pull against
+# each other (the alarm says hurry, the people are slow to carry, the glass makes the short way cost health); "burst"
+# is the fire task until a pipe bursts at a hidden tick between 100 and 300, a hazard the robot is not told about and
+# a program written from fire games never saw.
+COMPOSED = {"combo": ("alarm", "glass", "people"), "burst": ("flood",)}
+BURST = FloodRules(onset=(100, 300))
 
 
 @dataclass(frozen=True)
@@ -112,10 +118,12 @@ def level_config(
         assert task == "fire", "the tasks other than fire are level 2 tasks"
         return FireLabConfig(level=level)
     rules = ItemRules(count=num_items or ItemRules.count, values=tuple(values or ItemRules.values))
-    on = lambda name, make: make() if task == name else None
+    names = COMPOSED.get(task, (task,))
+    on = lambda name, make: make() if name in names else None
     return dataclasses.replace(
         LEVEL2, items=rules, alarm=on("alarm", AlarmRules), glass=on("glass", GlassRules), wind=on("wind", WindRules),
-        flood=on("flood", FloodRules), people=on("people", PeopleRules), extinguisher=on("extinguisher", ExtinguisherRules),
+        flood=on("flood", (lambda: BURST) if task == "burst" else FloodRules), people=on("people", PeopleRules),
+        extinguisher=on("extinguisher", ExtinguisherRules),
     )
 
 
@@ -162,9 +170,11 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         super().__init__(num_cubes=num_cubes, config=config, **kwargs)
         self.fl = firelab_config
         on = [t for t, rules in (("alarm", firelab_config.alarm), ("glass", firelab_config.glass), ("wind", firelab_config.wind),
-                                 ("flood", firelab_config.flood), ("people", firelab_config.people),
+                                 ("flood", None if firelab_config.flood and firelab_config.flood.onset else firelab_config.flood),
+                                 ("people", firelab_config.people),
                                  ("extinguisher", firelab_config.extinguisher)) if rules is not None]
-        self.task = "+".join(on) if on else "fire"  # the task's name (two at once are allowed: "alarm+glass")
+        self.task = "+".join(on) if on else "fire"  # the task's name (two at once are allowed: "alarm+glass"); a flood
+        # with an onset (the burst task) is left out of the name, because the robot is not told about it
         self.fire = FireGrid(firelab_config.grid)
         self.blocked_links = self._block_furniture()
         self._partition_ids = self._build_partitions()
@@ -498,8 +508,10 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         if self.wind is not None:
             ignited += len(self.wind.throw_embers(self.fire.state, self._tick, self.flood.wet if self.flood is not None else None))
         if self.flood is not None:
-            safe = self._safe_mask() if not self.fl.flood.in_safe_strip else None
-            self.flood.step(self.fire.state, safe)
+            if self.flood.started(self._tick):
+                safe = self._safe_mask() if not self.fl.flood.in_safe_strip else None
+                self.flood.step(self.fire.state, safe)
+            self.flood.burst(self._tick + 1)  # the pipe bursts: the leak is wet from the next tick on
         pose = self.robot.base.get_pose()
         in_fire = self.fire.is_burning(pose.x, pose.y)
         loss = self.fl.health_loss_per_tick if in_fire else 0.0
@@ -598,7 +610,7 @@ class FireLab3DEnv(PrplLab3DEnv):
             if fl.wind:
                 text += (f" Wind: the fire spreads {fl.wind.strength:g} times faster downwind and slower upwind; the wind "
                          f"turns at a hidden tick between {fl.wind.earliest} and {fl.wind.latest}.")
-            if fl.flood:
+            if fl.flood and not fl.flood.onset:  # the burst task tells nothing about water
                 text += (f" Flood: water spreads from a leak; wading is {fl.flood.slow:g} times slower, an item in water loses "
                          f"{100 * fl.flood.drain:g} % of its value per tick, and wet floor does not burn.")
             if fl.people:

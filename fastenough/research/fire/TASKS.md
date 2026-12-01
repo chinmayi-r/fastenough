@@ -435,3 +435,68 @@ Rooms 0-99 per task, seconds per room, mean (max). The fair oracle took fire 534
 glass 3554 (8452), wind 723 (1989), flood 1689 (3349), people 4279 (15715) and extinguisher 2055 (6637). The batched
 oracle took 152 to 1569 per room. The whole run took about 5.5 hours with 180 jobs, on a machine shared with another
 user.
+
+## 11. Two composed tasks, and the plan after the Dec 1 meeting
+
+### Why
+
+At the Dec 1 meeting (Tom, Chinmayi, Liane) Liane proposed tasks that need both kinds of thinking: most of the time a
+fast program is enough, but sometimes something new happens and only a slow reasoner handles it. The question is not
+fast against slow, but when it is worth spending time. Tom asked a related question: is it easier to learn *when*
+to call a slow model (routing) than to learn *what* to do (planning)? These two tasks are made for that question.
+
+### The tasks (`env.py` `COMPOSED`, `flood.py` `onset`; tests in `tasks/fire/tests/test_composed_tasks.py`)
+
+- **combo**: the alarm, the glass and the people at once, with each one's usual settings. Their fast rules pull
+  against each other. The alarm says hurry. A person is slow to help up and slow to walk with. The doorway glass
+  makes the only way home cost health. A rule written for one hazard is wrong about the other two.
+- **burst**: the fire task, room for room and draw for draw, until a pipe bursts at a hidden tick between 100 and
+  300. From then on it is the flood task, with the leak where the pipe burst. Until the burst the robot is told
+  nothing: `obs["task"]` is "fire", and there is no flood key, no `in_water` and no line in the task text. A
+  program written from fire games has never seen water. The burst's tick and cell come from a stream of their own
+  (`[room, 6]`), so the fire, the items and the flood task do not change. The fair oracle redraws both while the
+  pipe has not burst.
+
+### Fast rules, rooms 0-49 (laptop, Dec 1; `results/tasks/composed/`)
+
+Mean score, and the paired gap to the reflex in the same rooms (bootstrap 95%).
+
+| combo | mean | − reflex | deaths |
+|---|---|---|---|
+| reflex | 0.325 | | 0 |
+| reflex+batch, reflex_alarm+batch | 0.328 | +0.003 [-0.001, +0.008] | 0 |
+| reflex_alarm, reflex_items_first | 0.325 | +0.000 | 0 |
+| reflex_step (+batch) | 0.226 | -0.098 [-0.176, -0.021] | 2 |
+| random | 0.078 | -0.247 | 5 |
+
+| burst | mean | − reflex | deaths |
+|---|---|---|---|
+| reflex_batch | 0.577 | +0.051 [+0.018, +0.079] | 0 |
+| reflex_wet+batch | 0.546 | +0.020 [-0.041, +0.074] | 0 |
+| reflex | 0.526 | | 0 |
+| reflex_wet | 0.500 | -0.026 [-0.061, +0.004] | 0 |
+| random | 0.015 | -0.511 | 6 |
+
+- **combo is hard, and no single-hazard rule helps.** The reflex keeps 0.325, about half of what it keeps on each
+  hazard alone (alarm 0.55, glass 0.46, people 0.37 on rooms 0-99). The doorway glass stops it from crossing, so it
+  quits early with full health. The glass rule that steps on the glass crosses, but then meets the alarm and the
+  slow people, and does worse on average (-0.098) with a wide spread. Every rule is wrong about two of the three
+  hazards, so there is a lot of room for a program or a planner.
+- **burst costs the fire task's rules about 0.07** (the reflex keeps 0.598 on these rooms in the fire task, and
+  0.526 here). The rule that looks at water does not help, because before the burst there is nothing to look at.
+  Batching still helps (+0.05).
+- Not measured yet: the oracle, the fair oracle, the programs.
+
+### Experiments planned (Dec 1)
+
+| # | experiment | what it answers | who |
+|---|---|---|---|
+| 1 | **Thinking time against score.** Opus plays with each decision charged a fixed time (0, 1.5, 5, 15, 30 s; it has to be played again, since a slower robot meets other states). The compiled program (about 0 s) and the fair oracle are drawn on the same plot | Tom's question: a smooth drop or a cliff, and where? From what time on does a program written beforehand beat Opus thinking live? | Liane |
+| 2 | **Compile the router.** From the same recorded games Opus writes two programs: (a) one that decides what to do, as now; (b) one that decides when to stop and ask the slow planner, and otherwise runs the fast program. Clock on. Compared with: the program alone, the planner alone, Opus deciding live when to think, a separate router model, and a simple rule ("think when something new happens"). The fair oracle's expected score per command (`expected`, `rule_expected` in its games) says where thinking would have paid | Tom: is routing easier to learn than planning? Liane: one model that decides for itself, or a separate router? | Liane |
+| 3 | **When a program breaks.** Programs from fire games play burst; programs from single-hazard games play combo; also rooms with more items or another layout | If the program breaks and the planner does not, that is the case for a router. The two composed tasks are this experiment's tasks | Liane (tasks with Chinmayi) |
+| 4 | **Close the search gap on fire and the extinguisher** (0.14 below the fair oracle). Show Opus only the decisions where the program chose differently from the planner, then write again (DAgger-like, in code). About 15 dollars | Is the gap a limit of the method, or of one look at the games? | Liane |
+| 5 | **A program that keeps learning.** Between episodes Opus gets the moments the program failed (new hazards included) and rewrites it; over time, does the system need the slow thinker less? | Liane's view of a model that manages other models and its own tools | Liane |
+| - | The benchmark as standalone code others can use (Kaan is interested); LLMs as anytime planners (a cascade of models with shared context) | | Chinmayi |
+| - | Liane's results (compiled programs, fair oracle) into the shared table, with the same column names | | Liane with Chinmayi |
+
+Suggested order: 1 (small, cheap, a plot for the next meeting), then 3, then 2 (the main story), with 4 and 5 after.

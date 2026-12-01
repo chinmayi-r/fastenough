@@ -32,7 +32,7 @@ def register_environments() -> None:
         "firelab/FireLab3D-alarm-v0": {"level": 2, "num_cubes": 0, "task": "alarm"},  # TASKS.md
         "firelab/FireLab3D-glass-v0": {"level": 2, "num_cubes": 0, "task": "glass"},  # TASKS.md
         **{f"firelab/FireLab3D-{t}-v0": {"level": 2, "num_cubes": 0, "task": t}  # fastenough/research/fire/TASKS.md
-           for t in ("wind", "flood", "people", "extinguisher")},
+           for t in ("wind", "flood", "people", "extinguisher", "combo", "burst")},
     }
     for env_id, kwargs in variants.items():
         if env_id not in registry:

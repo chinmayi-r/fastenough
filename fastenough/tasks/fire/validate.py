@@ -83,7 +83,7 @@ def main(argv=None) -> int:
     ap.add_argument("--rooms", type=int, default=10, help="number of rooms")
     ap.add_argument("--items", type=int, default=8)
     ap.add_argument("--values", type=int, nargs="+", default=[1, 2, 3, 5, 8])
-    ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher"])
+    ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst"])
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     record = play_rooms(args.program, range(args.first, args.first + args.rooms), args.items, tuple(args.values), task=args.task)

@@ -332,7 +332,8 @@ def run_agent(skills: Skills, agent: str, room: int = 0) -> list:
 
 
 VARIANT = {"fire": None, "alarm": "reflex_alarm", "glass": "reflex_step", "wind": "reflex_wind", "flood": "reflex_wet",
-           "people": "reflex_items_first", "extinguisher": "reflex_guard"}  # each task's fast-rule variant
+           "people": "reflex_items_first", "extinguisher": "reflex_guard",
+           "combo": "reflex_alarm", "burst": "reflex_wet"}  # each task's fast-rule variant
 
 
 def play(env, skills: Skills, task: str, room: int, agent: str) -> dict:
