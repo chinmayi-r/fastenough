@@ -2236,3 +2236,88 @@ As the Della session reported it. I have not seen its files. Tag `timed_opus_mea
 - `llm_notes/TODO_ALL_TASKS.md`, on CR's ask: the steps every task goes through, what is done and not done for the 8 tasks that run today, task 8 of the list, the method, housekeeping. Read from the audit, the two slide plans, the task list doc and `TASKS.md`. Nothing was run.
 - The meeting with Tom and Liane is Dec 1, 11:00 to 11:30, from the calendar.
 - **The trick check (00:36), board, 116 s:** the planner with exact times has full marks in 16 of rooms 0 to 49 (1, 4, 6, 7, 9, 12, 19, 22, 24, 28, 34, 35, 36, 37, 40, 49). Every one of those plans fetches all 8 items in 1 to 3 trips home, with a largest bag of 4 to 8, and ends between tick 204 and 469. 0 to 2 commands wait for a rise. No single command wins a room, unlike the extinguisher's one spray. The bag of up to 8 is what allows it.
+
+## Dec 1 (05:50 to 06:30): every task down to the Jev row, on CR's "cant you do till jev all"
+
+CR's words, 05:50: "cant you do till jevall nos?;". I read them as: fill every row of the to-do table down to Jev, for all tasks, now (A123 a). What that leaves out is only what costs money.
+
+**What was missing down to Jev.** Fire: the first-option control. Liane's six: a grid version, a planner, the two checks, a picture. The timed task: nothing.
+
+**1. Fire, the first-option control.** `python -m fastenough.research.fire.run_rooms --task fire --tag fire_first_option_rooms_0 --first 0 --rooms 50 --agents model --model fake --call-time declared --seconds-per-call 0.15 --no-board`. Laptop, simulator, no model, no cost. Started 05:58. The settings are those of the Nov 24 Jev run `jev_run50` (fire routes on the menu), with the call time fixed at 0.15 s as for the other controls. Log `logs/fire_first_option_dec01.log`.
+
+**2. The grid version (DESIGN, chunk 18).** `fastenough/design/rooms_grid.py`. Check: `bash logs/board_check_dec01.sh`, which runs `python -m fastenough.design.rooms_grid --task T --agents random reflex <the task's fast rules> --first 0 --rooms 50 --out results/tasks/board_rooms_0/T.csv` for the seven tasks. No simulator. 06:02 to 06:09, seven processes.
+
+| task | episodes equal to Liane's stored simulator rows |
+|---|---|
+| fire | 200 of 200 |
+| alarm | 150 of 150 with the door's hold, 135 of 150 without |
+| glass | 200 of 200 |
+| wind | 150 of 150 |
+| flood | 150 of 150 |
+| people | 150 of 150 |
+| extinguisher | 200 of 200 |
+
+- Equal means the same score, ticks, health and number of commands, room by room.
+- Stored rows: `results/tasks/all_tasks_rooms_0/`, played in kinder by Liane.
+
+**3. The alarm's door holds the robot (A124).** Found through the 15 episodes that differed.
+- In kinder, alarm room 36, the reflex: `get 1`, `home`, `get 4`, then `home` returns "blocked" at tick 114 at $(0.2, -0.1)$ with the door shut. The deadline was tick 112. Score 0.267. With the hold left out the grid version gives 0.833.
+- Probe in kinder beside the shut door at $x = 0.1$: the base collides at $y = -0.03$ and not at $-0.02$; beyond the door it collides at $y = -0.77$ and not at $-0.78$. So the base reaches 0.275 m either way, and the wall is 0.2 m deep.
+- Why: the door shuts when the centre of the base has left the doorway's cells (`env.py:525-527`). The back half of the base is then still in the doorway.
+- Rooms 0 to 49 where the stored reflex was held: 8, 21, 23, 36. In room 35 it was beyond the door anyway.
+- It is Liane's task. Nothing of hers was changed, and she has not been told.
+
+**4. The planner (DESIGN, chunk 19).** `fastenough/design/rooms_planner.py`, played by `fastenough/research/fire/rooms_planners.py`. For alarm, glass, wind, flood, people. Not the extinguisher.
+- On the fire task it finds the fire planner's own plan: rooms 0 and 1, best value 31.96 and 36.8 for both.
+- A fault of mine, found on alarm room 0 and fixed before any number was kept: item number 1 was read as the "through fire" flag, because `1 == True` in Python.
+- First trials at the average forecast: flood room 0 scored 0.0. The planner picked up all 8 items and was still wading home at tick 500. Wind room 0 scored 0.0: it walked through fire that had grown past the forecast and died at tick 121. So each task is run twice, with the average forecast and with the fire and water 1.5 times faster in the forecast, which is the fire task's careful planner (A97).
+
+**5. The laptop is on battery.** 55 % at 06:16, 49 % at 06:26. Everything is about ten times slower than on mains (A103 f). One plan takes 1 to 80 s here. So the planner runs are on rooms 0 to 24 first, with at most 20,000 search steps a plan, and I stop them at 20 %.
+
+**6. Pictures.** `results/six_tasks_dec01/make_pictures.py` draws room 0 of each of the six at tick 150 from the grid version: `six_rooms.png`.
+
+## Dec 1 (06:30 to 09:00): fire's control, and the planner on rooms 0 to 24 of four of Liane's tasks
+
+**The laptop slept from about 06:40 to 08:50**, on battery. The runs stood still for those two hours. Battery 40 % at 08:52. At 08:53 I asked the app to keep the laptop awake while the session works; a closed lid still sleeps. Seconds-per-plan numbers from rows that span the sleep are wrong (one row says 8,100 s) and are not used.
+
+**1. Fire, the first-option control. Rooms 0 to 49, simulator, no model.** 05:58 to 06:30. Rows `results/firelab_sim/fire_first_option_rooms_0/rows_000.csv`.
+
+| agent | mean | minus the reflex, 95 % interval |
+|---|---|---|
+| reflex | 0.598 | |
+| first option on the menu, 0.15 s charged | 0.414 | -0.184, -0.288 to -0.088 |
+| Jev before every command, Nov 24 | 0.681 | +0.084, +0.044 to +0.126 |
+
+- The first option dies in 28 of 50 rooms and scores 0 there.
+- Jev minus the first option: +0.267, +0.166 to +0.374; ahead in 28 rooms, behind in 20, tied in 2.
+- So on fire the menu's order is not what Jev's score comes from. On the timed task it is (0.641 against 0.650).
+
+**2. The planner on the grid version. Rooms 0 to 24 only, thinking time not charged.** `bash logs/board_planners_dec01.sh 0 25`, which runs `python -m fastenough.research.fire.rooms_planners --task T --agent planner_shown --caution C --first 0 --rooms 25 --limit 20000 --out results/tasks/board_planners/T_planner_shown_cC_r0.csv`. No simulator, no model, no cost. Started 06:22.
+
+| task | random | reflex | planner, average forecast | careful planner | careful minus reflex, 95 % interval | Liane's fair oracle, same rooms | careful minus fair oracle |
+|---|---|---|---|---|---|---|---|
+| alarm | 0.036 | 0.460 | 0.624 | 0.694; 0.767 with the door assumed early | +0.307, +0.224 to +0.396 | 0.617 | +0.149, +0.038 to +0.278 |
+| wind | 0.011 | 0.439 | 0.457 | 0.677 | +0.237, +0.092 to +0.366 | 0.595 | +0.082, -0.066 to +0.216 |
+| flood | 0.020 | 0.531 | 0.488 | 0.776 | +0.246, +0.147 to +0.329 | 0.698 | +0.078, -0.024 to +0.154 |
+| people | 0.026 | 0.316 | 0.548 | 0.677 | +0.361, +0.264 to +0.462 | 0.507 | +0.170, +0.118 to +0.230 |
+
+- Random and the reflex are the grid version's own rows, equal to the simulator's.
+- "Careful" is the forecast with fire and water 1.5 times faster. For the alarm the row's gap is for the version that also assumes the door shuts at the earliest tick still possible (`--alarm early`).
+- **All four pass the third condition on these 25 rooms with the careful planner.** Wind's interval starts at +0.09, so 25 rooms do not settle wind. Rooms 25 to 49 are not run.
+- **The average forecast fails where the careful one works.** Rooms with score 0: alarm 8, wind 11, flood 11, people 4, of 25. The best plan on a forecast carries everything in one trip. When the fire, the water or the door comes earlier than forecast, the whole bag is lost.
+- **Alarm.** With the door assumed in the middle of the ticks still possible, 6 rooms of 25 still score 0 at caution 1.5: every one ends within 10 ticks of the door shutting. With the door assumed early, no room scores 0.
+- **People.** The careful planner, 0.677, is above her fair oracle, 0.507, and above her best written program on rooms 0 to 49, 0.585. So the planner gives the people task an upper reference that the fair oracle did not.
+- Plans that hit the cap of 20,000 search steps, of about 250 plans a run: alarm 0 to 3, wind 1, flood 0, people 5 careful and 15 average. A capped plan is the best found so far, not the best.
+- One plan, on battery: 2 to 3.5 s on average, 35 to 70 s at most.
+
+**3. Thinking time charged, careful planner, robot standing while it thinks. Partial: the runs were cut by the sleep.** `--charge 10 20 50`, file `results/tasks/board_planners/T_charged_c1.5_r0.csv`.
+
+| task | rooms so far | reflex | planner, not charged | 1 s a decision | 2 s | 5 s |
+|---|---|---|---|---|---|---|
+| wind | 19 | 0.441 | 0.661 | 0.484 | 0.299 | 0.059 |
+| flood | 13 | 0.521 | 0.761 | 0.395 | 0.293 | 0.191 |
+
+- On both, 1 s a decision already takes the planner down to the reflex or below it. On the timed task that took 2 to 3 s, on fire 2 s.
+- Alarm and people charged: started 08:53, not in yet.
+
+**Not run yet:** glass; the planner that knows the future, on all five; rooms 25 to 49; any of this in the simulator; the reflex acting while the plan is made.

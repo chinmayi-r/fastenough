@@ -1,0 +1,4 @@
+task,room,agent,charge,world,score,ticks,health,commands,think_mean,think_max,steps_max,capped,seconds
+alarm,0,planner_known,0,board,0.9844,271,56.0,9,2.0267,9.0604,2588,0,20.94
+alarm,1,planner_known,0,board,1.0,219,40.0,9,0.1769,0.3696,104,0,3.42
+alarm,2,planner_known,0,board,1.0,339,92.0,10,0.4541,1.5053,449,0,8.49

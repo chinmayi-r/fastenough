@@ -1,0 +1,2 @@
+task,room,agent,charge,world,score,ticks,health,commands,think_mean,think_max,steps_max,capped,seconds
+glass,0,planner_shown,0,board,0.9844,251,54.0,9,3.6057,12.0546,1228,0,35.32

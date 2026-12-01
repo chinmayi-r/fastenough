@@ -1,0 +1,2 @@
+task,room,agent,charge,world,score,ticks,health,commands,think_mean,think_max,steps_max,capped,seconds
+wind,0,planner_known,0,board,0.0,119,0.0,7,4.1471,21.9712,4325,0,30.47
