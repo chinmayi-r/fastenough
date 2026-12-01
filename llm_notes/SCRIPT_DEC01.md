@@ -1,6 +1,6 @@
 # Script for the meeting, Tue Dec 1, 11:00 to 11:30
 
-Deck: https://claude.ai/artifact/MTRr6WDBkLumqv1Hi32WAH, 22 slides. Aim for 12 minutes of talking, so 18 are left for Tom and Liane.
+Deck: https://claude.ai/artifact/MTRr6WDBkLumqv1Hi32WAH, 24 slides. Aim for 12 minutes of talking, so 18 are left for Tom and Liane.
 
 Every slide below has a mark.
 - **Must say.** The meeting needs it.
@@ -83,19 +83,20 @@ Everything on it is said on slides 6, 7, 9 and 12. Use it only as a summary if T
 
 If asked about cost: Opus 13.3 dollars, Jev 6 cents.
 
-### 13 to 15. Task 8, a delicate object in hand. Must say, about one minute for the three slides.
+### 13 to 16. Task 8, a delicate object in hand. Must say, about one minute for the four slides.
 
 "Task 8 is the timed task with 3 of the 8 items made cups. A cup spills when the robot walks at full speed. Walking slowly is 4 times slower and spills nothing. The robot chooses the speed for every walk."
 
-- Slide 14: "Random scores 0.02. The reflex scores 0.50. The planner scores 0.80. The gap is 0.31, and the 95% interval is 0.26 to 0.35. So it passes the three conditions on the grid version."
-- Slide 15: "Charged 1 second a plan the planner scores 0.67, at 2 seconds 0.56, and at 3 seconds 0.43, which is below the reflex."
+- Slide 14, the value of a cup: "At full speed a cup loses 4% of its value per square, so after 25 squares nothing is left."
+- Slide 15: "Random scores 0.02. The reflex scores 0.50. The planner scores 0.80. The gap is 0.31, and the 95% interval is 0.26 to 0.35. So it passes the three conditions on the grid version."
+- Slide 16: "Charged 1 second a plan the planner scores 0.67, at 2 seconds 0.56, and at 3 seconds 0.43, which is below the reflex."
 - Say this too: "It is on the grid version only. It is not built in the simulator. The 3 cups, the 1% and the 4 times are first settings."
 
-### 16. Task 8: one fixed speed against a speed chosen per trip. Skip.
+### 17. Task 8: one fixed speed against a speed chosen per trip. Skip.
 
 One sentence if asked: "Choosing the speed for each trip adds 0.04 to 0.07 over the better fixed speed."
 
-### 17 to 19. Task 3, second version: items that only spoil. Brief.
+### 18 to 21. Task 3, second version: items that only spoil. Brief.
 
 "The task list gives ice and soup as examples for task 3. Those only get worse. So this version has 5 items that start at their best and then fall, and 3 plain items. Nothing rises."
 
@@ -103,11 +104,11 @@ One sentence if asked: "Choosing the speed for each trip adds 0.04 to 0.07 over 
 - "The reflex is high here, 0.70 against 0.56 in the timed task. So the rising items are what makes the timed task hard for the reflex."
 - "Charged 2 seconds a plan the planner is below the reflex."
 
-### 20. Task 14: a fixed number of plans per run. Brief.
+### 22. Task 14: a fixed number of plans per run. Brief.
 
 "Task 14 is a rule that can be added to any task. On the timed task, one plan at the start scores 0.83, five plans 0.87, and a plan before every command 0.89. So a limit on the number of plans changes little on this task."
 
-### 21. Additions to Liane's six tasks. Must say, and say whose work it is first.
+### 23. Additions to Liane's six tasks. Must say, and say whose work it is first.
 
 "The six tasks, their rules and the fair oracle are Liane's. What I added is the steps of the fire task on the same rooms."
 
@@ -118,7 +119,7 @@ One sentence if asked: "Choosing the speed for each trip adds 0.04 to 0.07 over 
 
 What is not finished, if asked: glass has 26 of 50 rooms; the extinguisher has no planner, because a spray changes the fire; nothing of this was played in the simulator, only on the grid version, which equals the simulator for the fast rules.
 
-### 22. Next. Must say.
+### 24. Next. Must say.
 
 Read the four items. Then ask the questions below.
 
