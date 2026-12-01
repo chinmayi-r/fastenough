@@ -2229,3 +2229,4 @@ As the Della session reported it. I have not seen its files. Tag `timed_opus_mea
 - **RRARA version 1 with Opus:** only the 3 rooms ran (mean 0.485; the reflex on those rooms 0.551; difference -0.066, -0.214 to +0.026). The 50-room run, about 6.3 dollars, waits for CR's word.
 - **Money:** Della today 13.81 dollars, the laptop 0.77, together 14.58. Under CR's 20.
 - **Della's state:** commit 9c79cdb on top of b669583, the three new row files, authored there under CR's name, not pushed. Nothing running.
+- **Deck, 20:50:** the all-agents chart has a twelfth bar, Opus charged its real time, 0.49. The model slide has its row and a row for RRARA with Opus marked 3 rooms only. "What the runs say", the plan and "Next" changed to match. Three descriptions on the model slide were shortened to fit. Layout checked on the local preview only.
