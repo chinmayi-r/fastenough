@@ -726,3 +726,31 @@ fastenough/research/fire/
 **Check against the fire planner.** On the fire task, same room, same forecast: the same best value and the same commands as `planner.plan` (rooms 0 and 1: 31.96 and 36.8 for both; 682 and 6,333 search steps against 586 and 6,102). A test holds this.
 
 **Size.** 330 lines in two parts, the search and the tables; 115 for the runner.
+
+## Chunk 20: three more task ideas tried on the timed task's grid version (Dec 1)
+
+**What it is.** CR asked at 09:50 which ideas of the task list are changes of fire or of the timed task, and for the reflex, the planner and the three conditions on some of them, task 8 included. These three need no new board.
+
+```
+fastenough/design/
+  variants.py            <- new: load, random_score, Calls, agents, score, main
+  delicate_grid.py       task 8's trial of Nov 30, used as it is
+  timed_grid.py          the timed board, used as it is
+```
+
+| name | where | what it does |
+|---|---|---|
+| `load` | `design/variants.py` | a saved room as one of three boards: `cups` (3 cups, 1 % a tick, slow 4 times), `spoil` (5 "keep" items and 3 plain), `calls` (the timed task as it is) |
+| `random_score` | the same | the fire task's random agent on the board: go to item k, go home, pick, drop, wait, each equally likely |
+| `Calls` | the same | the planner on what is shown, asked at most K times a run; the reflex acts when no plan is left |
+| `main` | the same | every agent on 50 rooms, with `--charge` for thinking time |
+
+| idea of the task list | board | what changes |
+|---|---|---|
+| task 8, a delicate object in hand | `cups` | 3 of the 8 items spill at full speed; a slow walk is offered |
+| task 3, ice and soup | `spoil` | items start at their best and only fall; nothing rises |
+| task 14, a fixed number of model calls | `calls` | nothing in the room; the planner is asked K times |
+
+**Also read, not run again:** task 2's "two ways out" was on the fire board on Nov 22 (`gate.LAYOUTS["two_wide"]`, rows in `results/firelab_gate/clock_seeds_fast.csv`, with the pick rule of that day): random 0.02, reflex 0.52, planner 0.66, gap +0.14 with interval +0.06 to +0.22. That is under the 0.15 line.
+
+**Size.** 120 lines.

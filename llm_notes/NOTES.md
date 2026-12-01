@@ -2369,3 +2369,31 @@ CR's words, 05:50: "cant you do till jevall nos?;". I read them as: fill every r
 - Layout checked on the local preview: every slide ends at 943 of 1080 or above.
 - The two faults found in Liane's simulator are not on any slide.
 - Script for the meeting: `llm_notes/SCRIPT_DEC01.md`.
+
+## Dec 1 (09:50 to 10:10): three more task ideas on the timed board, and their slides
+
+CR, 09:50: "have I done only 2 tasks? in doc are there more that are a modification of either fire or delay? can we do some? no need to run more than diagnostics ... for task 8 too ... slide 3-6 for each of my tasks ... maybe even slide 7". Deadline 10:45.
+
+- Read the task list doc. Through all the steps: fire and the timed task. Changes of the timed task that need no new board: task 8 (cups), task 3's ice and soup (items that only spoil), task 14 (a fixed number of plans). Task 2's "two ways out" was on the fire board on Nov 22 and fails the third condition there (+0.14).
+- Code: `fastenough/design/variants.py` (DESIGN chunk 20, A126). Run: `python -m fastenough.design.variants --task cups|spoil|calls --charge 0 5 10 20 30 50 --workers 8 --out results/tasks/variants_board/T.csv`. Laptop on mains, grid version, 50 rooms, under 2 minutes each. No simulator, no model, no cost.
+
+| board | random | reflex | planner on what is shown | minus reflex, 95 % interval | every time known |
+|---|---|---|---|---|---|
+| cups (task 8): 3 cups, 1 % a tick, slow 4 times | 0.015 | 0.499 | 0.805 | +0.306, +0.258 to +0.351 | 0.883 |
+| spoil (task 3, second version): 5 that spoil, 3 plain | 0.008 | 0.703 | 0.917 | +0.215, +0.188 to +0.242 | 0.961 |
+| the timed task, for comparison | 0.015 | 0.562 | 0.890 | +0.328, +0.282 to +0.378 | 0.959 |
+
+- On cups a reflex that walks slowly with a cup scores 0.462, below the reflex that always walks fast.
+- Random on the board is the fire task's random agent written again; on the timed task the simulator's random scored 0.003 and this one 0.015.
+
+Thinking time charged, the robot standing before every command:
+
+| board | reflex | 0 s | 0.5 s | 1 s | 2 s | 3 s | 5 s |
+|---|---|---|---|---|---|---|---|
+| cups | 0.499 | 0.805 | 0.742 | 0.667 | 0.558 | 0.426 | 0.241 |
+| spoil | 0.703 | 0.917 | 0.853 | 0.773 | 0.547 | 0.365 | 0.204 |
+
+Task 14 on the timed task, plans allowed per run: 1 plan 0.834, 2 plans 0.835, 3 plans 0.856, 5 plans 0.874, 8 plans 0.874, before every command 0.890; reflex 0.562. One plan at the start gets +0.27 of the +0.33.
+
+- **Deck, version 34, 22 slides.** New after "Agents with a language model": task 8 (task, three conditions, thinking time charged), the Nov 30 task 8 slide retitled "Task 8: one fixed speed against a speed chosen per trip", task 3 second version (the same three slides), task 14 (one slide). Written by `results/slides_dec01/make_variant_pictures.py` and `make_variant_slides.py` from the rows. Layout checked on the local preview only. No simulator slide for any of them: none is built in the simulator.
+- Script updated: `llm_notes/SCRIPT_DEC01.md`.
