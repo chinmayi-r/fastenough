@@ -649,3 +649,80 @@ Rooms 0 to 49, board, thinking time not charged except in the column that says s
 - **Charged 2 s before every command, the planner is close to the reflex in every row:** from 0.037 below it to 0.096 above.
 
 **Size.** 80 lines and 28 of tests.
+
+## Chunk 18: the grid version of Liane's six tasks, in one file (Dec 1)
+
+**What it is.** A room that plays fire, alarm, glass, wind, flood, people and extinguisher with no simulator. It is not a second copy of the rules. It is the simulator's own inner env with kinder taken out from under it.
+
+**Why it can be done this way.** The rule files know only cells and ticks. The env's `step` hands the base move to kinder with `super().step(action)` and does everything else itself (`tasks/fire/env.py:482-563`). So a class placed between the env and kinder in Python's method order receives that call. Nothing of the env is copied or edited.
+
+```
+fastenough/design/
+  rooms_grid.py          <- new: Base, Point, Room, make, play, main
+  test_rooms_grid.py     <- new: 10 tests, none starts the simulator
+fastenough/tasks/fire/
+  env.py                 read, not changed
+  skills.py, interface.py, agents.py     run on a Room unchanged
+fastenough/research/fire/
+  run_tasks.py           its agents run on a Room unchanged
+```
+
+| name | where | what it does |
+|---|---|---|
+| `Base` | `design/rooms_grid.py` | the robot as a point with kinder's pose type |
+| `Point` | the same | what kinder does for the env: the same clip of the move (`base_env.py:523`), the same pose addition (`base_env.py:563`), a move refused if it leaves the grid, enters a blocked cell, or touches the shut door |
+| `Room` | the same | `class Room(ObjectCentricFireLab3DEnv, Point)`. Its method order is Room, the env, Point, kinder. It builds the rule objects as the env's `__init__` does, without pybullet, and blocks the cells the simulator blocks (`gate.FURNITURE` and the partitions) |
+| `make`, `play`, `main` | the same | a room with its `Skills`; one episode of a `run_tasks.py` agent; a table of rows |
+
+**Check against the simulator.** Rooms 0 to 49, the agents Liane stored: random, the reflex, each task's fast rule. Equal means the same score, ticks, health and number of commands.
+
+| task | agents | episodes equal to the simulator's stored rows |
+|---|---|---|
+| fire | random, reflex, reflex_ratio, reflex_batch | 200 of 200 |
+| alarm | random, reflex, reflex_alarm | 150 of 150, with the door's hold; 135 of 150 without it |
+| glass | random, reflex, reflex_step, reflex_sweep | 200 of 200 |
+| wind | random, reflex, reflex_wind | 150 of 150 |
+| flood | random, reflex, reflex_wet | 150 of 150 |
+| people | random, reflex, reflex_items_first | 150 of 150 |
+| extinguisher | random, reflex, reflex_spray, reflex_guard | 200 of 200 |
+
+**The door's hold (A124).** The 15 alarm episodes that differed at first all differed after the door shut. In the simulator the door shuts as soon as the centre of the base has left the doorway's cells (`env.py:525-527`). The base is 0.55 m deep, so its back half is still in the doorway. Every later move is refused as a collision and the robot stands until the episode ends. Seen in kinder on room 36: the reflex's `home` returns "blocked" at tick 114 at $(0.2, -0.1)$ and the run ends on 0.267; without the hold the same reflex banks 0.833. `Room(trap=True)` is the default and has the hold, so the board equals the simulator. `Room(trap=False)` leaves it out.
+
+**What it is not.** It is about as fast as the simulator, not faster: an episode is about 1 s on the laptop on battery. Nearly all of an episode's time is the rule code and the route search, not pybullet. What it gives is the check above, rooms that can be copied, and no pybullet in the way of a planner.
+
+**Size.** 140 lines and 70 of tests.
+
+## Chunk 19: a planner for the rooms (Dec 1)
+
+**What it is.** The fire task's planner (`gate.plan`, `tasks/fire/planner.py`) written once more so that it also knows a door, pieces of glass, wind, water and a person. Every order of commands on tables of the future. Not for the extinguisher: a spray changes the fire, so there is no table.
+
+**Preconditions (rule 2).** The search rests on these. Each is compared with the tasks.
+
+| the search assumes | holds for | breaks for |
+|---|---|---|
+| the hazard never depends on the robot, so its future is one table | fire, alarm, wind, flood, people | extinguisher: not planned. Glass: the pieces change only by a sweep, which is in the state |
+| being earlier is never worse | all five: fire, water and the door only take away | none found |
+| one forecast stands for the future | fire, as on Nov 23 | wind (embers jump and are not forecast; the turn is not forecast), alarm (the hour is one guess). The planner looks again before every command |
+| a walk follows the route found at its start | the planner's tables | the simulator finds the route again after every cell. As for the fire planner |
+
+```
+fastenough/design/
+  rooms_planner.py       <- new: Seen, State, value, reach, walk, act, options, plan, spread, seen_now, true_tables, seen_true
+fastenough/research/fire/
+  rooms_planners.py      <- new: run, play, main (--task, --agent, --charge, --simulator)
+```
+
+| name | where | what it does |
+|---|---|---|
+| `Seen` | `design/rooms_planner.py` | the room as tables: when each cell burns and gets wet, when the door shuts, where the pieces lie, what each item is worth now |
+| `State` | the same | cell, tick, health, bag, banked, items taken, a person along, cells swept |
+| `reach` | the same | from the robot, the best way to every cell at once. Fewest pieces first, then least time. Keeps out of cells that burn on arrival, pieces, the shut door, and the doorway when the door would shut on the robot |
+| `act` | the same | the state after `("get", k)`, `("home",)` or `("clear", cell)`, each get and home also through fire and over glass |
+| `plan` | the same | `gate.plan`'s search: the same bound, the same rule for dropping a state that an earlier one beats |
+| `seen_now` | the same | the tables from what is shown now. The forecast is A123 |
+| `true_tables`, `seen_true` | the same | the room's own future, read off a second `Room` played to the cap. The reference |
+| `run`, `play`, `main` | `research/fire/rooms_planners.py` | one command at a time, on the board or with `--simulator`; `--charge N` makes every decision cost N ticks standing |
+
+**Check against the fire planner.** On the fire task, same room, same forecast: the same best value and the same commands as `planner.plan` (rooms 0 and 1: 31.96 and 36.8 for both; 682 and 6,333 search steps against 586 and 6,102). A test holds this.
+
+**Size.** 330 lines in two parts, the search and the tables; 115 for the runner.
