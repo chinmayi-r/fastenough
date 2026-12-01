@@ -2,12 +2,25 @@
 
 Written Dec 1, 00:33, on CR's ask. Meeting with Tom and Liane: today, Dec 1, 11:00 to 11:30.
 
+**Updated Dec 1, 09:00,** on CR's "cant you do till jev all": the rows down to Jev, for every task. What changed is in section 0.0.
+
 - `[x]` done. `[ ]` not done. `[~]` partly done. `[CR]` waits for a decision of yours.
 - Every number is a mean score over rooms 0 to 49 in the simulator unless it says otherwise.
 - "As reported" means the Della session told me and I have not seen the rows.
 - **My reading of "all 8 tasks":** the 8 tasks that run in the simulator today. That is fire, Liane's six, and the timed task. The delicate object is number 8 on the task list but is not built, so it is section 11.
 
 ## 0. What comes next, in order
+
+### 0.0 Done between 05:50 and 09:00, not in the deck
+
+- [x] **Fire's first-option control:** 0.414, against Jev 0.681 and the reflex 0.598. On fire the menu's order does not explain Jev.
+- [x] **A grid version for all six of Liane's tasks,** one file, made from her own rule code. Equal to the simulator in 1,200 of 1,200 stored episodes, fire included.
+- [x] **A planner for five of the six.** Not the extinguisher.
+- [x] **A picture from above of each of the six:** `results/six_tasks_dec01/six_rooms.png`.
+- [~] **The third condition with a planner, rooms 0 to 24 only:** alarm +0.31, wind +0.24, flood +0.25, people +0.36. Glass is playing. Rooms 25 to 49 are not run.
+- [~] **Thinking time charged,** partly in: on wind and flood 1 s a decision takes the planner down to the reflex or below.
+- **Found on the way: the alarm's door holds the robot in the simulator.** Section 4.3. Liane has not been told.
+- The laptop was on battery and slept from about 06:40 to 08:50.
 
 ### 0.1 Before the meeting at 11:00
 
@@ -78,13 +91,13 @@ This is the fire order and the Nov 23 deck. Sections 3 to 11 use these letters.
 
 | step | fire | alarm | glass | wind | flood | people | extinguisher | timed |
 |---|---|---|---|---|---|---|---|---|
-| A rules, pictures | done | rules only | rules only | rules only | rules only | rules only | rules only | done |
-| B grid version | done | no | no | no | no | no | no | done |
-| C3 planner gap | +0.22 | none | none | none | none | none | none | +0.33 |
+| A rules, pictures | done | from above | from above | from above | from above | from above | from above | done |
+| B grid version | done | done | done | done | done | done | done | done |
+| C3 planner gap | +0.22 | +0.31, 25 rooms | playing | +0.24, 25 rooms | +0.25, 25 rooms | +0.36, 25 rooms | no planner | +0.33 |
 | E2 fair oracle gap | +0.22 | +0.16 | +0.30 | **+0.14** | +0.20 | +0.20 | +0.26 | +0.26 |
-| D two checks | done | no | no | no | no | no | no | done |
+| D two checks | done | playing | no | partly | partly | playing | no | done |
 | F1 Jev | 0.68 | 0.53 | 0.59 | 0.58 | 0.56 | 0.38 | 0.70 | 0.65 |
-| F2 control | not run | 0.12 | 0.31 | 0.29 | 0.31 | 0.00 | 0.41 | 0.64 |
+| F2 control | 0.41 | 0.12 | 0.31 | 0.29 | 0.31 | 0.00 | 0.41 | 0.64 |
 | F3 Opus 0.15 s | 0.86 | 15 rooms | 7 rooms | no | no | no | no | 0.81 |
 | F4 Opus real time | 0.38 | no | no | no | no | no | no | 0.49 |
 | F5 RRARA Jev | 0.58 | no | no | no | no | no | no | 0.55 |
@@ -95,6 +108,7 @@ This is the fire order and the Nov 23 deck. Sections 3 to 11 use these letters.
 
 - The fire and timed rows are yours. The six middle columns are Liane's tasks, read from her files.
 - The timed task's Opus numbers and its fair oracle are as reported.
+- The planner gaps of the six are for the careful planner on the grid version, rooms 0 to 24, against the reflex. "From above" means a picture from the grid version; no picture from the simulator.
 
 ## 3. Fire. Task 1 on the list. Yours.
 
@@ -109,7 +123,7 @@ This is the fire order and the Nov 23 deck. Sections 3 to 11 use these letters.
 
 ### 3.2 Not done
 
-- [ ] F2, the first-option control. I find no run of it on fire in my notes.
+- [x] F2, the first-option control. Run Dec 1: 0.414, -0.184 against the reflex; it dies in 28 of 50 rooms. Jev minus it: +0.267, +0.166 to +0.374.
 - [ ] No person has played.
 - [ ] Run-to-run noise is not measured. Each agent ran once per room.
 - [ ] A program may redraw the future: it can import `numpy`, and every random stream is seeded by the room number. Found Nov 29. The 33 stored programs do not do it. Not closed.
@@ -130,17 +144,22 @@ This is the fire order and the Nov 23 deck. Sections 3 to 11 use these letters.
 - [x] F1 Jev 0.528, level with the reflex. F2 control 0.123. Laptop, Nov 30.
 - [~] F3 Opus, rooms 0 to 14 only: 0.640.
 
-### 4.2 Missing against the fire steps
+### 4.2 Against the fire steps
 
-- [ ] A2, A3 pictures.
-- [ ] B1 grid version. C3 planner. C4 reference. B3.
-- [ ] D1, D2.
+- [x] A2 picture from above. [ ] A3 picture from the simulator.
+- [x] B1 grid version, B3: 150 of 150 stored episodes equal, with the door's hold.
+- [~] C3 planner, rooms 0 to 24: 0.767 with the door assumed early, gap +0.307, +0.224 to +0.396. Her fair oracle on those rooms: 0.617.
+- [ ] C4 the planner that knows the future: playing. Rooms 25 to 49. C5 in the simulator.
+- [ ] D1 thinking time charged: playing. D2: one plan is 2 to 3 s on battery.
 - [ ] F3 on all 50 rooms. F4, F5, F6.
 - [ ] I1 chart. J1 choices in the assumptions log.
 
 ### 4.3 Flags
 
-- **The interval of the gap goes under 0.15.**
+- **The door holds the robot (A124).** In the simulator the door shuts on the back half of a robot walking out of the doorway, and the robot cannot move again. Seen in kinder on room 36: the reflex ends on 0.27, and on 0.83 without the hold. It caught the stored reflex in rooms 8, 21, 23 and 36 of 0 to 49. Every stored alarm number has it in. I read it as a fault, not a rule. Nothing of hers was changed.
+- [CR] Tell Liane about the door, or not.
+- **The planner needs the door assumed early.** Assumed in the middle of the ticks still possible, it loses its whole bag in 6 of 25 rooms.
+- With her fair oracle the interval of the gap goes under 0.15. With the planner it does not, on 25 rooms.
 - Liane says herself it is the weakest task and should bite harder. That is on her own not-done list.
 
 ## 5. Glass. Task 10 on the list. Liane's.
@@ -154,9 +173,10 @@ This is the fire order and the Nov 23 deck. Sections 3 to 11 use these letters.
 - [x] F1 Jev 0.586, ahead of the reflex by 0.128. F2 control 0.310.
 - [~] F3 Opus, rooms 0 to 6 only: 0.620. Her spending cap was reached.
 
-### 5.2 Missing against the fire steps
+### 5.2 Against the fire steps
 
-- [ ] A2, A3. B1, B3. C3, C4. D1, D2.
+- [x] A2 from above. B1, B3: 200 of 200 stored episodes equal.
+- [ ] C3, C4: the planner is playing rooms 0 to 24. A3. D1, D2.
 - [ ] F3 on 50 rooms. Her own list has rooms 7 to 14, about 6 dollars.
 - [ ] F4, F5, F6. I1. J1.
 
@@ -172,14 +192,18 @@ This is the fire order and the Nov 23 deck. Sections 3 to 11 use these letters.
 - [x] E2 fair oracle 0.643. G programs: 0.615 and 0.656. H.
 - [x] F1 Jev 0.583, ahead of the reflex by 0.078. F2 control 0.292.
 
-### 6.2 Missing against the fire steps
+### 6.2 Against the fire steps
 
-- [ ] A2, A3. B1, B3. C3, C4. D1, D2.
+- [x] A2 from above. B1, B3: 150 of 150 stored episodes equal.
+- [~] C3 careful planner, rooms 0 to 24: 0.677, gap +0.237, +0.092 to +0.366. Her fair oracle there: 0.595.
+- [~] D1, 19 rooms: 0.66 not charged, 0.48 at 1 s a decision, 0.30 at 2 s, 0.06 at 5 s. Reflex 0.44.
+- [ ] C4 playing. Rooms 25 to 49. A3. C5.
 - [ ] F3, F4, F5, F6: no Opus run at all. I1. J1.
 
 ### 6.3 Flags
 
-- **The gap is +0.138, under the 0.15 line,** with an agent that cannot see the future. It passes only with the oracle that can.
+- **With her fair oracle the gap is +0.138, under the 0.15 line.** With the careful planner it is +0.24 on rooms 0 to 24, but the interval starts at +0.09. 25 rooms do not settle it.
+- The planner with the average forecast scores 0.46, level with the reflex: it dies or loses its bag in 11 of 25 rooms. Embers and the turn are not in the forecast.
 - A program from the planner's games scores above the fair oracle.
 
 ## 7. Flood. Part of task 2 on the list. Liane's.
@@ -190,9 +214,12 @@ This is the fire order and the Nov 23 deck. Sections 3 to 11 use these letters.
 - [x] E2 fair oracle 0.723, gap +0.197. G programs: 0.583 and 0.635. H.
 - [x] F1 Jev 0.561, level with the reflex. F2 control 0.308.
 
-### 7.2 Missing against the fire steps
+### 7.2 Against the fire steps
 
-- [ ] A2, A3. B1, B3. C3, C4. D1, D2.
+- [x] A2 from above. B1, B3: 150 of 150 stored episodes equal.
+- [~] C3 careful planner, rooms 0 to 24: 0.776, gap +0.246, +0.147 to +0.329. Her fair oracle there: 0.698.
+- [~] D1, 13 rooms: 0.76 not charged, 0.40 at 1 s a decision, 0.29 at 2 s, 0.19 at 5 s. Reflex 0.52.
+- [ ] C4 playing. Rooms 25 to 49. A3. C5.
 - [ ] F3, F4, F5, F6. I1. J1.
 
 ## 8. People. A person to bring out. Liane's.
@@ -206,14 +233,17 @@ It is not task 5 on the list, people walking through the room. It is closest to 
 - [x] G programs: 0.585 and 0.509. H.
 - [x] F1 Jev 0.382, level with the reflex. F2 control 0.000.
 
-### 8.2 Missing against the fire steps
+### 8.2 Against the fire steps
 
-- [ ] A2, A3. B1, B3. C3, C4. D1, D2.
+- [x] A2 from above. B1, B3: 150 of 150 stored episodes equal.
+- [~] C3 careful planner, rooms 0 to 24: 0.677, gap +0.361, +0.264 to +0.462. Her fair oracle there: 0.507.
+- [ ] D1 playing. C4 playing. Rooms 25 to 49. A3. C5.
 - [ ] F3, F4, F5, F6. I1. J1.
 
 ### 8.3 Flags
 
-- **A written program, 0.585, is above the fair oracle, 0.543.** So the fair oracle is not an upper reference here, and the third condition has no sound number.
+- **A written program, 0.585, is above the fair oracle, 0.543.** So the fair oracle is not an upper reference here.
+- **The careful planner, 0.677 on rooms 0 to 24, is above both.** So the third condition now has a number: +0.36. The program's 0.585 is on rooms 0 to 49, so the two are not on the same rooms yet.
 - The interval of the gap goes under 0.15.
 
 ## 9. Extinguisher. Part of task 2 on the list. Liane's.
@@ -224,9 +254,11 @@ It is not task 5 on the list, people walking through the room. It is closest to 
 - [x] E2 fair oracle 0.857, gap +0.260. G programs: 0.702 and 0.724. H.
 - [x] F1 Jev 0.697, ahead of the reflex by 0.099. F2 control 0.414.
 
-### 9.2 Missing against the fire steps
+### 9.2 Against the fire steps
 
-- [ ] A2, A3. B1, B3. C3, C4. D1, D2.
+- [x] A2 from above. B1, B3: 200 of 200 stored episodes equal.
+- [ ] C3, C4: no planner. A spray changes the fire, so the planner's tables do not exist. It needs a search that plays the room forward. Not written.
+- [ ] A3. D1, D2.
 - [ ] F3, F4, F5, F6. I1. J1.
 
 ### 9.3 Flags
@@ -339,7 +371,8 @@ It is not task 5 on the list, people walking through the room. It is closest to 
 
 - [ ] **RRARA with a command that can be cut short.** On the board, the reflex acting while a plan is made scores 0.73 at 2 s if its walk can be cut, and 0.66 if not. RRARA version 1 never cuts. This is Tom's fast-and-slow idea, and it is not built with a model.
 - [ ] What is left for thinking during the run, per task: the best agent that looks again minus the best that thinks only before. By Liane's method it is 0.01 to 0.05 on five tasks.
-- [CR] Both methods on every task: yours on Liane's six, and hers on the timed task. Yours on her six means a board and a planner per task. That is the largest single block of work on this page, six times section 10.2 to 10.4.
+- [~] Your method on Liane's six: started Dec 1 on your word. One grid version and one planner cover five of them. Left: glass, rooms 25 to 49, the reference, the simulator, the extinguisher's planner, the charts.
+- [CR] Her method on the timed task: a written program. Not started.
 - [CR] If yes, which task first. Wind and the alarm are the two whose third condition is in doubt.
 
 ### 12.2 Housekeeping
