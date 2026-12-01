@@ -2213,3 +2213,19 @@ As the Della session reported it. I have not seen its files. Rooms 0 to 2 of the
 - **Against the 10.50 cap:** 0.64 + 4.34 + 6.28 = 11.26, over. So Della started only Opus at its real time on rooms 0 to 49 (`timed_opus_measured_rooms_0`, budget variable 9.8) and did not start RRARA with Opus.
 - **RRARA with Opus on rooms 0 to 49 would put the day at about 20.6 dollars** (0.77 laptop + 8.54 + 0.64 + 4.34 + 6.28). Over CR's 20, so it waits for her word.
 - Della's own note: it took CR's "Yes, run both" as her go-ahead against her Nov 23 instruction there to start nothing.
+
+## Nov 30 (20:35): Opus charged its real call time on the timed task, rooms 0 to 49 (Della)
+
+As the Della session reported it. I have not seen its files. Tag `timed_opus_measured_rooms_0`, `--agents model --model claude-opus-5-5 --call-time measured --no-board`, 22 minutes, 4.63 dollars.
+
+- **Mean score 0.491.** Below the reflex (0.562) by 0.071, 95 % interval -0.137 to -0.017; ahead in 17 rooms, behind in 30, level in 3.
+- **Against Opus charged 0.15 s a call (0.805):** -0.314, -0.355 to -0.275; behind in 49 of 50 rooms.
+- **Against the planner on what is shown (0.890):** -0.399, -0.444 to -0.356.
+- **The time:** 2.27 s a call on average, 7.61 s at most, 529 calls. The robot stood for 245 of the 500 ticks a room on average, 182 to 323. 10.6 calls a room, against 21.7 when a call was charged 0.15 s.
+- **The grid version's check 1 said this before any model ran:** a thinker that stands for 2 s before every command scores 0.62, and 0.45 at 3 s. Opus at a real 2.3 s scores 0.49.
+- **Not repeatable room by room:** room 0 scored 0.688 here and 0.438 in the 3-room trial; room 2 0.422 and 0.000. With real time charged, the score depends on how long the API took at that moment.
+- By room: 0.688 0.495 0.422 0.295 0.000 0.558 0.727 0.577 0.456 0.473 | 0.554 0.450 0.588 0.531 0.512 0.675 0.529 0.433 0.518 0.528 | 0.583 0.441 0.395 0.758 0.594 0.324 0.276 0.400 0.708 0.643 | 0.556 0.185 0.398 0.548 0.444 0.554 0.400 0.232 0.669 0.327 | 0.508 0.788 0.494 0.353 0.610 0.359 0.433 0.434 0.514 0.601.
+- 726,914 tokens in, 86,356 out. Every call ended normally.
+- **RRARA version 1 with Opus:** only the 3 rooms ran (mean 0.485; the reflex on those rooms 0.551; difference -0.066, -0.214 to +0.026). The 50-room run, about 6.3 dollars, waits for CR's word.
+- **Money:** Della today 13.81 dollars, the laptop 0.77, together 14.58. Under CR's 20.
+- **Della's state:** commit 9c79cdb on top of b669583, the three new row files, authored there under CR's name, not pushed. Nothing running.
