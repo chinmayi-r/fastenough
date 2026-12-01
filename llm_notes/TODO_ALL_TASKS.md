@@ -13,7 +13,7 @@ Written Dec 1, 00:33, on CR's ask. Meeting with Tom and Liane: today, Dec 1, 11:
 
 - [ ] **You read the five slides I changed last night:** plan, all-agents chart, what the runs say, agents with a model, next. Layout is checked on a local preview only.
 - [ ] **You decide what to say about RRARA with Opus.** The slide says "3 rooms only". See 0.3.
-- [ ] **You merge and push,** if Tom or Liane should see the code today. The laptop has 13 commits past your push. Della has 2 commits of result files. Section 12.2 has the steps.
+- [ ] **You merge and push,** if Tom or Liane should see the code today. The laptop has 15 commits past your push. Della has 2 commits of result files. Section 12.2 has the steps.
 - [ ] Nothing else is needed for the deck. The deck argues the timed task end to end.
 
 ### 0.2 After the meeting, no decision needed
@@ -298,7 +298,7 @@ It is not task 5 on the list, people walking through the room. It is closest to 
 - [x] I1 chart of twelve agents. I2 what the runs say. I3 deck of 14 slides.
 - [x] J1 A107 to A122. J3 17 tests of the timed agents pass on the laptop; 285 tests of the branch on Della, as reported.
 - [ ] J2 the task list doc has no entry for the timed task. I will draft it. Pasting it is yours.
-- [ ] J4 13 laptop commits and 2 Della commits are not pushed.
+- [ ] J4 15 laptop commits and 2 Della commits are not pushed.
 - [CR] Checklist item 6, and the interface version. It stays "3" so Liane's test and `PROGRAM_API.md` hold. A109.
 
 ## 11. Delicate object in hand. Task 8 on the list. Yours. Not built.
