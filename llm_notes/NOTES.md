@@ -2235,3 +2235,4 @@ As the Della session reported it. I have not seen its files. Tag `timed_opus_mea
 
 - `llm_notes/TODO_ALL_TASKS.md`, on CR's ask: the steps every task goes through, what is done and not done for the 8 tasks that run today, task 8 of the list, the method, housekeeping. Read from the audit, the two slide plans, the task list doc and `TASKS.md`. Nothing was run.
 - The meeting with Tom and Liane is Dec 1, 11:00 to 11:30, from the calendar.
+- **The trick check (00:36), board, 116 s:** the planner with exact times has full marks in 16 of rooms 0 to 49 (1, 4, 6, 7, 9, 12, 19, 22, 24, 28, 34, 35, 36, 37, 40, 49). Every one of those plans fetches all 8 items in 1 to 3 trips home, with a largest bag of 4 to 8, and ends between tick 204 and 469. 0 to 2 commands wait for a rise. No single command wins a room, unlike the extinguisher's one spray. The bag of up to 8 is what allows it.

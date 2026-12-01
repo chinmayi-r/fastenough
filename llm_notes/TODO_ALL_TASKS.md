@@ -20,7 +20,7 @@ Written Dec 1, 00:33, on CR's ask. Meeting with Tom and Liane: today, Dec 1, 11:
 
 - [ ] Bring Della's rows to the laptop and check every "as reported" number against them. Section 12.2.
 - [ ] Draft the timed task's entry for the task list doc, for you to paste. Section 10.9.
-- [ ] Read the 16 rooms where the exact-times planner gets full marks, to rule out a trick. Section 10.3.
+- [x] Read the 16 rooms where the exact-times planner gets full marks, to rule out a trick. Done Dec 1, none found. Section 10.3.
 
 ### 0.3 After the meeting, needs your yes
 
@@ -254,7 +254,7 @@ It is not task 5 on the list, people walking through the room. It is closest to 
 - [x] C4 planner with exact times 0.959. Not knowing costs 0.07.
 - [x] C5 the same in the simulator.
 - [x] The same planner with one item per trip: 0.728. Half of the gap is the bag.
-- [ ] The exact-times planner has full marks in 16 of 50 rooms. Not read for a trick.
+- [x] The exact-times planner has full marks in 16 of 50 rooms. Read for a trick on Dec 1: none found. Each plan fetches all 8 items in 1 to 3 trips home and ends between tick 204 and 469. No single command wins a room. What makes full marks possible is the bag, which holds up to 8.
 - [CR] The third bar. The deck uses the planner on what is shown with any bag.
 
 ### 10.4 D, two checks
