@@ -2230,3 +2230,8 @@ As the Della session reported it. I have not seen its files. Tag `timed_opus_mea
 - **Money:** Della today 13.81 dollars, the laptop 0.77, together 14.58. Under CR's 20.
 - **Della's state:** commit 9c79cdb on top of b669583, the three new row files, authored there under CR's name, not pushed. Nothing running.
 - **Deck, 20:37:** the all-agents chart has a twelfth bar, Opus charged its real time, 0.49. The model slide has its row and a row for RRARA with Opus marked 3 rooms only. "What the runs say", the plan and "Next" changed to match. Three descriptions on the model slide were shortened to fit. Layout checked on the local preview only.
+
+## Dec 1 (00:33): a to-do list for every task
+
+- `llm_notes/TODO_ALL_TASKS.md`, on CR's ask: the steps every task goes through, what is done and not done for the 8 tasks that run today, task 8 of the list, the method, housekeeping. Read from the audit, the two slide plans, the task list doc and `TASKS.md`. Nothing was run.
+- The meeting with Tom and Liane is Dec 1, 11:00 to 11:30, from the calendar.
