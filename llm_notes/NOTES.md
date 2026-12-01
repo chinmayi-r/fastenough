@@ -2196,3 +2196,20 @@ Della's part is as the Della session reported it. I have not seen its files.
 - **Sent to the Della session, with her words quoted:** 3 rooms of each first (`--tag timed_opus_measured_3rooms --agents model --call-time measured`, and `--tag timed_rrara1_opus_3rooms --agents rrara1 --accounting free`, both `--model claude-opus-5-5 --no-board`, rooms 0 to 2), then a cost report, then rooms 0 to 49 of each if both fit.
 - **The cap, my arithmetic and not her words:** 9.31 dollars spent today on both machines, so the new runs, trials included, stop at 10.50 dollars. If only one fits, Opus at its real time runs and RRARA with Opus stops. Free accounting only; no strict run, no other rooms, no push.
 - Nothing has come back yet.
+
+## Nov 30 (20:12): Della's 3-room trials of the two Opus runs; Opus at its real time started, RRARA with Opus stopped
+
+As the Della session reported it. I have not seen its files. Rooms 0 to 2 of the timed task; 3 rooms say little.
+
+| room | reflex (laptop) | Opus, 0.15 s charged | Opus, real time charged | RRARA v1 with Opus, checker free | planner on what is shown (laptop) |
+|---|---|---|---|---|---|
+| 0 | 0.484 | 0.769 | 0.438 | 0.475 | 0.819 |
+| 1 | 0.696 | 0.882 | 0.643 | 0.482 | 0.999 |
+| 2 | 0.473 | 0.689 | 0.000 | 0.498 | 0.779 |
+| mean | 0.551 | 0.780 | 0.360 | 0.485 | 0.866 |
+
+- **Opus charged its real time** (`timed_opus_measured_3rooms`): 9.7 calls a room, 2.52 s a call, 24.3 s of standing a room, which is 217 to 285 of the 500 ticks. Below the reflex in all three rooms. 0.26 dollars; rooms 0 to 49 put at 4.34 dollars, about 25 minutes.
+- **RRARA version 1 with Opus** (`timed_rrara1_opus_3rooms`, measured call time, free accounting): 11.3 calls a room, 3.22 s a call. 34 checks: "valid" 22 times, a replacement 12 times, of which 9 were taken at the next decision and 3 were no longer on the menu. Of the 31 checks with a next decision, 17 answers were ready only after that decision had been made. 0.38 dollars; rooms 0 to 49 put at 6.28 dollars, about 35 minutes.
+- **Against the 10.50 cap:** 0.64 + 4.34 + 6.28 = 11.26, over. So Della started only Opus at its real time on rooms 0 to 49 (`timed_opus_measured_rooms_0`, budget variable 9.8) and did not start RRARA with Opus.
+- **RRARA with Opus on rooms 0 to 49 would put the day at about 20.6 dollars** (0.77 laptop + 8.54 + 0.64 + 4.34 + 6.28). Over CR's 20, so it waits for her word.
+- Della's own note: it took CR's "Yes, run both" as her go-ahead against her Nov 23 instruction there to start nothing.
