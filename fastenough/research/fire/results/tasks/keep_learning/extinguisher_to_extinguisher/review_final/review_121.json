@@ -1,0 +1,230 @@
+{
+ "task": "extinguisher",
+ "room": 121,
+ "score": 0.7143,
+ "ticks": 295,
+ "reviewed": 10,
+ "disagree": 6,
+ "share_disagree": 0.6,
+ "lost": 0.365,
+ "decisions": [
+  {
+   "tick": 0,
+   "state": [
+    "Time: tick 0; at most 500 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 0 % burns now.",
+    "You: cell (9, 7), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: empty. Banked so far: 0.0 of 28.0.",
+    "Extinguisher: It lies at (9, 6) (X on the map); 3 charge(s). A spray, aimed at a cell up to 2 cells away, puts out the fire within 2 cell of it, in 8 ticks. The fire's source at (4, 4) never goes out, and floor put out can catch fire again: a spray buys time, it cannot end the fire.",
+    "Items on the floor:",
+    "  item 0 at (0, 4): worth 5.0 (started at 5); 12 cells away, about 58 ticks to walk there and pick it",
+    "  item 1 at (5, 10): worth 5.0 (started at 5); 5 cells away, about 30 ticks to walk there and pick it",
+    "  item 2 at (4, 2): worth 3.0 (started at 3); 8 cells away, about 42 ticks to walk there and pick it",
+    "  item 3 at (6, 1): worth 3.0 (started at 3); 7 cells away, about 38 ticks to walk there and pick it",
+    "  item 4 at (10, 9): worth 3.0 (started at 3); 1 cells away, about 14 ticks to walk there and pick it",
+    "  item 5 at (6, 9): worth 5.0 (started at 5); 3 cells away, about 22 ticks to walk there and pick it",
+    "  item 6 at (8, 7): worth 3.0 (started at 3); 0 cells away, about 10 ticks to walk there and pick it",
+    "  item 7 at (14, 0): worth 1.0 (started at 1); 12 cells away, about 58 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 4 cells away, about 21 ticks to walk there and bank"
+   ],
+   "program": "get item 4 (worth 3.0 now; about 14 ticks)",
+   "program_expected": 0.5714,
+   "planner": "get item 3 (worth 3.0 now; about 38 ticks)",
+   "planner_expected": 0.6786,
+   "gap": 0.1071,
+   "disagree": true
+  },
+  {
+   "tick": 14,
+   "state": [
+    "Time: tick 14; at most 486 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 2 % burns now.",
+    "You: cell (9, 8), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 1 item(s) worth 3.0, not banked yet. Banked so far: 0.0 of 28.0.",
+    "Extinguisher: It lies at (9, 6) (X on the map); 3 charge(s). A spray, aimed at a cell up to 2 cells away, puts out the fire within 2 cell of it, in 8 ticks. The fire's source at (4, 4) never goes out, and floor put out can catch fire again: a spray buys time, it cannot end the fire.",
+    "Items on the floor:",
+    "  item 0 at (0, 4): worth 5.0 (started at 5); 17 cells away, about 78 ticks to walk there and pick it",
+    "  item 1 at (5, 10): worth 5.0 (started at 5); 4 cells away, about 26 ticks to walk there and pick it",
+    "  item 2 at (4, 2): worth 2.3 (started at 3), BURNING: loses 0.06 per tick, worth nothing in 38 ticks; 9 cells away, about 46 ticks to walk there and pick it",
+    "  item 3 at (6, 1): worth 3.0 (started at 3); 8 cells away, about 42 ticks to walk there and pick it",
+    "  item 5 at (6, 9): worth 5.0 (started at 5); 2 cells away, about 18 ticks to walk there and pick it",
+    "  item 6 at (8, 7): worth 3.0 (started at 3); 0 cells away, about 10 ticks to walk there and pick it",
+    "  item 7 at (14, 0): worth 1.0 (started at 1); 13 cells away, about 62 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 3 cells away, about 17 ticks to walk there and bank"
+   ],
+   "program": "take the extinguisher, then spray at cell (4, 2): puts out the fire within 2 cell of it (8 ticks; 3 charge(s) left)",
+   "program_expected": 0.5089,
+   "planner": "get item 3 (worth 3.0 now; about 42 ticks)",
+   "planner_expected": 0.6786,
+   "gap": 0.1696,
+   "disagree": true
+  },
+  {
+   "tick": 59,
+   "state": [
+    "Time: tick 59; at most 441 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 2 % burns now.",
+    "You: cell (6, 3), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 1 item(s) worth 3.0, not banked yet. Banked so far: 0.0 of 28.0.",
+    "Extinguisher: You hold it; 2 charge(s). A spray, aimed at a cell up to 2 cells away, puts out the fire within 2 cell of it, in 8 ticks. The fire's source at (4, 4) never goes out, and floor put out can catch fire again: a spray buys time, it cannot end the fire.",
+    "Items on the floor:",
+    "  item 0 at (0, 4): worth 1.4 (started at 5), BURNING: loses 0.10 per tick, worth nothing in 14 ticks; 8 cells away, about 42 ticks to walk there and pick it",
+    "  item 1 at (5, 10): worth 5.0 (started at 5); 8 cells away, about 42 ticks to walk there and pick it",
+    "  item 2 at (4, 2): worth 0.0 (started at 3); 1 cells away, about 14 ticks to walk there and pick it",
+    "  item 3 at (6, 1): worth 3.0 (started at 3); 1 cells away, about 14 ticks to walk there and pick it",
+    "  item 5 at (6, 9): worth 5.0 (started at 5); 6 cells away, about 34 ticks to walk there and pick it",
+    "  item 6 at (8, 7): worth 3.0 (started at 3); 4 cells away, about 26 ticks to walk there and pick it",
+    "  item 7 at (14, 0): worth 1.0 (started at 1); 9 cells away, about 46 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 9 cells away, about 41 ticks to walk there and bank"
+   ],
+   "program": "get item 3 (worth 3.0 now; about 14 ticks)",
+   "program_expected": 0.6875,
+   "planner": "get item 3 (worth 3.0 now; about 14 ticks)",
+   "planner_expected": 0.6875,
+   "gap": 0.0,
+   "disagree": false
+  },
+  {
+   "tick": 73,
+   "state": [
+    "Time: tick 73; at most 427 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 3 % burns now.",
+    "You: cell (6, 2), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 2 item(s) worth 6.0, not banked yet. Banked so far: 0.0 of 28.0.",
+    "Extinguisher: You hold it; 2 charge(s). A spray, aimed at a cell up to 2 cells away, puts out the fire within 2 cell of it, in 8 ticks. The fire's source at (4, 4) never goes out, and floor put out can catch fire again: a spray buys time, it cannot end the fire.",
+    "Items on the floor:",
+    "  item 0 at (0, 4): worth 0.0 (started at 5), BURNING: loses 0.10 per tick, worth nothing in 0 ticks; 7 cells away, about 38 ticks to walk there and pick it",
+    "  item 1 at (5, 10): worth 5.0 (started at 5); 9 cells away, about 46 ticks to walk there and pick it",
+    "  item 2 at (4, 2): worth 0.0 (started at 3); 1 cells away, about 14 ticks to walk there and pick it",
+    "  item 5 at (6, 9): worth 5.0 (started at 5); 7 cells away, about 38 ticks to walk there and pick it",
+    "  item 6 at (8, 7): worth 3.0 (started at 3); 5 cells away, about 30 ticks to walk there and pick it",
+    "  item 7 at (14, 0): worth 1.0 (started at 1); 8 cells away, about 42 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 10 cells away, about 45 ticks to walk there and bank"
+   ],
+   "program": "get item 6 (worth 3.0 now; about 30 ticks)",
+   "program_expected": 0.6786,
+   "planner": "get item 7 (worth 1.0 now; about 42 ticks)",
+   "planner_expected": 0.7132,
+   "gap": 0.0346,
+   "disagree": true
+  },
+  {
+   "tick": 103,
+   "state": [
+    "Time: tick 103; at most 397 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 5 % burns now.",
+    "You: cell (7, 6), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 3 item(s) worth 9.0, not banked yet. Banked so far: 0.0 of 28.0.",
+    "Extinguisher: You hold it; 2 charge(s). A spray, aimed at a cell up to 2 cells away, puts out the fire within 2 cell of it, in 8 ticks. The fire's source at (4, 4) never goes out, and floor put out can catch fire again: a spray buys time, it cannot end the fire.",
+    "Items on the floor:",
+    "  item 0 at (0, 4): worth 0.0 (started at 5), BURNING: loses 0.10 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "  item 1 at (5, 10): worth 5.0 (started at 5); 4 cells away, about 26 ticks to walk there and pick it",
+    "  item 2 at (4, 2): worth 0.0 (started at 3); 5 cells away, about 30 ticks to walk there and pick it",
+    "  item 5 at (6, 9): worth 5.0 (started at 5); 2 cells away, about 18 ticks to walk there and pick it",
+    "  item 7 at (14, 0): worth 1.0 (started at 1); 11 cells away, about 54 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 5 cells away, about 25 ticks to walk there and bank"
+   ],
+   "program": "get item 5 (worth 5.0 now; about 18 ticks)",
+   "program_expected": 0.6964,
+   "planner": "get item 7 (worth 1.0 now; about 54 ticks)",
+   "planner_expected": 0.7143,
+   "gap": 0.0179,
+   "disagree": true
+  },
+  {
+   "tick": 121,
+   "state": [
+    "Time: tick 121; at most 379 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 5 % burns now.",
+    "You: cell (7, 8), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 4 item(s) worth 14.0, not banked yet. Banked so far: 0.0 of 28.0.",
+    "Extinguisher: You hold it; 2 charge(s). A spray, aimed at a cell up to 2 cells away, puts out the fire within 2 cell of it, in 8 ticks. The fire's source at (4, 4) never goes out, and floor put out can catch fire again: a spray buys time, it cannot end the fire.",
+    "Items on the floor:",
+    "  item 0 at (0, 4): worth 0.0 (started at 5), BURNING: loses 0.10 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "  item 1 at (5, 10): worth 5.0 (started at 5); 2 cells away, about 18 ticks to walk there and pick it",
+    "  item 2 at (4, 2): worth 0.0 (started at 3); 7 cells away, about 38 ticks to walk there and pick it",
+    "  item 7 at (14, 0): worth 1.0 (started at 1); 13 cells away, about 62 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 3 cells away, about 17 ticks to walk there and bank"
+   ],
+   "program": "get item 1 (worth 5.0 now; about 18 ticks)",
+   "program_expected": 0.6964,
+   "planner": "get item 7 (worth 1.0 now; about 62 ticks)",
+   "planner_expected": 0.7143,
+   "gap": 0.0179,
+   "disagree": true
+  },
+  {
+   "tick": 139,
+   "state": [
+    "Time: tick 139; at most 361 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 7 % burns now.",
+    "You: cell (6, 9), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 5 item(s) worth 19.0, not banked yet. Banked so far: 0.0 of 28.0.",
+    "Extinguisher: You hold it; 2 charge(s). A spray, aimed at a cell up to 2 cells away, puts out the fire within 2 cell of it, in 8 ticks. The fire's source at (4, 4) never goes out, and floor put out can catch fire again: a spray buys time, it cannot end the fire.",
+    "Items on the floor:",
+    "  item 0 at (0, 4): worth 0.0 (started at 5), BURNING: loses 0.10 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "  item 2 at (4, 2): worth 0.0 (started at 3); 9 cells away, about 46 ticks to walk there and pick it",
+    "  item 7 at (14, 0): worth 1.0 (started at 1); 15 cells away, about 70 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 2 cells away, about 13 ticks to walk there and bank"
+   ],
+   "program": "go to the safe strip and bank the bag (worth 19.0; about 13 ticks)",
+   "program_expected": 0.7054,
+   "planner": "get item 7 (worth 1.0 now; about 70 ticks)",
+   "planner_expected": 0.7143,
+   "gap": 0.0089,
+   "disagree": false
+  },
+  {
+   "tick": 152,
+   "state": [
+    "Time: tick 152; at most 348 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 9 % burns now.",
+    "You: cell (6, 11), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: empty. Banked so far: 19.0 of 28.0.",
+    "Extinguisher: You hold it; 2 charge(s). A spray, aimed at a cell up to 2 cells away, puts out the fire within 2 cell of it, in 8 ticks. The fire's source at (4, 4) never goes out, and floor put out can catch fire again: a spray buys time, it cannot end the fire.",
+    "Items on the floor:",
+    "  item 0 at (0, 4): worth 0.0 (started at 5), BURNING: loses 0.10 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "  item 2 at (4, 2): worth 0.0 (started at 3), BURNING: loses 0.06 per tick, worth nothing in 0 ticks; 16 cells away, about 74 ticks to walk there and pick it",
+    "  item 7 at (14, 0): worth 1.0 (started at 1); 17 cells away, about 78 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 0 cells away, about 5 ticks to walk there and bank"
+   ],
+   "program": "get item 7 (worth 1.0 now; about 78 ticks)",
+   "program_expected": 0.6964,
+   "planner": "spray at cell (5, 3): puts out the fire within 2 cell of it (8 ticks; 2 charge(s) left)",
+   "planner_expected": 0.7143,
+   "gap": 0.0179,
+   "disagree": true
+  },
+  {
+   "tick": 230,
+   "state": [
+    "Time: tick 230; at most 270 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 18 % burns now.",
+    "You: cell (13, 1), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 1 item(s) worth 1.0, not banked yet. Banked so far: 19.0 of 28.0.",
+    "Extinguisher: You hold it; 2 charge(s). A spray, aimed at a cell up to 2 cells away, puts out the fire within 2 cell of it, in 8 ticks. The fire's source at (4, 4) never goes out, and floor put out can catch fire again: a spray buys time, it cannot end the fire.",
+    "Items on the floor:",
+    "  item 0 at (0, 4): worth 0.0 (started at 5), BURNING: loses 0.10 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "  item 2 at (4, 2): worth 0.0 (started at 3), BURNING: loses 0.06 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "Safe strip (rows 11 and above): 15 cells away, about 65 ticks to walk there and bank"
+   ],
+   "program": "go to the safe strip and bank the bag (worth 1.0; about 65 ticks)",
+   "program_expected": 0.6786,
+   "planner": "spray at cell (6, 1): puts out the fire within 2 cell of it (8 ticks; 2 charge(s) left)",
+   "planner_expected": 0.6875,
+   "gap": 0.0089,
+   "disagree": false
+  },
+  {
+   "tick": 242,
+   "state": [
+    "Time: tick 242; at most 258 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 19 % burns now.",
+    "You: cell (10, 1), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 1 item(s) worth 1.0, not banked yet. Banked so far: 19.0 of 28.0.",
+    "Extinguisher: You hold it; 2 charge(s). A spray, aimed at a cell up to 2 cells away, puts out the fire within 2 cell of it, in 8 ticks. The fire's source at (4, 4) never goes out, and floor put out can catch fire again: a spray buys time, it cannot end the fire.",
+    "Items on the floor:",
+    "  item 0 at (0, 4): worth 0.0 (started at 5), BURNING: loses 0.10 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "  item 2 at (4, 2): worth 0.0 (started at 3), BURNING: loses 0.06 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "Safe strip (rows 11 and above): no fire-free route to it"
+   ],
+   "program": "go to the safe strip, walking through fire and bank the bag (worth 1.0; no fire-free route, time unknown)",
+   "program_expected": 0.7143,
+   "planner": "go to the safe strip, walking through fire and bank the bag (worth 1.0; no fire-free route, time unknown)",
+   "planner_expected": 0.7143,
+   "gap": 0.0,
+   "disagree": false
+  }
+ ],
+ "seconds": 2389.0
+}

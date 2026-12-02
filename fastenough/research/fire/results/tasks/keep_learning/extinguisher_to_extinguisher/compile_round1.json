@@ -1,0 +1,17 @@
+{
+ "round": 1,
+ "model": "claude-opus-5-5",
+ "prompt_chars": 280564,
+ "dry_run": false,
+ "usage": {
+  "input_tokens": 249614,
+  "output_tokens": 15857,
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "dollars": 1.3156
+ },
+ "seconds": 151.6,
+ "accepted": true,
+ "policy": "fastenough/research/fire/results/tasks/keep_learning/extinguisher_to_extinguisher/policy_round1.py",
+ "audit": []
+}

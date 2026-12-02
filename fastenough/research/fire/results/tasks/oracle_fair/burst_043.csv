@@ -1,0 +1,2 @@
+task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
+burst,43,fair_oracle_4,0.9412,342,13,543,reflex_wet+batch,0.7044,3269.2

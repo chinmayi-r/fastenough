@@ -1805,3 +1805,12 @@ On Liane's word ("תוסיפי משימה מורכבת כמו שהצעתי או 
 - `burst`: the fire task until a pipe bursts at a hidden tick in 100-300; nothing about water is shown before it.
 
 What was added: `env.py` `COMPOSED`, `flood.py` `onset`, the fair oracle's redraw of an unseen burst, PROGRAM_API section 8, 8 tests. The fast rules were measured on rooms 0-49 on the laptop (TASKS.md section 11). Combo: every rule keeps about 0.33. Burst: the reflex 0.526 against 0.598 on the same rooms of the fire task. The experiment plan agreed at the meeting is in TASKS.md section 11, with experiment 5 (a program that keeps learning) added on Liane's word. Not run yet: the oracles and the programs on the new tasks.
+
+## Dec 2: the five Dec 1 experiments, results
+
+All of `composed.sh`, `thinking_time.sh` (with the wider runs: rooms 20-49, 0.5/3/10 s, combo and burst),
+`keep_learning.sh` and `router.sh` finished on della-tridao. About 200 dollars (180 Opus live, 16 writer calls).
+Six thinking-time processes stopped at the 12-dollar cap (alarm 0 s, glass 0 and 0.5 s, combo 0 s): fewer rooms
+there, marked in TASKS.md. No TLS or connection error; many 429s, all waited out. Results in TASKS.md section 12;
+the plot is `results/tasks/plots/thinking_time.png` (`scripts/thinking_time_plot.py`). The della connection
+dropped once overnight (ssh port timed out); the runs went on.
