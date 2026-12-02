@@ -51,3 +51,20 @@ def load_program_from_text():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def test_a_model_router_is_charged_and_can_call_the_planner_or_pick_its_own_command():
+    from fastenough.research.fire.models import Fake
+    from fastenough.research.fire.oracle import FairOracle
+    from fastenough.research.fire.router import ModelRouter, play_room
+    program = load_program(EXAMPLE)
+    planner = FairOracle("fire", ("reflex+batch",), samples=1)
+    try:
+        act = play_room("fire", program, ModelRouter("model:fake", "declared", 0.5, model=Fake(0)), 4, planner, 15)
+        assert act["thinks"] == 0 and act["router_calls"] == act["decisions"] and act["router_ticks"] == 5 * act["decisions"]
+        think = play_room("fire", program, ModelRouter("model:fake", "declared", 0.0, model=Fake(1)), 4, planner, 15)
+        assert think["thinks"] == think["decisions"] and think["ticks_thinking"] == 15 * think["thinks"]
+        own = play_room("fire", program, ModelRouter("self:fake", "declared", 0.0, model=Fake(0)), 4, planner, 15)
+        assert own["thinks"] == 0 and own["router"] == "self:fake"
+    finally:
+        planner.env.close()

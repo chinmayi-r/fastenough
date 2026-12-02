@@ -109,3 +109,56 @@ def test_the_state_vector_round_trips(envs, task):
     after = inner._get_obs()  # pylint: disable=protected-access
     assert set(before) == {o.name for o in after}
     assert all(np.allclose(before[o.name], after.data[o]) for o in after)
+
+
+def test_lockdown_hides_a_rare_alarm_until_it_sounds():
+    """The lockdown task (TASKS.md section 13): half the rooms have an alarm; none is told about until it sounds."""
+    from fastenough.tasks.fire.alarm import NEVER, Alarm
+    from fastenough.tasks.fire.env import LOCKDOWN
+    cfg = level_config(2, task="lockdown")
+    assert cfg.alarm == LOCKDOWN and cfg.alarm.hidden and not (cfg.glass or cfg.flood or cfg.people)
+    alarm = Alarm(LOCKDOWN)
+    has = []
+    for room in range(200):
+        alarm.place(room)
+        has.append(alarm.deadline != NEVER)
+        assert alarm.deadline == NEVER or 100 <= alarm.deadline <= 300
+    assert 80 <= sum(has) <= 120
+    env = FireLab3DEnv(level=2, task="lockdown", realistic_bg=False)
+    skills = Skills(env)
+    try:
+        env.reset(seed=1)  # room 1: the alarm sounds at tick 129
+        skills.start()
+        session = Session(skills)
+        obs = session.observe()
+        assert obs["task"] == "fire" and obs["alarm"] is None
+        assert "alarm" not in describe(obs, ["x"]).lower() and "Alarm" not in env.unwrapped._create_variant_specific_description()
+        skills.wait(128)
+        assert session.observe()["alarm"] is None
+        skills.wait(2)
+        seen = session.observe()["alarm"]
+        assert seen["on"] and seen["deadline"] == 189
+    finally:
+        env.close()
+
+
+
+
+def test_the_door_waits_for_the_whole_base():
+    """A124 (Chinmayi, Dec 1): the door shut on the back of a robot walking out and held it (room 36's reflex ended at
+    0.27 with the hold, 0.83 without). The door now shuts only when no part of the base is in the doorway."""
+    from fastenough.tasks.fire.agents import reflex
+    env = FireLab3DEnv(level=2, task="alarm", realistic_bg=False)
+    skills = Skills(env)
+    try:
+        inner = skills.inner
+        x0, x1, y0, y1 = inner.fl.door
+        mid = (x0 + x1) / 2
+        assert not inner._clear_of_door(mid, y1 + 0.25) and not inner._clear_of_door(mid, y0 - 0.25)
+        assert inner._clear_of_door(mid, y1 + 0.35) and inner._clear_of_door(x1 + 0.35, (y0 + y1) / 2)
+        env.reset(seed=36)
+        skills.start()
+        reflex(skills)
+        assert skills.score() > 0.8
+    finally:
+        env.close()

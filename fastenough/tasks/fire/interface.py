@@ -99,7 +99,7 @@ class Session:
             "costs": {"ticks_per_cell": ticks_per_cell, "pick_ticks": rules.pick_ticks, "drop_ticks": rules.drop_ticks,
                       "item_loss_per_tick": rules.drain, "health_loss_per_tick": fl.health_loss_per_tick},
             "task": s.inner.task,
-            "alarm": None if s.alarm is None else {**s.alarm.seen(s.ticks), "door_open": not s.inner.door_closed,
+            "alarm": None if s.alarm is None or (s.alarm.rules.hidden and not s.alarm.on(s.ticks)) else {**s.alarm.seen(s.ticks), "door_open": not s.inner.door_closed,
                                                    "door_cells": sorted(list(c) for c in s.inner.door_cells)},
             "glass": None if glass is None else {
                 "cells": sorted(list(c) for c in glass.cells), "damage": glass.rules.damage, "sweep_ticks": glass.rules.sweep_ticks,

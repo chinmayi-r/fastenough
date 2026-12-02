@@ -11,6 +11,10 @@ Routers:
             observation, the alarm goes off, the wind turns, health drops, or the last command failed)
   oracle    think exactly where thinking pays: where the planner's best command is expected to beat the program's by
             more than `margin` (an upper bound; finding that out is itself the planner's work, so it is not charged)
+  model:<id>  a language model is the router (Dec 2): before each command it is asked "do the program's command now,
+            or stop and ask the planner?"; its own answer is charged too (the robot stands while it answers)
+  self:<id>   one model decides for itself (Liane's question): it is shown the whole menu plus "stop and ask the
+            planner", with the program's proposal as a hint, and either picks a command or calls the planner
   <file>    a compiled router: a Python file with `class Router` (`__init__(rules)`, `think(obs, proposed) -> bool`),
             written by Opus from the critic's reviews of the program (write_router below; same rules as a program)
 
@@ -40,7 +44,50 @@ from fastenough.tasks.fire.programs import MAX_IDLE, RULE_KEYS, audit_program, l
 from fastenough.tasks.fire.skills import Skills
 
 HAZARDS = ("alarm", "glass", "wind", "flood", "people", "extinguisher")
-COLUMNS = ["task", "room", "router", "think_ticks", "score", "ticks", "decisions", "thinks", "ticks_thinking", "health", "seconds"]
+COLUMNS = ["task", "room", "router", "think_ticks", "score", "ticks", "decisions", "thinks", "ticks_thinking", "health", "seconds",
+           "router_calls", "router_ticks", "router_cost", "own_commands"]
+ROUTE_ASK = ("A fast program has proposed the robot's next command. Decide whether to do it now, or to stop and ask a slow "
+             "planner, which tries every command in several imagined futures and is usually better, but the robot stands "
+             "still while it plans and the fire keeps spreading. Your own answer also takes time. Choose the option that "
+             "will bank the most value before the episode ends.")
+SELF_ASK = ("Choose the robot's next command yourself, or stop and ask a slow planner, which tries every command in several "
+            "imagined futures and is usually better, but the robot stands still while it plans and the fire keeps spreading. "
+            "Your own answer also takes time. Choose the option that will bank the most value before the episode ends.")
+
+
+class ModelRouter:
+    """A language model as the router (`model:<id>`) or as a player that may call the planner (`self:<id>`)."""
+
+    def __init__(self, spec: str, call_time: str = "measured", declared_seconds: float = 0.0, model=None) -> None:
+        from fastenough.research.fire.models import make_model  # pylint: disable=import-outside-toplevel
+        self.mode, name = spec.split(":", 1)
+        self.name, self.call_time, self.declared = spec, call_time, declared_seconds
+        self.model = model if model is not None else make_model(name)
+
+    def ask(self, session, obs, proposed, think_ticks):
+        """-> (think, own command or None, ticks charged, dollars). The robot has not moved yet."""
+        from fastenough.research.fire.model_agents import call_cost  # pylint: disable=import-outside-toplevel
+        from fastenough.research.fire.models import cost_usd  # pylint: disable=import-outside-toplevel
+        from fastenough.tasks.fire.text import describe, say  # pylint: disable=import-outside-toplevel
+        planner = f"Stop and ask the slow planner (the robot first stands still {think_ticks} ticks, {think_ticks / 10:.1f} s)"
+        hint = f"A fast program proposes: {say(proposed, obs) if isinstance(proposed, tuple) else proposed}."
+        if self.mode == "model":
+            menu = [None]
+            options = [f"Do the program's command now: {say(proposed, obs)}", planner]
+            ask = ROUTE_ASK
+        else:
+            menu = session.legal(obs)
+            options = [say(c, obs) for c in menu] + [planner]
+            ask = SELF_ASK
+        answer = self.model.ask(describe(obs, options, session.history, note=hint), options, ask)
+        charged = call_cost(answer, self.call_time, self.declared)["charged"]
+        dollars = cost_usd(getattr(self.model, "model", "fake"), answer.tokens_in, answer.tokens_out)
+        if answer.choice is None:  # no answer: the program's command stands
+            return False, None, charged, dollars
+        if answer.choice == len(options) - 1:
+            return True, None, charged, dollars
+        return False, (menu[answer.choice] if self.mode == "self" else None), charged, dollars
+
 
 
 def news(before: dict | None, obs: dict) -> bool:
@@ -68,8 +115,10 @@ def play_room(task: str, program, router, room: int, planner: FairOracle, think_
         first = session.observe()
         rules = {k: first[k] for k in RULE_KEYS}
         policy = program.Policy(dict(rules))
-        compiled = None if isinstance(router, str) else router.Router({**rules, "think_ticks": think_ticks})
+        live = isinstance(router, ModelRouter)
+        compiled = None if isinstance(router, str) or live else router.Router({**rules, "think_ticks": think_ticks})
         prefix, before, idle, decisions, thinks, thinking = [], None, 0, 0, 0, 0
+        calls, router_ticks, dollars, own = 0, 0, 0.0, 0
         while not skills.over:
             obs = session.observe()
             try:
@@ -79,7 +128,16 @@ def play_room(task: str, program, router, room: int, planner: FairOracle, think_
             if proposed is None:
                 break
             proposed = plain(proposed)
-            if router == "never":
+            mine = None
+            if live:
+                think, mine, charged, spent = router.ask(session, obs, proposed, think_ticks)
+                calls, router_ticks, dollars = calls + 1, router_ticks + charged, dollars + spent
+                if charged > 0:
+                    skills.wait(charged)  # the robot stands while the router answers
+                    prefix.append(("wait", charged))
+                    if skills.over:
+                        break
+            elif router == "never":
                 think = False
             elif router == "always":
                 think = True
@@ -95,7 +153,8 @@ def play_room(task: str, program, router, room: int, planner: FairOracle, think_
                 except Exception:  # pylint: disable=broad-except  # a router that raises does not think
                     think = False
             before, decisions = obs, decisions + 1
-            command = proposed
+            command = proposed if mine is None else plain(mine)
+            own += mine is not None and plain(mine) != proposed
             if think:
                 thinks += 1
                 if think_ticks > 0:
@@ -114,10 +173,11 @@ def play_room(task: str, program, router, room: int, planner: FairOracle, think_
                 session.do(("wait", 1))
                 prefix.append(("wait", 1))
                 idle = 0
-        return {"task": task, "room": room, "router": router if isinstance(router, str) else "compiled",
+        return {"task": task, "room": room, "router": router if isinstance(router, str) else (router.name if live else "compiled"),
                 "think_ticks": think_ticks, "score": round(skills.score(), 4), "ticks": skills.ticks, "decisions": decisions,
                 "thinks": thinks, "ticks_thinking": thinking, "health": skills.info.get("health", 100.0),
-                "seconds": round(time.perf_counter() - began, 1)}
+                "seconds": round(time.perf_counter() - began, 1), "router_calls": calls, "router_ticks": router_ticks,
+                "router_cost": round(dollars, 4), "own_commands": own}
     finally:
         env.close()
 
@@ -187,7 +247,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", default="fire")
     ap.add_argument("--program", required=True)
-    ap.add_argument("--router", default="never", help="never, always, new, oracle, or the path of a compiled router")
+    ap.add_argument("--router", default="never", help="never, always, new, oracle, model:<id>, self:<id>, or the path of a compiled router")
+    ap.add_argument("--call-time", default="measured", choices=["measured", "declared"], help="for model:/self: routers")
+    ap.add_argument("--seconds-per-call", type=float, default=0.0, help="with --call-time declared")
     ap.add_argument("--think-ticks", type=int, default=50)
     ap.add_argument("--first", type=int, default=0)
     ap.add_argument("--rooms", type=int, default=1)
@@ -203,7 +265,12 @@ def main(argv=None) -> int:
         print(json.dumps(record, indent=1))
         return 0 if record["accepted"] else 1
     program = load_program(args.program)
-    router = args.router if args.router in ("never", "always", "new", "oracle") else load_program(args.router, "Router", ("__init__", "think"))
+    if args.router in ("never", "always", "new", "oracle"):
+        router = args.router
+    elif args.router.startswith(("model:", "self:")):
+        router = ModelRouter(args.router, args.call_time, args.seconds_per_call)
+    else:
+        router = load_program(args.router, "Router", ("__init__", "think"))
     planner = FairOracle(args.task, tuple(args.bases), args.samples)
     try:
         with open(args.out, "w", newline="") as f:

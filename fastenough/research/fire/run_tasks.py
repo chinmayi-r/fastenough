@@ -333,7 +333,7 @@ def run_agent(skills: Skills, agent: str, room: int = 0) -> list:
 
 VARIANT = {"fire": None, "alarm": "reflex_alarm", "glass": "reflex_step", "wind": "reflex_wind", "flood": "reflex_wet",
            "people": "reflex_items_first", "extinguisher": "reflex_guard",
-           "combo": "reflex_alarm", "burst": "reflex_wet"}  # each task's fast-rule variant
+           "combo": "reflex_alarm", "burst": "reflex_wet", "lockdown": "reflex_alarm"}  # each task's fast-rule variant
 
 
 def play(env, skills: Skills, task: str, room: int, agent: str) -> dict:
@@ -378,17 +378,17 @@ def main(argv=None) -> int:
     ap.add_argument("--glass-damage", type=float, default=GlassRules.damage)
     ap.add_argument("--sweep-ticks", type=int, default=GlassRules.sweep_ticks)
     ap.add_argument("--no-doorway-glass", action="store_true")
-    ap.add_argument("--alarm-range", type=int, nargs=2, default=[AlarmRules.earliest, AlarmRules.latest])
-    ap.add_argument("--alarm-warning", type=int, default=AlarmRules.warning)
-    ap.add_argument("--alarm-effect", default=AlarmRules.effect, choices=["door", "end"])
+    ap.add_argument("--alarm-range", type=int, nargs=2, default=None, help="default: the task's own")
+    ap.add_argument("--alarm-warning", type=int, default=None)
+    ap.add_argument("--alarm-effect", default=None, choices=["door", "end"])
     ap.add_argument("--wind-strength", type=float, default=WindRules.strength)
     ap.add_argument("--wind-range", type=int, nargs=2, default=[WindRules.earliest, WindRules.latest])
     ap.add_argument("--wind-steady", action="store_true", help="the wind never turns")
     ap.add_argument("--wind-sideways", type=float, default=WindRules.sideways)
     ap.add_argument("--wind-ember", type=float, default=WindRules.ember)
-    ap.add_argument("--flood-spread", type=float, default=FloodRules.p_spread)
-    ap.add_argument("--flood-slow", type=float, default=FloodRules.slow)
-    ap.add_argument("--flood-drain", type=float, default=FloodRules.drain)
+    ap.add_argument("--flood-spread", type=float, default=None, help="default: the task's own")
+    ap.add_argument("--flood-slow", type=float, default=None)
+    ap.add_argument("--flood-drain", type=float, default=None)
     ap.add_argument("--people-count", type=int, default=PeopleRules.count)
     ap.add_argument("--people-value", type=float, default=PeopleRules.value)
     ap.add_argument("--people-slow", type=float, default=PeopleRules.slow)
@@ -404,14 +404,18 @@ def main(argv=None) -> int:
         cfg = dataclasses.replace(cfg, glass=GlassRules(count=args.glass_count, damage=args.glass_damage,
                                                         sweep_ticks=args.sweep_ticks, doorway=not args.no_doorway_glass))
     if cfg.alarm:
-        cfg = dataclasses.replace(cfg, alarm=AlarmRules(earliest=args.alarm_range[0], latest=args.alarm_range[1],
-                                                        warning=args.alarm_warning, effect=args.alarm_effect))
+        # dataclasses.replace keeps what the command line does not set (lockdown's hidden, rare alarm; Dec 2 fix)
+        given = {"warning": args.alarm_warning, "effect": args.alarm_effect,
+                 **({"earliest": args.alarm_range[0], "latest": args.alarm_range[1]} if args.alarm_range else {})}
+        cfg = dataclasses.replace(cfg, alarm=dataclasses.replace(cfg.alarm, **{k: v for k, v in given.items() if v is not None}))
     if cfg.wind:
         cfg = dataclasses.replace(cfg, wind=WindRules(strength=args.wind_strength, earliest=args.wind_range[0],
                                                       latest=args.wind_range[1], turns=not args.wind_steady,
                                                       sideways=args.wind_sideways, ember=args.wind_ember))
     if cfg.flood:
-        cfg = dataclasses.replace(cfg, flood=FloodRules(p_spread=args.flood_spread, slow=args.flood_slow, drain=args.flood_drain))
+        # keeps the burst's onset: before Dec 2 a new FloodRules dropped it, so "burst" here was the flood task
+        given = {"p_spread": args.flood_spread, "slow": args.flood_slow, "drain": args.flood_drain}
+        cfg = dataclasses.replace(cfg, flood=dataclasses.replace(cfg.flood, **{k: v for k, v in given.items() if v is not None}))
     if cfg.people:
         cfg = dataclasses.replace(cfg, people=PeopleRules(count=args.people_count, value=args.people_value,
                                                           slow=args.people_slow, beyond_door=not args.people_anywhere))

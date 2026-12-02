@@ -33,6 +33,8 @@ from pathlib import Path
 
 import numpy as np
 
+from fastenough.tasks.fire.alarm import NEVER
+
 import fastenough.tasks.fire  # noqa: F401
 from fastenough.research.fire.run_tasks import VARIANT, run_agent
 from fastenough.tasks.fire.env import TASKS, FireLab3DEnv
@@ -132,6 +134,11 @@ class FairOracle(Oracle):
             r, rng = env.alarm.rules, np.random.default_rng(seed + [4])
             low = max(r.earliest, tick + r.warning + 1)  # not gone off yet: it goes off after now
             env.alarm.deadline = int(rng.integers(low, max(r.latest, low) + 1))
+            if r.chance < 1.0:  # the lockdown task: is there an alarm at all? The chance, given it has not sounded yet
+                left = max(0, r.latest - low + 1) / (r.latest - r.earliest + 1)
+                present = r.chance * left / (r.chance * left + 1.0 - r.chance) if left > 0 else 0.0
+                if rng.random() >= present:
+                    env.alarm.deadline = NEVER
 
     def trial(self, room: int, prefix: list, command, base: str, sample: int) -> float:
         """The final score of: the real `prefix`, then (in redrawn future `sample`) `command` if any, then `base`."""

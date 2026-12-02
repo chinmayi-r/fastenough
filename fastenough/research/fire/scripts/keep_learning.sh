@@ -18,7 +18,7 @@ export FIRELAB_WRITER_MAX_TOKENS=${FIRELAB_WRITER_MAX_TOKENS:-40000}
 mkdir -p logs/keep_learning
 quiet() { grep -v "inertial\|b3Warning\|_link$\|pybullet build"; }
 bases() { case $1 in fire|burst) echo "reflex+batch" ;; extinguisher) echo "reflex+batch reflex_guard+batch" ;;
-                     combo) echo "reflex+batch reflex_step+batch" ;; esac; }
+                     combo) echo "reflex+batch reflex_step+batch" ;; lockdown) echo "reflex+batch reflex_alarm+batch" ;; esac; }
 best() { $PY -c "import glob, json; f = glob.glob('$R/compiled_planner/$1/validation_round*.json'); print(max(f, key=lambda p: json.load(open(p))['mean']).replace('validation', 'policy').replace('.json', '.py'))"; }
 
 stream() {  # start task, then the rounds
@@ -65,6 +65,10 @@ stream() {  # start task, then the rounds
   echo "== $name finished"
 }
 
+if [ -n "${STREAMS:-}" ]; then  # Dec 2: other streams, "start:task:rounds ..." (e.g. STREAMS="fire:lockdown:3")
+  for s in $STREAMS; do IFS=: read -r a b n <<< "$s"; stream "$a" "$b" "$n" > "logs/keep_learning/${a}_to_$b.log" 2>&1 & done
+  wait; echo "== done"; exit 0
+fi
 stream fire fire 1 > logs/keep_learning/fire_to_fire.log 2>&1 &
 stream extinguisher extinguisher 1 > logs/keep_learning/extinguisher_to_extinguisher.log 2>&1 &
 if [ -z "${SKIP_NEW:-}" ]; then

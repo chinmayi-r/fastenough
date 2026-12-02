@@ -75,3 +75,21 @@ def test_the_fair_oracle_redraws_an_unseen_burst_and_keeps_a_seen_one():
     oracle.redraw(1, 1, 0)
     assert (flood.leak, flood.start_at) == truth and flood.wet[truth[0]]
     oracle.env.close()
+
+
+def test_the_fair_oracle_doubts_the_lockdown_alarm_and_stops_doubting_after_its_last_tick():
+    from fastenough.research.fire.oracle import FairOracle
+    from fastenough.tasks.fire.alarm import NEVER
+    oracle = FairOracle("lockdown", ("reflex+batch",), samples=40)
+    try:
+        oracle.replay(3, [])
+        draws = []
+        for sample in range(40):
+            oracle.redraw(3, 0, sample)
+            draws.append(oracle.skills.inner.alarm.deadline)
+        assert 8 <= sum(d == NEVER for d in draws) <= 32 and all(d == NEVER or 100 <= d <= 300 for d in draws)
+        oracle.replay(3, [("wait", 10)] * 25)
+        oracle.redraw(3, 25, 0)
+        assert oracle.skills.inner.alarm.deadline == NEVER  # no alarm by tick 250: none can sound in time any more
+    finally:
+        oracle.env.close()

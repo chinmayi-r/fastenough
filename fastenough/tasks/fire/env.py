@@ -66,13 +66,17 @@ from fastenough.tasks.fire.types import (
 )
 from fastenough.tasks.fire.wind import DIRECTIONS, Wind, WindRules
 
-TASKS = ("fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst")
+TASKS = ("fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst", "lockdown")
 # The two composed tasks (Dec 1, TASKS.md section 11): "combo" has three hazards at once whose fast rules pull against
 # each other (the alarm says hurry, the people are slow to carry, the glass makes the short way cost health); "burst"
 # is the fire task until a pipe bursts at a hidden tick between 100 and 300, a hazard the robot is not told about and
 # a program written from fire games never saw.
-COMPOSED = {"combo": ("alarm", "glass", "people"), "burst": ("flood",)}
+COMPOSED = {"combo": ("alarm", "glass", "people"), "burst": ("flood",), "lockdown": ("alarm",)}
 BURST = FloodRules(onset=(100, 300))
+# "lockdown" (TASKS.md section 13, made for the router): the fire task, but in half the rooms an alarm the robot was
+# never told about sounds at a hidden tick, and 60 ticks later the doorway shuts. Rare, sudden, costly to miss, and
+# plain to see once it sounds: the case where knowing when to stop and think should pay.
+LOCKDOWN = AlarmRules(warning=60, hidden=True, chance=0.5)
 
 
 @dataclass(frozen=True)
@@ -104,16 +108,25 @@ class FireLabConfig:
 
 # One partition across the room at y = -0.4 with a doorway from x = -0.3 to 0.5 (gate.LAYOUTS["one_wide"]).
 ONE_DOORWAY = ((-1.5, -0.3, -0.5, -0.3), (0.5, 1.7, -0.5, -0.3))
+# Other rooms for experiment 3 (TASKS.md section 13): the doorway moved to the left (columns 2-5), or two doorways
+# (columns 2-5 and 10-13, gate.LAYOUTS["two_wide"] without the back split). Each: (partitions, the alarm's door).
+LAYOUTS = {
+    "one": (ONE_DOORWAY, (-0.3, 0.5, -0.5, -0.3)),
+    "left": (((-1.5, -1.1, -0.5, -0.3), (-0.3, 1.7, -0.5, -0.3)), (-1.1, -0.3, -0.5, -0.3)),
+    "two": (((-1.5, -1.1, -0.5, -0.3), (-0.3, 0.5, -0.5, -0.3), (1.3, 1.7, -0.5, -0.3)), (-1.1, -0.3, -0.5, -0.3)),
+}
+DOOR_TASKS = ("alarm", "glass", "combo", "lockdown")  # their hazard is the one doorway: not played in the room with two
 LEVEL2 = FireLabConfig(
     level=2, partitions=ONE_DOORWAY, health_loss_per_tick=2.0, items=ItemRules(), end_coverage=0.5
 )
 
 
 def level_config(
-    level: int = 1, num_items: int | None = None, values: tuple | None = None, task: str = "fire"
+    level: int = 1, num_items: int | None = None, values: tuple | None = None, task: str = "fire", layout: str = "one"
 ) -> FireLabConfig:
-    """The settings of a level; at level 2 the number of items, their values and the task can be changed."""
+    """The settings of a level; at level 2 the number of items, their values, the task and the room can be changed."""
     assert task in TASKS, f"task must be one of {TASKS}"
+    assert layout in LAYOUTS and not (layout == "two" and task in DOOR_TASKS), f"layout {layout!r} with task {task!r}"
     if level != 2:
         assert task == "fire", "the tasks other than fire are level 2 tasks"
         return FireLabConfig(level=level)
@@ -121,7 +134,7 @@ def level_config(
     names = COMPOSED.get(task, (task,))
     on = lambda name, make: make() if name in names else None
     return dataclasses.replace(
-        LEVEL2, items=rules, alarm=on("alarm", AlarmRules), glass=on("glass", GlassRules), wind=on("wind", WindRules),
+        LEVEL2, items=rules, partitions=LAYOUTS[layout][0], door=LAYOUTS[layout][1], alarm=on("alarm", (lambda: LOCKDOWN) if task == "lockdown" else AlarmRules), glass=on("glass", GlassRules), wind=on("wind", WindRules),
         flood=on("flood", (lambda: BURST) if task == "burst" else FloodRules), people=on("people", PeopleRules),
         extinguisher=on("extinguisher", ExtinguisherRules),
     )
@@ -169,7 +182,7 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         config = dataclasses.replace(config, max_action_mag=step, check_base_collisions=True)  # base_env.py:810
         super().__init__(num_cubes=num_cubes, config=config, **kwargs)
         self.fl = firelab_config
-        on = [t for t, rules in (("alarm", firelab_config.alarm), ("glass", firelab_config.glass), ("wind", firelab_config.wind),
+        on = [t for t, rules in (("alarm", None if firelab_config.alarm and firelab_config.alarm.hidden else firelab_config.alarm), ("glass", firelab_config.glass), ("wind", firelab_config.wind),
                                  ("flood", None if firelab_config.flood and firelab_config.flood.onset else firelab_config.flood),
                                  ("people", firelab_config.people),
                                  ("extinguisher", firelab_config.extinguisher)) if rules is not None]
@@ -227,6 +240,19 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
                  and y0 <= self.fire.center_of(i, j)[1] <= y1}
         near = {(i + a, j + b) for i, j in under for a in (-1, 0, 1) for b in (-1, 0, 1)}
         return under, near
+
+    # Half the base's width (x) and depth (y), measured by Chinmayi (A124: it touches the shut door at 0.275 m), and a
+    # margin. Before Dec 2 the door waited only for the base's centre to leave the cells around the doorway, so it
+    # could shut on the back half of a robot walking out, which then could not move again.
+    BASE_HALF = (0.26, 0.275)
+    DOOR_MARGIN = 0.01
+
+    def _clear_of_door(self, x: float, y: float) -> bool:
+        """True when no part of the base overlaps the doorway's box, so the door can shut without holding the robot."""
+        x0, x1, y0, y1 = self.fl.door
+        hx, hy = self.BASE_HALF
+        m = self.DOOR_MARGIN
+        return x + hx < x0 - m or x - hx > x1 + m or y + hy < y0 - m or y - hy > y1 + m
 
     def _show_door_and_glass(self) -> None:
         """The door in its doorway once shut, else under the floor; each piece on its cell until swept."""
@@ -523,7 +549,7 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         self._tick += 1
         al = self.alarm
         if al is not None and al.rules.effect == "door" and not self.door_closed and al.passed(self._tick):
-            if self.fire.cell_of(pose.x, pose.y) not in self.door_keep_out:  # it waits for the robot to clear the doorway
+            if self._clear_of_door(pose.x, pose.y):  # it waits for the whole base to clear the doorway
                 self.door_closed = True
                 self._show_door_and_glass()
         info = {
@@ -572,9 +598,10 @@ class FireLab3DEnv(PrplLab3DEnv):
         num_items: int | None = None,
         values: tuple | None = None,
         task: str = "fire",
+        layout: str = "one",
         **kwargs,
     ) -> None:
-        cfg = firelab_config if firelab_config is not None else level_config(level, num_items, values, task)
+        cfg = firelab_config if firelab_config is not None else level_config(level, num_items, values, task, layout)
         super().__init__(num_cubes=num_cubes, firelab_config=cfg, **kwargs)
 
     def _create_object_centric_env(self, *args, **kwargs) -> ObjectCentricFireLab3DEnv:
@@ -600,7 +627,7 @@ class FireLab3DEnv(PrplLab3DEnv):
         fl = self._object_centric_env.fl
         if fl.level == 2:
             text = "Level 2: one partition with a doorway; ends at health 0, half the floor burning, or max_ticks."
-            if fl.alarm:
+            if fl.alarm and not fl.alarm.hidden:  # the lockdown task tells nothing about an alarm
                 text += (f" Alarm: a hidden deadline between ticks {fl.alarm.earliest} and {fl.alarm.latest}; the alarm "
                          f"sounds {fl.alarm.warning} ticks before it; then " + ("the doorway shuts." if fl.alarm.effect == "door"
                                                                                 else "the episode ends."))

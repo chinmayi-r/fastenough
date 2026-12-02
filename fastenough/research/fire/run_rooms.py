@@ -181,7 +181,7 @@ def main() -> None:
     ap.add_argument("--fire-free-menu", action="store_true",
                     help="no agent may walk through fire, as the reflex never does: model menus and the planner's plans")
     ap.add_argument("--report-only", action="store_true")
-    ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst"], help="TASKS.md; every task but fire needs --no-board")
+    ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst", "lockdown"], help="TASKS.md; every task but fire needs --no-board")
     args = ap.parse_args()
     folder = RUNS / args.tag
     read = lambda: [r for p in sorted(folder.glob("rows_*.csv")) for r in csv.DictReader(p.open(newline=""))]
