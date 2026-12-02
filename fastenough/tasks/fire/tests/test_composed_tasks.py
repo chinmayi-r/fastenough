@@ -162,3 +162,23 @@ def test_the_door_waits_for_the_whole_base():
         assert skills.score() > 0.8
     finally:
         env.close()
+
+
+def test_a_slowed_step_takes_the_ticks_an_agent_is_told():
+    """A125 (Chinmayi, Dec 1): a step in water took 15 ticks while the agent was told 8, because the last 5 cm were
+    closed by halves. A dry step is 4 ticks and a wet one 8, as walk_ticks says."""
+    env = FireLab3DEnv(level=2, task="flood", realistic_bg=False)
+    skills = Skills(env)
+    try:
+        env.reset(seed=0)
+        skills.start()
+        inner = skills.inner
+        for wet, told in ((False, 4), (True, 8)):
+            inner.flood.wet[:] = wet
+            c = skills.cell()
+            nb = next(n for n in ((c[0], c[1] + 1), (c[0] - 1, c[1]), (c[0] + 1, c[1]), (c[0], c[1] - 1)) if n in inner.standable())
+            since = skills.ticks
+            assert skills.walk_ticks([nb]) == told
+            assert skills._drive(nb) and skills.ticks - since == told
+    finally:
+        env.close()

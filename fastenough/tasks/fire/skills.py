@@ -135,7 +135,10 @@ class Skills:
             dx, dy = tx - pose.x, ty - pose.y
             if max(abs(dx), abs(dy)) < 1e-4:
                 return True
-            self._step(float(np.clip(dx, -step, step)), float(np.clip(dy, -step, step)))
+            # The env divides a slowed move by `slow`, so ask for `slow` times what is left (A125, found by Chinmayi:
+            # asking for only what was left closed the last 5 cm by halves, and a wet cell took 15 ticks, not 8).
+            slow = self.inner.slow_now()
+            self._step(float(np.clip(dx * slow, -step, step)), float(np.clip(dy * slow, -step, step)))
             now = self.inner.robot.base.get_pose()
             if abs(now.x - pose.x) + abs(now.y - pose.y) < 1e-9:
                 return False  # the move was reverted: something solid is in the way

@@ -503,15 +503,20 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         it.left = int(round(obs.get(self._status, "job_left"))) if it.job else 0
         self._show_items()
 
+    def slow_now(self) -> float:
+        """How many times slower the base moves this tick: wading (flood) and walking with a person (people)."""
+        pose, it, slow = self.robot.base.get_pose(), self.items, 1.0
+        if self.flood is not None and self.flood.is_wet(self.fire.cell_of(pose.x, pose.y)):
+            slow *= self.fl.flood.slow  # wading
+        if it is not None and it.people is not None and it.with_person():
+            slow *= it.people.slow  # with a person
+        return slow
+
     def step(self, action):
         it, gl, ex, pose = self.items, self.glass, self.extinguisher, self.robot.base.get_pose()
         before = self.fire.cell_of(pose.x, pose.y)
         sweeping = (gl is not None and gl.job is not None) or (ex is not None and ex.job is not None)
-        slow = 1.0
-        if self.flood is not None and self.flood.is_wet(before):
-            slow *= self.fl.flood.slow  # wading
-        if it is not None and it.people is not None and it.with_person():
-            slow *= it.people.slow  # with a person
+        slow = self.slow_now()
         if slow > 1.0:
             action = np.array(action, dtype=float)
             action[:3] = action[:3] / slow
