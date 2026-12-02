@@ -1809,8 +1809,12 @@ What was added: `env.py` `COMPOSED`, `flood.py` `onset`, the fair oracle's redra
 ## Dec 2: the five Dec 1 experiments, results
 
 All of `composed.sh`, `thinking_time.sh` (with the wider runs: rooms 20-49, 0.5/3/10 s, combo and burst),
-`keep_learning.sh` and `router.sh` finished on della-tridao. About 200 dollars (180 Opus live, 16 writer calls).
+`keep_learning.sh` and `router.sh` finished on della-tridao. About 330 dollars in the end (316 Opus live, 16 writer calls).
 Six thinking-time processes stopped at the 12-dollar cap (alarm 0 s, glass 0 and 0.5 s, combo 0 s): fewer rooms
 there, marked in TASKS.md. No TLS or connection error; many 429s, all waited out. Results in TASKS.md section 12;
 the plot is `results/tasks/plots/thinking_time.png` (`scripts/thinking_time_plot.py`). The della connection
 dropped once overnight (ssh port timed out); the runs went on.
+Later on Dec 2, on Liane's word ("אין הגבלה"): the 12-dollar cap removed, the 71 rooms it left unplayed played
+again, and combo and burst widened from 20 to 50 rooms in experiment 1 (at 0 s the 20-room gap to the program
+could not be told from 0). Every point of the plot is now 50 rooms. Combo: the program beats Opus even with free
+thinking (-0.06 [-0.12, -0.01]).

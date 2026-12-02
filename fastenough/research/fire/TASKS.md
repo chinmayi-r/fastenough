@@ -503,7 +503,7 @@ Suggested order: 1 (small, cheap, a plot for the next meeting), then 3, then 2 (
 
 ## 12. Results of the Dec 1 experiments (della-tridao, Dec 1-2)
 
-All five experiments of section 11 ran. Cost about 200 dollars: 180 for Opus playing live (experiment 1), 16 for
+All five experiments of section 11 ran. Cost about 330 dollars: 316 for Opus playing live (experiment 1), 16 for
 the writer calls (programs, rewrites, routers). Scripts: `scripts/composed.sh`, `thinking_time.sh`,
 `keep_learning.sh`, `router.sh`; the plot is `scripts/thinking_time_plot.py`. Paired gaps are bootstrap 95%.
 
@@ -528,26 +528,40 @@ the writer calls (programs, rewrites, routers). Scripts: `scripts/composed.sh`, 
 
 ### Experiment 1: thinking time against score (`results/firelab_sim/think_*`, plot `results/tasks/plots/thinking_time.png`)
 
-Opus plays live, each call charged a fixed time (the robot stands still while it thinks). Mean score:
+Opus plays live, each call charged a fixed time (the robot stands still while it thinks); rooms 0-49 of every task,
+the program and the fair oracle on the same rooms. Mean score:
 
 | seconds per call | 0 | 0.5 | 1.5 | 3 | 5 | 10 | 15 | 30 | program | fair oracle |
 |---|---|---|---|---|---|---|---|---|---|---|
-| fire (50 rooms) | **0.877** | 0.803 | 0.683 | 0.394 | 0.126 | 0.022 | 0.006 | 0 | 0.698 | 0.820 |
-| alarm (50) | 0.754* | 0.654 | 0.561 | 0.287 | 0.135 | 0.011 | 0.006 | 0 | 0.592 | 0.665 |
-| glass (50) | 0.668* | 0.595* | 0.530 | 0.335 | 0.185 | 0.074 | 0.008 | 0 | 0.733 | 0.756 |
-| combo (20) | 0.402* | 0.300 | 0.204 | 0.204 | 0.144 | 0.032 | 0 | 0 | 0.421 | 0.413 |
-| burst (20) | **0.890** | 0.826 | 0.684 | 0.383 | 0.109 | 0.041 | 0 | 0 | 0.823 | 0.750 |
+| fire | **0.877** | 0.803 | 0.683 | 0.394 | 0.126 | 0.022 | 0.006 | 0 | 0.698 | 0.820 |
+| alarm | **0.746** | 0.654 | 0.561 | 0.287 | 0.135 | 0.011 | 0.006 | 0 | 0.592 | 0.665 |
+| glass | 0.721 | 0.644 | 0.530 | 0.335 | 0.185 | 0.074 | 0.008 | 0 | 0.733 | **0.756** |
+| combo | 0.371 | 0.317 | 0.248 | 0.201 | 0.137 | 0.032 | 0 | 0 | **0.432** | 0.402 |
+| burst | **0.888** | 0.818 | 0.659 | 0.351 | 0.108 | 0.028 | 0 | 0 | 0.834 | 0.806 |
 
-\* fewer rooms: the process reached its 12-dollar cap (alarm 37 rooms, glass 16 and 30, combo 16); the program and
-fair oracle on exactly those rooms are in `plots/thinking_time.csv`.
+Opus minus the program, paired (bootstrap 95%):
 
-- **Not a cliff at one point, but a steep drop between 1.5 and 5 seconds.** At 0 s Opus is the best agent we have
-  on fire and burst (above the fair oracle). By 1.5 s it is level with the program; by 3 s it has lost half; at
-  10 s it keeps nothing.
-- **Opus's real time per call is 3-9 seconds** (median; more with the gateway's waits), where it scores 0.1-0.4. So
-  at its true speed, the program written beforehand wins on every task, by 0.3 or more.
-- On combo and glass Opus is below the program even with free thinking: there the planner's games taught the
-  program more than Opus works out live.
+| seconds per call | 0 | 0.5 | 1.5 |
+|---|---|---|---|
+| fire | +0.180 [+0.145, +0.215] | +0.105 [+0.055, +0.154] | −0.015 [−0.084, +0.046] |
+| alarm | +0.153 [+0.101, +0.209] | +0.062 [−0.004, +0.125] | −0.031 [−0.110, +0.043] |
+| glass | −0.012 [−0.057, +0.031] | −0.089 [−0.148, −0.040] | −0.204 [−0.274, −0.138] |
+| combo | −0.061 [−0.116, −0.006] | −0.115 [−0.169, −0.057] | −0.184 [−0.248, −0.121] |
+| burst | +0.053 [+0.028, +0.082] | −0.016 [−0.059, +0.022] | −0.176 [−0.243, −0.118] |
+
+The first launch capped each process at 12 dollars, which stopped 71 rooms at 0 and 0.5 s; on Liane's word the cap
+was removed and those rooms played again (`scripts/thinking_time_fill.sh`). Combo and burst were first run on 20
+rooms; at 0 s the gap to the program could not be told from 0, so they were widened to 50 like the others.
+
+- **Not a cliff at one point, but a steep drop between 1.5 and 5 seconds.** With free thinking Opus is the best
+  agent on fire, alarm and burst (above the fair oracle). By 1.5 s it is level with the program on those three; by
+  3 s it has lost half; at 10 s it keeps nothing.
+- **On glass and combo the program wins even when thinking is free** (glass level at 0 s, combo −0.06): there the
+  planner's many games taught the program more than Opus works out live. These are the tasks where the right move
+  goes against the obvious one (step on the glass; leave the people for later).
+- **Opus's real time per call is 3-9 seconds** (median by task; the gateway's 429 waits are not counted, the time
+  is measured from the attempt that succeeded), where it scores 0.1-0.4. At its real speed the program written
+  beforehand wins on every task, by 0.3 or more.
 - Opus at 0 s often dies after banking everything (16 of 50 fire rooms end at health 0, with a mean score of 0.82
   there): once the job looks done it stops avoiding fire. It costs nothing in this score, but a real robot would care.
 
@@ -607,7 +621,8 @@ program from the decisions it disagreed with; the new program is tested on rooms
 
 ### What it adds up to
 
-1. Thinking time is a steep price: a strong model thinking live is the best agent only below about 1 s a call;
+1. Thinking time is a steep price: a strong model thinking live is the best agent only below about 1 s a call,
+   and on two tasks not even then;
    at its real speed a program written beforehand from a planner's games wins on every task.
 2. A program taught by the planner can exceed the planner (combo, burst): it averages the planner's noisy
    guesses over many games.
