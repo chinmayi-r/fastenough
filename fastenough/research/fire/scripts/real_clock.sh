@@ -9,7 +9,7 @@ PY=${1:-.venv/bin/python}
 export PYTHONPATH="$ROOT" KT_API_BASE="${KT_API_BASE:?export KT_API_BASE (the gateway address) first}" FIRELAB_RATE_RETRIES=${FIRELAB_RATE_RETRIES:-200}
 mkdir -p logs/real_clock
 until grep -q "== done" logs/model_routers.log 2>/dev/null; do sleep 300; done
-for t in fire alarm glass combo burst; do
+for t in ${TASKS:-fire alarm glass combo burst}; do  # Dec 3: TASKS=lockdown
   for f in 0 10 20 30 40; do
     KT_ANTHROPIC_KEY="$(cat ~/.anthropic_gateway_key)" $PY -m fastenough.research.fire.run_rooms --task $t --tag real_${t} \
       --first $f --rooms 10 --agents model --model claude-opus-5-5 --call-time measured --no-board \

@@ -682,7 +682,7 @@ section 12 that touch alarm, combo or burst are replaced by this section.
 | glass | 0.721 | 0.644 | 0.530 | 0.335 | 0.185 | 0.074 | 0.008 | 0 | 0.315 (3.9 s) | 0.733 | 0.756 |
 | combo | 0.450 | 0.421 | 0.342 | 0.230 | 0.137 | 0.038 | 0.006 | 0 | 0.207 (4.5 s) | **0.503** | 0.485 |
 | burst | **0.887** | 0.843 | 0.683 | 0.402 | 0.153 | 0.022 | 0 | 0 | 0.452 (3.4 s) | 0.835 | 0.809 |
-| lockdown | **0.851** | 0.794 | 0.618 | 0.326 | 0.102 | 0.020 | | | | 0.764 | 0.812 |
+| lockdown | **0.851** | 0.794 | 0.618 | 0.326 | 0.102 | 0.020 | | | 0.305 (3.5 s) | 0.764 | 0.812 |
 
 Opus − program, paired: at 0 s fire +0.180, alarm +0.135, burst +0.052, lockdown +0.087 (all above 0), glass
 −0.012 (level), combo −0.053 [−0.102, −0.005]; at 0.5 s only fire and alarm are still above; at 1.5 s none is.
@@ -690,7 +690,7 @@ Opus − program, paired: at 0 s fire +0.180, alarm +0.135, burst +0.052, lockdo
 - **The real clock confirms the declared one.** Opus played with its real thinking time (`real_clock.sh`, time
   waiting for the gateway's 429s not counted) takes a median of 3.3-4.5 s a call and lands on the curve at that
   point on every task (the stars in the plot). So the curve is not an artefact of charging a made-up time.
-- At its real speed Opus loses to the program by 0.27-0.42 on every task, and dies in 40-50% of rooms (it stands
+- At its real speed Opus loses to the program by 0.27-0.46 on every task (lockdown −0.46 [−0.57, −0.34]), and dies in 40-50% of rooms (it stands
   in the fire while it thinks).
 - 12 rooms stopped on a gateway timeout (burst 0 s rooms 32-39, lockdown 1.5 s rooms 36-39) and were played again
   (`thinking_time_fill.sh`, on Liane's word); the two burst model-router rooms (T50, rooms 3 and 22) likewise.
@@ -735,8 +735,11 @@ The same critic reviews given to Opus three times, asked once for a rewritten pr
 - **Rewriting the program beats writing a router** in 5 of 6 pairs, and by more (best program +0.15 and +0.11, best
   router +0.04). Routers are safer (their spread is 0.02, the programs' 0.18), because the program they route stays
   the same.
-- The spread between writes is as large as any effect we measure: one writer call is not a result. Fire write 3
-  (0.845) is above the fair oracle (0.820): a lucky write, not yet tested on rooms 50-99.
+- The spread between writes is as large as any effect we measure: one writer call is not a result.
+- **On new rooms 50-99 (Dec 3) the programs keep their order**: fire writes 1/2/3 0.604 / 0.737 / **0.868** (the
+  fire program alone 0.698, the fair oracle 0.852), burst 0.755 / 0.782 / 0.737 (fire program alone 0.693). Fire
+  write 3 is not a lucky set of rooms: on both halves it is above the planner it learned from (+0.17
+  [+0.13, +0.22] over the old program on rooms 50-99). Writes 4 and 5 are running (`repeat_writes.sh`).
 
 ### Other rooms (`other_rooms.sh`, items 4/12/16, doorway moved left, two doorways; rooms 0-49)
 
@@ -800,7 +803,7 @@ Each task's program (trained with 8 items, one doorway in the middle), mean scor
 |---|---|---|---|---|---|---|---|---|---|---|
 | E2 fair oracle gap (rooms 0-49, to the reflex) | +0.22 | +0.22 | +0.30 | +0.14 | +0.20 | +0.15 | +0.26 | +0.16 | +0.21 | +0.25 |
 | F3 Opus, 0 s / 0.5 s a call (50 rooms) | 0.88 / 0.80 | 0.74 / 0.70 | 0.72 / 0.64 | no | no | no | no | 0.45 / 0.42 | 0.89 / 0.84 | 0.85 / 0.79 |
-| F4 Opus, real time (50 rooms) | 0.41 (3.3 s) | 0.34 (3.3 s) | 0.32 (3.9 s) | no | no | no | no | 0.21 (4.5 s) | 0.45 (3.4 s) | no |
+| F4 Opus, real time (50 rooms) | 0.41 (3.3 s) | 0.34 (3.3 s) | 0.32 (3.9 s) | no | no | no | no | 0.21 (4.5 s) | 0.45 (3.4 s) | 0.31 (3.5 s) |
 | G written program, rooms 0-49 | 0.70 | 0.61 | 0.73 | 0.66 | 0.78 | 0.58 | 0.72 | 0.50 | 0.83 | 0.76 |
 | H held-out rooms 50-99 | 0.70 | 0.65 | 0.73 | 0.67 | 0.80 | 0.59 | 0.75 | 0.53 | 0.85 | 0.84 |
 
