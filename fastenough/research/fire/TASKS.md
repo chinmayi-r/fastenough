@@ -809,3 +809,51 @@ Each task's program (trained with 8 items, one doorway in the middle), mean scor
 
 The alarm column moves from section 12 (E2 +0.16 → +0.22) because of the door fix; people (+0.20 → +0.15) and flood
 because of the walking fix. Our F3 is 0 s and 0.5 s, not Chinmayi's 0.15 s.
+
+### Repeat writes: five writer calls for each program and router (Dec 3, `repeat_writes.sh`)
+
+Every result above rested on one writer call. Each was repeated from the very same material: the same planner
+games (programs taught by the planner, `compiled_planner/<task>_w2..w5`) or the same critic reviews (route or plan,
+writes 4-5). Writer cost 36 dollars.
+
+**The program taught by the planner's games, rooms 0-99:**
+
+| task | write 1 (used above) | writes 2-5 | mean of 5 (sd) | fair oracle | writes below the oracle / level / above |
+|---|---|---|---|---|---|
+| fire | 0.698 | 0.796, 0.724, 0.755, **0.833** | 0.761 (0.054) | 0.836 | 4 / 1 / 0 |
+| combo | **0.517** | 0.514, 0.459, 0.469, 0.476 | 0.487 (0.027) | 0.480 | 0 / 5 / 0 |
+| burst | **0.844** | 0.754, 0.792, 0.756, 0.825 | 0.794 (0.040) | 0.826 | 3 / 2 / 0 |
+| lockdown | 0.801 | **0.810**, 0.777, 0.797, 0.806 | 0.798 (0.013) | 0.821 | 1 / 4 / 0 |
+
+(below / level / above: the paired 95% interval to the fair oracle is below 0 / includes 0 / above 0.)
+
+- **No write is above the planner.** The best of five reaches it on every task (level); the average write is
+  0.03-0.08 below it. "The program beats the planner it learned from" (section 12, combo and burst) was a lucky write
+  on burst; on combo all five are level, so there it holds as "as good as".
+- The fire program used everywhere above as "the program" (0.698) is the **worst** of its five writes. Against the
+  best (0.833), Opus at 0 s (0.877) would be only a little above it, and the crossover in experiment 1 moves below
+  0.5 s a call.
+- The writes differ by up to 0.14 on the same games (fire). One writer call is a draw from a wide distribution; a
+  method is its mean and spread, not one draw.
+
+**Route or plan, five writes from the same reviews** (gap to the fire program alone; programs also on new rooms
+50-99):
+
+| | fire: program, 0-49 / 50-99 | fire: router T15 | fire: router T50 | burst: program, 0-49 / 50-99 | burst: router T15 | burst: router T50 |
+|---|---|---|---|---|---|---|
+| write 1 | −0.033 / −0.095 | −0.002 | −0.084 | +0.052 / +0.062 | +0.029 | −0.088 |
+| write 2 | +0.033 / +0.038 | +0.008 | −0.065 | +0.108 / +0.090 | +0.037 | −0.076 |
+| write 3 | +0.147 / +0.169 | −0.011 | −0.064 | +0.068 / +0.044 | +0.001 | −0.076 |
+| write 4 | +0.088 / +0.066 | +0.029 | −0.087 | +0.002 / −0.023 | +0.039 | −0.076 |
+| write 5 | −0.035 / −0.094 | +0.016 | −0.080 | +0.111 / +0.085 | +0.035 | −0.076 |
+| **mean (sd)** | **+0.040 (0.079)** / +0.017 | +0.008 (0.016) | −0.076 (0.011) | **+0.068 (0.045)** / +0.052 | +0.028 (0.016) | −0.078 (0.005) |
+
+- **On average, rewriting the program still beats writing a router** (fire +0.040 against +0.008, burst +0.068
+  against +0.028 at T15); per write the program wins 7 of 10.
+- **But the rewrite is a gamble and the router is not.** Program writes range from −0.095 to +0.169 on new rooms;
+  two of the five fire rewrites make the program clearly worse. Router writes stay within ±0.04 of the program at T15
+  and all lose about 0.08 at T50 (on burst, writes 2-5 are different code that thinks once per room at the same
+  decision, so they play identically).
+- So Tom's question has a two-part answer here: learning *what to do* has the higher mean and the higher risk;
+  learning *when to think* is safe and small. With five writes and a check on held-out rooms, picking the best
+  rewrite (+0.15 fire, +0.09 burst on new rooms) beats any router.

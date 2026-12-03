@@ -1830,3 +1830,7 @@ model-router rooms, 12 thinking-time rooms); on Liane's word they were played ag
 The lockdown critic stream: rounds 1 and 3 hit the writer's 40,000-token output limit (no program).
 Old alarm/combo thinking-time files from before the door fix moved to trash (della `trash/before_door_fix`, laptop
 `../trash/before_door_fix_local`). Chinmayi's grid version copies the old door and walking: it needs both fixes.
+Dec 3, on Liane's word ("Yes, start it"; money no object): `repeat_writes.sh`, five writer calls for each
+planner-taught program (fire, combo, burst, lockdown) and each route-or-plan program/router; 36 dollars of writer
+calls, no errors (lockdown: 2 rounds hit the 40,000-token limit, the other round was used). Results in TASKS.md
+section 13, "Repeat writes". Also Opus on the real clock on lockdown and the route-or-plan programs on rooms 50-99.

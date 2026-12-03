@@ -1,0 +1,17 @@
+{
+ "round": 2,
+ "model": "claude-opus-5-5",
+ "prompt_chars": 192464,
+ "dry_run": false,
+ "usage": {
+  "input_tokens": 170424,
+  "output_tokens": 17106,
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "dollars": 1.0238
+ },
+ "seconds": 160.17,
+ "accepted": true,
+ "policy": "fastenough/research/fire/results/tasks/compiled_planner/lockdown_w4/policy_round2.py",
+ "audit": []
+}
