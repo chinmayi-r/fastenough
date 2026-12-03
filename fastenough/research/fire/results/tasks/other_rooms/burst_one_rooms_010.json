@@ -1,0 +1,250 @@
+{
+ "program": "fastenough/research/fire/results/tasks/compiled_planner/burst/policy_round1.py",
+ "rooms": {
+  "10": {
+   "reflex": 0.6765,
+   "score": 0.7059,
+   "ticks": 270,
+   "health": 92.0,
+   "died": false,
+   "decisions": 8,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00086,
+   "slowest_decision": 0.00099,
+   "commands": [
+    "get 4",
+    "get 0",
+    "get 6",
+    "home",
+    "get 5",
+    "get 3",
+    "get 1",
+    "home True"
+   ]
+  },
+  "11": {
+   "reflex": 0.647,
+   "score": 0.7435,
+   "ticks": 269,
+   "health": 100.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00132,
+   "slowest_decision": 0.00147,
+   "commands": [
+    "get 6",
+    "get 1",
+    "get 0",
+    "get 2",
+    "get 5",
+    "get 4",
+    "home"
+   ]
+  },
+  "12": {
+   "reflex": 0.6214,
+   "score": 0.6429,
+   "ticks": 217,
+   "health": 0.0,
+   "died": true,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 2,
+   "seconds_per_decision": 0.00128,
+   "slowest_decision": 0.00204,
+   "commands": [
+    "get 6",
+    "get 3",
+    "get 2",
+    "get 5 [no route]",
+    "home",
+    "get 5 True",
+    "home True [episode over]"
+   ]
+  },
+  "13": {
+   "reflex": 0.9688,
+   "score": 0.9688,
+   "ticks": 281,
+   "health": 100.0,
+   "died": false,
+   "decisions": 10,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00088,
+   "slowest_decision": 0.00124,
+   "commands": [
+    "get 6",
+    "get 5",
+    "home",
+    "get 3",
+    "get 1",
+    "get 0",
+    "get 7",
+    "home",
+    "get 2",
+    "home"
+   ]
+  },
+  "14": {
+   "reflex": 0.1951,
+   "score": 0.9883,
+   "ticks": 241,
+   "health": 42.0,
+   "died": false,
+   "decisions": 9,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00086,
+   "slowest_decision": 0.00101,
+   "commands": [
+    "get 1",
+    "get 4",
+    "get 0",
+    "get 2",
+    "get 6",
+    "get 3",
+    "get 5",
+    "get 7",
+    "home True"
+   ]
+  },
+  "15": {
+   "reflex": 0.9,
+   "score": 0.975,
+   "ticks": 297,
+   "health": 100.0,
+   "died": false,
+   "decisions": 9,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00132,
+   "slowest_decision": 0.0015,
+   "commands": [
+    "get 3",
+    "get 5",
+    "get 7",
+    "get 2",
+    "get 4",
+    "home",
+    "get 6",
+    "get 1",
+    "home"
+   ]
+  },
+  "16": {
+   "reflex": 0.0,
+   "score": 0.4706,
+   "ticks": 228,
+   "health": 84.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.0035,
+   "slowest_decision": 0.01675,
+   "commands": [
+    "get 1",
+    "home True",
+    "get 2",
+    "get 0",
+    "get 3",
+    "home"
+   ]
+  },
+  "17": {
+   "reflex": 0.2667,
+   "score": 0.8667,
+   "ticks": 246,
+   "health": 76.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00103,
+   "slowest_decision": 0.00141,
+   "commands": [
+    "get 6",
+    "get 0",
+    "get 1",
+    "get 7",
+    "home True",
+    "get 2",
+    "home"
+   ]
+  },
+  "18": {
+   "reflex": 0.5985,
+   "score": 0.9259,
+   "ticks": 247,
+   "health": 100.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00126,
+   "slowest_decision": 0.00149,
+   "commands": [
+    "get 4",
+    "get 3",
+    "get 0",
+    "get 7",
+    "get 1",
+    "get 2",
+    "home"
+   ]
+  },
+  "19": {
+   "reflex": 0.742,
+   "score": 0.75,
+   "ticks": 192,
+   "health": 100.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00115,
+   "slowest_decision": 0.00151,
+   "commands": [
+    "get 0",
+    "get 5",
+    "home",
+    "get 1",
+    "get 6",
+    "get 4",
+    "home"
+   ]
+  }
+ },
+ "n": 10,
+ "mean": 0.8038,
+ "deaths": 1,
+ "illegal": 0,
+ "raised": 0,
+ "seconds_per_decision": 0.00135,
+ "slowest_decision": 0.01675,
+ "reflex_mean": 0.5616,
+ "gap_to_reflex": 0.2422,
+ "gap_interval": [
+  0.0909,
+  0.4231
+ ],
+ "ahead_level_behind": [
+  9,
+  1,
+  0
+ ]
+}

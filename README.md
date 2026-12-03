@@ -43,10 +43,12 @@ On rooms 0-99 of all seven tasks ([TASKS.md](fastenough/research/fire/TASKS.md) 
 | people | 0.37 | 0.48 | 0.59 | 0.53 | 0.56 | 0.65 |
 | extinguisher | 0.61 | 0.68 | 0.70 | 0.74 | 0.86 | 0.91 |
 
-Since the Dec 1 meeting (section 12): Opus playing live is the best agent only when a call costs under about a
-second; at its real speed (3-9 s a call) the program wins on every task ([the plot](fastenough/research/fire/results/tasks/plots/thinking_time.png)).
-On two composed tasks (combo, and a hidden pipe burst) the program beats the planner it learned from, and a program
-that keeps learning from the planner's criticism improves on the new task without forgetting the old one.
+Since the Dec 1 meeting (sections 12-13): Opus playing live is the best agent only when a call costs under about a
+second; on the real clock it takes 3-4.5 s a call and loses to the program on every task by 0.27-0.42
+([the plot](fastenough/research/fire/results/tasks/plots/thinking_time.png)). On three composed tasks (combo, a hidden
+pipe burst, a hidden lockdown) the program is level with the planner it learned from. Learning a better program beats
+learning when to think: a language model as a live router is the worst agent, a compiled router gains at most 0.03.
+A program that keeps learning from the planner's criticism improves on burst and combo without forgetting.
 
 ## The fire room
 

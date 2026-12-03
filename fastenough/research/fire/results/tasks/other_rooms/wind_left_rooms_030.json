@@ -1,0 +1,247 @@
+{
+ "program": "fastenough/research/fire/results/tasks/compiled_planner/wind/policy_round1.py",
+ "rooms": {
+  "30": {
+   "reflex": 0.3704,
+   "score": 0.2963,
+   "ticks": 172,
+   "health": 34.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 3,
+   "seconds_per_decision": 0.0012,
+   "slowest_decision": 0.00152,
+   "commands": [
+    "get 6",
+    "get 4",
+    "home",
+    "get 7 [no route]",
+    "get 5 [no route]",
+    "get 0 True [episode over]"
+   ]
+  },
+  "31": {
+   "reflex": 0.6667,
+   "score": 0.7037,
+   "ticks": 284,
+   "health": 96.0,
+   "died": false,
+   "decisions": 8,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00113,
+   "slowest_decision": 0.00157,
+   "commands": [
+    "get 5",
+    "get 6",
+    "get 2",
+    "home",
+    "get 0",
+    "home",
+    "get 1",
+    "home [episode over]"
+   ]
+  },
+  "32": {
+   "reflex": 0.88,
+   "score": 0.888,
+   "ticks": 362,
+   "health": 100.0,
+   "died": false,
+   "decisions": 9,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00098,
+   "slowest_decision": 0.0015,
+   "commands": [
+    "get 1",
+    "get 0",
+    "get 2",
+    "get 5",
+    "get 7",
+    "get 6",
+    "home",
+    "get 4",
+    "home"
+   ]
+  },
+  "33": {
+   "reflex": 0.871,
+   "score": 0.9032,
+   "ticks": 205,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00097,
+   "slowest_decision": 0.00147,
+   "commands": [
+    "get 6",
+    "get 4",
+    "get 1",
+    "get 2",
+    "get 5",
+    "home"
+   ]
+  },
+  "34": {
+   "reflex": 0.7407,
+   "score": 0.9259,
+   "ticks": 318,
+   "health": 0.0,
+   "died": true,
+   "decisions": 9,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00096,
+   "slowest_decision": 0.00148,
+   "commands": [
+    "get 4",
+    "get 5",
+    "get 7",
+    "get 2",
+    "get 1",
+    "get 0",
+    "home",
+    "get 3 True",
+    "home True [episode over]"
+   ]
+  },
+  "35": {
+   "reflex": 0.2857,
+   "score": 0.4643,
+   "ticks": 318,
+   "health": 0.0,
+   "died": true,
+   "decisions": 9,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 2,
+   "seconds_per_decision": 0.00099,
+   "slowest_decision": 0.00148,
+   "commands": [
+    "get 2",
+    "get 1",
+    "get 7",
+    "home",
+    "get 3",
+    "home [no route]",
+    "home True",
+    "get 0 True",
+    "home True [episode over]"
+   ]
+  },
+  "36": {
+   "reflex": 0.0667,
+   "score": 0.0667,
+   "ticks": 143,
+   "health": 0.0,
+   "died": true,
+   "decisions": 4,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00112,
+   "slowest_decision": 0.00148,
+   "commands": [
+    "get 7",
+    "get 5",
+    "home",
+    "get 1 True [episode over]"
+   ]
+  },
+  "37": {
+   "reflex": 0.4844,
+   "score": 0.3704,
+   "ticks": 203,
+   "health": 0.0,
+   "died": true,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 2,
+   "seconds_per_decision": 0.00116,
+   "slowest_decision": 0.00154,
+   "commands": [
+    "get 6",
+    "get 1",
+    "home",
+    "get 2 [no route]",
+    "get 2 True",
+    "home True",
+    "get 3 True [episode over]"
+   ]
+  },
+  "38": {
+   "reflex": 0.4838,
+   "score": 0.6762,
+   "ticks": 232,
+   "health": 8.0,
+   "died": false,
+   "decisions": 9,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 2,
+   "seconds_per_decision": 0.00112,
+   "slowest_decision": 0.00153,
+   "commands": [
+    "get 4",
+    "get 1",
+    "get 2",
+    "get 7",
+    "home",
+    "get 0 [no route]",
+    "get 0 True",
+    "home True",
+    "get 5 True [episode over]"
+   ]
+  },
+  "39": {
+   "reflex": 0.2759,
+   "score": 0.5807,
+   "ticks": 168,
+   "health": 96.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 2,
+   "seconds_per_decision": 0.00142,
+   "slowest_decision": 0.00193,
+   "commands": [
+    "get 6",
+    "get 4",
+    "home",
+    "get 3",
+    "drop",
+    "get 5 [no route]",
+    "get 5 True [episode over]"
+   ]
+  }
+ },
+ "n": 10,
+ "mean": 0.5875,
+ "deaths": 4,
+ "illegal": 0,
+ "raised": 0,
+ "seconds_per_decision": 0.00111,
+ "slowest_decision": 0.00193,
+ "reflex_mean": 0.5125,
+ "gap_to_reflex": 0.075,
+ "gap_interval": [
+  0.0002,
+  0.1528
+ ],
+ "ahead_level_behind": [
+  7,
+  1,
+  2
+ ]
+}

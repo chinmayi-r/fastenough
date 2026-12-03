@@ -1,0 +1,2 @@
+task,room,router,think_ticks,score,ticks,decisions,thinks,ticks_thinking,health,seconds,router_calls,router_ticks,router_cost,own_commands
+burst,49,model:claude-opus-5-5,50,0.5,406,5,1,50,38.0,280.3,5,159,0.0733,0

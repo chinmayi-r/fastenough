@@ -1,0 +1,13 @@
+{
+ "usage": {
+  "input_tokens": 3160,
+  "output_tokens": 3616,
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "dollars": 0.085
+ },
+ "seconds": 34.52,
+ "accepted": true,
+ "prompt_chars": 71714,
+ "audit": []
+}

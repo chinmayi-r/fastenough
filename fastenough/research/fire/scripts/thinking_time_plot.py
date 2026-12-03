@@ -1,4 +1,4 @@
-"""Experiment 1 (TASKS.md section 11): Opus's score against the time charged per call, beside the compiled program and
+"""Experiment 1 (TASKS.md section 11): Opus's score against the time charged per call (and, as a star, on the real clock), beside the compiled program and
 the fair oracle on the same rooms. Reads the stored runs, plays nothing.
 
 Run:  python fastenough/research/fire/scripts/thinking_time_plot.py   (writes results/tasks/plots/thinking_time.png and .csv)
@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 R = Path(__file__).resolve().parents[1] / "results"
-TASKS = {"fire": 50, "alarm": 50, "glass": 50, "combo": 50, "burst": 50}
+TASKS = {"fire": 50, "alarm": 50, "glass": 50, "combo": 50, "burst": 50, "lockdown": 50}
 INK, MUTED, OPUS, PROG, FAIR = "#0b0b0b", "#52514e", "#2a78d6", "#eb6834", "#1baf7a"
 
 
@@ -38,7 +38,7 @@ def per_room(pattern, key="score"):
 
 
 def main():
-    fig, axes = plt.subplots(1, 5, figsize=(17, 3.8), sharey=True)
+    fig, axes = plt.subplots(1, 6, figsize=(20, 3.8), sharey=True)
     rows = []
     for ax, (task, n) in zip(axes, TASKS.items()):
         o = opus(task)
@@ -53,7 +53,16 @@ def main():
                          "program_same_rooms": round(sum(prog[k] for k in rooms) / len(rooms), 4),
                          "fair_oracle_same_rooms": round(sum(fair[k] for k in rooms) / len(rooms), 4)})
         xs = [max(s, 0.25) for s in times]  # 0 s drawn at 0.25 on the log axis
-        ax.plot(xs, ys, color=OPUS, lw=2, marker="o", ms=5, label="Opus, live")
+        ax.plot(xs, ys, color=OPUS, lw=2, marker="o", ms=5, label="Opus, live (time charged)")
+        real = [r for f in glob.glob(str(R / f"firelab_sim/real_{task}/rows_*.csv")) for r in csv.DictReader(open(f))
+                if r["agent"] == "model"]
+        if real:  # Opus on the real clock: placed at its median measured seconds per call
+            per_call = sorted(float(r["think_s"]) / max(1.0, float(r["thoughts"])) for r in real)
+            x, y = per_call[len(per_call) // 2], sum(float(r["sim"]) for r in real) / len(real)
+            ax.plot([x], [y], color=OPUS, marker="*", ms=14, ls="none", markeredgecolor="white",
+                    label="Opus, real clock (its median s/call)")
+            rows.append({"task": task, "seconds": f"real {x:.2f}", "rooms": len(real), "opus": round(y, 4),
+                         "program_same_rooms": "", "fair_oracle_same_rooms": ""})
         p = sum(prog[k] for k in range(n)) / n
         f = sum(fair[k] for k in range(n)) / n
         ax.axhline(p, color=PROG, lw=2, ls="--", label="compiled program (~1 ms)")

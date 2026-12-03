@@ -1,2 +1,2 @@
 task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
-alarm,4,oracle,0.8621,191,60,703,reflex_alarm+batch,0.5862,989.1
+alarm,4,oracle,0.8621,191,60,703,reflex_alarm+batch,0.5862,2144.7

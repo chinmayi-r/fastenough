@@ -1,2 +1,2 @@
 task,room,agent,score,ticks,decisions,episodes,base,base_score,seconds
-flood,60,oracle,0.6562,500,20,188,reflex_wet+batch,0.38,710.1
+flood,60,oracle,0.7912,500,23,197,reflex_wet+batch,0.5581,753.9

@@ -1,2 +1,2 @@
-task,room,router,think_ticks,score,ticks,decisions,thinks,ticks_thinking,health,seconds
-burst,47,oracle,50,0.5556,327,8,4,200,68.0,1575.9
+task,room,router,think_ticks,score,ticks,decisions,thinks,ticks_thinking,health,seconds,router_calls,router_ticks,router_cost,own_commands
+burst,47,oracle,50,0.5556,327,8,4,200,68.0,798.4,0,0,0.0,0

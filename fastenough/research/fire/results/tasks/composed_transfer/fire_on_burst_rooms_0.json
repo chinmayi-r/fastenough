@@ -11,8 +11,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00113,
-   "slowest_decision": 0.00148,
+   "seconds_per_decision": 0.00072,
+   "slowest_decision": 0.0009,
    "commands": [
     "get 4",
     "home",
@@ -35,8 +35,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00116,
-   "slowest_decision": 0.00154,
+   "seconds_per_decision": 0.00072,
+   "slowest_decision": 0.0009,
    "commands": [
     "get 4",
     "home",
@@ -58,8 +58,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00143,
-   "slowest_decision": 0.00222,
+   "seconds_per_decision": 0.00088,
+   "slowest_decision": 0.00139,
    "commands": [
     "get 6",
     "get 4",
@@ -72,17 +72,17 @@
    ]
   },
   "3": {
-   "reflex": 0.3714,
+   "reflex": 0.5143,
    "score": 0.5771,
-   "ticks": 243,
+   "ticks": 242,
    "health": 100.0,
    "died": false,
    "decisions": 9,
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.0013,
-   "slowest_decision": 0.00155,
+   "seconds_per_decision": 0.00079,
+   "slowest_decision": 0.00086,
    "commands": [
     "get 4",
     "home",
@@ -105,8 +105,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00128,
-   "slowest_decision": 0.00151,
+   "seconds_per_decision": 0.00077,
+   "slowest_decision": 0.00094,
    "commands": [
     "get 3",
     "get 1",
@@ -126,8 +126,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 2,
-   "seconds_per_decision": 0.00103,
-   "slowest_decision": 0.00146,
+   "seconds_per_decision": 0.00068,
+   "slowest_decision": 0.00086,
    "commands": [
     "get 6",
     "home",
@@ -147,8 +147,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00113,
-   "slowest_decision": 0.00136,
+   "seconds_per_decision": 0.00079,
+   "slowest_decision": 0.00095,
    "commands": [
     "get 2",
     "get 6",
@@ -171,7 +171,7 @@
    "raised": 0,
    "failed": 0,
    "seconds_per_decision": 0.00127,
-   "slowest_decision": 0.0015,
+   "slowest_decision": 0.00145,
    "commands": [
     "get 7",
     "get 5",
@@ -193,8 +193,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.0032,
-   "slowest_decision": 0.01667,
+   "seconds_per_decision": 0.00131,
+   "slowest_decision": 0.00138,
    "commands": [
     "get 1",
     "get 2",
@@ -216,8 +216,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00101,
-   "slowest_decision": 0.00146,
+   "seconds_per_decision": 0.001,
+   "slowest_decision": 0.00135,
    "commands": [
     "get 5",
     "home",
@@ -240,8 +240,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00133,
-   "slowest_decision": 0.00153,
+   "seconds_per_decision": 0.00131,
+   "slowest_decision": 0.00154,
    "commands": [
     "get 4",
     "get 6",
@@ -263,8 +263,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.0012,
-   "slowest_decision": 0.00139,
+   "seconds_per_decision": 0.00125,
+   "slowest_decision": 0.00136,
    "commands": [
     "get 1",
     "get 6",
@@ -285,8 +285,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00081,
-   "slowest_decision": 0.00099,
+   "seconds_per_decision": 0.00121,
+   "slowest_decision": 0.0014,
    "commands": [
     "get 6",
     "home",
@@ -306,8 +306,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00073,
-   "slowest_decision": 0.00087,
+   "seconds_per_decision": 0.00119,
+   "slowest_decision": 0.00147,
    "commands": [
     "get 6",
     "get 5",
@@ -330,8 +330,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00086,
-   "slowest_decision": 0.00092,
+   "seconds_per_decision": 0.00132,
+   "slowest_decision": 0.00139,
    "commands": [
     "get 4",
     "get 1",
@@ -343,15 +343,15 @@
   "15": {
    "reflex": 0.9,
    "score": 0.9,
-   "ticks": 468,
-   "health": 90.0,
+   "ticks": 413,
+   "health": 44.0,
    "died": false,
    "decisions": 10,
    "illegal": 0,
    "raised": 0,
-   "failed": 1,
-   "seconds_per_decision": 0.00077,
-   "slowest_decision": 0.00088,
+   "failed": 0,
+   "seconds_per_decision": 0.00121,
+   "slowest_decision": 0.00154,
    "commands": [
     "get 3",
     "get 5",
@@ -362,7 +362,7 @@
     "get 6",
     "home",
     "get 1",
-    "home True [episode over]"
+    "home True"
    ]
   },
   "16": {
@@ -375,8 +375,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00061,
-   "slowest_decision": 0.00086,
+   "seconds_per_decision": 0.00093,
+   "slowest_decision": 0.00131,
    "commands": [
     "get 6",
     "home True",
@@ -397,8 +397,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00072,
-   "slowest_decision": 0.00086,
+   "seconds_per_decision": 0.00379,
+   "slowest_decision": 0.02276,
    "commands": [
     "get 0",
     "get 2",
@@ -420,8 +420,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00086,
-   "slowest_decision": 0.00131,
+   "seconds_per_decision": 0.00136,
+   "slowest_decision": 0.00206,
    "commands": [
     "get 4",
     "get 7",
@@ -443,8 +443,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00071,
-   "slowest_decision": 0.00089,
+   "seconds_per_decision": 0.00109,
+   "slowest_decision": 0.00138,
    "commands": [
     "get 0",
     "get 5",
@@ -459,16 +459,16 @@
   },
   "20": {
    "reflex": 0.9167,
-   "score": 0.7083,
-   "ticks": 500,
+   "score": 0.9167,
+   "ticks": 468,
    "health": 100.0,
    "died": false,
    "decisions": 9,
    "illegal": 0,
    "raised": 0,
-   "failed": 1,
-   "seconds_per_decision": 0.00084,
-   "slowest_decision": 0.00095,
+   "failed": 0,
+   "seconds_per_decision": 0.0013,
+   "slowest_decision": 0.00142,
    "commands": [
     "get 4",
     "get 7",
@@ -478,7 +478,7 @@
     "get 3",
     "home",
     "get 1",
-    "home [episode over]"
+    "home"
    ]
   },
   "21": {
@@ -491,8 +491,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00077,
-   "slowest_decision": 0.00096,
+   "seconds_per_decision": 0.00123,
+   "slowest_decision": 0.00154,
    "commands": [
     "get 1",
     "home",
@@ -512,8 +512,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00068,
-   "slowest_decision": 0.00087,
+   "seconds_per_decision": 0.00108,
+   "slowest_decision": 0.00141,
    "commands": [
     "get 3",
     "get 1",
@@ -535,8 +535,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00081,
-   "slowest_decision": 0.00087,
+   "seconds_per_decision": 0.00128,
+   "slowest_decision": 0.00141,
    "commands": [
     "get 0",
     "home",
@@ -558,8 +558,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00077,
-   "slowest_decision": 0.00086,
+   "seconds_per_decision": 0.00345,
+   "slowest_decision": 0.01678,
    "commands": [
     "get 3",
     "get 5",
@@ -580,8 +580,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00086,
-   "slowest_decision": 0.00137,
+   "seconds_per_decision": 0.00132,
+   "slowest_decision": 0.00212,
    "commands": [
     "get 6",
     "get 3",
@@ -601,8 +601,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00088,
-   "slowest_decision": 0.001,
+   "seconds_per_decision": 0.00352,
+   "slowest_decision": 0.01694,
    "commands": [
     "get 4",
     "get 7",
@@ -615,16 +615,16 @@
   },
   "27": {
    "reflex": 0.7747,
-   "score": 0.6,
-   "ticks": 500,
+   "score": 0.628,
+   "ticks": 381,
    "health": 100.0,
    "died": false,
    "decisions": 9,
    "illegal": 0,
    "raised": 0,
-   "failed": 1,
-   "seconds_per_decision": 0.00096,
-   "slowest_decision": 0.00139,
+   "failed": 0,
+   "seconds_per_decision": 0.00132,
+   "slowest_decision": 0.00148,
    "commands": [
     "get 0",
     "get 5",
@@ -634,7 +634,7 @@
     "get 6",
     "home",
     "get 4",
-    "home [episode over]"
+    "home"
    ]
   },
   "28": {
@@ -647,8 +647,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00084,
-   "slowest_decision": 0.0013,
+   "seconds_per_decision": 0.00135,
+   "slowest_decision": 0.00198,
    "commands": [
     "get 4",
     "home",
@@ -662,17 +662,17 @@
    ]
   },
   "29": {
-   "reflex": 0.4232,
+   "reflex": 0.4851,
    "score": 0.6098,
-   "ticks": 183,
+   "ticks": 176,
    "health": 100.0,
    "died": false,
    "decisions": 9,
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00121,
-   "slowest_decision": 0.0014,
+   "seconds_per_decision": 0.00122,
+   "slowest_decision": 0.00143,
    "commands": [
     "get 4",
     "home",
@@ -695,8 +695,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00074,
-   "slowest_decision": 0.00086,
+   "seconds_per_decision": 0.00294,
+   "slowest_decision": 0.01691,
    "commands": [
     "get 6",
     "get 4",
@@ -719,8 +719,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00074,
-   "slowest_decision": 0.00124,
+   "seconds_per_decision": 0.00117,
+   "slowest_decision": 0.002,
    "commands": [
     "get 5 [no route]",
     "get 4",
@@ -739,8 +739,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00085,
-   "slowest_decision": 0.00128,
+   "seconds_per_decision": 0.00139,
+   "slowest_decision": 0.00204,
    "commands": [
     "get 1",
     "get 5",
@@ -756,7 +756,7 @@
   "33": {
    "reflex": 0.7742,
    "score": 0.871,
-   "ticks": 492,
+   "ticks": 388,
    "health": 100.0,
    "died": false,
    "decisions": 9,
@@ -764,7 +764,7 @@
    "raised": 0,
    "failed": 0,
    "seconds_per_decision": 0.00084,
-   "slowest_decision": 0.00099,
+   "slowest_decision": 0.00091,
    "commands": [
     "get 6",
     "get 3",
@@ -778,17 +778,17 @@
    ]
   },
   "34": {
-   "reflex": 0.81,
-   "score": 0.9519,
-   "ticks": 390,
+   "reflex": 0.8878,
+   "score": 0.9711,
+   "ticks": 461,
    "health": 100.0,
    "died": false,
-   "decisions": 9,
+   "decisions": 11,
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00082,
-   "slowest_decision": 0.00086,
+   "seconds_per_decision": 0.00108,
+   "slowest_decision": 0.00145,
    "commands": [
     "get 7",
     "get 2",
@@ -798,21 +798,23 @@
     "get 5",
     "home",
     "get 3",
+    "home",
+    "get 6",
     "home"
    ]
   },
   "35": {
    "reflex": 0.8929,
-   "score": 0.9121,
-   "ticks": 496,
+   "score": 0.9271,
+   "ticks": 461,
    "health": 22.0,
    "died": false,
    "decisions": 12,
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00082,
-   "slowest_decision": 0.00129,
+   "seconds_per_decision": 0.00079,
+   "slowest_decision": 0.00095,
    "commands": [
     "get 3",
     "get 2",
@@ -838,8 +840,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00084,
-   "slowest_decision": 0.00127,
+   "seconds_per_decision": 0.00085,
+   "slowest_decision": 0.0013,
    "commands": [
     "get 1",
     "get 3",
@@ -860,8 +862,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 2,
-   "seconds_per_decision": 0.00083,
-   "slowest_decision": 0.00121,
+   "seconds_per_decision": 0.00085,
+   "slowest_decision": 0.00123,
    "commands": [
     "get 2",
     "get 6",
@@ -882,8 +884,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00082,
-   "slowest_decision": 0.00093,
+   "seconds_per_decision": 0.00083,
+   "slowest_decision": 0.00116,
    "commands": [
     "get 4",
     "get 7",
@@ -899,15 +901,15 @@
   "39": {
    "reflex": 0.7241,
    "score": 0.7931,
-   "ticks": 484,
+   "ticks": 407,
    "health": 100.0,
    "died": false,
    "decisions": 7,
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00081,
-   "slowest_decision": 0.0009,
+   "seconds_per_decision": 0.00089,
+   "slowest_decision": 0.00117,
    "commands": [
     "get 4",
     "get 3",
@@ -928,8 +930,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.0008,
-   "slowest_decision": 0.00089,
+   "seconds_per_decision": 0.00079,
+   "slowest_decision": 0.00088,
    "commands": [
     "get 5",
     "home",
@@ -949,7 +951,7 @@
    "illegal": 0,
    "raised": 0,
    "failed": 1,
-   "seconds_per_decision": 0.00086,
+   "seconds_per_decision": 0.0009,
    "slowest_decision": 0.00125,
    "commands": [
     "get 5",
@@ -963,17 +965,17 @@
    ]
   },
   "42": {
-   "reflex": 0.8303,
+   "reflex": 0.8607,
    "score": 0.8966,
-   "ticks": 419,
-   "health": 94.0,
+   "ticks": 370,
+   "health": 90.0,
    "died": false,
    "decisions": 9,
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00086,
-   "slowest_decision": 0.00125,
+   "seconds_per_decision": 0.00084,
+   "slowest_decision": 0.00116,
    "commands": [
     "get 1",
     "get 0",
@@ -996,8 +998,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.0009,
-   "slowest_decision": 0.00099,
+   "seconds_per_decision": 0.00076,
+   "slowest_decision": 0.00115,
    "commands": [
     "get 2",
     "get 5",
@@ -1012,14 +1014,14 @@
    "reflex": 0.8,
    "score": 0.8333,
    "ticks": 358,
-   "health": 74.0,
+   "health": 54.0,
    "died": false,
    "decisions": 12,
    "illegal": 0,
    "raised": 0,
    "failed": 2,
-   "seconds_per_decision": 0.00133,
-   "slowest_decision": 0.00195,
+   "seconds_per_decision": 0.00084,
+   "slowest_decision": 0.00125,
    "commands": [
     "get 5",
     "home",
@@ -1045,8 +1047,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00122,
-   "slowest_decision": 0.00139,
+   "seconds_per_decision": 0.00299,
+   "slowest_decision": 0.01631,
    "commands": [
     "get 7",
     "get 1",
@@ -1067,8 +1069,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00134,
-   "slowest_decision": 0.0014,
+   "seconds_per_decision": 0.00083,
+   "slowest_decision": 0.00088,
    "commands": [
     "get 0",
     "home",
@@ -1088,8 +1090,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00124,
-   "slowest_decision": 0.00141,
+   "seconds_per_decision": 0.00079,
+   "slowest_decision": 0.00088,
    "commands": [
     "get 2",
     "get 4",
@@ -1103,7 +1105,7 @@
    ]
   },
   "48": {
-   "reflex": 0.8194,
+   "reflex": 0.8529,
    "score": 0.8529,
    "ticks": 302,
    "health": 100.0,
@@ -1112,8 +1114,8 @@
    "illegal": 0,
    "raised": 0,
    "failed": 0,
-   "seconds_per_decision": 0.00132,
-   "slowest_decision": 0.00154,
+   "seconds_per_decision": 0.00087,
+   "slowest_decision": 0.00127,
    "commands": [
     "get 5",
     "get 3",
@@ -1128,16 +1130,16 @@
   },
   "49": {
    "reflex": 0.5833,
-   "score": 0.5,
-   "ticks": 500,
+   "score": 0.625,
+   "ticks": 420,
    "health": 100.0,
    "died": false,
    "decisions": 7,
    "illegal": 0,
    "raised": 0,
-   "failed": 1,
-   "seconds_per_decision": 0.00133,
-   "slowest_decision": 0.00154,
+   "failed": 0,
+   "seconds_per_decision": 0.00081,
+   "slowest_decision": 0.00085,
    "commands": [
     "get 4",
     "home",
@@ -1145,26 +1147,26 @@
     "get 7",
     "home",
     "get 3",
-    "home [episode over]"
+    "home"
    ]
   }
  },
  "n": 50,
- "mean": 0.6759,
+ "mean": 0.6838,
  "deaths": 1,
  "illegal": 0,
  "raised": 0,
- "seconds_per_decision": 0.00101,
- "slowest_decision": 0.01667,
- "reflex_mean": 0.5951,
- "gap_to_reflex": 0.0808,
+ "seconds_per_decision": 0.00125,
+ "slowest_decision": 0.02276,
+ "reflex_mean": 0.602,
+ "gap_to_reflex": 0.0818,
  "gap_interval": [
-  0.0384,
-  0.1266
+  0.0419,
+  0.1264
  ],
  "ahead_level_behind": [
   31,
-  12,
-  7
+  14,
+  5
  ]
 }

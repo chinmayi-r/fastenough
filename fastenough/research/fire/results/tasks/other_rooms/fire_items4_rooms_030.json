@@ -1,0 +1,235 @@
+{
+ "program": "fastenough/research/fire/results/tasks/compiled_planner/fire/policy_round2.py",
+ "rooms": {
+  "30": {
+   "reflex": 0.7647,
+   "score": 1.0,
+   "ticks": 381,
+   "health": 4.0,
+   "died": false,
+   "decisions": 8,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00081,
+   "slowest_decision": 0.0012,
+   "commands": [
+    "get 0",
+    "get 3",
+    "home",
+    "get 2",
+    "home",
+    "get 1 [no route]",
+    "get 1 True",
+    "home True"
+   ]
+  },
+  "31": {
+   "reflex": 0.0,
+   "score": 0.5,
+   "ticks": 119,
+   "health": 36.0,
+   "died": false,
+   "decisions": 3,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00087,
+   "slowest_decision": 0.00125,
+   "commands": [
+    "get 3 [no route]",
+    "get 3 True",
+    "home True"
+   ]
+  },
+  "32": {
+   "reflex": 0.64,
+   "score": 0.52,
+   "ticks": 315,
+   "health": 76.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00077,
+   "slowest_decision": 0.00086,
+   "commands": [
+    "get 0",
+    "home",
+    "get 3",
+    "home",
+    "get 2 [no route]",
+    "get 1",
+    "home True"
+   ]
+  },
+  "33": {
+   "reflex": 0.6667,
+   "score": 0.72,
+   "ticks": 466,
+   "health": 74.0,
+   "died": false,
+   "decisions": 8,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00078,
+   "slowest_decision": 0.00086,
+   "commands": [
+    "get 0",
+    "home",
+    "get 2",
+    "home",
+    "get 3",
+    "home",
+    "get 1",
+    "home True"
+   ]
+  },
+  "34": {
+   "reflex": 1.0,
+   "score": 1.0,
+   "ticks": 297,
+   "health": 100.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00086,
+   "slowest_decision": 0.00111,
+   "commands": [
+    "get 0",
+    "get 2",
+    "home",
+    "get 3",
+    "home",
+    "get 1",
+    "home"
+   ]
+  },
+  "35": {
+   "reflex": 0.875,
+   "score": 0.875,
+   "ticks": 275,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00082,
+   "slowest_decision": 0.00086,
+   "commands": [
+    "get 0",
+    "home",
+    "get 2",
+    "home",
+    "get 3",
+    "home"
+   ]
+  },
+  "36": {
+   "reflex": 0.8543,
+   "score": 0.8543,
+   "ticks": 175,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00086,
+   "slowest_decision": 0.0012,
+   "commands": [
+    "get 0",
+    "home",
+    "get 1",
+    "home",
+    "get 2",
+    "home"
+   ]
+  },
+  "37": {
+   "reflex": 0.5714,
+   "score": 0.8571,
+   "ticks": 208,
+   "health": 44.0,
+   "died": false,
+   "decisions": 5,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00078,
+   "slowest_decision": 0.00092,
+   "commands": [
+    "get 3",
+    "get 1",
+    "home",
+    "get 0",
+    "home True"
+   ]
+  },
+  "38": {
+   "reflex": 1.0,
+   "score": 1.0,
+   "ticks": 202,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00097,
+   "slowest_decision": 0.00115,
+   "commands": [
+    "get 1",
+    "get 0",
+    "get 2",
+    "home",
+    "get 3",
+    "home"
+   ]
+  },
+  "39": {
+   "reflex": 0.8889,
+   "score": 0.8889,
+   "ticks": 307,
+   "health": 94.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00087,
+   "slowest_decision": 0.00121,
+   "commands": [
+    "get 2",
+    "home",
+    "get 1",
+    "home",
+    "get 3",
+    "home"
+   ]
+  }
+ },
+ "n": 10,
+ "mean": 0.8215,
+ "deaths": 0,
+ "illegal": 0,
+ "raised": 0,
+ "seconds_per_decision": 0.00084,
+ "slowest_decision": 0.00125,
+ "reflex_mean": 0.7261,
+ "gap_to_reflex": 0.0954,
+ "gap_interval": [
+  -0.0022,
+  0.2166
+ ],
+ "ahead_level_behind": [
+  4,
+  5,
+  1
+ ]
+}

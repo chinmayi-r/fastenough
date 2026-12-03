@@ -1,0 +1,2 @@
+task,room,router,think_ticks,score,ticks,decisions,thinks,ticks_thinking,health,seconds,router_calls,router_ticks,router_cost,own_commands
+burst,32,model:claude-haiku-5-5,15,0.56,479,6,1,15,100.0,361.9,6,240,0.0034,0

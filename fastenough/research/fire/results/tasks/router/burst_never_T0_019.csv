@@ -1,2 +1,2 @@
-task,room,router,think_ticks,score,ticks,decisions,thinks,ticks_thinking,health,seconds
-burst,19,never,0,0.75,242,9,0,0,100.0,16.0
+task,room,router,think_ticks,score,ticks,decisions,thinks,ticks_thinking,health,seconds,router_calls,router_ticks,router_cost,own_commands
+burst,19,never,0,0.75,242,9,0,0,100.0,6.2,0,0,0.0,0

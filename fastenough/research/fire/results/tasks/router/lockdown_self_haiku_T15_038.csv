@@ -1,0 +1,2 @@
+task,room,router,think_ticks,score,ticks,decisions,thinks,ticks_thinking,health,seconds,router_calls,router_ticks,router_cost,own_commands
+lockdown,38,self:claude-haiku-5-5,15,0.7619,350,6,0,0,100.0,514.8,6,198,0.0027,1

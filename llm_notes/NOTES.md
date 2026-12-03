@@ -1818,3 +1818,15 @@ Later on Dec 2, on Liane's word ("אין הגבלה"): the 12-dollar cap removed
 again, and combo and burst widened from 20 to 50 rooms in experiment 1 (at 0 s the 20-room gap to the program
 could not be told from 0). Every point of the plot is now 50 rooms. Combo: the program beats Opus even with free
 thinking (-0.06 [-0.12, -0.01]).
+
+## Dec 2-3: two fixes, the rest of the Dec 1 list (TASKS.md section 13)
+
+On Liane's word ("Yes, all of them"; "Yes, fix it"): the door fix (A124) and the walking fix (A125), both found by
+Chinmayi's grid version, and the `run_tasks` burst bug; then model routers (Opus, Haiku), route-or-plan (writes 2
+and 3), other rooms (items 4/12/16, doorway left, two doorways), the lockdown task, Opus on the real clock, and
+every flood/people/burst/combo result played again after the walking fix (1,463 jobs, `walk_fix.sh`).
+About 450 dollars for sections 12-13 in all. No TLS error; 429s waited out. Gateway timeouts stopped 14 rooms (2
+model-router rooms, 12 thinking-time rooms); on Liane's word they were played again, all now complete.
+The lockdown critic stream: rounds 1 and 3 hit the writer's 40,000-token output limit (no program).
+Old alarm/combo thinking-time files from before the door fix moved to trash (della `trash/before_door_fix`, laptop
+`../trash/before_door_fix_local`). Chinmayi's grid version copies the old door and walking: it needs both fixes.

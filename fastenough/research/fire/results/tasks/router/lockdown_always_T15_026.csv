@@ -1,0 +1,2 @@
+task,room,router,think_ticks,score,ticks,decisions,thinks,ticks_thinking,health,seconds,router_calls,router_ticks,router_cost,own_commands
+lockdown,26,always,15,0.0,293,13,13,195,0.0,3271.3,0,0,0.0,0
