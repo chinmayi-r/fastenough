@@ -2483,4 +2483,4 @@ CR, Dec 7, to "Measure the planner's quality against real thinking time next? It
 - With no cap the search opens 1,239 states a decision and takes 25 ms a decision on the laptop, 6 workers at once. About 6 ms of that is drawing the forecast, which the cap does not count.
 - So in real seconds the planner is charged nothing: one tick is 100 ms. Any curve of the planner against seconds is the planner slowed down by a stated factor.
 
-**Not done:** the 50 rooms (sent to the Della session). A plot. The same for Opus.
+**Not done:** the 50 rooms. The message to the Della session was refused at 14:48: "SSH authentication failed: all configured authentication methods failed". It needs CR's login. The brief is kept in `G:\iw-thinking-fast\results\time_plot_dec07\della_brief_anytime.md`. Also not done: a plot, and the same for Opus.
