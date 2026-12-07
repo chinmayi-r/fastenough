@@ -2485,9 +2485,9 @@ CR, Dec 7, to "Measure the planner's quality against real thinking time next? It
 
 **Not done:** the 50 rooms. The message to the Della session was refused at 14:48: "SSH authentication failed: all configured authentication methods failed". It needs CR's login. The brief is kept in `G:\iw-thinking-fast\results\time_plot_dec07\della_brief_anytime.md`. Also not done: a plot, and the same for Opus.
 
-## Dec 7 (14:53 to 15:10): the capped planner on 50 rooms, run on Della; and what Tom said, noted
+## Dec 7 (14:53 to 15:04): the capped planner on 50 rooms, run on Della; and what Tom said, noted
 
-CR, Dec 7: "Della is reconnected". The brief of 14:48 was sent again at 14:53 and delivered. The Della session's report came back at 15:01. **No model, no cost. Nothing committed or pushed on Della.**
+CR, Dec 7: "Della is reconnected". The brief of 14:48 was sent again at 14:53 and delivered. The Della session's report came back after its run ended at 14:59. **No model, no cost. Nothing committed or pushed on Della.**
 
 - Ran on commit f1bc6ad in a detached worktree, compute node della-r3c2n3, Slurm job 19150420, 14:54:21 to 14:59:31, 4,200 plays in 308 s. 8 tests passed.
 - Rows on Della: `/scratch/gpfs/TSILVER/cr7998/dec07/timed_anytime/` (rows.csv, summary.csv). The summary as reported is kept on the laptop in `G:\iw-thinking-fastesults	ime_plot_dec07nytime_della_summary.csv`. rows.csv is not on the laptop, so no intervals below.
