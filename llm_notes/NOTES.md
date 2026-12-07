@@ -2531,3 +2531,9 @@ ext_step_dec07aw\`.
 - Not found in any paper: CR's three conditions as a stated rule; the cost of asking a model live whether to think (Liane measured it).
 - Asta (asta.allen.ai) now searches without a sign-in but shows a terms-of-use box. Not accepted: CR's decision. Tom named Asta on Sep 25.
 - The paid steps proposed at 15:00 are set aside by CR's word ("you keep proposing stuff without pror research"). No model was run. No money was spent.
+
+## Dec 7 (15:46): the notes copied into the vault; Asta used
+
+- CR, Dec 7: "Yes, copy it". The eight notes were copied to `PRPL Research\What Next\` in the vault. Copies checked identical; all 11 links resolve. Not committed in the vault.
+- CR, Dec 7: "accecpt asta". Asta's terms of use accepted in the browser pane, the optional data-sharing box left unticked, no sign-in. Three "Find papers" searches: 37, 71 and 58 papers. Asta found the same closest papers as the helpers. New ones are listed in `G:\iw-thinking-fast\what-next\Prior research - what Asta added.md` (working folder only; none of those pages opened). One of them, Ge 2026 "Make Code as Policy Great Again", is described by Asta as finding programs written beforehand worse than reasoning during the run: to be opened.
+- No model run. No money spent.
