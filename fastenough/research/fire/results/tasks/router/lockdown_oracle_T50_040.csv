@@ -1,0 +1,2 @@
+task,room,router,think_ticks,score,ticks,decisions,thinks,ticks_thinking,health,seconds,router_calls,router_ticks,router_cost,own_commands
+lockdown,40,oracle,50,0.1579,152,4,2,100,0.0,897.1,0,0,0.0,0

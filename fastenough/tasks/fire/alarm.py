@@ -20,6 +20,7 @@ from dataclasses import dataclass
 import numpy as np
 
 EFFECTS = ("door", "end")
+NEVER = 10 ** 6  # the deadline of a room with no alarm
 SIGNALS = ("sound", "light")
 
 
@@ -32,10 +33,12 @@ class AlarmRules:
     warning: int = 30  # the alarm goes off this many ticks before the deadline (3 s: about 6 cells of walking)
     effect: str = "door"
     signal: str = "sound"  # only a label for now: the grid task has no sound or image, the agent is told either way
+    hidden: bool = False  # the lockdown task: the robot is not told an alarm may come until it sounds
+    chance: float = 1.0  # the share of rooms that have an alarm at all (the others never sound)
 
     def __post_init__(self) -> None:
         assert 0 <= self.earliest <= self.latest, "need 0 <= earliest <= latest"
-        assert self.warning >= 0 and self.effect in EFFECTS and self.signal in SIGNALS
+        assert self.warning >= 0 and self.effect in EFFECTS and self.signal in SIGNALS and 0.0 <= self.chance <= 1.0
 
 
 class Alarm:
@@ -49,6 +52,8 @@ class Alarm:
         """Draw the deadline from the alarm's own stream, so the fire and the items of room `room` stay the same."""
         rng = np.random.default_rng([room, 3])  # fire: default_rng(room); items: [room, 1]; glass: [room, 2]
         self.deadline = int(rng.integers(self.rules.earliest, self.rules.latest + 1))
+        if self.rules.chance < 1.0 and np.random.default_rng([room, 7]).random() >= self.rules.chance:
+            self.deadline = NEVER  # this room has no alarm (its own stream, so the deadline draw above is unchanged)
 
     @property
     def sounds_at(self) -> int:

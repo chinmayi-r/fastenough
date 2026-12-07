@@ -1,0 +1,2 @@
+room,agent,clock,sim,rule,sim_ticks,rule_ticks,health,commands,thoughts,charged_ticks,measured_s,declared_s,steps,estimate_error,think_s,think_ticks,tokens_in,tokens_out,cost_usd,parted_at,sim_line,rule_line
+48,model,declared,0.8529,,500,,70.0,30,30,0,47.4787,0.0,0,0.0,468.7187,4688,79582,2923,0.376788,,,

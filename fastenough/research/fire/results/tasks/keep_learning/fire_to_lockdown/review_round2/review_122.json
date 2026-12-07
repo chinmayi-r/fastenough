@@ -1,0 +1,217 @@
+{
+ "task": "lockdown",
+ "room": 122,
+ "score": 0.9429,
+ "ticks": 301,
+ "reviewed": 10,
+ "disagree": 6,
+ "share_disagree": 0.6,
+ "lost": 0.2657,
+ "decisions": [
+  {
+   "tick": 0,
+   "state": [
+    "Time: tick 0; at most 500 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 0 % burns now.",
+    "You: cell (9, 7), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: empty. Banked so far: 0.0 of 35.0.",
+    "Items on the floor:",
+    "  item 0 at (12, 2): worth 2.0 (started at 2); 8 cells away, about 42 ticks to walk there and pick it",
+    "  item 1 at (13, 1): worth 1.0 (started at 1); 10 cells away, about 50 ticks to walk there and pick it",
+    "  item 2 at (0, 9): worth 8.0 (started at 8); 9 cells away, about 46 ticks to walk there and pick it",
+    "  item 3 at (14, 8): worth 1.0 (started at 1); 4 cells away, about 26 ticks to walk there and pick it",
+    "  item 4 at (4, 8): worth 5.0 (started at 5); 4 cells away, about 26 ticks to walk there and pick it",
+    "  item 5 at (3, 6): worth 8.0 (started at 8); 5 cells away, about 30 ticks to walk there and pick it",
+    "  item 6 at (3, 7): worth 8.0 (started at 8); 5 cells away, about 30 ticks to walk there and pick it",
+    "  item 7 at (8, 3): worth 2.0 (started at 2); 4 cells away, about 26 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 4 cells away, about 21 ticks to walk there and bank"
+   ],
+   "program": "get item 6 (worth 8.0 now; about 30 ticks)",
+   "program_expected": 0.9,
+   "planner": "get item 0 (worth 2.0 now; about 42 ticks)",
+   "planner_expected": 0.9429,
+   "gap": 0.0429,
+   "disagree": true
+  },
+  {
+   "tick": 28,
+   "state": [
+    "Time: tick 28; at most 472 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 2 % burns now.",
+    "You: cell (4, 7), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 1 item(s) worth 8.0, not banked yet. Banked so far: 0.0 of 35.0.",
+    "Items on the floor:",
+    "  item 0 at (12, 2): worth 2.0 (started at 2); 11 cells away, about 54 ticks to walk there and pick it",
+    "  item 1 at (13, 1): worth 1.0 (started at 1); 13 cells away, about 62 ticks to walk there and pick it",
+    "  item 2 at (0, 9): worth 8.0 (started at 8); 4 cells away, about 26 ticks to walk there and pick it",
+    "  item 3 at (14, 8): worth 0.8 (started at 1), BURNING: loses 0.02 per tick, worth nothing in 41 ticks; 11 cells away, about 54 ticks to walk there and pick it",
+    "  item 4 at (4, 8): worth 5.0 (started at 5); 0 cells away, about 10 ticks to walk there and pick it",
+    "  item 5 at (3, 6): worth 8.0 (started at 8); 0 cells away, about 10 ticks to walk there and pick it",
+    "  item 7 at (8, 3): worth 2.0 (started at 2); 6 cells away, about 34 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 4 cells away, about 21 ticks to walk there and bank"
+   ],
+   "program": "get item 4 (worth 5.0 now; about 10 ticks)",
+   "program_expected": 0.8857,
+   "planner": "get item 0 (worth 2.0 now; about 54 ticks)",
+   "planner_expected": 0.9429,
+   "gap": 0.0571,
+   "disagree": true
+  },
+  {
+   "tick": 38,
+   "state": [
+    "Time: tick 38; at most 462 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 3 % burns now.",
+    "You: cell (4, 7), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 2 item(s) worth 13.0, not banked yet. Banked so far: 0.0 of 35.0.",
+    "Items on the floor:",
+    "  item 0 at (12, 2): worth 2.0 (started at 2); 11 cells away, about 54 ticks to walk there and pick it",
+    "  item 1 at (13, 1): worth 1.0 (started at 1); 13 cells away, about 62 ticks to walk there and pick it",
+    "  item 2 at (0, 9): worth 8.0 (started at 8); 4 cells away, about 26 ticks to walk there and pick it",
+    "  item 3 at (14, 8): worth 0.6 (started at 1), BURNING: loses 0.02 per tick, worth nothing in 31 ticks; 11 cells away, about 54 ticks to walk there and pick it",
+    "  item 5 at (3, 6): worth 8.0 (started at 8); 0 cells away, about 10 ticks to walk there and pick it",
+    "  item 7 at (8, 3): worth 2.0 (started at 2); 6 cells away, about 34 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 4 cells away, about 21 ticks to walk there and bank"
+   ],
+   "program": "get item 5 (worth 8.0 now; about 10 ticks)",
+   "program_expected": 0.8714,
+   "planner": "get item 0 (worth 2.0 now; about 54 ticks)",
+   "planner_expected": 0.9371,
+   "gap": 0.0657,
+   "disagree": true
+  },
+  {
+   "tick": 48,
+   "state": [
+    "Time: tick 48; at most 452 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 4 % burns now.",
+    "You: cell (4, 7), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 3 item(s) worth 21.0, not banked yet. Banked so far: 0.0 of 35.0.",
+    "Items on the floor:",
+    "  item 0 at (12, 2): worth 2.0 (started at 2); 11 cells away, about 54 ticks to walk there and pick it",
+    "  item 1 at (13, 1): worth 1.0 (started at 1); 13 cells away, about 62 ticks to walk there and pick it",
+    "  item 2 at (0, 9): worth 8.0 (started at 8); 4 cells away, about 26 ticks to walk there and pick it",
+    "  item 3 at (14, 8): worth 0.4 (started at 1), BURNING: loses 0.02 per tick, worth nothing in 21 ticks; 11 cells away, about 54 ticks to walk there and pick it",
+    "  item 7 at (8, 3): worth 2.0 (started at 2); 6 cells away, about 34 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 4 cells away, about 21 ticks to walk there and bank"
+   ],
+   "program": "get item 2 (worth 8.0 now; about 26 ticks)",
+   "program_expected": 0.9071,
+   "planner": "get item 0 (worth 2.0 now; about 54 ticks)",
+   "planner_expected": 0.95,
+   "gap": 0.0429,
+   "disagree": true
+  },
+  {
+   "tick": 74,
+   "state": [
+    "Time: tick 74; at most 426 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 6 % burns now.",
+    "You: cell (1, 8), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 4 item(s) worth 29.0, not banked yet. Banked so far: 0.0 of 35.0.",
+    "Items on the floor:",
+    "  item 0 at (12, 2): worth 2.0 (started at 2); 15 cells away, about 70 ticks to walk there and pick it",
+    "  item 1 at (13, 1): worth 1.0 (started at 1); 17 cells away, about 78 ticks to walk there and pick it",
+    "  item 3 at (14, 8): worth 0.0 (started at 1), BURNING: loses 0.02 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "  item 7 at (8, 3): worth 2.0 (started at 2); 10 cells away, about 50 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 3 cells away, about 17 ticks to walk there and bank"
+   ],
+   "program": "go to the safe strip and bank the bag (worth 29.0; about 17 ticks)",
+   "program_expected": 0.9143,
+   "planner": "get item 0 (worth 2.0 now; about 70 ticks)",
+   "planner_expected": 0.95,
+   "gap": 0.0357,
+   "disagree": true
+  },
+  {
+   "tick": 91,
+   "state": [
+    "Time: tick 91; at most 409 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 6 % burns now.",
+    "You: cell (1, 11), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: empty. Banked so far: 29.0 of 35.0.",
+    "Items on the floor:",
+    "  item 0 at (12, 2): worth 2.0 (started at 2); 18 cells away, about 82 ticks to walk there and pick it",
+    "  item 1 at (13, 1): worth 1.0 (started at 1); 20 cells away, about 90 ticks to walk there and pick it",
+    "  item 3 at (14, 8): worth 0.0 (started at 1), BURNING: loses 0.02 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "  item 7 at (8, 3): worth 2.0 (started at 2); 13 cells away, about 62 ticks to walk there and pick it",
+    "Safe strip (rows 11 and above): 0 cells away, about 5 ticks to walk there and bank"
+   ],
+   "program": "get item 7 (worth 2.0 now; about 62 ticks)",
+   "program_expected": 0.9143,
+   "planner": "get item 0 (worth 2.0 now; about 82 ticks)",
+   "planner_expected": 0.9143,
+   "gap": 0.0,
+   "disagree": false
+  },
+  {
+   "tick": 153,
+   "state": [
+    "Time: tick 153; at most 347 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 12 % burns now.",
+    "You: cell (7, 4), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 1 item(s) worth 2.0, not banked yet. Banked so far: 29.0 of 35.0.",
+    "Items on the floor:",
+    "  item 0 at (12, 2): worth 2.0 (started at 2); 5 cells away, about 30 ticks to walk there and pick it",
+    "  item 1 at (13, 1): worth 1.0 (started at 1); 7 cells away, about 38 ticks to walk there and pick it",
+    "  item 3 at (14, 8): worth 0.0 (started at 1), BURNING: loses 0.02 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "Safe strip (rows 11 and above): 7 cells away, about 33 ticks to walk there and bank"
+   ],
+   "program": "go to the safe strip and bank the bag (worth 2.0; about 33 ticks)",
+   "program_expected": 0.9286,
+   "planner": "get item 0 (worth 2.0 now; about 30 ticks)",
+   "planner_expected": 0.95,
+   "gap": 0.0214,
+   "disagree": true
+  },
+  {
+   "tick": 186,
+   "state": [
+    "Time: tick 186; at most 314 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 17 % burns now.",
+    "You: cell (7, 11), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: empty. Banked so far: 31.0 of 35.0.",
+    "Items on the floor:",
+    "  item 0 at (12, 2): worth 2.0 (started at 2); 12 cells away, about 58 ticks to walk there and pick it",
+    "  item 1 at (13, 1): worth 1.0 (started at 1); 14 cells away, about 66 ticks to walk there and pick it",
+    "  item 3 at (14, 8): worth 0.0 (started at 1), BURNING: loses 0.02 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "Safe strip (rows 11 and above): 0 cells away, about 5 ticks to walk there and bank"
+   ],
+   "program": "get item 0 (worth 2.0 now; about 58 ticks)",
+   "program_expected": 0.9,
+   "planner": "get item 0 (worth 2.0 now; about 58 ticks)",
+   "planner_expected": 0.9,
+   "gap": 0.0,
+   "disagree": false
+  },
+  {
+   "tick": 252,
+   "state": [
+    "Time: tick 252; at most 248 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 24 % burns now.",
+    "You: cell (11, 3), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 1 item(s) worth 2.0, not banked yet. Banked so far: 31.0 of 35.0.",
+    "Items on the floor:",
+    "  item 1 at (13, 1): worth 1.0 (started at 1); 2 cells away, about 18 ticks to walk there and pick it",
+    "  item 3 at (14, 8): worth 0.0 (started at 1), BURNING: loses 0.02 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "Safe strip (rows 11 and above): 12 cells away, about 53 ticks to walk there and bank"
+   ],
+   "program": "go to the safe strip and bank the bag (worth 2.0; about 53 ticks)",
+   "program_expected": 0.9286,
+   "planner": "go to the safe strip and bank the bag (worth 2.0; about 53 ticks)",
+   "planner_expected": 0.9286,
+   "gap": 0.0,
+   "disagree": false
+  },
+  {
+   "tick": 260,
+   "state": [
+    "Time: tick 260; at most 240 ticks are left (one tick is 0.1 s). The episode also ends when 50 % of the floor burns; 26 % burns now.",
+    "You: cell (9, 3), health 100 of 100. At health 0 the episode ends and the bag is lost.",
+    "Bag: 1 item(s) worth 2.0, not banked yet. Banked so far: 31.0 of 35.0.",
+    "Items on the floor:",
+    "  item 1 at (13, 1): worth 1.0 (started at 1); 4 cells away, about 26 ticks to walk there and pick it",
+    "  item 3 at (14, 8): worth 0.0 (started at 1), BURNING: loses 0.02 per tick, worth nothing in 0 ticks; no fire-free route to it",
+    "Safe strip (rows 11 and above): no fire-free route to it"
+   ],
+   "program": "go to the safe strip, walking through fire and bank the bag (worth 2.0; no fire-free route, time unknown)",
+   "program_expected": 0.9429,
+   "planner": "go to the safe strip, walking through fire and bank the bag (worth 2.0; no fire-free route, time unknown)",
+   "planner_expected": 0.9429,
+   "gap": 0.0,
+   "disagree": false
+  }
+ ],
+ "seconds": 1950.7
+}

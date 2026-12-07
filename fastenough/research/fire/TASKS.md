@@ -436,6 +436,427 @@ glass 3554 (8452), wind 723 (1989), flood 1689 (3349), people 4279 (15715) and e
 oracle took 152 to 1569 per room. The whole run took about 5.5 hours with 180 jobs, on a machine shared with another
 user.
 
+## 11. Two composed tasks, and the plan after the Dec 1 meeting
+
+### Why
+
+At the Dec 1 meeting (Tom, Chinmayi, Liane) Liane proposed tasks that need both kinds of thinking: most of the time a
+fast program is enough, but sometimes something new happens and only a slow reasoner handles it. The question is not
+fast against slow, but when it is worth spending time. Tom asked a related question: is it easier to learn *when*
+to call a slow model (routing) than to learn *what* to do (planning)? These two tasks are made for that question.
+
+### The tasks (`env.py` `COMPOSED`, `flood.py` `onset`; tests in `tasks/fire/tests/test_composed_tasks.py`)
+
+- **combo**: the alarm, the glass and the people at once, with each one's usual settings. Their fast rules pull
+  against each other. The alarm says hurry. A person is slow to help up and slow to walk with. The doorway glass
+  makes the only way home cost health. A rule written for one hazard is wrong about the other two.
+- **burst**: the fire task, room for room and draw for draw, until a pipe bursts at a hidden tick between 100 and
+  300. From then on it is the flood task, with the leak where the pipe burst. Until the burst the robot is told
+  nothing: `obs["task"]` is "fire", and there is no flood key, no `in_water` and no line in the task text. A
+  program written from fire games has never seen water. The burst's tick and cell come from a stream of their own
+  (`[room, 6]`), so the fire, the items and the flood task do not change. The fair oracle redraws both while the
+  pipe has not burst.
+
+### Fast rules, rooms 0-49 (laptop, Dec 1; `results/tasks/composed/`)
+
+Mean score, and the paired gap to the reflex in the same rooms (bootstrap 95%).
+
+| combo | mean | − reflex | deaths |
+|---|---|---|---|
+| reflex | 0.325 | | 0 |
+| reflex+batch, reflex_alarm+batch | 0.328 | +0.003 [-0.001, +0.008] | 0 |
+| reflex_alarm, reflex_items_first | 0.325 | +0.000 | 0 |
+| reflex_step (+batch) | 0.226 | -0.098 [-0.176, -0.021] | 2 |
+| random | 0.078 | -0.247 | 5 |
+
+| burst | mean | − reflex | deaths |
+|---|---|---|---|
+| reflex_batch | 0.577 | +0.051 [+0.018, +0.079] | 0 |
+| reflex_wet+batch | 0.546 | +0.020 [-0.041, +0.074] | 0 |
+| reflex | 0.526 | | 0 |
+| reflex_wet | 0.500 | -0.026 [-0.061, +0.004] | 0 |
+| random | 0.015 | -0.511 | 6 |
+
+- **combo is hard, and no single-hazard rule helps.** The reflex keeps 0.325, about half of what it keeps on each
+  hazard alone (alarm 0.55, glass 0.46, people 0.37 on rooms 0-99). The doorway glass stops it from crossing, so it
+  quits early with full health. The glass rule that steps on the glass crosses, but then meets the alarm and the
+  slow people, and does worse on average (-0.098) with a wide spread. Every rule is wrong about two of the three
+  hazards, so there is a lot of room for a program or a planner.
+- **burst costs the fire task's rules about 0.07** (the reflex keeps 0.598 on these rooms in the fire task, and
+  0.526 here). The rule that looks at water does not help, because before the burst there is nothing to look at.
+  Batching still helps (+0.05).
+- The oracles, the programs and rooms 50-99 are in section 12.
+
+### Experiments planned (Dec 1)
+
+| # | experiment | what it answers | who |
+|---|---|---|---|
+| 1 | **Thinking time against score.** Opus plays with each decision charged a fixed time (0, 1.5, 5, 15, 30 s; it has to be played again, since a slower robot meets other states). The compiled program (about 0 s) and the fair oracle are drawn on the same plot | Tom's question: a smooth drop or a cliff, and where? From what time on does a program written beforehand beat Opus thinking live? | Liane |
+| 2 | **Compile the router.** From the same recorded games Opus writes two programs: (a) one that decides what to do, as now; (b) one that decides when to stop and ask the slow planner, and otherwise runs the fast program. Clock on. Compared with: the program alone, the planner alone, Opus deciding live when to think, a separate router model, and a simple rule ("think when something new happens"). The fair oracle's expected score per command (`expected`, `rule_expected` in its games) says where thinking would have paid | Tom: is routing easier to learn than planning? Liane: one model that decides for itself, or a separate router? | Liane |
+| 3 | **When a program breaks.** Programs from fire games play burst; programs from single-hazard games play combo; also rooms with more items or another layout | If the program breaks and the planner does not, that is the case for a router. The two composed tasks are this experiment's tasks | Liane (tasks with Chinmayi) |
+| 4 | **Close the search gap on fire and the extinguisher** (0.14 below the fair oracle). Show Opus only the decisions where the program chose differently from the planner, then write again (DAgger-like, in code). About 15 dollars | Is the gap a limit of the method, or of one look at the games? | Liane |
+| 5 | **A program that keeps learning.** Between episodes Opus gets the moments the program failed (new hazards included) and rewrites it; over time, does the system need the slow thinker less? | Liane's view of a model that manages other models and its own tools | Liane |
+| - | The benchmark as standalone code others can use (Kaan is interested); LLMs as anytime planners (a cascade of models with shared context) | | Chinmayi |
+| - | Liane's results (compiled programs, fair oracle) into the shared table, with the same column names | | Liane with Chinmayi |
+
+Suggested order: 1 (small, cheap, a plot for the next meeting), then 3, then 2 (the main story), with 4 and 5 after.
+
+## 12. Results of the Dec 1 experiments (della-tridao, Dec 1-2)
+
+All five experiments of section 11 ran. (Alarm, combo and burst numbers here predate two fixes; section 13
+replaces them.) Cost about 330 dollars: 316 for Opus playing live (experiment 1), 16 for
+the writer calls (programs, rewrites, routers). Scripts: `scripts/composed.sh`, `thinking_time.sh`,
+`keep_learning.sh`, `router.sh`; the plot is `scripts/thinking_time_plot.py`. Paired gaps are bootstrap 95%.
+
+### The composed tasks, rooms 0-99 (`results/tasks/composed`, `oracle_fair`, `oracle_batch`, `compiled_planner`)
+
+| agent | combo | − reflex | burst | − reflex |
+|---|---|---|---|---|
+| oracle (batched bases, knows the future) | 0.574 | +0.246 [+0.216, +0.276] | 0.848 | +0.328 [+0.291, +0.367] |
+| program taught by the planner on the task | **0.468** | +0.140 [+0.100, +0.176] | **0.844** | +0.323 [+0.282, +0.366] |
+| fair oracle K=4 | 0.394 | +0.066 [+0.014, +0.116] | 0.825 | +0.305 [+0.268, +0.342] |
+| program of another task (experiment 3) | glass 0.429, alarm 0.334, people 0.333 | glass +0.101 | fire 0.680 | +0.160 [+0.128, +0.194] |
+| best fast rule (`+batch`) | 0.331 | +0.002 | 0.564 | +0.044 [+0.020, +0.068] |
+| reflex | 0.328 | | 0.520 | |
+
+- **On both composed tasks the program beats the planner it learned from** (combo +0.07, burst +0.02). On combo
+  the fair oracle is even below its own base rule (0.394 against 0.402): with four imagined futures it guesses the
+  alarm's deadline badly, and the program, which saw many of the planner's games, averages those guesses out.
+- **Experiment 3, does a program break on a new task?** Less than expected. The fire program plays burst at 0.680
+  (0.698 on fire): water it has never seen costs it only 0.02, because it already avoids hazards it cannot read.
+  On combo the glass program keeps most of its value (0.429), while the alarm and people programs fall to the
+  reflex (0.33): they stop at the doorway glass. A program breaks where the new hazard blocks the one thing it does.
+
+### Experiment 1: thinking time against score (`results/firelab_sim/think_*`, plot `results/tasks/plots/thinking_time.png`)
+
+Opus plays live, each call charged a fixed time (the robot stands still while it thinks); rooms 0-49 of every task,
+the program and the fair oracle on the same rooms. Mean score:
+
+| seconds per call | 0 | 0.5 | 1.5 | 3 | 5 | 10 | 15 | 30 | program | fair oracle |
+|---|---|---|---|---|---|---|---|---|---|---|
+| fire | **0.877** | 0.803 | 0.683 | 0.394 | 0.126 | 0.022 | 0.006 | 0 | 0.698 | 0.820 |
+| alarm | **0.746** | 0.654 | 0.561 | 0.287 | 0.135 | 0.011 | 0.006 | 0 | 0.592 | 0.665 |
+| glass | 0.721 | 0.644 | 0.530 | 0.335 | 0.185 | 0.074 | 0.008 | 0 | 0.733 | **0.756** |
+| combo | 0.371 | 0.317 | 0.248 | 0.201 | 0.137 | 0.032 | 0 | 0 | **0.432** | 0.402 |
+| burst | **0.888** | 0.818 | 0.659 | 0.351 | 0.108 | 0.028 | 0 | 0 | 0.834 | 0.806 |
+
+Opus minus the program, paired (bootstrap 95%):
+
+| seconds per call | 0 | 0.5 | 1.5 |
+|---|---|---|---|
+| fire | +0.180 [+0.145, +0.215] | +0.105 [+0.055, +0.154] | −0.015 [−0.084, +0.046] |
+| alarm | +0.153 [+0.101, +0.209] | +0.062 [−0.004, +0.125] | −0.031 [−0.110, +0.043] |
+| glass | −0.012 [−0.057, +0.031] | −0.089 [−0.148, −0.040] | −0.204 [−0.274, −0.138] |
+| combo | −0.061 [−0.116, −0.006] | −0.115 [−0.169, −0.057] | −0.184 [−0.248, −0.121] |
+| burst | +0.053 [+0.028, +0.082] | −0.016 [−0.059, +0.022] | −0.176 [−0.243, −0.118] |
+
+The first launch capped each process at 12 dollars, which stopped 71 rooms at 0 and 0.5 s; on Liane's word the cap
+was removed and those rooms played again (`scripts/thinking_time_fill.sh`). Combo and burst were first run on 20
+rooms; at 0 s the gap to the program could not be told from 0, so they were widened to 50 like the others.
+
+- **Not a cliff at one point, but a steep drop between 1.5 and 5 seconds.** With free thinking Opus is the best
+  agent on fire, alarm and burst (above the fair oracle). By 1.5 s it is level with the program on those three; by
+  3 s it has lost half; at 10 s it keeps nothing.
+- **On glass and combo the program wins even when thinking is free** (glass level at 0 s, combo −0.06): there the
+  planner's many games taught the program more than Opus works out live. These are the tasks where the right move
+  goes against the obvious one (step on the glass; leave the people for later).
+- **Opus's real time per call is 3-9 seconds** (median by task; the gateway's 429 waits are not counted, the time
+  is measured from the attempt that succeeded), where it scores 0.1-0.4. At its real speed the program written
+  beforehand wins on every task, by 0.3 or more.
+- Opus at 0 s often dies after banking everything (16 of 50 fire rooms end at health 0, with a mean score of 0.82
+  there): once the job looks done it stops avoiding fire. It costs nothing in this score, but a real robot would care.
+
+### Experiment 2: a router that decides when to think (`results/tasks/router/`, rooms 0-49)
+
+The fire program (planner-taught) proposes each command; a router decides whether to stop for the fair oracle,
+which costs `T` ticks of standing still. Score, paired gap to the program alone, and thinks per room:
+
+| router | fire T=15 | burst T=15 | fire T=50 | burst T=50 | thinks (T=15 / 50) |
+|---|---|---|---|---|---|
+| never (the program alone) | 0.698 | 0.676 | 0.698 | 0.676 | 0 |
+| new (think when something new happens) | 0.667 (−0.031) | 0.638 (−0.038) | 0.553 (−0.145) | 0.485 (−0.191) | 2 / 2 |
+| compiled (Opus, from the critic's reviews) | 0.695 (−0.002) | **0.702 (+0.026)** | **0.613 (−0.084)** | **0.583 (−0.093)** | 3 / 1.5 |
+| always | 0.702 (+0.005) | 0.683 (+0.007) | 0.261 (−0.437) | 0.230 (−0.446) | every decision |
+| oracle (thinks where the planner gains, cost ignored) | 0.733 (+0.035) | 0.711 (+0.035) | 0.546 (−0.152) | 0.522 (−0.154) | 3 / 2.7 |
+
+- **No router beats the program alone by a clear margin** (every interval at T=15 includes 0). Even the
+  router that knows where thinking pays gains only +0.035 at T=15, because the program is already close to the
+  planner on the decisions where it matters, and each think costs 1.5 s of fire.
+- **The compiled router is the best router that does not cheat.** It is level with or above the program at T=15,
+  and at T=50 it loses half of what the others lose (−0.08 against −0.15 to −0.44), with the fewest deaths (1).
+  It learned mostly when *not* to think (the burst router: a budget of thinks (5 at T=15, 2 at T=50), never on a command that
+  crosses fire, only before a `get` or `home`).
+- **The "oracle" router is not an upper bound once thinking costs time**: it asks where the planner's choice is
+  better, not whether it is better by more than the ticks spent. At T=50 the compiled router beats it.
+- Tom's question, *is routing easier to learn than planning?* Here, from one writer call on 10 training rooms,
+  the router learned something useful (to think rarely) and safe; the planning program learned more (it is most of
+  the score). With a planner that costs 1.5-5 s a call, the right amount of thinking in these tasks is almost none.
+
+### Experiments 4 and 5: the planner as a critic, and a program that keeps learning (`results/tasks/keep_learning/`)
+
+Each round: the fair oracle reviews the program's first 25 decisions on 10 training rooms; Opus rewrites the
+program from the decisions it disagreed with; the new program is tested on rooms 0-99 of both tasks.
+
+| stream | round 0 | round 1 | round 2 | round 3 |
+|---|---|---|---|---|
+| fire → fire (exp. 4) | 0.698 | **0.634** | | |
+| extinguisher → extinguisher (exp. 4) | 0.739 | 0.728 | | |
+| fire → burst, on burst (exp. 5) | 0.680 | 0.744 | 0.752 | **0.759** |
+| fire → burst, on fire (forgetting?) | 0.698 | 0.747 | 0.759 | **0.762** |
+| glass → combo, on combo | 0.429 | 0.472 | 0.432 | **0.486** |
+| glass → combo, on glass | 0.730 | 0.736 | 0.775 | **0.781** |
+| share of decisions the planner disagrees with, fire → burst | 0.41 | 0.40 | 0.31 | 0.38 (final) |
+| the same, glass → combo | 0.18 | 0.33 | 0.20 | 0.31 (final) |
+
+- **Experiment 4: one look at the planner's disagreements did not close the gap.** On fire the rewrite is worse
+  (0.634 against 0.698), on the extinguisher level. The planner's verdicts on 250 single decisions did not
+  teach Opus the search; the program it had from the planner's whole games was better.
+- **Experiment 5: on a new task, learning from the critic works and keeps going.** Over three rounds the fire
+  program rises on burst from 0.680 to 0.759 (+0.08), the glass program on combo from 0.429 to 0.486, and **neither
+  forgets**: both get better at their old task too (fire 0.762, glass 0.781, above any program before). The new hazards made Opus write more careful general rules.
+- On burst the stream stays below the program taught by the planner's games on burst itself (0.759 against 0.844); on combo it passes it (0.486 against 0.468). The share of decisions where the planner disagrees falls only a little (burst
+  0.41 → 0.31-0.38), so the slow thinker is needed less, not much less, after three rounds.
+- One writer call per round and no repeats: the differences between rounds (±0.04) are about the size of the
+  differences between two writes from the same prompt. Fire → fire round 1 (0.634) and fire → burst round 1 on
+  fire (0.747) used the same kind of reviews and came out 0.11 apart.
+
+### What it adds up to
+
+1. Thinking time is a steep price: a strong model thinking live is the best agent only below about 1 s a call,
+   and on two tasks not even then;
+   at its real speed a program written beforehand from a planner's games wins on every task.
+2. A program taught by the planner can exceed the planner (combo, burst): it averages the planner's noisy
+   guesses over many games.
+3. The program breaks less on a new hazard than expected; where it breaks, a few rounds of the planner's
+   criticism fix it without forgetting.
+4. Learning when to think is possible and safe but, in these tasks, the best answer it finds is "rarely".
+   A task where a router clearly wins would need decisions where the program is badly wrong and thinking is
+   cheap: the next thing to design.
+
+## 13. Dec 2-3: two fixes, everything after them, and the rest of the Dec 1 list (della-tridao)
+
+Cost about 450 dollars for sections 12 and 13 together: 346 for Opus playing live (experiment 1 and the real
+clock), 47 for the language-model routers, 58 for the writer calls. Paired gaps are bootstrap 95%. All rows of
+section 12 that touch alarm, combo or burst are replaced by this section.
+
+### Two fixes, both found by Chinmayi's grid version, and one bug of ours
+
+- **A124, the door (`env.py` `_clear_of_door`).** The alarm's door waited only for the robot's centre to leave the
+  doorway; a robot whose base still overlapped it was shut in or pushed. Now the door shuts only when no part of the
+  base (`BASE_HALF`, plus `DOOR_MARGIN`) touches the doorway box. Alarm and combo were played again (`door_fix.sh`).
+- **A125, slow walking (`skills._drive`, `env.slow_now`).** A step in water or with a person in tow took about 15
+  ticks while every agent was told 8 (`walk_ticks`). The drive now asks for `slow` times the distance left, so a wet
+  or carrying step takes what the agents are told. Every stored result of flood, people, burst and combo (rules,
+  oracles, programs, other rooms, routers on burst: 1,463 jobs) was played again with the same programs
+  (`walk_fix.sh`, `walk_fix_jobs.py`). No program was rewritten.
+- **`run_tasks` (fixed Dec 2).** The fast-rule runs of burst built new FloodRules and dropped the burst onset, so the
+  "burst" rule rows of section 12 were really the flood task. They now replace the task's own rules.
+- For Chinmayi: her grid version copied the old behaviour of both (door and walking), so it needs the same two fixes.
+
+### The composed tasks again, rooms 0-99, gap to the reflex
+
+| agent | combo | burst | lockdown |
+|---|---|---|---|
+| oracle (batched bases, knows the future) | 0.625 +0.297 | 0.851 +0.237 | 0.845 +0.256 |
+| **program taught by the planner on the task** | **0.517** +0.189 [+0.157, +0.221] | **0.844** +0.230 | 0.801 +0.212 [+0.161, +0.260] |
+| fair oracle K=4 | 0.480 +0.151 | 0.826 +0.212 | **0.821** +0.233 |
+| program of another task | glass 0.446, alarm 0.334, people 0.333 | fire 0.688 +0.074 | fire 0.664 +0.075 |
+| best fast rule | `reflex_step` 0.412 | `+batch` 0.672 | `reflex_alarm+batch` 0.653 |
+| reflex | 0.328 | 0.614 | 0.589 |
+| program − fair oracle | +0.038 [−0.007, +0.081] | +0.018 [−0.007, +0.044] | −0.021 [−0.062, +0.016] |
+
+- After the fixes the program is still level with or above the planner it learned from on combo and burst, but the
+  gaps are now within noise (section 12 had combo +0.07; the door bug hurt the fair oracle more than the program:
+  it now scores 0.480, not 0.394).
+- **Lockdown** (`env.py` `LOCKDOWN`): the fire task, but in half the rooms an alarm the robot was never told about
+  sounds 60 ticks before the door shuts. Nothing in the observation says one may come. It was made so that knowing
+  *when* to think pays: the program cannot plan for the alarm, the planner can once it sounds. It is the one task
+  where the program is (slightly) below the fair oracle. The fire program, which never saw an alarm, keeps 0.664.
+
+### Experiment 1, final: thinking time against score, 50 rooms everywhere (plot `results/tasks/plots/thinking_time.png`)
+
+| seconds per call | 0 | 0.5 | 1.5 | 3 | 5 | 10 | 15 | 30 | **real clock** | program | fair oracle |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| fire | **0.877** | 0.803 | 0.683 | 0.394 | 0.126 | 0.022 | 0.005 | 0 | 0.409 (3.3 s) | 0.698 | 0.820 |
+| alarm | **0.744** | 0.702 | 0.537 | 0.377 | 0.204 | 0.044 | 0.004 | 0 | 0.335 (3.3 s) | 0.609 | 0.746 |
+| glass | 0.721 | 0.644 | 0.530 | 0.335 | 0.185 | 0.074 | 0.008 | 0 | 0.315 (3.9 s) | 0.733 | 0.756 |
+| combo | 0.450 | 0.421 | 0.342 | 0.230 | 0.137 | 0.038 | 0.006 | 0 | 0.207 (4.5 s) | **0.503** | 0.485 |
+| burst | **0.887** | 0.843 | 0.683 | 0.402 | 0.153 | 0.022 | 0 | 0 | 0.452 (3.4 s) | 0.835 | 0.809 |
+| lockdown | **0.851** | 0.794 | 0.618 | 0.326 | 0.102 | 0.020 | | | 0.305 (3.5 s) | 0.764 | 0.812 |
+
+Opus − program, paired: at 0 s fire +0.180, alarm +0.135, burst +0.052, lockdown +0.087 (all above 0), glass
+−0.012 (level), combo −0.053 [−0.102, −0.005]; at 0.5 s only fire and alarm are still above; at 1.5 s none is.
+
+- **The real clock confirms the declared one.** Opus played with its real thinking time (`real_clock.sh`, time
+  waiting for the gateway's 429s not counted) takes a median of 3.3-4.5 s a call and lands on the curve at that
+  point on every task (the stars in the plot). So the curve is not an artefact of charging a made-up time.
+- At its real speed Opus loses to the program by 0.27-0.46 on every task (lockdown −0.46 [−0.57, −0.34]), and dies in 40-50% of rooms (it stands
+  in the fire while it thinks).
+- 12 rooms stopped on a gateway timeout (burst 0 s rooms 32-39, lockdown 1.5 s rooms 36-39) and were played again
+  (`thinking_time_fill.sh`, on Liane's word); the two burst model-router rooms (T50, rooms 3 and 22) likewise.
+
+### Experiment 2, continued: language models as routers (`model_routers.sh`, `results/tasks/router/`, rooms 0-49)
+
+Over the fire program, as in section 12. New: Opus or Haiku as the router, on the real clock (the robot stands
+still while the router thinks). `model`: asked at each decision "the program's command now, or ask the planner?".
+`self`: may also give its own command. Score, gap to the program alone:
+
+| router | fire T15 | burst T15 | lockdown T15 | fire T50 | burst T50 | lockdown T50 |
+|---|---|---|---|---|---|---|
+| never (program alone) | 0.698 | 0.684 | 0.671 | 0.698 | 0.684 | 0.671 |
+| compiled (Opus wrote it once) | −0.002 | **+0.029** | **+0.015** | **−0.084** | **−0.088** | **−0.098** |
+| oracle (cost ignored) | +0.035 | +0.036 | +0.028 | −0.152 | −0.121 | −0.210 |
+| new | −0.031 | −0.032 | −0.052 | −0.145 | −0.184 | −0.208 |
+| always | +0.005 | +0.001 | −0.118 | −0.437 | −0.434 | −0.478 |
+| Opus, model | −0.182 | −0.202 | −0.238 | −0.180 | −0.171 | −0.181 |
+| Opus, self | −0.208 | −0.154 | −0.251 | −0.229 | −0.191 | −0.270 |
+| Haiku, model | −0.342 | −0.355 | −0.402 | −0.301 | −0.252 | −0.301 |
+| Haiku, self | −0.377 | −0.353 | −0.355 | −0.385 | −0.307 | −0.370 |
+
+- **A language model asked live is the worst router, on every task.** It asks the planner rarely (0.2-1.3 times a
+  room) but each of its own 5-6 calls a room costs 2.5 s (Opus) to 4 s (Haiku, slower through the gateway), 120-230
+  ticks a room in all: more than the planner calls it saves. 8-42% of its rooms end with the robot dead (the
+  compiled router: 0-2%).
+- **The compiled router is again the best router that does not cheat**, and on lockdown (made for it) it is
+  +0.015 [−0.026, +0.057]: within noise. Even the cheating oracle router gains only +0.03.
+- So, on the question raised at the meeting: deciding *when* to think, live, costs as much as thinking; the only
+  router that pays is one compiled beforehand, and it pays little.
+
+### Route or plan: three writes from the same reviews (`route_or_plan.sh`, rooms 0-49)
+
+The same critic reviews given to Opus three times, asked once for a rewritten program and once for a router.
+
+| | fire: program | fire: router T15 | fire: router T50 | burst: program | burst: router T15 | burst: router T50 |
+|---|---|---|---|---|---|---|
+| write 1 | −0.033 | −0.002 | −0.084 | +0.052 | +0.029 | −0.088 |
+| write 2 | +0.033 | +0.008 | −0.065 | **+0.108** | +0.037 | −0.076 |
+| write 3 | **+0.147** [+0.107, +0.190] | −0.011 | −0.064 | +0.068 | +0.001 | −0.076 |
+
+- **Rewriting the program beats writing a router** in 5 of 6 pairs, and by more (best program +0.15 and +0.11, best
+  router +0.04). Routers are safer (their spread is 0.02, the programs' 0.18), because the program they route stays
+  the same.
+- The spread between writes is as large as any effect we measure: one writer call is not a result.
+- **On new rooms 50-99 (Dec 3) the programs keep their order**: fire writes 1/2/3 0.604 / 0.737 / **0.868** (the
+  fire program alone 0.698, the fair oracle 0.852), burst 0.755 / 0.782 / 0.737 (fire program alone 0.693). Fire
+  write 3 is not a lucky set of rooms: on both halves it is above the planner it learned from (+0.17
+  [+0.13, +0.22] over the old program on rooms 50-99). Writes 4 and 5 are running (`repeat_writes.sh`).
+
+### Other rooms (`other_rooms.sh`, items 4/12/16, doorway moved left, two doorways; rooms 0-49)
+
+Each task's program (trained with 8 items, one doorway in the middle), mean score and lead over the reflex:
+
+| task | 4 items | 8 (trained) | 12 | 16 | doorway left | two doorways |
+|---|---|---|---|---|---|---|
+| fire | 0.826 (+0.112) | 0.698 (+0.100) | 0.596 (+0.097) | 0.508 (+0.056) | 0.673 (+0.093) | 0.715 (+0.051) |
+| alarm | 0.676 (+0.019) | 0.609 (+0.083) | 0.579 (+0.095) | 0.523 (+0.108) | 0.597 (+0.075) | |
+| glass | 0.752 (+0.342) | 0.733 (+0.275) | 0.698 (+0.238) | 0.625 (+0.225) | 0.666 (+0.210) | |
+| wind | 0.697 (+0.131) | 0.656 (+0.151) | 0.576 (+0.146) | 0.519 (+0.159) | 0.632 (+0.163) | 0.660 (+0.155) |
+| flood | 0.889 (+0.210) | 0.784 (+0.196) | 0.706 (+0.247) | 0.632 (+0.249) | 0.782 (+0.277) | 0.798 (+0.231) |
+| people | 0.597 (+0.084) | 0.580 (+0.141) | 0.538 (+0.150) | 0.506 (+0.179) | 0.579 (+0.119) | 0.633 (+0.085) |
+| extinguisher | 0.821 (+0.108) | 0.724 (+0.126) | 0.656 (+0.157) | 0.561 (+0.108) | 0.725 (+0.145) | 0.785 (+0.122) |
+| combo | 0.555 (+0.332) | 0.503 (+0.178) | 0.506 (+0.154) | 0.463 (+0.132) | 0.486 (+0.163) | |
+| burst | 0.917 (+0.203) | 0.835 (+0.233) | 0.751 (+0.266) | 0.692 (+0.253) | 0.834 (+0.271) | 0.868 (+0.215) |
+
+(Two doorways is not played on the tasks whose hazard is the one doorway.)
+
+- **The programs do not overfit their rooms.** Their lead over the reflex stays within noise of the trained rooms
+  in 39 of 42 conditions (paired, same rooms). Scores move with the number of items for every agent alike.
+- The three exceptions: combo with 4 items (lead +0.15 larger), people with 4 items (−0.06), and flood with the
+  doorway moved (+0.08 larger).
+
+### Keep learning, after the fixes, and on lockdown (rooms 0-99)
+
+| stream | round 0 | round 1 | round 2 | round 3 |
+|---|---|---|---|---|
+| fire → burst, on burst | 0.688 | 0.745 | 0.761 | **0.760** |
+| fire → burst, on fire | 0.698 | 0.747 | 0.759 | **0.762** |
+| glass → combo, on combo | 0.446 | 0.488 | 0.540 | **0.540** |
+| glass → combo, on glass | 0.730 | 0.736 | 0.775 | **0.781** |
+| fire → lockdown, on lockdown | 0.664 | (no program) | 0.555 | (no program) |
+| fire → lockdown, on fire | 0.698 | | 0.561 | |
+
+- Burst and combo: the same as before the fixes, and on combo stronger (0.446 → 0.540, now above the program taught
+  on combo, 0.517). Neither forgets its old task.
+- **Lockdown: the critic fails.** Rounds 1 and 3 hit the writer's 40,000-token limit and gave no program; round 2's
+  program is worse on both tasks (−0.11, −0.14). With an alarm that is absent in half the rooms the critic's
+  verdicts disagree among themselves, and the rewrite chases them.
+
+### What it adds up to, for the Dec 1 list
+
+1. **Thinking time (experiment 1): settled.** A model that thinks live wins only below about 1 s a call; its real
+   speed is 3-4.5 s, and measured on the real clock it loses on every task by 0.27-0.42.
+2. **Program vs planner (composed):** the program taught by the planner is level with it (combo, burst slightly
+   above, lockdown slightly below), at about 1 ms a decision.
+3. **New hazards (experiment 3):** a program breaks only where the new hazard blocks what it does (combo); it does
+   not overfit its rooms (other rooms).
+4. **Router vs planning from scratch (experiment 2, route or plan):** learning a better program beats learning
+   when to think, in these tasks, on every comparison; a live model as router is the worst choice. Lockdown, made
+   for the router, did not change that.
+5. **Keep learning (experiments 4-5):** works on burst and combo without forgetting; fails on fire → fire and on
+   lockdown. One writer call per round is too noisy to say which.
+6. Next: repeat the writes (5 per condition) to separate a method from a lucky write; a task where the program is
+   badly wrong and thinking is cheap, for the router.
+
+### Liane's rows in Chinmayi's "All eight at a glance" format (after both fixes)
+
+| step | fire | alarm | glass | wind | flood | people | extinguisher | combo | burst | lockdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| E2 fair oracle gap (rooms 0-49, to the reflex) | +0.22 | +0.22 | +0.30 | +0.14 | +0.20 | +0.15 | +0.26 | +0.16 | +0.21 | +0.25 |
+| F3 Opus, 0 s / 0.5 s a call (50 rooms) | 0.88 / 0.80 | 0.74 / 0.70 | 0.72 / 0.64 | no | no | no | no | 0.45 / 0.42 | 0.89 / 0.84 | 0.85 / 0.79 |
+| F4 Opus, real time (50 rooms) | 0.41 (3.3 s) | 0.34 (3.3 s) | 0.32 (3.9 s) | no | no | no | no | 0.21 (4.5 s) | 0.45 (3.4 s) | 0.31 (3.5 s) |
+| G written program, rooms 0-49 | 0.70 | 0.61 | 0.73 | 0.66 | 0.78 | 0.58 | 0.72 | 0.50 | 0.83 | 0.76 |
+| H held-out rooms 50-99 | 0.70 | 0.65 | 0.73 | 0.67 | 0.80 | 0.59 | 0.75 | 0.53 | 0.85 | 0.84 |
+
+The alarm column moves from section 12 (E2 +0.16 → +0.22) because of the door fix; people (+0.20 → +0.15) and flood
+because of the walking fix. Our F3 is 0 s and 0.5 s, not Chinmayi's 0.15 s.
+
+### Repeat writes: five writer calls for each program and router (Dec 3, `repeat_writes.sh`)
+
+Every result above rested on one writer call. Each was repeated from the very same material: the same planner
+games (programs taught by the planner, `compiled_planner/<task>_w2..w5`) or the same critic reviews (route or plan,
+writes 4-5). Writer cost 36 dollars.
+
+**The program taught by the planner's games, rooms 0-99:**
+
+| task | write 1 (used above) | writes 2-5 | mean of 5 (sd) | fair oracle | writes below the oracle / level / above |
+|---|---|---|---|---|---|
+| fire | 0.698 | 0.796, 0.724, 0.755, **0.833** | 0.761 (0.054) | 0.836 | 4 / 1 / 0 |
+| combo | **0.517** | 0.514, 0.459, 0.469, 0.476 | 0.487 (0.027) | 0.480 | 0 / 5 / 0 |
+| burst | **0.844** | 0.754, 0.792, 0.756, 0.825 | 0.794 (0.040) | 0.826 | 3 / 2 / 0 |
+| lockdown | 0.801 | **0.810**, 0.777, 0.797, 0.806 | 0.798 (0.013) | 0.821 | 1 / 4 / 0 |
+
+(below / level / above: the paired 95% interval to the fair oracle is below 0 / includes 0 / above 0.)
+
+- **No write is above the planner.** The best of five reaches it on every task (level); the average write is
+  0.03-0.08 below it. "The program beats the planner it learned from" (section 12, combo and burst) was a lucky write
+  on burst; on combo all five are level, so there it holds as "as good as".
+- The fire program used everywhere above as "the program" (0.698) is the **worst** of its five writes. Against the
+  best (0.833), Opus at 0 s (0.877) would be only a little above it, and the crossover in experiment 1 moves below
+  0.5 s a call.
+- The writes differ by up to 0.14 on the same games (fire). One writer call is a draw from a wide distribution; a
+  method is its mean and spread, not one draw.
+
+**Route or plan, five writes from the same reviews** (gap to the fire program alone; programs also on new rooms
+50-99):
+
+| | fire: program, 0-49 / 50-99 | fire: router T15 | fire: router T50 | burst: program, 0-49 / 50-99 | burst: router T15 | burst: router T50 |
+|---|---|---|---|---|---|---|
+| write 1 | −0.033 / −0.095 | −0.002 | −0.084 | +0.052 / +0.062 | +0.029 | −0.088 |
+| write 2 | +0.033 / +0.038 | +0.008 | −0.065 | +0.108 / +0.090 | +0.037 | −0.076 |
+| write 3 | +0.147 / +0.169 | −0.011 | −0.064 | +0.068 / +0.044 | +0.001 | −0.076 |
+| write 4 | +0.088 / +0.066 | +0.029 | −0.087 | +0.002 / −0.023 | +0.039 | −0.076 |
+| write 5 | −0.035 / −0.094 | +0.016 | −0.080 | +0.111 / +0.085 | +0.035 | −0.076 |
+| **mean (sd)** | **+0.040 (0.079)** / +0.017 | +0.008 (0.016) | −0.076 (0.011) | **+0.068 (0.045)** / +0.052 | +0.028 (0.016) | −0.078 (0.005) |
+
+- **On average, rewriting the program still beats writing a router** (fire +0.040 against +0.008, burst +0.068
+  against +0.028 at T15); per write the program wins 7 of 10.
+- **But the rewrite is a gamble and the router is not.** Program writes range from −0.095 to +0.169 on new rooms;
+  two of the five fire rewrites make the program clearly worse. Router writes stay within ±0.04 of the program at T15
+  and all lose about 0.08 at T50 (on burst, writes 2-5 are different code that thinks once per room at the same
+  decision, so they play identically).
+- So Tom's question has a two-part answer here: learning *what to do* has the higher mean and the higher risk;
+  learning *when to think* is safe and small. With five writes and a check on held-out rooms, picking the best
+  rewrite (+0.15 fire, +0.09 burst on new rooms) beats any router.
 ## 11. Timed items: things that rise, hold and go off on clocks nobody can read exactly (`fastenough/tasks/fire/timed.py`; CR, Nov 30)
 
 Task 3 of the list, "objects that spoil". Id `firelab/FireLab3D-timed-v0`, task name `timed`. There is no fire in this task.

@@ -1,0 +1,227 @@
+{
+ "program": "fastenough/research/fire/results/tasks/compiled_planner/wind/policy_round1.py",
+ "rooms": {
+  "40": {
+   "reflex": 0.4,
+   "score": 0.75,
+   "ticks": 163,
+   "health": 16.0,
+   "died": false,
+   "decisions": 5,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00183,
+   "slowest_decision": 0.00241,
+   "commands": [
+    "get 3",
+    "get 2",
+    "get 0",
+    "home",
+    "get 1 True [episode over]"
+   ]
+  },
+  "41": {
+   "reflex": 0.7467,
+   "score": 0.7778,
+   "ticks": 146,
+   "health": 0.0,
+   "died": true,
+   "decisions": 5,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00179,
+   "slowest_decision": 0.0024,
+   "commands": [
+    "get 3",
+    "get 1",
+    "home",
+    "get 2 True",
+    "home True [episode over]"
+   ]
+  },
+  "42": {
+   "reflex": 0.9779,
+   "score": 1.0,
+   "ticks": 159,
+   "health": 100.0,
+   "died": false,
+   "decisions": 5,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00181,
+   "slowest_decision": 0.00242,
+   "commands": [
+    "get 1",
+    "get 2",
+    "get 3",
+    "get 0",
+    "home"
+   ]
+  },
+  "43": {
+   "reflex": 0.5124,
+   "score": 0.619,
+   "ticks": 222,
+   "health": 100.0,
+   "died": false,
+   "decisions": 5,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00169,
+   "slowest_decision": 0.00232,
+   "commands": [
+    "get 0",
+    "get 1",
+    "home",
+    "get 3",
+    "home"
+   ]
+  },
+  "44": {
+   "reflex": 0.6471,
+   "score": 0.8235,
+   "ticks": 204,
+   "health": 0.0,
+   "died": true,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 2,
+   "seconds_per_decision": 0.00156,
+   "slowest_decision": 0.0024,
+   "commands": [
+    "get 2",
+    "get 1",
+    "get 3",
+    "home [no route]",
+    "home True",
+    "get 0 True",
+    "home True [episode over]"
+   ]
+  },
+  "45": {
+   "reflex": 0.0,
+   "score": 0.2,
+   "ticks": 126,
+   "health": 54.0,
+   "died": false,
+   "decisions": 4,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00177,
+   "slowest_decision": 0.00237,
+   "commands": [
+    "get 1",
+    "get 0",
+    "home",
+    "get 3 True [episode over]"
+   ]
+  },
+  "46": {
+   "reflex": 0.7647,
+   "score": 1.0,
+   "ticks": 191,
+   "health": 44.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00165,
+   "slowest_decision": 0.00246,
+   "commands": [
+    "get 1",
+    "get 2",
+    "get 0",
+    "get 3",
+    "home [no route]",
+    "home True"
+   ]
+  },
+  "47": {
+   "reflex": 0.9474,
+   "score": 1.0,
+   "ticks": 192,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00216,
+   "slowest_decision": 0.00357,
+   "commands": [
+    "get 0",
+    "get 3",
+    "home",
+    "get 2",
+    "get 1",
+    "home"
+   ]
+  },
+  "48": {
+   "reflex": 0.8824,
+   "score": 0.8824,
+   "ticks": 166,
+   "health": 100.0,
+   "died": false,
+   "decisions": 5,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00196,
+   "slowest_decision": 0.00261,
+   "commands": [
+    "get 1",
+    "get 2",
+    "home",
+    "get 0",
+    "home"
+   ]
+  },
+  "49": {
+   "reflex": 0.8889,
+   "score": 1.0,
+   "ticks": 276,
+   "health": 94.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00224,
+   "slowest_decision": 0.00366,
+   "commands": [
+    "get 2",
+    "get 1",
+    "get 3",
+    "home",
+    "get 0",
+    "home"
+   ]
+  }
+ },
+ "n": 10,
+ "mean": 0.8053,
+ "deaths": 2,
+ "illegal": 0,
+ "raised": 0,
+ "seconds_per_decision": 0.00185,
+ "slowest_decision": 0.00366,
+ "reflex_mean": 0.6767,
+ "gap_to_reflex": 0.1285,
+ "gap_interval": [
+  0.0657,
+  0.1947
+ ],
+ "ahead_level_behind": [
+  9,
+  1,
+  0
+ ]
+}

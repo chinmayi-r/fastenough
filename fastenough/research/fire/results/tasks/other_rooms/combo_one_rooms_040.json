@@ -1,0 +1,246 @@
+{
+ "program": "fastenough/research/fire/results/tasks/compiled_planner/combo/policy_round2.py",
+ "rooms": {
+  "40": {
+   "reflex": 0.2581,
+   "score": 0.3226,
+   "ticks": 127,
+   "health": 9.0,
+   "died": false,
+   "decisions": 8,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 3,
+   "seconds_per_decision": 0.00078,
+   "slowest_decision": 0.00085,
+   "commands": [
+    "get 1",
+    "get 6 glass",
+    "get 4",
+    "get 5 glass [no route]",
+    "get 2",
+    "home glass [no route]",
+    "home True [no route]",
+    "home True glass"
+   ]
+  },
+  "41": {
+   "reflex": 0.4574,
+   "score": 0.6957,
+   "ticks": 203,
+   "health": 70.0,
+   "died": false,
+   "decisions": 8,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00076,
+   "slowest_decision": 0.00094,
+   "commands": [
+    "get 5",
+    "get 1",
+    "get 6 glass",
+    "get 7",
+    "get 2 glass",
+    "get 3",
+    "get 4",
+    "home"
+   ]
+  },
+  "42": {
+   "reflex": 0.439,
+   "score": 0.7317,
+   "ticks": 267,
+   "health": 70.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00089,
+   "slowest_decision": 0.00121,
+   "commands": [
+    "get 1",
+    "get 0",
+    "home",
+    "get 8 glass",
+    "home glass",
+    "get 6",
+    "home"
+   ]
+  },
+  "43": {
+   "reflex": 0.413,
+   "score": 0.413,
+   "ticks": 185,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00079,
+   "slowest_decision": 0.00093,
+   "commands": [
+    "get 0",
+    "get 2",
+    "get 5",
+    "get 4",
+    "get 7",
+    "home"
+   ]
+  },
+  "44": {
+   "reflex": 0.4048,
+   "score": 0.6152,
+   "ticks": 155,
+   "health": 70.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00085,
+   "slowest_decision": 0.00112,
+   "commands": [
+    "get 5",
+    "get 6 glass",
+    "get 3",
+    "get 0 glass",
+    "get 1",
+    "get 7",
+    "home"
+   ]
+  },
+  "45": {
+   "reflex": 0.2,
+   "score": 0.6364,
+   "ticks": 177,
+   "health": 70.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00087,
+   "slowest_decision": 0.00102,
+   "commands": [
+    "get 7",
+    "get 2 glass",
+    "get 3",
+    "get 5",
+    "get 1 glass",
+    "home"
+   ]
+  },
+  "46": {
+   "reflex": 0.3476,
+   "score": 0.3571,
+   "ticks": 165,
+   "health": 0.0,
+   "died": true,
+   "decisions": 8,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 3,
+   "seconds_per_decision": 0.0008,
+   "slowest_decision": 0.00104,
+   "commands": [
+    "get 1",
+    "get 0",
+    "get 4",
+    "home",
+    "get 8 glass",
+    "home glass [no route]",
+    "home True [no route]",
+    "home True glass [episode over]"
+   ]
+  },
+  "47": {
+   "reflex": 0.3667,
+   "score": 0.5,
+   "ticks": 246,
+   "health": 23.0,
+   "died": false,
+   "decisions": 11,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 2,
+   "seconds_per_decision": 0.0008,
+   "slowest_decision": 0.0011,
+   "commands": [
+    "get 7",
+    "get 3 glass",
+    "get 2",
+    "get 1",
+    "get 4",
+    "get 6",
+    "home",
+    "get 0 glass",
+    "home glass [no route]",
+    "home True [no route]",
+    "home True glass"
+   ]
+  },
+  "48": {
+   "reflex": 0.4565,
+   "score": 0.4565,
+   "ticks": 175,
+   "health": 100.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00078,
+   "slowest_decision": 0.00088,
+   "commands": [
+    "get 5",
+    "get 3",
+    "get 6",
+    "get 2",
+    "get 4",
+    "get 7",
+    "home"
+   ]
+  },
+  "49": {
+   "reflex": 0.0556,
+   "score": 0.3889,
+   "ticks": 228,
+   "health": 70.0,
+   "died": false,
+   "decisions": 5,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00073,
+   "slowest_decision": 0.00082,
+   "commands": [
+    "get 8 glass",
+    "home glass",
+    "get 1",
+    "get 7",
+    "home"
+   ]
+  }
+ },
+ "n": 10,
+ "mean": 0.5117,
+ "deaths": 1,
+ "illegal": 0,
+ "raised": 0,
+ "seconds_per_decision": 0.0008,
+ "slowest_decision": 0.00121,
+ "reflex_mean": 0.3399,
+ "gap_to_reflex": 0.1718,
+ "gap_interval": [
+  0.0854,
+  0.2593
+ ],
+ "ahead_level_behind": [
+  8,
+  2,
+  0
+ ]
+}

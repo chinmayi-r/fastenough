@@ -44,3 +44,14 @@ Each folder holds, per round: the prompt sent (`prompt_roundN.md`), the reply (`
 | folder | what is in it | TASKS.md |
 |---|---|---|
 | `models/logs/` | logs of Haiku and Opus playing alarm and glass. Their rows are in `../firelab_sim/tasks_{haiku,opus}_<task>/` | 5 |
+
+Added Dec 2 (TASKS.md section 12):
+
+| folder | what is in it |
+|---|---|
+| `composed/` | the fast rules on combo and burst, rooms 0-99 |
+| `composed_transfer/` | experiment 3: programs of one task playing combo or burst |
+| `keep_learning/<start>_to_<task>/` | experiments 4 and 5: each round's program, the critic's reviews, tests on rooms 0-99 |
+| `router/` | experiment 2: one csv per task, router, think time and room; `compiled_*/` the routers Opus wrote |
+| `plots/` | experiment 1's plot and its table (Opus's own rows are in `../firelab_sim/think_<task>_<s>s/`) |
+

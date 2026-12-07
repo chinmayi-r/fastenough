@@ -1,0 +1,2 @@
+task,room,router,think_ticks,score,ticks,decisions,thinks,ticks_thinking,health,seconds,router_calls,router_ticks,router_cost,own_commands
+lockdown,3,model:claude-opus-5-5,15,0.3971,254,6,0,0,0.0,1543.6,7,125,0.0843,0

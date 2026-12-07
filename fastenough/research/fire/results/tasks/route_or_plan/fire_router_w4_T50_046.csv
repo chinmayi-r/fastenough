@@ -1,0 +1,2 @@
+task,room,router,think_ticks,score,ticks,decisions,thinks,ticks_thinking,health,seconds,router_calls,router_ticks,router_cost,own_commands
+fire,46,compiled,50,0.2333,220,6,2,100,8.0,67.0,0,0,0.0,0

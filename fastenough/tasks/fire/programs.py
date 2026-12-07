@@ -27,8 +27,9 @@ RULE_KEYS = ("api_version", "costs", "end_share", "max_health", "total_value")
 MAX_IDLE = 10
 
 
-def audit_program(path) -> list:
-    """Reasons the file is unfit to play; an empty list means fit."""
+def audit_program(path, cls: str = "Policy", methods: tuple = ("__init__", "decide")) -> list:
+    """Reasons the file is unfit to play; an empty list means fit. `cls` and `methods` name the class it must define
+    (a router, fastenough/research/fire/router.py, is a `Router` with `__init__` and `think`)."""
     try:
         tree = ast.parse(Path(path).read_text(encoding="utf-8"))
     except (OSError, SyntaxError) as e:
@@ -37,16 +38,16 @@ def audit_program(path) -> list:
     for node in ast.walk(tree):
         names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""] if isinstance(node, ast.ImportFrom) else []
         problems += [f"import of {n!r} is not allowed" for n in names if n.split(".")[0] not in ALLOWED_IMPORTS]
-    classes = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "Policy"]
+    classes = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == cls]
     if not classes:
-        return problems + ["no `class Policy` at module level"]
-    methods = {n.name for n in classes[0].body if isinstance(n, ast.FunctionDef)}
-    return problems + [f"Policy has no `{m}` method" for m in ("__init__", "decide") if m not in methods]
+        return problems + [f"no `class {cls}` at module level"]
+    have = {n.name for n in classes[0].body if isinstance(n, ast.FunctionDef)}
+    return problems + [f"{cls} has no `{m}` method" for m in methods if m not in have]
 
 
-def load_program(path):
+def load_program(path, cls: str = "Policy", methods: tuple = ("__init__", "decide")):
     """The program's module, imported from its file after audit_program passes."""
-    problems = audit_program(path)
+    problems = audit_program(path, cls, methods)
     if problems:
         raise ValueError("program refused: " + "; ".join(problems))
     spec = importlib.util.spec_from_file_location("firelab_program_" + Path(path).stem, path)

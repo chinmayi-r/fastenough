@@ -1797,6 +1797,43 @@ All on della-tridao, rooms 0-99, written up in `fastenough/research/fire/TASKS.m
 - **The run took about 5.5 hours** with 180 jobs (Nov 28, 09:53 to about 15:10 EST).
 - **Before the push**, the gateway's address was taken out of the code, because the repository is public. `models.py` and the scripts now need `KT_API_BASE` exported. Nothing else secret was found in the staged files. Saved games and `logs/` are not committed, as before.
 - **Committed as Liane** (git has no identity set here; the author was given per commit, and no config was changed) on branch `seven-tasks` (first pushed as `alarm-and-glass`, renamed the same day because it holds all seven tasks), pushed on Liane's word ("את יכולה לדחוף בבראנץ' משלנו"). `main` is untouched.
+
+## Dec 1: two composed tasks (combo, burst) and the plan after the meeting with Tom and Chinmayi
+
+On Liane's word ("תוסיפי משימה מורכבת כמו שהצעתי או שתיים"). Two tasks:
+- `combo`: alarm, glass and people at once.
+- `burst`: the fire task until a pipe bursts at a hidden tick in 100-300; nothing about water is shown before it.
+
+What was added: `env.py` `COMPOSED`, `flood.py` `onset`, the fair oracle's redraw of an unseen burst, PROGRAM_API section 8, 8 tests. The fast rules were measured on rooms 0-49 on the laptop (TASKS.md section 11). Combo: every rule keeps about 0.33. Burst: the reflex 0.526 against 0.598 on the same rooms of the fire task. The experiment plan agreed at the meeting is in TASKS.md section 11, with experiment 5 (a program that keeps learning) added on Liane's word. Not run yet: the oracles and the programs on the new tasks.
+
+## Dec 2: the five Dec 1 experiments, results
+
+All of `composed.sh`, `thinking_time.sh` (with the wider runs: rooms 20-49, 0.5/3/10 s, combo and burst),
+`keep_learning.sh` and `router.sh` finished on della-tridao. About 330 dollars in the end (316 Opus live, 16 writer calls).
+Six thinking-time processes stopped at the 12-dollar cap (alarm 0 s, glass 0 and 0.5 s, combo 0 s): fewer rooms
+there, marked in TASKS.md. No TLS or connection error; many 429s, all waited out. Results in TASKS.md section 12;
+the plot is `results/tasks/plots/thinking_time.png` (`scripts/thinking_time_plot.py`). The della connection
+dropped once overnight (ssh port timed out); the runs went on.
+Later on Dec 2, on Liane's word ("אין הגבלה"): the 12-dollar cap removed, the 71 rooms it left unplayed played
+again, and combo and burst widened from 20 to 50 rooms in experiment 1 (at 0 s the 20-room gap to the program
+could not be told from 0). Every point of the plot is now 50 rooms. Combo: the program beats Opus even with free
+thinking (-0.06 [-0.12, -0.01]).
+
+## Dec 2-3: two fixes, the rest of the Dec 1 list (TASKS.md section 13)
+
+On Liane's word ("Yes, all of them"; "Yes, fix it"): the door fix (A124) and the walking fix (A125), both found by
+Chinmayi's grid version, and the `run_tasks` burst bug; then model routers (Opus, Haiku), route-or-plan (writes 2
+and 3), other rooms (items 4/12/16, doorway left, two doorways), the lockdown task, Opus on the real clock, and
+every flood/people/burst/combo result played again after the walking fix (1,463 jobs, `walk_fix.sh`).
+About 450 dollars for sections 12-13 in all. No TLS error; 429s waited out. Gateway timeouts stopped 14 rooms (2
+model-router rooms, 12 thinking-time rooms); on Liane's word they were played again, all now complete.
+The lockdown critic stream: rounds 1 and 3 hit the writer's 40,000-token output limit (no program).
+Old alarm/combo thinking-time files from before the door fix moved to trash (della `trash/before_door_fix`, laptop
+`../trash/before_door_fix_local`). Chinmayi's grid version copies the old door and walking: it needs both fixes.
+Dec 3, on Liane's word ("Yes, start it"; money no object): `repeat_writes.sh`, five writer calls for each
+planner-taught program (fire, combo, burst, lockdown) and each route-or-plan program/router; 36 dollars of writer
+calls, no errors (lockdown: 2 rounds hit the 40,000-token limit, the other round was used). Results in TASKS.md
+section 13, "Repeat writes". Also Opus on the real clock on lockdown and the route-or-plan programs on rooms 50-99.
 ## Nov 29 (20:29 to 21:10): Della asked again; the package installs; the fire copy removed from the HAZARD clone; the loose folder waits for CR
 
 On CR's word ("can you do della and clean up stales adn new package names?"). Laptop only, no model, no room played except one room built to check its id.

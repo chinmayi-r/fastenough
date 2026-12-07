@@ -142,3 +142,11 @@ put out are burnt out for good; they still count as burnt floor for the end of t
 | `("take",)` | walks next to the extinguisher and takes it (`take_ticks`); it does not use the bag |
 | `("spray", (i, j))` | takes the extinguisher first if needed, walks to within `reach` of cell (i, j), sprays (`spray_ticks`, one charge) |
 | `("take", True)`, `("spray", (i, j), True)` | the same, but the walk may cross fire |
+
+## 8. Two composed tasks: combo and burst (fastenough/research/fire/TASKS.md section 11)
+
+No new key. **combo** is the alarm, the glass and the people at once: `obs["task"]` is "alarm+glass+people" and
+`obs["alarm"]`, `obs["glass"]` and `obs["people"]` are all set, as in sections 6 and 7. **burst** is the fire task
+until a pipe bursts at a tick you are not told (between 100 and 300). Until then `obs["task"]` is "fire",
+`obs["flood"]` is None and no item has `in_water`, exactly as in the fire task. From the burst on, `obs["flood"]`
+and `in_water` appear as in the flood task (section 7), with the leak where the pipe burst.
