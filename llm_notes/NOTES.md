@@ -2404,3 +2404,30 @@ Task 14 on the timed task, plans allowed per run: 1 plan 0.834, 2 plans 0.835, 3
 - **Task 12 not built.** I had offered it in 20 minutes and took that back: with the hidden items beyond the wall and the robot starting beside the doorway, "look first" costs about a second and the task is the timed task again. A sound version needs hidden items that cost walking to find and a planner with a belief about what it has not seen.
 - Simulator pictures: `results/slides_dec01/make_variant_sim_pictures.py` renders the timed task's room 0 in kinder with the 3 cups yellow and the 5 spoiling items purple. Only the colour is changed; the script checks the item cells equal the board's. The cup rule and the spoil mix are not in the simulator, and each caption says the scores are from the grid version.
 - Deck version 36, 24 slides. Task 8 and the spoil version each have: the task, the room in the simulator, three conditions, thinking time charged. The two value slides of 10:02 are out of the order (files kept). "Grid version only. It is not built in the simulator." is off the two task slides; the simulator slide's caption carries it.
+
+## Dec 7 (03:40 to 03:50): a second run of the other chat's Dec 7 work, on CR's ask
+
+CR, Dec 7: "can you chech what hazard caht is doig rn and its intructions and can you redo te work adn chack its doing good stuff and ask it to edit if your remaking dont match?" The other chat is the session "HAZARD/ThreeDWorld requirements audit". On Dec 7 it sent the Della session three jobs that cost nothing: a fresh clone of Liane's branch, a join of the two branches with a count of grid rows that no longer match the simulator, and the timed task's planner at eight thinking times. It writes no code.
+
+**Laptop on mains, battery 18 %. No simulator, no model, no cost.** All in a throwaway folder `G:\iw-thinking-fast\merge-check-dec07` on a local branch `merge-check-dec07` cut from `spoil-delicate` at 506c56a. The join is left uncommitted there. Nothing on `spoil-delicate` or on Liane's branch was changed.
+
+1. `git fetch origin`. Liane's branch `origin/seven-tasks` is at 542346e. Her two fixes: 4275c13, a slowed step takes 8 ticks (`Skills._drive` asks for `slow` times what is left; `env.slow_now`); a5bc393, the alarm's door waits for the whole base (`env._clear_of_door`).
+2. `git merge --no-commit --no-ff origin/seven-tasks` in the throwaway folder: clashes in 7 files, the same 7 Della named.
+3. Every clash is both branches adding to one list. `results/lit_dec01/resolve_merge_dec07.py` keeps both sides. After it `TASKS` has 11 names (her 10 and `timed`) and `level_config` builds each.
+4. The grid version, unchanged, on the joined code: `python -m fastenough.design.rooms_grid --task T --agents random reflex <fast rules> --first 0 --rooms 50`, for alarm, flood, people, glass. 46 seconds. Rows in `results/merge_check_dec07/`.
+
+| task | grid on the joined code = simulator after her fixes | Dec 1 grid rows = simulator after her fixes | Dec 1 grid rows = simulator before |
+|---|---|---|---|
+| alarm | 150 of 150 | 134 of 150 | 150 of 150 |
+| flood | 150 of 150 | 39 of 150 | 150 of 150 |
+| people | 150 of 150 | 105 of 150 | 150 of 150 |
+| glass | 200 of 200 | 200 of 200 | 200 of 200 |
+
+- The middle column is Della's 16, 111 and 45: reproduced.
+- **The grid version needs no change.** It runs the env's own code, so it took her fixes with the join. Only its stored rows are stale.
+5. What does need a change after the join: `rooms_planner.step_ticks` says 15 ticks wet to wet and 13 dry to wet; measured on the joined code: 4 dry to dry, 8 wet to wet, 6 dry to wet, 6 wet to dry. One test, `test_the_shut_door_holds_a_robot_it_shut_on_as_the_simulator_does`, fails (room 36 scores 0.8333 now); the other 19 tests in `fastenough/design` pass. The planner rows for alarm, flood and people in `board_planners_v2` were made before the fixes.
+6. The timed table: Della's points at 0, 0.5, 3, 5 and 10 s equal `timed_rooms_0/board_scores.csv` from Nov 30. Played again here at 1.5, 15 and 30 s, `python -m fastenough.design.timed_grid --agents reflex planner_shown planner_shown_once --charge 15|150|300`: 0.660 and 0.804, 0.008 and 0.614, 0.000 and 0.375. Equal to Della's, intervals included.
+7. The install script, read on `origin/seven-tasks`: it has `set -uo pipefail`, so the pipe does not hide the stopped tests; the script ends on an `echo` and never checks that step (`scripts/della_firelab_setup.sh:49-51`). The README names the kinder commit on line 6; `tomsgeoms2d` is in the script only.
+8. Four corrections sent to the other chat at 03:48 (delivered): the grid version needs no change; the join is a union of lists, not hand work in seven files; why the script reports success; the README does name the kinder commit.
+
+**Not redone:** the fresh clone on Della, rooms 50 to 99, Della's planner runs of today. The simulator tests were not run on the joined code.
