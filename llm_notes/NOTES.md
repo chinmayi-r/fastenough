@@ -2518,3 +2518,16 @@ Also on Dec 7: both transcripts with Tom (Nov 23, Dec 1), his brief and Liane's 
 ext_step_dec07\what_tom_said_and_what_is_next.md`.
 
 **Not done:** a plot. Waits between 0 and 0.5 s. Intervals. Any model run.
+
+## Dec 7 (15:05 to 15:25): a set of linked notes on what to do next, with prior research; nothing run
+
+CR, Dec 7: "can you make an md of all discussion a questions considerations about what to do? ... than also ad the ori objectives with toms brief. then everything i have todne. then prior research. you keep proposing stuff without pror research." And: "lets make another web of stuff in same stule as current obsidian. propose something pls".
+
+- Seven notes in `G:\iw-thinking-fast\what-next\`, in the style of the vault's Lit Review (a map, long notes that link to each other). **Nothing is written into the vault.** Raw helper files in `G:\iw-thinking-fastesults
+ext_step_dec07aw\`.
+  - `What Next - Map.md`, `Objectives - Tom's brief and how the asks changed.md`, `Discussions - meeting by meeting.md` (13 Granola transcripts, each read in full), `Done so far.md`, `Open questions.md`, and three prior research notes (anytime thinking with language models; preparation against thinking on the spot, 51 papers; gates and benchmarks with a real clock, 69 entries).
+- Four helper agents did the collecting. Most papers were read as abstract or summary page only; the numbers are not checked against PDFs.
+- **Found: five benchmarks that charge thinking time appeared in Oct and Nov 2026** (Realtime-Bench 2610.22155, The World Won't Wait 2610.20665, ROAR 2610.24282, Roboclock 2611.32233, VLALagBench 2611.03103). All five arXiv pages opened and checked. None has a written program as a player, preparation and run time varied together, or a switch with its own time charged.
+- Not found in any paper: CR's three conditions as a stated rule; the cost of asking a model live whether to think (Liane measured it).
+- Asta (asta.allen.ai) now searches without a sign-in but shows a terms-of-use box. Not accepted: CR's decision. Tom named Asta on Sep 25.
+- The paid steps proposed at 15:00 are set aside by CR's word ("you keep proposing stuff without pror research"). No model was run. No money was spent.
