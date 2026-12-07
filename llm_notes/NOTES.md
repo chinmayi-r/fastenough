@@ -2431,3 +2431,33 @@ CR, Dec 7: "can you chech what hazard caht is doig rn and its intructions and ca
 8. Four corrections sent to the other chat at 03:48 (delivered): the grid version needs no change; the join is a union of lists, not hand work in seven files; why the script reports success; the README does name the kinder commit.
 
 **Not redone:** the fresh clone on Della, rooms 50 to 99, Della's planner runs of today. The simulator tests were not run on the joined code.
+
+## Dec 7 (12:19 to 12:27): the plot of score against thinking time, from what exists; nothing paid yet
+
+CR, Dec 7, to "Which of Tom's asks should I work on next?": "Opus time plot". Tom, Dec 1: "different hypothetical reasoning times for Opus on the X-axis and performance on the Y-axis", smooth or sharp. Liane: "give it 15 and then 30 and 5".
+
+**Laptop on mains, 79 %. No language model, no cost.**
+
+1. The runner already charges a pretend time per call: `run_rooms --task timed --agents model --call-time declared --seconds-per-call X --no-board` (`model_agents.py:51-71`, the robot stands `X` seconds, then does the one command answered). No new code is needed for Opus at other times.
+2. Dry run with the stand-in model that always answers the first option (`--model fake`), simulator, rooms 0 to 2, 12:20 to 12:23. Folders removed after reading.
+
+| charged per call | calls a room | score, 3 rooms |
+|---|---|---|
+| 1 s | 13.7 | 0.639 |
+| 5 s | 5.7 | 0.146 |
+| 15 s | 3.0 | 0.000 |
+| 30 s | 2.0 | 0.000 |
+
+3. Grid version, the planner at 1.5, 15 and 30 s, to fill the stored points: `python -m fastenough.design.timed_grid --agents reflex planner_shown_once --charge 15|150|300 --out ...` and the same for `planner_shown`. Rows outside the repo: `G:\iw-thinking-fast\results\time_plot_dec07\grid_extra_points.csv`. Note: `timed_grid` fails after writing its rows if `reflex` is not first in `--agents` (`timed_grid.py:275`). Not fixed.
+4. The plot: `results/time_plot_dec07/make_plot.py`, picture `time_plot.png`, numbers `time_plot_table.csv`. Rooms 0 to 49.
+
+| seconds per decision | 0 | 0.5 | 1 | 1.5 | 2 | 3 | 5 | 10 | 15 | 30 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| planner, stops before every command | 0.890 | 0.826 | 0.755 | 0.660 | 0.619 | 0.448 | 0.275 | 0.024 | 0.008 | 0.000 |
+| planner, one plan at the start | 0.834 | 0.820 | 0.796 | 0.804 | 0.805 | 0.828 | 0.848 | 0.763 | 0.614 | 0.375 |
+
+- Reflex 0.562. Opus asked before every command, simulator, as Della reported: 0.805 at 0.15 s charged, 0.49 at its real 2.3 s.
+- **Before every command, 30 s is 0 for any agent:** the run is 50 s, so the second answer comes after tick 600. At 15 s only a fetch and a walk home of under 200 ticks together can bank anything. So Liane's 15 and 30 are fixed by the task's length, not by Opus.
+- Opus's fall is between 0.15 s and 2.3 s, where there is no Opus point.
+- Cost guess for Opus, 50 rooms, from the dry run's calls and 0.009 dollars a call (Nov 30: 0.26 dollars for 29 calls): 1 s 6.2, 5 s 2.6, 15 s 1.4, 30 s 0.9 dollars. The 3-room trial of those four: about 0.7 dollars. **Not run. Waits for CR's yes.**
+- There is no Opus agent that plans once. That would be the Opus version of the second row.
