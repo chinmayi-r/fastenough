@@ -36,13 +36,33 @@ def test_the_board_plays_the_simulators_episodes(task):
                     float(sim["score"]), int(sim["ticks"]), float(sim["health"]), int(sim["commands"])), (task, room, agent)
 
 
-def test_the_shut_door_holds_a_robot_it_shut_on_as_the_simulator_does():
-    """Alarm room 36 in kinder: the reflex is walking out of the doorway when the door shuts, its home is refused as
-    blocked at tick 114 and it ends on 0.2667. With the hold left out the same reflex banks 0.8333."""
-    assert rooms_grid.play("alarm", 36, "reflex")["score"] == 0.2667
+def test_the_door_waits_for_the_whole_base():
+    """Alarm room 36. Until Dec 2 the door shut on the back of the reflex as it walked out of the doorway, held it, and
+    the run ended on 0.2667 (A124). With Liane's fix the door waits for the whole base and the same reflex banks
+    0.8333, with the board's hold rule in or out."""
+    assert rooms_grid.play("alarm", 36, "reflex")["score"] == 0.8333
     free = rooms_grid.Room("alarm", trap=False)
     free.reset(seed=0)
     assert rooms_grid.play("alarm", 36, "reflex", (free, rooms_grid.Skills(free)))["score"] == 0.8333
+
+
+def test_a_slowed_step_takes_the_ticks_the_planner_counts():
+    """One step between two cells, each dry or wet, driven in the room with the water held still: the ticks it takes
+    are rooms_planner.step_ticks. 4 dry to dry, 8 wet to wet, 6 where one of the two is wet (A125 after the fix)."""
+    env, skills = rooms_grid.make("flood")
+    env.flood.step = lambda *args, **kwargs: 0  # the water does not spread in this test
+    slow = env.fl.flood.slow
+    for wet_from, wet_to in ((False, False), (True, True), (False, True), (True, False)):
+        env.reset(seed=0)
+        skills.start()
+        here = skills.cell()
+        a, b = (here[0], here[1] + 1), (here[0], here[1] + 2)
+        skills.walk(lambda c: c == a)  # onto a cell's centre first: the robot starts off centre
+        env.flood.wet[:] = False
+        env.flood.wet[a], env.flood.wet[b] = wet_from, wet_to
+        since = skills.ticks
+        assert skills._drive(b)
+        assert skills.ticks - since == rooms_planner.step_ticks(slow if wet_from else 1.0, slow if wet_to else 1.0), (wet_from, wet_to)
 
 
 def test_on_the_fire_task_the_search_finds_what_the_fire_planner_finds():

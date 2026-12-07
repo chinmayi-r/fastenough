@@ -2468,3 +2468,38 @@ CR, Dec 7: "can you chech what hazard caht is doig rn and its intructions and ca
 8. Four corrections sent to the other chat at 03:48 (delivered): the grid version needs no change; the join is a union of lists, not hand work in seven files; why the script reports success; the README does name the kinder commit.
 
 **Not redone:** the fresh clone on Della, rooms 50 to 99, Della's planner runs of today. The simulator tests were not run on the joined code.
+
+## Dec 7 (12:00 to 12:18): the join finished in the throwaway folder, on CR's "Yes, finish it"
+
+CR, Dec 7, to "Finish the join here: fix the planner's step count, the one test, and replay the rows?": "Yes, finish it". All of this is in `G:\iw-thinking-fast\merge-check-dec07`, local branch `merge-check-dec07`. **Nothing is pushed. `spoil-delicate` and Liane's `seven-tasks` are not changed.**
+
+**Laptop on mains, battery 79 %. Grid version only: no simulator, no model, no cost.**
+
+1. `rooms_planner.step_ticks`: a slowed tick now covers `step / slow`, as `Skills._drive` and `env.step` do after Liane's fix 4275c13. It gives 4 ticks dry to dry, 8 wet to wet, 6 where one of the two cells is slow. Before: 4, 15, 13, 6 (A125).
+2. `rooms_planner.reach`: the door rule is now "a step into the doorway from outside is refused from the door's tick on". The clause that held a robot walking out of the doorway is gone, because the door waits for the whole base after her fix a5bc393.
+3. `test_rooms_grid.py`: the test that held alarm room 36's reflex to 0.2667 is replaced by `test_the_door_waits_for_the_whole_base` (0.8333, with the board's hold rule in or out). New: `test_a_slowed_step_takes_the_ticks_the_planner_counts` drives one cell in the room with the water held still and compares with `step_ticks`. `pytest fastenough/design`: 21 passed, 67 s.
+4. The grid version on rooms 0 to 49 of the seven tasks, same agents as the stored rows: `python -m fastenough.design.rooms_grid --task T --agents ... --first 0 --rooms 50 --out results/tasks/board_rooms_0/T.csv`. 12:05 to 12:07. Compared with the simulator's rows in `results/tasks/all_tasks_rooms_0` by `results/lit_dec01/compare_board_dec07.py`, score and tick count: **1,200 of 1,200.**
+5. The grid version, unchanged, on Liane's three new tasks, random and reflex, rooms 0 to 49, against her rows in `results/tasks/composed`: combo 100 of 100, burst 100 of 100, lockdown 100 of 100. Rows outside the repo in `G:\iw-thinking-fast\results\merge_check_dec07\new_*.csv`.
+
+| task | random | reflex |
+|---|---|---|
+| combo | 0.078 | 0.325 |
+| burst | 0.036 | 0.602 |
+| lockdown | 0.052 | 0.561 |
+
+6. The planner again on alarm, flood and people, rooms 0 to 49, the Dec 1 flags: `bash G:/iw-thinking-fast/logs/board_planners_join_dec07.sh`, 12:12 to 12:16. Rows replace the Dec 1 rows in `results/tasks/board_planners_v2/`. Report: `python -m fastenough.design.rooms_report`. Wind has no slow walking and no door and was not played again.
+
+| task | random | reflex | careful planner | minus reflex, 95 % interval | Dec 1, before her fixes | knows the future | charged 1 s | charged 2 s | charged 5 s |
+|---|---|---|---|---|---|---|---|---|---|
+| alarm | 0.060 | 0.526 | 0.800 | +0.274, +0.215 to +0.332 | 0.758 against 0.501 | 0.965 | 0.617 | 0.533 | 0.243 |
+| flood | 0.017 | 0.588 | 0.881 | +0.293, +0.248 to +0.341 | 0.795 against 0.526 | 0.865 | 0.667 | 0.608 | 0.235 |
+| people | 0.019 | 0.439 | 0.700 | +0.261, +0.190 to +0.335 | 0.681 against 0.339 | 0.804 | not run | not run | not run |
+
+- **All three still pass the third condition** (planner minus reflex at least 0.15). The people gap is smaller than on Dec 1, because the reflex gained 0.10 from the faster walking with a person.
+- At 2 s a decision the planner is level with the reflex on alarm and flood, as on Dec 1.
+- On flood the planner that knows the future is below the careful one, 0.865 against 0.881, with 4 rooms at 0. Not looked into.
+- Plans cut at the search cap: people 15 of the careful runs and 35 of the known ones.
+
+7. Saved on the local branch: 4824037 the join itself, 3a1fea0 the Dec 7 notes of `spoil-delicate` brought in, then this commit.
+
+**Not done:** the simulator's tests on the joined code. A planner on combo, burst and lockdown. People charged. Glass was not played again: no fix touches it. Where the joined code should land is CR's call, and Liane has not been asked.

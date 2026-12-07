@@ -754,3 +754,20 @@ fastenough/design/
 **Also read, not run again:** task 2's "two ways out" was on the fire board on Nov 22 (`gate.LAYOUTS["two_wide"]`, rows in `results/firelab_gate/clock_seeds_fast.csv`, with the pick rule of that day): random 0.02, reflex 0.52, planner 0.66, gap +0.14 with interval +0.06 to +0.22. That is under the 0.15 line.
 
 **Size.** 120 lines.
+
+## Chunk 21: the grid version and the planner on the joined code (Dec 7)
+
+File map, the two files changed marked:
+
+```
+fastenough/design/
+  rooms_grid.py        docstring only: the door hold no longer fires in play
+  rooms_planner.py  <  step_ticks, reach
+  test_rooms_grid.py < the door test replaced, a step test added
+```
+
+- The grid version runs the env's own `step`, so Liane's two fixes of Dec 2 came with the join and it needed no change: it equals the simulator on 1,200 of 1,200 stored runs, and on 300 of 300 of her three new tasks.
+- The planner keeps its own model of walking and of the door, so that had to follow the fixes.
+  - Walking: `step_ticks(slow_a, slow_b)` counts ticks of `step / slow` each, the first half of the cell at the slow of the cell left, the second half at the slow of the cell entered. 4, 8, 6, 6. The test holds it to the room.
+  - Door: `reach` refuses a step into a doorway cell from outside once the door's tick has come, and no longer refuses a step out of one. A robot in the doorway at that tick keeps every way open, since the door waits for the whole base.
+- `Point.step` keeps the rule "a base that touches the shut door is refused". It is what the simulator does; after the fix nothing in play reaches it.

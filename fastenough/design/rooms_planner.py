@@ -99,12 +99,13 @@ def stand(w: Seen, s: State, n: int) -> State:
 def step_ticks(slow_a: float, slow_b: float, cell: float = 0.2, step: float = 0.05) -> int:
     """Ticks to drive from the centre of one cell to the centre of the next, when the base moves 1/slow_a as far a
     tick while its centre is in the first cell and 1/slow_b in the second. This is Skills._drive on env.step, counted:
-    the drive asks for what is left, at most `step`, and the env divides it by the slow. So where the second cell is
-    slow the last 5 cm are closed by halves until less than 0.1 mm is left: 15 ticks a cell in water or with a
-    person, not 8 (A125). 4 where nothing is slow."""
+    the drive asks for `slow` times what is left, at most `step`, and the env divides the move by the slow (Liane's fix
+    of Dec 2, 4275c13). So a slowed tick covers step / slow: 8 ticks a cell in water or with a person, 6 where only
+    one of the two cells is slow, 4 where nothing is. Before that fix the drive asked for only what was left, the last
+    5 cm were closed by halves, and a slow cell took 15 ticks (A125). test_rooms_grid.py holds this to the room."""
     done, ticks = 0.0, 0
     while cell - done >= 1e-4:
-        done += min(cell - done, step) / (slow_a if done < cell / 2 - 1e-9 else slow_b)
+        done += min(cell - done, step / (slow_a if done < cell / 2 - 1e-9 else slow_b))
         ticks += 1
     return ticks
 
@@ -112,8 +113,10 @@ def step_ticks(slow_a: float, slow_b: float, cell: float = 0.2, step: float = 0.
 def reach(w: Seen, s: State, cross: bool, glass: bool) -> tuple:
     """From where the robot is, the best way to every cell at once: (cost of each cell, the cell before it). A cost is
     (pieces stepped on, tick of arrival), fewest pieces first, as Skills.route. A cell is kept out of if it burns when
-    the robot would get there (unless cross), has pieces (unless glass), or is behind the shut door. Wading and
-    walking with a person are slower."""
+    the robot would get there (unless cross), has pieces (unless glass), or is behind the shut door. The door waits
+    for a robot that is in the doorway when its tick comes (Liane's fix of Dec 2, a5bc393), so from inside the doorway
+    every way stays open; from outside, the doorway is shut from that tick on. Wading and walking with a person are
+    slower."""
     fl = w.fl
     with_person = fl.people.slow if s.person else 1.0
     per = step_ticks(with_person, with_person, fl.grid.cell_size, fl.max_base_step)
@@ -126,8 +129,8 @@ def reach(w: Seen, s: State, cross: bool, glass: bool) -> tuple:
             t, nxt = t + per, []
             for c in layer:
                 for n in nbrs[c]:
-                    if n in best or (not cross and burn[n] <= t) or (t >= door and n in shut) or (t - per / 2 >= door and c in shut):
-                        continue  # on fire then; behind the shut door; or the door shuts on the robot's back (A124)
+                    if n in best or (not cross and burn[n] <= t) or (t >= door and n in shut and c not in shut):
+                        continue  # on fire then; or behind the door, which shuts once the robot is out of the doorway
                     best[n], prev[n] = (0, t), c
                     nxt.append(n)
             layer = nxt
@@ -140,7 +143,7 @@ def reach(w: Seen, s: State, cross: bool, glass: bool) -> tuple:
         wade = with_person * (slow if wet and wet.get(c, INF) <= t else 1.0)
         for n in nbrs.get(c, ()):
             at = t + step_ticks(wade, with_person * (slow if wet and wet.get(n, INF) <= t else 1.0), fl.grid.cell_size, fl.max_base_step)
-            if (not cross and burn.get(n, INF) <= at) or (at >= door and n in shut) or (at - per / 2 >= door and c in shut):
+            if (not cross and burn.get(n, INF) <= at) or (at >= door and n in shut and c not in shut):
                 continue
             if n in pieces:
                 if not glass:
