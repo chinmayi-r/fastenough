@@ -162,11 +162,16 @@ def moves(board: Board, s: State, every: bool = False, max_bag: int | None = Non
     return out
 
 
-def plan(board: Board, start: State, max_bag: int | None = None) -> tuple:
-    """Exhaustive search from `start`. Returns (the most value banked by the end, the commands of that plan in order)."""
-    best, labels, n = [start.saved, ()], {}, len(board.cells)
+def plan(board: Board, start: State, max_bag: int | None = None, limit: int | None = None, spent: list | None = None) -> tuple:
+    """Exhaustive search from `start`. Returns (the most value banked by the end, the commands of that plan in order).
+    limit: the most states the search may open. At the limit it stops and returns the best plan found so far, which
+    may be no plan. None: no limit, the search as it always was. spent: a list that is given the states opened."""
+    best, labels, n, opened = [start.saved, ()], {}, len(board.cells), [0]
 
     def search(s: State, done: tuple) -> None:
+        if limit is not None and opened[0] >= limit:
+            return
+        opened[0] += 1
         if s.saved > best[0]:
             best[:] = [s.saved, done]
         left = [k for k in range(n) if not s.gone >> k & 1]
@@ -183,6 +188,8 @@ def plan(board: Board, start: State, max_bag: int | None = None) -> tuple:
             search(after, done + (command,))
 
     search(start, ())
+    if spent is not None:
+        spent.append(opened[0])
     return best[0], best[1]
 
 

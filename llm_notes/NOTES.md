@@ -2461,3 +2461,26 @@ CR, Dec 7, to "Which of Tom's asks should I work on next?": "Opus time plot". To
 - Opus's fall is between 0.15 s and 2.3 s, where there is no Opus point.
 - Cost guess for Opus, 50 rooms, from the dry run's calls and 0.009 dollars a call (Nov 30: 0.26 dollars for 29 calls): 1 s 6.2, 5 s 2.6, 15 s 1.4, 30 s 0.9 dollars. The 3-room trial of those four: about 0.7 dollars. **Not run. Waits for CR's yes.**
 - There is no Opus agent that plans once. That would be the Opus version of the second row.
+
+## Dec 7 (14:44 to 14:48): a cap on the timed planner's search, so that answer quality and waiting cost can be set apart
+
+CR, Dec 7, to "Measure the planner's quality against real thinking time next? It is free on the laptop.": "yes. on della please though." Why: the Dec 7 plot holds the answer the same and only adds waiting. Tom's question of Nov 23 (are agents "approximately optimal anytime planners") also needs how good the answer is for how much thinking.
+
+**Laptop on mains, battery 77 %. Grid version only: no simulator, no model, no cost. The laptop ran the tests and 3 rooms; the 50 rooms go to Della.**
+
+1. `timed_planner.plan` takes `limit`, the most states its search may open. At the limit it returns the best plan found so far. `limit=None` is the search as it was. The search already kept its best plan while it ran (`timed_planner.py:169 and 175-176`), so nothing else changed.
+2. New file `fastenough/design/timed_anytime.py`: plays every room in every cell of a table, cap on the search by ticks stood still. With no plan found by the cap the reflex's command is done.
+3. New tests `fastenough/design/test_timed_anytime.py`, 3 passed; `test_timed_grid.py`, 5 passed.
+4. Trial, rooms 0 to 2: `python -m fastenough.design.timed_anytime --rooms 3 --out G:/iw-thinking-fast/results/time_plot_dec07/anytime_3rooms`. 252 plays in 9 s. **3 rooms: a check that it runs, not a result.**
+
+| charged | cap 0 | 3 | 10 | 30 | 100 | 300 | 1000 | no cap |
+|---|---|---|---|---|---|---|---|---|
+| 0 s | 0.551 | 0.538 | 0.700 | 0.748 | 0.753 | 0.829 | 0.866 | 0.866 |
+| 1 s | 0.512 | 0.512 | 0.642 | 0.656 | 0.699 | 0.766 | 0.766 | 0.771 |
+| 2 s | 0.489 | 0.513 | 0.632 | 0.635 | 0.637 | 0.667 | 0.751 | 0.548 |
+| 5 s | 0.425 | 0.436 | 0.299 | 0.291 | 0.145 | 0.339 | 0.352 | 0.375 |
+
+- With no cap the search opens 1,239 states a decision and takes 25 ms a decision on the laptop, 6 workers at once. About 6 ms of that is drawing the forecast, which the cap does not count.
+- So in real seconds the planner is charged nothing: one tick is 100 ms. Any curve of the planner against seconds is the planner slowed down by a stated factor.
+
+**Not done:** the 50 rooms (sent to the Della session). A plot. The same for Opus.

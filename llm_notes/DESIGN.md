@@ -754,3 +754,24 @@ fastenough/design/
 **Also read, not run again:** task 2's "two ways out" was on the fire board on Nov 22 (`gate.LAYOUTS["two_wide"]`, rows in `results/firelab_gate/clock_seeds_fast.csv`, with the pick rule of that day): random 0.02, reflex 0.52, planner 0.66, gap +0.14 with interval +0.06 to +0.22. That is under the 0.15 line.
 
 **Size.** 120 lines.
+
+## Chunk 22: the timed planner with a cap on its search (Dec 7)
+
+(Chunk 21 is the join with Liane's branch, on the local branch `merge-check-dec07`.)
+
+File map, the files of this chunk marked:
+
+```
+fastenough/tasks/fire/
+  timed_planner.py   <  plan: limit, spent (10 lines)
+fastenough/design/
+  timed_grid.py         unchanged: load, play, forecast, reflex are used
+  timed_anytime.py   <  new: Capped, one, main (101 lines)
+  test_timed_anytime.py < new: 3 tests (27 lines)
+```
+
+- What the plot of Dec 7 could not show: it stood the robot still for $t$ seconds and then gave it the full plan. Two things were tied together that an anytime thinker sets apart: how long the robot waits, and how much thinking the answer got.
+- `plan(board, start, max_bag, limit, spent)`: the search is depth first with a bound, and it writes down the best plan every time it finds a better one. `limit` stops it after that many states. So the planner is an anytime thinker as it stands, in the sense of Dean and Boddy 1988: stop it at any point and it has an answer.
+- `Capped(cap)`: the planner on what is shown (`timed_grid.shown`), with the cap. No plan by the cap: the reflex's command. The search ended by itself with no plan: nothing is worth doing, as before.
+- The table is cap by charge. Charge 0 across the caps is answer quality against search. No cap across the charges is the Dec 7 curve again, which checks the new file against the old rows. A thinker of a given speed, $n$ states a second, given $c$ ticks, is the cell with cap $n c / 10$: it is told its time before it starts, which the papers call a contract.
+- Preconditions (rule 2): the cap counts states, not seconds, so a result in seconds needs a stated speed. The planner plans for the state it will be in after the wait, so it must know the wait before it thinks. A thinker stopped without warning is not played here.
