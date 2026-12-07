@@ -2484,3 +2484,37 @@ CR, Dec 7, to "Measure the planner's quality against real thinking time next? It
 - So in real seconds the planner is charged nothing: one tick is 100 ms. Any curve of the planner against seconds is the planner slowed down by a stated factor.
 
 **Not done:** the 50 rooms. The message to the Della session was refused at 14:48: "SSH authentication failed: all configured authentication methods failed". It needs CR's login. The brief is kept in `G:\iw-thinking-fast\results\time_plot_dec07\della_brief_anytime.md`. Also not done: a plot, and the same for Opus.
+
+## Dec 7 (14:53 to 15:10): the capped planner on 50 rooms, run on Della; and what Tom said, noted
+
+CR, Dec 7: "Della is reconnected". The brief of 14:48 was sent again at 14:53 and delivered. The Della session's report came back at 15:01. **No model, no cost. Nothing committed or pushed on Della.**
+
+- Ran on commit f1bc6ad in a detached worktree, compute node della-r3c2n3, Slurm job 19150420, 14:54:21 to 14:59:31, 4,200 plays in 308 s. 8 tests passed.
+- Rows on Della: `/scratch/gpfs/TSILVER/cr7998/dec07/timed_anytime/` (rows.csv, summary.csv). The summary as reported is kept on the laptop in `G:\iw-thinking-fastesults	ime_plot_dec07nytime_della_summary.csv`. rows.csv is not on the laptop, so no intervals below.
+- Both checks pass: the no-cap column is 0.890, 0.826, 0.755, 0.660, 0.619, 0.448, 0.275, the stored rows; cap 0 with no wait is 0.562, the reflex.
+
+Mean score, rooms 0 to 49, timed task, grid version. Rows: seconds the robot stands before every command. Columns: the most states the search may open.
+
+| wait | cap 0 | 10 | 30 | 100 | 300 | 1000 | 3000 | no cap |
+|---|---|---|---|---|---|---|---|---|
+| 0 s | 0.562 | 0.690 | 0.715 | 0.765 | 0.805 | 0.843 | 0.865 | 0.890 |
+| 0.5 s | 0.548 | 0.662 | 0.682 | 0.727 | 0.756 | 0.793 | 0.824 | 0.826 |
+| 1 s | 0.530 | 0.641 | 0.655 | 0.669 | 0.694 | 0.719 | 0.753 | 0.755 |
+| 1.5 s | 0.487 | 0.609 | 0.617 | 0.642 | 0.648 | 0.657 | 0.674 | 0.660 |
+| 2 s | 0.449 | 0.582 | 0.574 | 0.584 | 0.591 | 0.631 | 0.612 | 0.619 |
+| 3 s | 0.395 | 0.541 | 0.532 | 0.504 | 0.471 | 0.420 | 0.444 | 0.448 |
+| 5 s | 0.323 | 0.340 | 0.333 | 0.311 | 0.332 | 0.268 | 0.253 | 0.275 |
+
+States really opened a decision, no wait: 7.5, 18, 46, 106, 273, 598, and 1,507 with no cap.
+
+What it says (read by `scratchpad/read_anytime.py` from the summary; means only):
+
+1. **The answer gets better with search, by less and less.** Of the planner's gain over the reflex (0.890 against 0.562), 39 % is there after 7.5 states, 62 % after 46, 74 % after 106, 86 % after 273, 92 % after 598.
+2. **With a long wait, a short search beats the full one.** At 3 s a command: cap 10 scores 0.541, no cap 0.448. At 5 s: 0.340 against 0.275. Below 1.5 s the full search is best. Why is not looked into. A guess: the planner plans as if its later thoughts were free.
+3. **A thinker of any fixed speed should stop at the shortest time tried.** Taking the cap to grow with the time given (states a second times seconds), at 20, 60, 130, 200, 435 and 600 states a second the best of the waits 0.5 to 5 s is 0.5 s every time: 0.662, 0.682, 0.711, 0.727, 0.747, 0.756. Longer thinking loses more to the wait than the answer gains. No wait between 0 and 0.5 s was played, so the best time may be shorter still.
+4. Opus charged 0.15 s scores 0.805 on this task (simulator, Nov 30), which is the planner at 106 to 273 states. Opus at its real 2.3 s scores 0.49. A thinker that reaches 106 to 273 states in 2.3 s is 46 to 119 states a second; stopped at 0.5 s it would score about 0.68 to 0.71 by this table. That is a first number for how far Opus as it is stands from an anytime thinker of its own quality: about 0.2. It rests on A129.
+
+Also on Dec 7: both transcripts with Tom (Nov 23, Dec 1), his brief and Liane's `TASKS.md` at 542346e were read again in full, and noted with the next steps and their costs in `G:\iw-thinking-fastesults
+ext_step_dec07\what_tom_said_and_what_is_next.md`.
+
+**Not done:** a plot. Waits between 0 and 0.5 s. Intervals. Any model run.
