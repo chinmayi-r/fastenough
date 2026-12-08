@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 11:31 (Eastern time).
+Last updated: Tue Dec 8 2026, 11:57 (Eastern time).
 
 ## Words used here
 
@@ -21,6 +21,7 @@ eview_maze_build.md`.
 esults	asks_dec08
 eview_bench_build.md`.
 - **Two builder helpers are writing the next two tasks from your doc** (started 11:31): task 5, people walking through the maze (`fastenough/design/people_*.py`), and task 12, part of the room hidden behind cupboard doors (`fastenough/design/cupboard_*.py`). New files only, tests and 3 rooms, no sweeps. For the hidden room the clock under it is a switch: the maze's cart (my default) or a short run with no cart. That choice is yours.
+- **A second reviewer is checking the two measured tasks** (started 11:57): it recomputes every 50-room number in the notes, the log and the slides, checks that the repairs were done, and tests the two headline claims about slow thinkers. Its file will be `G:\iw-thinking-fastesults	asks_dec08\second_review_two_tasks.md`.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -183,6 +184,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **11:57. Second review started on the maze and the falling object** (the repairs and the 50-room numbers).
 - **11:31. Builders started for the doc's task 5 (people walking) and task 12 (hidden room).**
 - **11:30. The slide deck in `results/slides_dec08_mine` has the 50-room numbers for both new tasks,** and one new slide with a chart of the two side by side (11 slides now).
 - **11:28. The maze task ran on 50 rooms at four cart speeds.** See its part above.
