@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 09:34 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 09:38 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -74,6 +74,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **09:38. You asked: "did you see the tasks on the daoc can you implement sany??"** I read the Google Doc's task list in full (before, I had worked from short names). Answer given in chat: the maze being built is the doc's task 11 plus Tom's chaser; tasks 5, 9, 12, 13 can be built on the grid version and are built as each paper test returns; task 6 needs a walk that can be cut short; task 8 is on the grid already and waits on your choice of clock.
 - **09:34. Builder helper started for the maze task's grid version.**
 - **09:31. The talk list for Tom has the maze result** in its section 5, with a "do not say" line.
 - **09:29. The attack on the maze design came back: stands if changed.** See "New tasks".
