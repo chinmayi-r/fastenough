@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 11:00 (Eastern time).
+Last updated: Tue Dec 8 2026, 11:03 (Eastern time).
 
 ## Words used here
 
@@ -19,7 +19,6 @@ Last updated: Tue Dec 8 2026, 11:00 (Eastern time).
 - **A fixer helper is applying the maze reviewer's ten must-fix items** (started 10:30). It may not tune anything on scores. It ends with 3 rooms at two cart speeds.
 esults	asks_dec08
 eview_maze_build.md`.
-- **The falling-object task is running on 50 rooms** (rooms 100 to 149, started 11:00, laptop on mains, no cost, on your "Yes, run them"). Four settings at once: as built; the player must give the grab itself; the same with two flasks tipping together; your doc's own wording. Every player in each. Outputs go to `fastenough/design/results/bench_rooms_100/`. My guess is 20 to 30 minutes.
 esults	asks_dec08
 eview_bench_build.md`.
 - **50-room runs for the maze and the falling object: you said "Yes, run them" at 10:55.** On the laptop, plugged in, no cost. They have NOT started: both reviews said certain faults must be repaired first, and the two repair helpers are still editing the code. Each run starts when its repair is back and its tests pass. Rooms 100 to 149, which no one has looked at.
@@ -77,6 +76,20 @@ eview_maze_build.md`):**
   - Ten must-fix items in all, before any 50-room run.
 - **Two cautions from the builder:** the search is narrow and lost to a rule in one room; and the builder changed the simple rule's clock check after seeing the example room, which lifted it from 6 to 11 of 13. Both versions are kept as players.
 - **My choices for the build** are in `ASSUMPTIONS.md`, entry A132. The builder's own 29 choices are in its report and are added after the review.
+
+## The falling-object task: first numbers on 50 rooms (11:03)
+
+Grid version, rooms 100 to 149, which nobody had looked at. Laptop, no cost, 2.5 minutes. Details and the limits are in `NOTES.md`, last section. Every room's score is in `fastenough/design/results/bench_rooms_100/`.
+
+- **When the player has to give the grab itself:**
+  - Random play 0.00. Simple rule 0.54. Short rule 0.63. Search program 0.72. With the tipping times known (unfair, for reference) 0.86.
+  - **The search program is 0.18 above the simple rule** (95 % interval 0.15 to 0.21, better in 45 of 50 rooms). It is 0.09 above the short rule.
+  - Thinking again during the run beats planning once at the start by 0.26.
+  - **A player that needs 3 seconds an answer caught 0 of 250 flasks.** It scores 0.14 to 0.30. Even when it keeps moving while it thinks, it is below the simple rule in all 50 rooms.
+  - So in this setting the task needs both: planning (which flask to wait under, when to leave for the floor items) and a fast answer (the grab).
+- **When the grab happens by itself** (as first built): the search program is still 0.18 above the simple rule, but a 3-second thinker that keeps moving scores the same as the simple rule. Being slow costs nothing.
+- **Your doc's own wording** (a flask may be taken before it tips): every player scores 0.81 to 1.00. Nothing to gain.
+- **Limits:** one run; grid version only, nothing in the 3D simulator; the repaired code was not reviewed a second time; the short rule was tuned on the example room by the paper helper; only 3 seconds of thinking was tried.
 
 ## The falling-object task (the doc's task 6) is built on the grid version (10:13), not reviewed yet
 
@@ -150,6 +163,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **11:03. The falling-object task ran on 50 rooms.** See its part above. The slide deck in `results/slides_dec08_mine` has the numbers.
 - **11:00. The falling-object repair came back; its 50-room runs started.**
 - **10:55. Your yes for the 50-room runs** (maze and falling object, laptop, about 1.5 hours, free). Waiting for the two repairs.
 - **10:47. A new version of the slide deck, made by me on your word ("you please do"):** `G:\iw-thinking-fast
