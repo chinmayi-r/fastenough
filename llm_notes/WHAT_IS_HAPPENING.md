@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 10:08 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 10:15 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -16,8 +16,10 @@ Last updated: Tue Dec 8 2026, 10:08 (Eastern time). Your meeting with Tom and Li
 ## Right now
 
 - **Nothing that costs money is running.** No AI model is being called.
-- **A reviewer helper is checking the maze build** (started 10:07). It reads the code against the paper design, checks that no player can see what it should not, checks that the tests are real tests, and tries a wider search on 3 rooms. Its file will be `G:\iw-thinking-fastesults	asks_dec08eview_maze_build.md`.
-- **A builder helper is writing the doc's task 6, the falling object, as a grid version** (started 09:46). New files only, `fastenough/design/bench_*.py`, with tests.
+- **A reviewer helper is checking the maze build** (started 10:07). It reads the code against the paper design, checks that no player can see what it should not, checks that the tests are real tests, and tries a wider search on 3 rooms. Its file will be `G:\iw-thinking-fast
+esults	asks_dec08
+eview_maze_build.md`.
+- **A second reviewer helper is checking the falling-object build** (started 10:15). Its file will be `G:\iw-thinking-fastesults	asks_dec08eview_bench_build.md`.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -60,6 +62,24 @@ None of these blocks the free work above. They can wait until after 11:00.
 - **Two cautions from the builder:** the search is narrow and lost to a rule in one room; and the builder changed the simple rule's clock check after seeing the example room, which lifted it from 6 to 11 of 13. Both versions are kept as players.
 - **My choices for the build** are in `ASSUMPTIONS.md`, entry A132. The builder's own 29 choices are in its report and are added after the review.
 
+## The falling-object task (the doc's task 6) is built on the grid version (10:13), not reviewed yet
+
+- **What it is:** flasks stand on a shaking lab bench. Each will tip at a moment the robot sees only as a range, for example "between second 12 and second 22". When a flask starts to wobble, the robot has one second: it must be standing under it and start its grab within half a second. Plain items lie on the floor and need fetching too.
+- **Files:** `fastenough/design/bench_*.py`, five code files and two test files, about 1,300 lines with tests. New files only. On GitHub on your branch, marked "not reviewed".
+- **Tests:** 25 pass. I ran them myself.
+- **It reproduces the paper example:** simple rule 14 of 24 points, short rule 17, best play 18, with the moments known 22.
+- **First look, 3 rooms only, so not a result.** The version where a flask can only be caught as it tips:
+  - Random play 0.00.
+  - The dataset's old simple rule, which knows nothing of the bench: 0.27.
+  - A simple rule that knows the bench: 0.58. A short rule: 0.68.
+  - The search program: 0.68 when asked at every moment, 0.75 when asked every 2 seconds.
+  - With the tipping moments known (unfair, for reference): 0.82.
+  - Plan once at the start, then the simple rule: 0.58.
+  - **A search that takes 3 seconds a thought:** 0.18 if the robot stands while it thinks, 0.52 if it keeps doing its old plan. Both are below the simple rule. So being slow costs here even for a thinker that keeps moving.
+- **The doc's own wording** ("an object about to fall", which may be taken before it tips): every player scores 0.88 to 1.00 and nothing is ever caught as it tips. Built as a switch.
+- **Caution from the builder:** the search program is not yet a fair top player. It is level with the short rule. With more guessed futures (32 in place of 4) it reached 0.76 on the 3 rooms.
+- The builder's 27 own choices are in its report and are added to `ASSUMPTIONS.md` after the review.
+
 ## The doc's own ideas: where each stands (09:46)
 
 Scores are: fair simple rule, best short rule, search program. They come from helpers' small scripts, not from the simulator. Files: `G:\iw-thinking-fast\results\tasks_dec08\doc_ideas_A.md` and `doc_ideas_B.md`.
@@ -100,6 +120,8 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **10:15. Reviewer started on the falling-object build.**
+- **10:13. The falling-object task's grid version came back from its builder.** 25 tests pass. See its part above.
 - **10:07. Reviewer started on the maze build.**
 - **10:05. The maze task's grid version came back from its builder.** 24 tests pass. See the part "The maze task is built".
 - **09:59. Both builders are still writing.** The maze has nine code files and two test files so far; the falling object has two files. Neither has reported, so nothing is checked yet.
