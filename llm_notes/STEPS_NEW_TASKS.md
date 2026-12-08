@@ -80,7 +80,14 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
 - **(e) Fast and slow.** Does it need both a quick reaction and slow thinking? Where exactly? Example: in the alarm task the quick part is leaving when the alarm sounds, and the slow part is deciding beforehand how far from the door to go.
 - **(f) Real world.** One sentence on where a real robot would face it.
 - **(g) Against the brief.** The yes-or-no tests written in step 2.
-- **(h) Against the lessons.** The lessons from step 1.
+- **(h) Against the lessons.** The 23 lessons of `LESSONS_FROM_TIMED_TASK.md`. Six of them are tests on paper, done before anything is built:
+  - no one plain rule wins (lesson 8). Example: with melt and plain items, "melting things first" won.
+  - the future cannot be read from one look (lesson 9);
+  - every part changes the best play (lesson 10);
+  - a room is known to be solvable (lesson 13);
+  - the simple rule is not made weak on purpose, and the search program sees no more than an agent (lesson 16);
+  - the ways to cheat are written down (lesson 17).
+- **(i) The attack.** A helper that has seen none of this chat gets the idea's rules on paper and tries to break them: find the one plain rule that wins, the part that never matters, the way to cheat. This stands in for the questions CR asked on the night of Nov 29.
 
 ## The steps
 
@@ -88,7 +95,7 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
   - The limit on the search program was tried on one task only, the timed task. Example: in a room with 8 items the search looks at about 1,500 situations before each move; stopped after about 8 it finds only plain plans such as "fetch the best item, go home". Scores on 50 rooms: simple rule 0.562, search stopped after about 8 situations 0.690, full search 0.890.
   - Messages without her yes: set up. After each message Claude wakes itself and does the next batch. It stops when she writes "stop".
 
-- [ ] **Step 1. Lessons from making the timed task.** (ask 8)
+- [x] **Step 1. Lessons from making the timed task.** (ask 8) Done Dec 8: 23 lessons in `llm_notes/LESSONS_FROM_TIMED_TASK.md`.
   - Read every message CR typed from Nov 24 to Dec 1 in every chat of this project. They are collected in `G:\iw-thinking-fast\results\next_step_dec07\raw\cr_messages_nov24_dec01.txt`: 147 messages. The dates are Claude's guess at when the task was made; widened if her messages point earlier.
   - CR, Dec 8, 07:30: "wait where is the part where there used to be ment ect and we changes to ferment bake ect?" That part is the night of Nov 29 to 30, when melt was dropped and bake and ferment were chosen. It must be the centre of this step. Its records: her messages of Nov 30, 04:05 to 06:36 UTC, in the collected file; `NOTES.md` entry "Nov 30 (01:40)"; `PLAN.md` section 12.1, "How we got there, in her questions"; and `TIMED_ITEMS_SPEC.md`, which holds the rule in maths and the checklist of 32 things the task has to fulfil, written on her order "make a checklist of every nitpicky objecctives this task has to fulfilll".
   - **Finish line:** a list of lessons under her four headings (the story makes sense; it makes sense for a robot; it really needs slow thinking and fast reaction; by feel and by numbers). Every lesson has a dated quote of hers and an example from the timed task. The message says how many of the 147 messages were about the task.
@@ -117,8 +124,9 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
     - Two leftovers written in the doc under built tasks: "two ways out" under idea 2, and "a closing door" under idea 4.
   - What is already known and must be carried in: "two ways out" was tried on Nov 22 and came in just under the line, +0.14 where the third condition asks for +0.15 (`NOTES.md` line 2377, `DESIGN.md` line 754). The same note calls ideas 8 and 14 "changes of the timed task".
   - **For each idea, one message:** checks (a) to (h).
-  - **Then, the rule for building it** (decided without CR, to review): it is built on the grid version unless check (c) says it is a repeat and check (d) finds no reason to keep it. If it is not built, the message says why. Building means: rules on one page, the grid version with tests, and the three numbers on 3 rooms on the laptop. The 50-room numbers wait for CR's yes to a Della run.
-  - **Finish line for each idea:** the eight answers, and either the three numbers on 3 rooms or the stated reason it was not built.
+  - **Nothing is built in this step.** Changed Dec 8 after CR asked which order is better and whether nothing was learned from the night melt was dropped. Lesson 20: the design is attacked on paper first. Each idea gets its rules on one page, checks (a) to (h), and the attack (i).
+  - **Finish line for each idea:** the rules on one page, the answers to (a) to (h), what the attack found, and what was changed because of it.
+  - **After the last idea:** one message with all ideas side by side, so that repeats show. Building is step 7.
   - [ ] 5 [ ] 6 [ ] 7 [ ] 8 [ ] 9 [ ] 11 [ ] 12 [ ] 13 [ ] 14 [ ] two ways out [ ] closing door
 
 - [ ] **Step 5. New ideas beyond the doc.** (asks 5, 6, 7)
@@ -129,6 +137,7 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
   - **Finish line:** for each built task that step 3 found to be fire with one change, what would be lost and what would be gained by replacing it with a named new idea from steps 4 and 5. CR decides.
 
 - [ ] **Step 7. Levels, and building what CR picks.** (asks 6, 2)
+  - Building: the grid version with tests, and the three numbers on 3 rooms on the laptop, for the ideas that came through steps 4 and 5. The order is CR's pick; if she has not picked, the order of the idea doc.
   - Each kept task and each new task in an easy, a middle and a hard setting. Example: fire with 4, 8 and 12 items, or fire that spreads slower and faster.
   - **Finish line:** the three numbers for each task at each level, on 3 rooms on the laptop; a list of the 50-room runs that wait for CR's yes, with how long each takes.
 
@@ -140,3 +149,4 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
 - Dec 8, 07:25. Step 0 answered in a message to CR.
 - Dec 8, 07:27. First check by a helper, on this file. It found: asks 1 and 10 had no step; no step had a finish line; three guesses about CR's meaning were not flagged; the checks on ideas left out the brief, the lessons and "worth the effort"; a forgotten reader would not know about 30 words and 7 task names; new ideas came after the case for removals; building came before CR had seen the ideas side by side; step 8 and the review of the built tasks were not clearly asked; earlier findings on "two ways out" and ideas 8 and 14 were not carried in.
 - Dec 8, 07:26. Fixed in this rewrite: step 0 added; a finish line on every step; the three guesses flagged with the reading taken; the checks listed once as (a) to (h); a word list and one line per task; the case for removals moved after the new ideas; step 8 marked as not asked; the earlier findings carried in. **Not changed, against the helper's advice:** each idea of step 4 is still built as it passes, because CR wrote "only one? thats nothig. cant you do the rest of the idea doc one by one?" in answer to an offer to build one task. The rule for when an idea is not built is now written out.
+- Dec 8, 07:31. CR asked where the night was when melt was dropped for bake and ferment, why it was not in this list, and which order is better. It was not in the list because the list was written before the history was read. Step 1 done: 147 messages read, 23 lessons. Step 4 changed: nothing is built until every idea has been attacked on paper and shown side by side. The earlier line "Not changed, against the helper's advice" is withdrawn: the helper was right.
