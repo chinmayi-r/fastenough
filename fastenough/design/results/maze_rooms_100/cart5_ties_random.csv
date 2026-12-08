@@ -1,0 +1,901 @@
+room,layout,player,points,total,best_with_foresight,caught,end_tick,commands,seconds,follower_ticks,robot_ticks,run_ticks,tie,first,contact,bag,called,follower,time_scale,margin,per,width
+100,one_ring,Random play,0,13,10,1,65,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,Random play,0,13,9,1,45,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,Random play,0,13,10,1,40,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,Random play,0,13,11,1,25,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,Random play,0,13,8,1,35,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,Random play,0,13,8,1,48,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,Random play,0,13,10,1,86,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,Random play,0,13,9,1,25,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,Random play,0,13,10,1,55,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,Random play,0,13,7,1,275,7,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,Random play,0,13,9,1,20,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,Random play,0,13,9,1,45,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,Random play,0,13,10,1,95,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,Random play,0,13,10,1,35,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,Random play,0,13,7,1,124,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,Random play,0,13,10,1,35,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,Random play,0,13,9,1,56,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,Random play,0,13,8,1,230,6,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,Random play,0,13,11,1,36,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,Random play,0,13,7,1,42,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,Random play,0,13,10,1,56,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,Random play,0,13,10,1,124,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,Random play,0,13,9,1,25,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,Random play,0,13,10,1,55,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,Random play,0,13,7,1,40,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,Random play,0,13,8,1,60,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,Random play,0,13,9,1,80,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,Random play,0,13,9,1,72,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,Random play,0,13,10,1,64,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,Random play,0,13,9,1,45,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,Random play,0,13,10,1,32,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,Random play,0,13,10,1,36,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,Random play,0,13,10,1,35,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,Random play,0,13,9,1,60,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,Random play,0,13,7,1,32,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,Random play,0,13,9,1,44,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,Random play,0,13,9,1,65,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,Random play,0,13,9,1,32,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,Random play,0,13,9,1,30,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,Random play,0,13,8,1,50,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,Random play,0,13,10,1,55,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,Random play,0,13,8,1,64,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,Random play,0,13,10,1,40,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,Random play,0,13,10,1,32,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,Random play,1,13,7,1,246,5,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,Random play,0,13,9,1,45,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,Random play,0,13,9,1,45,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,Random play,0,13,9,1,85,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,Random play,0,13,10,1,45,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,Random play,0,13,9,1,68,4,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,20,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,74,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,40,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,11,1,25,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,8,1,94,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,8,1,35,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",3,13,10,1,185,4,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,80,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,10,1,78,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,7,1,40,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,75,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,74,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,28,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,35,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,7,1,40,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,50,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",3,13,9,1,75,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,8,1,240,4,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,11,1,36,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,7,1,36,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,40,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,100,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,25,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,36,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,7,1,40,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,8,1,32,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,9,1,170,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,82,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,50,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,60,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,32,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,36,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,80,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,30,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,7,1,74,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,24,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,85,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,105,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,24,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,8,1,65,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,55,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,8,1,86,3,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,40,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,32,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,7,1,32,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,30,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",5,13,9,1,386,6,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,70,2,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,10,1,35,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,9,1,40,1,0.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",8,13,10,0,500,22,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",6,13,9,0,500,9,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,10,0,500,61,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",8,13,11,0,500,15,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",3,13,8,0,500,34,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",3,13,8,0,500,33,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",9,13,10,0,500,12,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",4,13,9,0,500,67,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",5,13,10,0,500,13,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",6,13,7,0,500,20,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,9,0,500,24,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",5,13,9,0,500,15,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,10,0,500,13,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",6,13,10,0,500,18,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",5,13,7,0,500,33,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,10,0,500,13,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,9,0,500,10,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",4,13,8,0,500,13,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",6,13,11,0,500,18,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",4,13,7,0,500,35,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",2,13,10,0,500,41,0.13,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",9,13,10,0,500,9,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",3,13,9,0,500,66,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",6,13,10,0,500,15,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",4,13,7,0,500,35,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",5,13,8,0,500,21,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",6,13,9,0,500,13,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",6,13,9,0,500,41,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",4,13,10,0,500,20,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",3,13,9,0,500,45,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,10,0,500,20,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,10,0,500,13,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,10,0,500,41,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",4,13,9,0,500,20,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",5,13,7,0,500,22,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",2,13,9,0,500,33,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,9,0,500,18,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",5,13,9,0,500,68,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,9,0,500,19,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",4,13,8,0,500,21,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",5,13,10,0,500,32,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,8,0,500,11,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",8,13,10,0,500,36,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",8,13,10,0,500,23,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",4,13,7,0,500,31,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",5,13,9,0,500,31,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,9,0,500,12,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,9,0,500,37,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",5,13,10,0,500,23,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",6,13,9,0,500,28,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),1,13,10,0,500,32,0.11,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),5,13,9,0,500,10,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),7,13,10,0,500,38,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),8,13,11,0,500,15,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),4,13,8,0,500,32,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),2,13,8,0,500,30,0.11,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),8,13,10,0,500,15,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),3,13,9,0,500,68,0.12,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),5,13,10,0,500,11,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),5,13,7,0,500,33,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),3,13,9,0,500,33,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),2,13,9,0,500,27,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),4,13,10,0,500,66,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),4,13,10,0,500,23,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),4,13,7,0,500,33,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),2,13,10,0,500,28,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),6,13,9,0,500,20,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),3,13,8,0,500,40,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),6,13,11,0,500,20,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),0,13,7,0,500,58,0.16,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),2,13,10,0,500,41,0.13,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),6,13,10,0,500,21,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),0,13,9,0,500,102,0.2,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),6,13,10,0,500,15,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),2,13,7,0,500,36,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),4,13,8,0,500,34,0.11,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),4,13,9,0,500,17,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),3,13,9,0,500,69,0.11,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),4,13,10,0,500,20,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),3,13,9,0,500,45,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),3,13,10,0,500,33,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),5,13,10,0,500,10,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),0,13,10,0,500,98,0.19,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),4,13,9,0,500,20,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),0,13,7,0,500,59,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),2,13,9,0,500,33,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),7,13,9,0,500,18,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),5,13,9,0,500,68,0.11,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),7,13,9,0,500,19,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),2,13,8,0,500,32,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),1,13,10,0,500,33,0.12,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),7,13,8,0,500,11,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),0,13,10,0,500,98,0.2,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),7,13,10,0,500,22,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),4,13,7,0,500,31,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),2,13,9,0,500,30,0.11,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),7,13,9,0,500,12,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),2,13,9,0,500,40,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),5,13,10,0,500,23,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),1,13,9,0,500,47,0.11,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,Nearest safe item first,8,13,10,0,500,22,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,Nearest safe item first,6,13,9,0,500,9,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,Nearest safe item first,8,13,10,0,500,38,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,Nearest safe item first,7,13,11,0,500,15,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,Nearest safe item first,6,13,8,0,500,34,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,Nearest safe item first,3,13,8,0,500,33,0.11,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,Nearest safe item first,9,13,10,0,500,12,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,Nearest safe item first,4,13,9,0,500,67,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,Nearest safe item first,5,13,10,0,500,13,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,Nearest safe item first,3,13,7,0,500,35,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,Nearest safe item first,7,13,9,0,500,24,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,Nearest safe item first,5,13,9,0,500,15,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,Nearest safe item first,4,13,10,0,500,67,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,Nearest safe item first,5,13,10,0,500,14,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,Nearest safe item first,5,13,7,0,500,33,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,Nearest safe item first,4,13,10,0,500,30,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,Nearest safe item first,7,13,9,0,500,10,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,Nearest safe item first,3,13,8,0,500,42,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,Nearest safe item first,5,13,11,0,500,18,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,Nearest safe item first,4,13,7,0,500,35,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,Nearest safe item first,2,13,10,0,500,41,0.13,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,Nearest safe item first,5,13,10,0,500,18,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,Nearest safe item first,3,13,9,0,500,66,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,Nearest safe item first,6,13,10,0,500,15,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,Nearest safe item first,4,13,7,0,500,35,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,Nearest safe item first,3,13,8,0,500,30,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,Nearest safe item first,6,13,9,0,500,13,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,Nearest safe item first,5,13,9,0,500,14,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,Nearest safe item first,4,13,10,0,500,20,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,Nearest safe item first,3,13,9,0,500,45,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,Nearest safe item first,7,13,10,0,500,20,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,Nearest safe item first,6,13,10,0,500,15,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,Nearest safe item first,3,13,10,0,500,63,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,Nearest safe item first,4,13,9,0,500,20,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,Nearest safe item first,5,13,7,0,500,22,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,Nearest safe item first,4,13,9,0,500,33,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,Nearest safe item first,8,13,9,0,500,15,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,Nearest safe item first,4,13,9,0,500,68,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,Nearest safe item first,7,13,9,0,500,16,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,Nearest safe item first,4,13,8,0,500,21,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,Nearest safe item first,5,13,10,0,500,32,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,Nearest safe item first,6,13,8,0,500,15,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,Nearest safe item first,8,13,10,0,500,35,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,Nearest safe item first,6,13,10,0,500,25,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,Nearest safe item first,4,13,7,0,500,31,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,Nearest safe item first,5,13,9,0,500,31,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,Nearest safe item first,8,13,9,0,500,15,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,Nearest safe item first,7,13,9,0,500,37,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,Nearest safe item first,4,13,10,0,500,23,0.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,Nearest safe item first,5,13,9,0,500,19,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"The design author's simple rule, as the author's script played it",8,13,10,0,500,22,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"The design author's simple rule, as the author's script played it",6,13,9,0,500,9,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"The design author's simple rule, as the author's script played it",4,13,10,0,500,35,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"The design author's simple rule, as the author's script played it",8,13,11,0,500,15,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"The design author's simple rule, as the author's script played it",3,13,8,0,500,34,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"The design author's simple rule, as the author's script played it",6,13,8,0,500,23,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"The design author's simple rule, as the author's script played it",9,13,10,0,500,12,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"The design author's simple rule, as the author's script played it",4,13,9,0,500,67,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"The design author's simple rule, as the author's script played it",5,13,10,0,500,13,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"The design author's simple rule, as the author's script played it",6,13,7,0,500,20,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"The design author's simple rule, as the author's script played it",7,13,9,0,500,24,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"The design author's simple rule, as the author's script played it",5,13,9,0,500,15,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"The design author's simple rule, as the author's script played it",7,13,10,0,500,13,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"The design author's simple rule, as the author's script played it",6,13,10,0,500,18,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"The design author's simple rule, as the author's script played it",5,13,7,0,500,33,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"The design author's simple rule, as the author's script played it",7,13,10,0,500,19,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"The design author's simple rule, as the author's script played it",7,13,9,0,500,10,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"The design author's simple rule, as the author's script played it",4,13,8,0,500,13,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"The design author's simple rule, as the author's script played it",6,13,11,0,500,18,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"The design author's simple rule, as the author's script played it",4,13,7,0,500,35,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"The design author's simple rule, as the author's script played it",2,13,10,0,500,41,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"The design author's simple rule, as the author's script played it",6,13,10,0,500,17,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"The design author's simple rule, as the author's script played it",3,13,9,0,500,66,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"The design author's simple rule, as the author's script played it",6,13,10,0,500,15,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"The design author's simple rule, as the author's script played it",4,13,7,0,500,35,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"The design author's simple rule, as the author's script played it",5,13,8,0,500,21,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"The design author's simple rule, as the author's script played it",6,13,9,0,500,13,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"The design author's simple rule, as the author's script played it",6,13,9,0,500,41,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"The design author's simple rule, as the author's script played it",4,13,10,0,500,20,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"The design author's simple rule, as the author's script played it",3,13,9,0,500,45,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"The design author's simple rule, as the author's script played it",7,13,10,0,500,20,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"The design author's simple rule, as the author's script played it",5,13,10,0,500,10,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"The design author's simple rule, as the author's script played it",7,13,10,0,500,41,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"The design author's simple rule, as the author's script played it",6,13,9,0,500,16,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"The design author's simple rule, as the author's script played it",5,13,7,0,500,22,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"The design author's simple rule, as the author's script played it",4,13,9,0,500,33,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"The design author's simple rule, as the author's script played it",8,13,9,0,500,15,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"The design author's simple rule, as the author's script played it",5,13,9,0,500,68,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"The design author's simple rule, as the author's script played it",7,13,9,0,500,19,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"The design author's simple rule, as the author's script played it",4,13,8,0,500,21,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"The design author's simple rule, as the author's script played it",5,13,10,0,500,32,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"The design author's simple rule, as the author's script played it",5,13,8,0,500,10,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"The design author's simple rule, as the author's script played it",7,13,10,0,500,37,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"The design author's simple rule, as the author's script played it",8,13,10,0,500,23,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"The design author's simple rule, as the author's script played it",4,13,7,0,500,31,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"The design author's simple rule, as the author's script played it",5,13,9,0,500,31,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"The design author's simple rule, as the author's script played it",5,13,9,0,500,12,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"The design author's simple rule, as the author's script played it",7,13,9,0,500,37,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"The design author's simple rule, as the author's script played it",5,13,10,0,500,23,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"The design author's simple rule, as the author's script played it",5,13,9,0,500,19,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"The design author's lure rule, as the author's script played it",3,13,10,0,500,36,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"The design author's lure rule, as the author's script played it",9,13,9,0,500,12,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"The design author's lure rule, as the author's script played it",3,13,10,0,500,66,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"The design author's lure rule, as the author's script played it",6,13,11,0,500,25,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"The design author's lure rule, as the author's script played it",3,13,8,0,500,34,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"The design author's lure rule, as the author's script played it",6,13,8,0,500,22,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"The design author's lure rule, as the author's script played it",9,13,10,0,500,12,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"The design author's lure rule, as the author's script played it",0,13,9,0,500,107,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"The design author's lure rule, as the author's script played it",4,13,10,0,500,28,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"The design author's lure rule, as the author's script played it",0,13,7,0,500,70,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"The design author's lure rule, as the author's script played it",7,13,9,0,500,21,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"The design author's lure rule, as the author's script played it",5,13,9,0,500,20,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"The design author's lure rule, as the author's script played it",7,13,10,0,500,13,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"The design author's lure rule, as the author's script played it",5,13,10,0,500,48,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"The design author's lure rule, as the author's script played it",5,13,7,0,500,33,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"The design author's lure rule, as the author's script played it",6,13,10,0,500,20,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"The design author's lure rule, as the author's script played it",3,13,9,0,500,13,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"The design author's lure rule, as the author's script played it",2,13,8,0,500,71,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"The design author's lure rule, as the author's script played it",7,13,11,0,500,28,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"The design author's lure rule, as the author's script played it",4,13,7,0,500,37,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"The design author's lure rule, as the author's script played it",5,13,10,0,500,32,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"The design author's lure rule, as the author's script played it",4,13,10,0,500,18,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"The design author's lure rule, as the author's script played it",3,13,9,0,500,66,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"The design author's lure rule, as the author's script played it",7,13,10,0,500,40,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"The design author's lure rule, as the author's script played it",4,13,7,0,500,41,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"The design author's lure rule, as the author's script played it",4,13,8,0,500,37,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"The design author's lure rule, as the author's script played it",8,13,9,0,500,17,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"The design author's lure rule, as the author's script played it",5,13,9,0,500,71,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"The design author's lure rule, as the author's script played it",6,13,10,0,500,27,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"The design author's lure rule, as the author's script played it",3,13,9,0,500,53,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"The design author's lure rule, as the author's script played it",7,13,10,0,500,21,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"The design author's lure rule, as the author's script played it",7,13,10,0,500,14,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"The design author's lure rule, as the author's script played it",5,13,10,0,500,70,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"The design author's lure rule, as the author's script played it",5,13,9,0,500,25,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"The design author's lure rule, as the author's script played it",4,13,7,0,500,41,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"The design author's lure rule, as the author's script played it",4,13,9,0,500,28,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"The design author's lure rule, as the author's script played it",8,13,9,0,500,24,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"The design author's lure rule, as the author's script played it",5,13,9,0,500,71,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"The design author's lure rule, as the author's script played it",6,13,9,0,500,17,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"The design author's lure rule, as the author's script played it",4,13,8,0,500,22,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"The design author's lure rule, as the author's script played it",7,13,10,0,500,23,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"The design author's lure rule, as the author's script played it",5,13,8,0,500,10,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"The design author's lure rule, as the author's script played it",6,13,10,0,500,69,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"The design author's lure rule, as the author's script played it",6,13,10,0,500,46,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"The design author's lure rule, as the author's script played it",4,13,7,0,500,38,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"The design author's lure rule, as the author's script played it",5,13,9,0,500,36,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"The design author's lure rule, as the author's script played it",4,13,9,0,500,18,0.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"The design author's lure rule, as the author's script played it",7,13,9,0,500,37,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"The design author's lure rule, as the author's script played it",3,13,10,0,500,43,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"The design author's lure rule, as the author's script played it",3,13,9,0,500,41,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"The attacker's four-line rule, as the attacker's script played it",0,13,10,0,500,44,0.19,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"The attacker's four-line rule, as the attacker's script played it",6,13,9,0,500,11,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"The attacker's four-line rule, as the attacker's script played it",7,13,10,0,500,61,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"The attacker's four-line rule, as the attacker's script played it",8,13,11,0,500,25,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"The attacker's four-line rule, as the attacker's script played it",3,13,8,0,500,34,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"The attacker's four-line rule, as the attacker's script played it",6,13,8,0,500,23,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"The attacker's four-line rule, as the attacker's script played it",9,13,10,0,500,14,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"The attacker's four-line rule, as the attacker's script played it",4,13,9,0,500,67,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"The attacker's four-line rule, as the attacker's script played it",3,13,10,0,500,28,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"The attacker's four-line rule, as the attacker's script played it",2,13,7,0,500,36,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"The attacker's four-line rule, as the attacker's script played it",7,13,9,0,500,24,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"The attacker's four-line rule, as the attacker's script played it",5,13,9,0,500,15,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"The attacker's four-line rule, as the attacker's script played it",5,13,10,0,500,41,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"The attacker's four-line rule, as the attacker's script played it",7,13,10,0,500,23,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"The attacker's four-line rule, as the attacker's script played it",7,13,7,0,500,18,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"The attacker's four-line rule, as the attacker's script played it",6,13,10,0,500,26,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"The attacker's four-line rule, as the attacker's script played it",7,13,9,0,500,11,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"The attacker's four-line rule, as the attacker's script played it",2,13,8,0,500,69,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"The attacker's four-line rule, as the attacker's script played it",8,13,11,0,500,23,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"The attacker's four-line rule, as the attacker's script played it",0,13,7,0,500,58,0.15,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"The attacker's four-line rule, as the attacker's script played it",2,13,10,0,500,41,0.13,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"The attacker's four-line rule, as the attacker's script played it",6,13,10,0,500,17,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"The attacker's four-line rule, as the attacker's script played it",0,13,9,0,500,102,0.14,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"The attacker's four-line rule, as the attacker's script played it",8,13,10,0,500,24,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"The attacker's four-line rule, as the attacker's script played it",5,13,7,0,500,21,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"The attacker's four-line rule, as the attacker's script played it",6,13,8,0,500,24,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"The attacker's four-line rule, as the attacker's script played it",8,13,9,0,500,18,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"The attacker's four-line rule, as the attacker's script played it",5,13,9,0,500,68,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"The attacker's four-line rule, as the attacker's script played it",8,13,10,0,500,20,0.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"The attacker's four-line rule, as the attacker's script played it",3,13,9,0,500,45,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"The attacker's four-line rule, as the attacker's script played it",0,13,10,0,500,50,0.14,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"The attacker's four-line rule, as the attacker's script played it",7,13,10,0,500,14,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"The attacker's four-line rule, as the attacker's script played it",7,13,10,0,500,41,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"The attacker's four-line rule, as the attacker's script played it",5,13,9,0,500,27,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"The attacker's four-line rule, as the attacker's script played it",4,13,7,0,500,37,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"The attacker's four-line rule, as the attacker's script played it",0,13,9,0,500,47,0.16,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"The attacker's four-line rule, as the attacker's script played it",7,13,9,0,500,18,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"The attacker's four-line rule, as the attacker's script played it",5,13,9,0,500,68,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"The attacker's four-line rule, as the attacker's script played it",7,13,9,0,500,19,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"The attacker's four-line rule, as the attacker's script played it",4,13,8,0,500,35,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"The attacker's four-line rule, as the attacker's script played it",5,13,10,0,500,32,0.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"The attacker's four-line rule, as the attacker's script played it",7,13,8,0,500,11,0.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"The attacker's four-line rule, as the attacker's script played it",7,13,10,0,500,63,0.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"The attacker's four-line rule, as the attacker's script played it",8,13,10,0,500,23,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"The attacker's four-line rule, as the attacker's script played it",5,13,7,0,500,28,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"The attacker's four-line rule, as the attacker's script played it",4,13,9,0,500,43,0.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"The attacker's four-line rule, as the attacker's script played it",7,13,9,0,500,12,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"The attacker's four-line rule, as the attacker's script played it",7,13,9,0,500,37,0.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"The attacker's four-line rule, as the attacker's script played it",3,13,10,0,500,20,0.07,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"The attacker's four-line rule, as the attacker's script played it",6,13,9,0,500,23,0.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"The search program, free thinking, no foresight",10,13,10,0,500,33,9.77,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"The search program, free thinking, no foresight",8,13,9,0,500,69,8.96,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"The search program, free thinking, no foresight",8,13,10,0,500,84,7.03,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"The search program, free thinking, no foresight",10,13,11,0,500,57,12.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"The search program, free thinking, no foresight",8,13,8,0,500,67,7.12,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"The search program, free thinking, no foresight",9,13,8,0,500,32,9.49,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"The search program, free thinking, no foresight",7,13,10,0,500,48,7.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"The search program, free thinking, no foresight",9,13,9,0,500,30,6.97,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"The search program, free thinking, no foresight",10,13,10,0,500,52,11.49,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"The search program, free thinking, no foresight",6,13,7,0,500,60,7.17,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"The search program, free thinking, no foresight",8,13,9,0,500,38,9.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"The search program, free thinking, no foresight",9,13,9,0,500,33,7.75,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"The search program, free thinking, no foresight",10,13,10,0,500,29,7.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"The search program, free thinking, no foresight",10,13,10,0,500,41,9.24,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"The search program, free thinking, no foresight",7,13,7,0,500,53,6.16,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"The search program, free thinking, no foresight",9,13,10,0,500,22,8.48,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"The search program, free thinking, no foresight",9,13,9,0,500,33,7.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"The search program, free thinking, no foresight",7,13,8,0,500,28,5.12,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"The search program, free thinking, no foresight",10,13,11,0,500,34,10.19,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"The search program, free thinking, no foresight",6,13,7,0,500,79,8.33,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"The search program, free thinking, no foresight",10,13,10,0,500,42,7.62,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"The search program, free thinking, no foresight",10,13,10,0,500,24,7.26,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"The search program, free thinking, no foresight",8,13,9,0,500,37,9.08,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"The search program, free thinking, no foresight",10,13,10,0,500,33,11.29,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"The search program, free thinking, no foresight",6,13,7,0,500,71,6.95,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"The search program, free thinking, no foresight",8,13,8,0,500,35,8.32,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"The search program, free thinking, no foresight",9,13,9,0,500,29,8.4,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"The search program, free thinking, no foresight",8,13,9,0,500,37,5.99,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"The search program, free thinking, no foresight",10,13,10,0,500,26,8.93,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"The search program, free thinking, no foresight",8,13,9,0,500,38,7.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"The search program, free thinking, no foresight",10,13,10,0,500,37,8.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"The search program, free thinking, no foresight",8,13,10,0,500,31,6.32,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"The search program, free thinking, no foresight",8,13,10,0,500,34,4.98,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"The search program, free thinking, no foresight",8,13,9,0,500,60,9.29,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"The search program, free thinking, no foresight",7,13,7,0,500,79,8.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"The search program, free thinking, no foresight",9,13,9,0,500,33,11.2,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"The search program, free thinking, no foresight",8,13,9,0,500,40,10.55,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"The search program, free thinking, no foresight",9,13,9,0,500,40,9.54,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"The search program, free thinking, no foresight",10,13,9,0,500,33,8.71,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"The search program, free thinking, no foresight",7,13,8,0,500,52,4.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"The search program, free thinking, no foresight",9,13,10,0,500,40,8.3,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"The search program, free thinking, no foresight",8,13,8,0,500,45,7.88,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"The search program, free thinking, no foresight",10,13,10,0,500,26,6.22,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"The search program, free thinking, no foresight",9,13,10,0,500,57,12.35,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"The search program, free thinking, no foresight",6,13,7,0,500,77,8.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"The search program, free thinking, no foresight",9,13,9,0,500,30,6.75,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"The search program, free thinking, no foresight",8,13,9,0,500,62,5.15,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"The search program, free thinking, no foresight",9,13,9,0,500,31,7.88,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"The search program, free thinking, no foresight",9,13,10,0,500,52,10.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"The search program, free thinking, no foresight",8,13,9,0,500,57,5.23,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,32,10.14,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,27,13.93,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,27,8.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,33,14.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,UNFAIR reference: the search program with foresight of the calls,8,13,8,0,500,67,8.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,UNFAIR reference: the search program with foresight of the calls,8,13,8,0,500,76,13.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,43,10.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,30,8.24,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,52,14.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,UNFAIR reference: the search program with foresight of the calls,7,13,7,0,500,62,9.12,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,39,8.91,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,33,10.35,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,28,6.78,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,31,11.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,UNFAIR reference: the search program with foresight of the calls,7,13,7,0,500,66,5.28,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,46,8.48,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,60,7.25,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,UNFAIR reference: the search program with foresight of the calls,8,13,8,0,500,32,10.86,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,50,11.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,UNFAIR reference: the search program with foresight of the calls,7,13,7,0,500,80,11.23,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,49,9.72,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,37,7.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,37,9.25,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,36,14.47,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,UNFAIR reference: the search program with foresight of the calls,7,13,7,0,500,73,12.05,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,UNFAIR reference: the search program with foresight of the calls,8,13,8,0,500,52,10.17,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,22,9.91,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,34,9.24,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,27,12.19,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,56,10.25,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,36,10.25,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,45,11.44,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,32,9.3,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,48,14.72,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,UNFAIR reference: the search program with foresight of the calls,7,13,7,0,500,78,10.16,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,30,11.52,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,61,13.04,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,38,10.35,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,60,11.33,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,UNFAIR reference: the search program with foresight of the calls,8,13,8,0,500,50,4.56,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,34,11.37,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,UNFAIR reference: the search program with foresight of the calls,8,13,8,0,500,51,9.79,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,28,8.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,68,13.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,UNFAIR reference: the search program with foresight of the calls,7,13,7,0,500,67,14.74,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,52,10.69,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,37,16.87,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,37,14.28,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,UNFAIR reference: the search program with foresight of the calls,10,13,10,0,500,40,13.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,UNFAIR reference: the search program with foresight of the calls,9,13,9,0,500,65,13.1,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"Plan once at tick 0, then stand",8,13,10,0,500,25,0.65,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"Plan once at tick 0, then stand",6,13,9,0,500,31,0.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"Plan once at tick 0, then stand",6,13,10,0,500,33,0.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"Plan once at tick 0, then stand",7,13,11,0,500,34,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"Plan once at tick 0, then stand",5,13,8,0,500,31,0.56,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"Plan once at tick 0, then stand",5,13,8,0,500,34,0.57,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"Plan once at tick 0, then stand",1,13,10,0,500,34,0.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"Plan once at tick 0, then stand",7,13,9,0,500,25,0.5,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"Plan once at tick 0, then stand",5,13,10,0,500,34,0.66,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"Plan once at tick 0, then stand",5,13,7,0,500,34,0.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"Plan once at tick 0, then stand",5,13,9,0,500,35,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"Plan once at tick 0, then stand",6,13,9,0,500,28,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"Plan once at tick 0, then stand",6,13,10,0,500,27,0.48,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"Plan once at tick 0, then stand",0,13,10,0,500,50,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"Plan once at tick 0, then stand",5,13,7,0,500,36,0.65,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"Plan once at tick 0, then stand",5,13,10,0,500,40,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"Plan once at tick 0, then stand",3,13,9,0,500,46,0.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"Plan once at tick 0, then stand",5,13,8,0,500,28,0.44,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"Plan once at tick 0, then stand",5,13,11,0,500,37,0.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"Plan once at tick 0, then stand",6,13,7,0,500,29,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"Plan once at tick 0, then stand",6,13,10,0,500,29,0.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"Plan once at tick 0, then stand",6,13,10,0,500,27,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"Plan once at tick 0, then stand",5,13,9,0,500,32,0.51,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"Plan once at tick 0, then stand",3,13,10,0,500,41,0.66,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"Plan once at tick 0, then stand",6,13,7,0,500,29,0.69,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"Plan once at tick 0, then stand",6,13,8,0,500,32,0.54,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"Plan once at tick 0, then stand",2,13,9,0,500,39,0.62,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"Plan once at tick 0, then stand",6,13,9,0,500,31,0.52,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"Plan once at tick 0, then stand",8,13,10,0,500,35,0.51,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"Plan once at tick 0, then stand",1,13,9,0,500,44,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"Plan once at tick 0, then stand",7,13,10,0,500,32,0.65,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"Plan once at tick 0, then stand",6,13,10,0,500,24,0.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"Plan once at tick 0, then stand",6,13,10,0,500,32,0.55,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"Plan once at tick 0, then stand",6,13,9,0,500,33,0.57,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"Plan once at tick 0, then stand",6,13,7,0,500,34,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"Plan once at tick 0, then stand",6,13,9,0,500,35,0.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"Plan once at tick 0, then stand",0,13,9,0,500,49,0.72,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"Plan once at tick 0, then stand",0,13,9,0,500,47,0.5,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"Plan once at tick 0, then stand",6,13,9,0,500,35,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"Plan once at tick 0, then stand",5,13,8,0,500,31,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"Plan once at tick 0, then stand",3,13,10,0,500,36,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"Plan once at tick 0, then stand",0,13,8,0,500,50,0.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"Plan once at tick 0, then stand",0,13,10,0,500,51,0.46,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"Plan once at tick 0, then stand",0,13,10,0,500,49,0.59,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"Plan once at tick 0, then stand",4,13,7,0,500,30,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"Plan once at tick 0, then stand",6,13,9,0,500,26,0.65,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"Plan once at tick 0, then stand",5,13,9,0,500,33,0.49,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"Plan once at tick 0, then stand",4,13,9,0,500,33,0.43,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"Plan once at tick 0, then stand",0,13,10,0,500,50,0.51,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"Plan once at tick 0, then stand",6,13,9,0,500,33,0.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"Plan once at tick 0, then the fair simple rule",8,13,10,0,500,25,0.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"Plan once at tick 0, then the fair simple rule",6,13,9,0,500,28,0.76,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"Plan once at tick 0, then the fair simple rule",8,13,10,0,500,20,0.59,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"Plan once at tick 0, then the fair simple rule",7,13,11,0,500,33,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"Plan once at tick 0, then the fair simple rule",5,13,8,0,500,37,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"Plan once at tick 0, then the fair simple rule",7,13,8,0,500,30,0.65,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"Plan once at tick 0, then the fair simple rule",6,13,10,0,500,15,0.65,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"Plan once at tick 0, then the fair simple rule",7,13,9,0,500,26,0.4,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"Plan once at tick 0, then the fair simple rule",6,13,10,0,500,22,0.55,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"Plan once at tick 0, then the fair simple rule",6,13,7,0,500,23,0.65,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"Plan once at tick 0, then the fair simple rule",6,13,9,0,500,22,0.57,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"Plan once at tick 0, then the fair simple rule",6,13,9,0,500,23,0.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"Plan once at tick 0, then the fair simple rule",6,13,10,0,500,30,0.44,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"Plan once at tick 0, then the fair simple rule",7,13,10,0,500,24,0.57,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"Plan once at tick 0, then the fair simple rule",5,13,7,0,500,37,0.66,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"Plan once at tick 0, then the fair simple rule",5,13,10,0,500,35,0.59,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"Plan once at tick 0, then the fair simple rule",7,13,9,0,500,11,0.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"Plan once at tick 0, then the fair simple rule",5,13,8,0,500,31,0.46,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"Plan once at tick 0, then the fair simple rule",7,13,11,0,500,25,0.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"Plan once at tick 0, then the fair simple rule",6,13,7,0,500,31,0.62,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"Plan once at tick 0, then the fair simple rule",6,13,10,0,500,28,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"Plan once at tick 0, then the fair simple rule",6,13,10,0,500,24,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"Plan once at tick 0, then the fair simple rule",6,13,9,0,500,23,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"Plan once at tick 0, then the fair simple rule",6,13,10,0,500,26,0.8,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"Plan once at tick 0, then the fair simple rule",6,13,7,0,500,29,0.84,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"Plan once at tick 0, then the fair simple rule",6,13,8,0,500,32,0.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"Plan once at tick 0, then the fair simple rule",8,13,9,0,500,17,0.83,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"Plan once at tick 0, then the fair simple rule",6,13,9,0,500,49,0.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"Plan once at tick 0, then the fair simple rule",8,13,10,0,500,33,0.75,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"Plan once at tick 0, then the fair simple rule",1,13,9,0,500,45,0.83,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"Plan once at tick 0, then the fair simple rule",7,13,10,0,500,32,0.83,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"Plan once at tick 0, then the fair simple rule",6,13,10,0,500,22,0.97,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"Plan once at tick 0, then the fair simple rule",8,13,10,0,500,22,0.75,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"Plan once at tick 0, then the fair simple rule",6,13,9,0,500,30,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"Plan once at tick 0, then the fair simple rule",6,13,7,0,500,34,0.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"Plan once at tick 0, then the fair simple rule",7,13,9,0,500,25,0.54,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"Plan once at tick 0, then the fair simple rule",7,13,9,0,500,16,0.8,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"Plan once at tick 0, then the fair simple rule",6,13,9,0,500,48,0.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"Plan once at tick 0, then the fair simple rule",6,13,9,0,500,33,0.57,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"Plan once at tick 0, then the fair simple rule",7,13,8,0,500,21,0.57,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"Plan once at tick 0, then the fair simple rule",5,13,10,0,500,34,0.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"Plan once at tick 0, then the fair simple rule",6,13,8,0,500,16,0.59,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"Plan once at tick 0, then the fair simple rule",7,13,10,0,500,37,0.52,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"Plan once at tick 0, then the fair simple rule",8,13,10,0,500,20,0.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"Plan once at tick 0, then the fair simple rule",4,13,7,0,500,31,0.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"Plan once at tick 0, then the fair simple rule",6,13,9,0,500,25,0.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"Plan once at tick 0, then the fair simple rule",5,13,9,0,500,29,0.56,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"Plan once at tick 0, then the fair simple rule",4,13,9,0,500,49,0.55,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"Plan once at tick 0, then the fair simple rule",5,13,10,0,500,22,0.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"Plan once at tick 0, then the fair simple rule",6,13,9,0,500,33,0.66,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),4,13,10,0,500,22,2.62,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,175,5,1.15,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,180,7,0.91,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),5,13,11,0,500,26,2.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,8,1,90,5,0.54,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,8,1,110,3,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,160,5,0.66,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),3,13,9,0,500,31,2.19,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,265,12,1.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,7,1,170,9,1.76,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,70,4,0.56,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,170,7,1.25,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,75,5,0.44,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),5,13,10,0,500,25,2.55,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),3,13,7,0,500,27,2.87,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,115,3,0.52,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,105,3,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),2,13,8,0,500,32,2.14,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,11,1,85,3,0.51,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,7,1,60,4,0.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,85,6,0.54,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,175,6,1.02,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,80,5,0.41,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,125,6,1.11,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,7,1,220,12,2.37,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,8,1,130,6,1.01,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,205,7,0.99,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,185,13,1.52,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,80,4,0.45,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,125,5,0.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,75,4,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,135,5,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,50,4,0.57,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,100,8,0.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,7,1,90,4,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,70,4,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,350,12,2.69,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,75,5,0.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),5,13,9,0,500,22,2.99,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,8,1,155,5,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,65,5,0.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,8,1,105,5,0.59,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,115,5,0.44,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,90,4,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,7,1,85,5,0.56,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,90,3,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),4,13,9,0,500,18,2.34,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,175,12,1.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,10,1,80,4,0.62,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,9,1,145,5,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 3 s a thought that thinks only on the strip,4,13,10,0,500,22,2.82,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 3 s a thought that thinks only on the strip,6,13,9,0,500,22,0.78,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 3 s a thought that thinks only on the strip,6,13,10,0,500,24,0.62,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 3 s a thought that thinks only on the strip,5,13,11,0,500,26,2.87,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 3 s a thought that thinks only on the strip,4,13,8,0,500,27,0.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 3 s a thought that thinks only on the strip,7,13,8,0,500,26,1.11,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 3 s a thought that thinks only on the strip,8,13,10,0,500,19,0.94,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 3 s a thought that thinks only on the strip,3,13,9,0,500,31,2.3,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 3 s a thought that thinks only on the strip,4,13,10,0,500,29,1.75,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 3 s a thought that thinks only on the strip,5,13,7,0,500,24,1.77,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 3 s a thought that thinks only on the strip,5,13,9,0,500,28,0.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 3 s a thought that thinks only on the strip,5,13,9,0,500,23,1.24,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 3 s a thought that thinks only on the strip,5,13,10,0,500,28,0.5,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 3 s a thought that thinks only on the strip,5,13,10,0,500,25,2.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 3 s a thought that thinks only on the strip,3,13,7,0,500,27,2.87,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 3 s a thought that thinks only on the strip,4,13,10,0,500,26,1.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 3 s a thought that thinks only on the strip,7,13,9,0,500,24,0.71,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 3 s a thought that thinks only on the strip,2,13,8,0,500,32,2.09,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 3 s a thought that thinks only on the strip,7,13,11,0,500,22,0.83,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 3 s a thought that thinks only on the strip,5,13,7,0,500,26,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 3 s a thought that thinks only on the strip,5,13,10,0,500,26,0.65,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 3 s a thought that thinks only on the strip,8,13,10,0,500,16,0.87,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 3 s a thought that thinks only on the strip,5,13,9,0,500,25,0.48,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 3 s a thought that thinks only on the strip,7,13,10,0,500,29,0.66,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 3 s a thought that thinks only on the strip,3,13,7,0,500,27,2.47,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 3 s a thought that thinks only on the strip,5,13,8,0,500,26,1.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 3 s a thought that thinks only on the strip,7,13,9,0,500,18,0.79,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 3 s a thought that thinks only on the strip,5,13,9,0,500,30,1.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 3 s a thought that thinks only on the strip,8,13,10,0,500,27,0.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 3 s a thought that thinks only on the strip,5,13,9,0,500,22,0.99,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 3 s a thought that thinks only on the strip,6,13,10,0,500,28,0.8,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 3 s a thought that thinks only on the strip,8,13,10,0,500,20,0.95,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 3 s a thought that thinks only on the strip,6,13,10,0,500,23,0.54,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 3 s a thought that thinks only on the strip,8,13,9,0,500,27,0.82,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 3 s a thought that thinks only on the strip,4,13,7,0,500,29,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 3 s a thought that thinks only on the strip,6,13,9,0,500,27,0.59,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 3 s a thought that thinks only on the strip,2,13,9,0,500,17,2.57,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 3 s a thought that thinks only on the strip,7,13,9,0,500,28,0.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 3 s a thought that thinks only on the strip,5,13,9,0,500,22,2.84,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 3 s a thought that thinks only on the strip,6,13,8,0,500,20,0.96,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 3 s a thought that thinks only on the strip,6,13,10,0,500,28,0.8,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 3 s a thought that thinks only on the strip,7,13,8,0,500,23,0.79,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 3 s a thought that thinks only on the strip,5,13,10,0,500,28,0.8,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 3 s a thought that thinks only on the strip,8,13,10,0,500,28,0.86,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 3 s a thought that thinks only on the strip,3,13,7,0,500,26,0.65,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 3 s a thought that thinks only on the strip,7,13,9,0,500,25,0.77,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 3 s a thought that thinks only on the strip,4,13,9,0,500,18,2.38,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 3 s a thought that thinks only on the strip,4,13,9,0,500,28,1.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 3 s a thought that thinks only on the strip,0,13,10,0,500,26,2.87,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 3 s a thought that thinks only on the strip,5,13,9,0,500,26,1.12,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 3 s a thought that keeps following its old plan,7,13,10,0,500,29,2.24,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,20,2.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 3 s a thought that keeps following its old plan,8,13,10,0,500,23,1.69,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 3 s a thought that keeps following its old plan,8,13,11,0,500,29,2.14,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 3 s a thought that keeps following its old plan,7,13,8,0,500,26,1.83,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 3 s a thought that keeps following its old plan,8,13,8,0,500,27,1.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 3 s a thought that keeps following its old plan,9,13,10,0,500,20,2.11,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,30,1.89,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 3 s a thought that keeps following its old plan,6,13,10,0,500,40,2.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 3 s a thought that keeps following its old plan,5,13,7,0,500,26,2.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 3 s a thought that keeps following its old plan,8,13,9,0,500,25,2.25,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,16,2.55,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 3 s a thought that keeps following its old plan,8,13,10,0,500,26,2.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 3 s a thought that keeps following its old plan,5,13,10,0,500,35,2.31,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 3 s a thought that keeps following its old plan,5,13,7,0,500,26,1.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 3 s a thought that keeps following its old plan,8,13,10,0,500,23,1.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,25,2.47,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 3 s a thought that keeps following its old plan,5,13,8,0,500,28,1.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 3 s a thought that keeps following its old plan,7,13,11,0,500,29,1.89,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 3 s a thought that keeps following its old plan,5,13,7,0,500,26,1.9,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 3 s a thought that keeps following its old plan,8,13,10,0,500,25,1.97,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 3 s a thought that keeps following its old plan,8,13,10,0,500,20,1.62,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,25,1.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 3 s a thought that keeps following its old plan,10,13,10,0,500,24,2.14,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 3 s a thought that keeps following its old plan,6,13,7,0,500,23,2.06,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 3 s a thought that keeps following its old plan,7,13,8,0,500,22,1.79,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,19,1.48,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,26,1.47,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 3 s a thought that keeps following its old plan,8,13,10,0,500,28,1.47,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,21,0.94,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 3 s a thought that keeps following its old plan,9,13,10,0,500,31,1.51,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 3 s a thought that keeps following its old plan,7,13,10,0,500,19,0.9,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 3 s a thought that keeps following its old plan,7,13,10,0,500,29,1.29,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 3 s a thought that keeps following its old plan,8,13,9,0,500,28,1.38,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 3 s a thought that keeps following its old plan,5,13,7,0,500,23,1.37,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,26,1.29,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 3 s a thought that keeps following its old plan,6,13,9,0,500,23,1.45,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,29,1.4,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 3 s a thought that keeps following its old plan,8,13,9,0,500,26,1.48,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 3 s a thought that keeps following its old plan,6,13,8,0,500,19,0.86,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 3 s a thought that keeps following its old plan,7,13,10,0,500,30,1.56,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 3 s a thought that keeps following its old plan,7,13,8,0,500,22,1.42,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 3 s a thought that keeps following its old plan,8,13,10,0,500,25,0.74,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 3 s a thought that keeps following its old plan,8,13,10,0,500,23,1.43,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 3 s a thought that keeps following its old plan,4,13,7,0,500,23,1.24,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,23,1.13,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 3 s a thought that keeps following its old plan,6,13,9,0,500,34,1.25,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,31,1.54,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 3 s a thought that keeps following its old plan,7,13,10,0,500,38,1.69,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 3 s a thought that keeps following its old plan,7,13,9,0,500,24,1.0,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),7,13,10,0,500,16,0.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),3,13,9,0,500,11,0.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,10,0,500,14,0.72,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),7,13,11,0,500,19,0.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,8,1,180,9,0.44,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,8,1,230,7,0.44,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),6,13,10,0,500,11,0.77,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),3,13,9,0,500,20,0.56,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),3,13,10,0,500,13,0.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,7,1,175,8,0.42,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),5,13,9,0,500,13,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,9,1,180,3,0.38,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,10,0,500,16,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),5,13,10,0,500,16,0.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),3,13,7,0,500,14,0.93,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),5,13,10,0,500,17,0.72,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,9,1,215,7,0.48,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,8,0,500,14,0.81,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),5,13,11,0,500,17,0.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),3,13,7,0,500,17,0.78,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),5,13,10,0,500,13,0.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,10,1,205,3,0.46,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),2,13,9,0,500,17,0.82,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,10,1,220,4,0.43,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),3,13,7,0,500,16,0.82,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),2,13,8,0,500,15,0.82,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),4,13,9,0,500,11,0.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,9,0,500,13,0.62,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),5,13,10,0,500,15,0.87,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,9,1,200,9,0.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,10,0,500,12,0.74,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,10,1,225,3,0.37,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),3,13,10,0,500,18,0.66,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),5,13,9,0,500,19,0.66,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,7,0,500,12,0.81,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,9,1,195,7,0.39,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),5,13,9,0,500,14,0.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,9,1,170,7,0.31,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,9,1,190,4,0.38,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),3,13,8,0,500,15,0.76,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),2,13,10,0,500,12,0.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,8,1,190,6,0.44,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,10,0,500,19,0.55,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),5,13,10,0,500,16,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,7,1,235,7,0.39,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),3,13,9,0,500,12,0.66,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,9,1,200,3,0.38,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,9,1,185,9,0.34,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,10,1,175,8,0.4,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),2,13,9,0,500,16,0.75,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 10 s a thought that thinks only on the strip,7,13,10,0,500,16,0.82,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 10 s a thought that thinks only on the strip,3,13,9,0,500,11,0.94,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 10 s a thought that thinks only on the strip,0,13,10,0,500,14,0.72,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 10 s a thought that thinks only on the strip,7,13,11,0,500,19,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 10 s a thought that thinks only on the strip,5,13,8,0,500,19,0.38,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 10 s a thought that thinks only on the strip,5,13,8,0,500,21,0.4,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 10 s a thought that thinks only on the strip,6,13,10,0,500,11,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 10 s a thought that thinks only on the strip,3,13,9,0,500,20,0.56,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 10 s a thought that thinks only on the strip,3,13,10,0,500,13,0.77,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 10 s a thought that thinks only on the strip,5,13,7,0,500,20,0.41,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 10 s a thought that thinks only on the strip,5,13,9,0,500,13,0.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,9,0,500,15,0.41,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 10 s a thought that thinks only on the strip,0,13,10,0,500,16,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,10,0,500,16,0.69,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 10 s a thought that thinks only on the strip,3,13,7,0,500,14,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 10 s a thought that thinks only on the strip,5,13,10,0,500,17,0.62,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 10 s a thought that thinks only on the strip,7,13,9,0,500,14,0.42,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 10 s a thought that thinks only on the strip,0,13,8,0,500,14,0.65,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,11,0,500,17,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 10 s a thought that thinks only on the strip,3,13,7,0,500,17,0.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 10 s a thought that thinks only on the strip,5,13,10,0,500,13,0.62,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 10 s a thought that thinks only on the strip,7,13,10,0,500,17,0.4,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 10 s a thought that thinks only on the strip,2,13,9,0,500,17,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 10 s a thought that thinks only on the strip,7,13,10,0,500,18,0.37,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 10 s a thought that thinks only on the strip,3,13,7,0,500,16,0.68,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 10 s a thought that thinks only on the strip,2,13,8,0,500,15,0.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 10 s a thought that thinks only on the strip,4,13,9,0,500,11,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 10 s a thought that thinks only on the strip,0,13,9,0,500,13,0.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,10,0,500,15,0.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 10 s a thought that thinks only on the strip,5,13,9,0,500,19,0.44,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 10 s a thought that thinks only on the strip,0,13,10,0,500,12,0.66,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,10,0,500,15,0.38,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 10 s a thought that thinks only on the strip,3,13,10,0,500,18,0.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,9,0,500,19,0.75,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 10 s a thought that thinks only on the strip,0,13,7,0,500,12,0.81,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 10 s a thought that thinks only on the strip,5,13,9,0,500,18,0.38,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,9,0,500,14,0.71,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 10 s a thought that thinks only on the strip,5,13,9,0,500,20,0.31,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 10 s a thought that thinks only on the strip,7,13,9,0,500,19,0.38,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 10 s a thought that thinks only on the strip,3,13,8,0,500,15,0.72,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 10 s a thought that thinks only on the strip,2,13,10,0,500,12,0.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 10 s a thought that thinks only on the strip,6,13,8,0,500,16,0.4,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 10 s a thought that thinks only on the strip,0,13,10,0,500,19,0.55,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,10,0,500,16,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 10 s a thought that thinks only on the strip,3,13,7,0,500,19,0.37,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 10 s a thought that thinks only on the strip,3,13,9,0,500,12,0.6,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 10 s a thought that thinks only on the strip,1,13,9,0,500,9,0.36,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 10 s a thought that thinks only on the strip,4,13,9,0,500,21,0.3,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,10,0,500,19,0.39,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 10 s a thought that thinks only on the strip,2,13,9,0,500,16,0.69,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 10 s a thought that keeps following its old plan,7,13,10,0,500,19,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 10 s a thought that keeps following its old plan,6,13,9,0,500,16,0.66,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 10 s a thought that keeps following its old plan,0,13,10,0,500,94,0.54,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 10 s a thought that keeps following its old plan,7,13,11,0,500,68,0.7,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 10 s a thought that keeps following its old plan,5,13,8,0,500,19,0.44,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 10 s a thought that keeps following its old plan,5,13,8,0,500,21,0.52,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 10 s a thought that keeps following its old plan,7,13,10,0,500,15,0.73,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 10 s a thought that keeps following its old plan,5,13,9,0,500,25,0.59,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 10 s a thought that keeps following its old plan,8,13,10,0,500,29,0.76,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 10 s a thought that keeps following its old plan,5,13,7,0,500,20,0.75,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 10 s a thought that keeps following its old plan,5,13,9,0,500,17,0.48,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 10 s a thought that keeps following its old plan,5,13,9,0,500,15,0.52,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 10 s a thought that keeps following its old plan,5,13,10,0,500,19,0.45,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 10 s a thought that keeps following its old plan,8,13,10,0,500,26,0.67,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 10 s a thought that keeps following its old plan,5,13,7,0,500,20,0.54,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 10 s a thought that keeps following its old plan,5,13,10,0,500,15,0.56,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 10 s a thought that keeps following its old plan,7,13,9,0,500,14,0.46,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 10 s a thought that keeps following its old plan,4,13,8,0,500,22,0.47,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 10 s a thought that keeps following its old plan,7,13,11,0,500,26,0.55,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 10 s a thought that keeps following its old plan,0,13,7,0,500,40,0.52,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 10 s a thought that keeps following its old plan,4,13,10,0,500,17,0.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 10 s a thought that keeps following its old plan,7,13,10,0,500,17,0.54,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 10 s a thought that keeps following its old plan,4,13,9,0,500,18,0.45,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 10 s a thought that keeps following its old plan,7,13,10,0,500,18,0.45,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 10 s a thought that keeps following its old plan,5,13,7,0,500,20,0.49,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 10 s a thought that keeps following its old plan,5,13,8,0,500,19,0.57,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 10 s a thought that keeps following its old plan,5,13,9,0,500,16,0.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 10 s a thought that keeps following its old plan,6,13,9,0,500,22,0.41,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 10 s a thought that keeps following its old plan,7,13,10,0,500,24,0.75,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 10 s a thought that keeps following its old plan,5,13,9,0,500,19,0.47,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 10 s a thought that keeps following its old plan,7,13,10,0,500,19,0.52,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 10 s a thought that keeps following its old plan,6,13,10,0,500,14,0.43,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 10 s a thought that keeps following its old plan,3,13,10,0,500,105,0.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 10 s a thought that keeps following its old plan,5,13,9,0,500,16,0.52,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 10 s a thought that keeps following its old plan,5,13,7,0,500,19,0.59,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 10 s a thought that keeps following its old plan,5,13,9,0,500,48,0.45,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 10 s a thought that keeps following its old plan,7,13,9,0,500,18,0.64,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 10 s a thought that keeps following its old plan,5,13,9,0,500,20,0.43,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 10 s a thought that keeps following its old plan,7,13,9,0,500,28,0.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 10 s a thought that keeps following its old plan,4,13,8,0,500,19,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 10 s a thought that keeps following its old plan,6,13,10,0,500,18,0.58,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 10 s a thought that keeps following its old plan,6,13,8,0,500,16,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 10 s a thought that keeps following its old plan,0,13,10,0,500,19,0.53,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 10 s a thought that keeps following its old plan,7,13,10,0,500,19,0.63,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 10 s a thought that keeps following its old plan,3,13,7,0,500,19,0.36,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 10 s a thought that keeps following its old plan,6,13,9,0,500,18,0.44,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 10 s a thought that keeps following its old plan,5,13,9,0,500,14,0.56,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 10 s a thought that keeps following its old plan,4,13,9,0,500,21,0.42,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 10 s a thought that keeps following its old plan,7,13,10,0,500,23,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 10 s a thought that keeps following its old plan,6,13,9,0,500,18,0.61,5,4,500,random,follower,ends,3,4,1,1,2,plan,40

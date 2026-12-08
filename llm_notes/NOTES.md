@@ -2647,3 +2647,31 @@ What it says, with its limits:
 1. In setting B the task has both sides at once, on these 50 rooms: a search program is clearly above the simple rule and above the short rule, and a player that needs 3 seconds an answer cannot catch anything. No built task had shown both.
 2. The gap to the simple rule has its mean above 0.15 and the low end of its interval just under it (0.146).
 3. Limits. One run, 50 rooms, grid version only; nothing is built in the simulator. The repaired code was not reviewed a second time. The short rule was tuned by the paper helper on the example room. The search's better setting was chosen from a look at rooms 0 to 2. Which rule is THE simple rule is CR's choice. Whether the player may be made to give the grab itself is CR's choice. Thinking times other than 3 s were not run on these rooms.
+
+## Dec 8 (11:06 to 11:28): the maze task on 50 rooms of the grid version, four cart speeds. A gap at the fastest cart only; a slow thinker that keeps walking is not punished.
+
+**Laptop on mains. No model, no cost. Grid version only, no simulator. Rooms 100 to 149, which nobody had looked at. On CR's "Yes, run them".** Code at commit 40843a4 (after the review's ten fixes; not reviewed a second time). Command, once per run: `python -m fastenough.design.maze_report --allow-sweep --rooms 50 --first-room 100 --follower-ticks F --tie T --out ...csv`, F = 5, 6, 7, 8 and T = random, NESW; one more run with `--no-follower`. Nine runs in parallel, 22 minutes. One row per player and room: `fastenough/design/results/maze_rooms_100/`. Search width 40, bag 3, 4 of 8 items called during the run, contact ends the run. Five maze layouts, 10 rooms each.
+
+The task: a robot fetches 8 items from narrow aisles with dead ends; a cart follows it by the shortest way and ends the run on contact; the robot takes 4 ticks a cell and the cart 5 to 8. Numbers below are with ties settled in the fixed order NESW; the random-tie runs are within 0.02 of them for the rules and the search (the two tie settings are both in the folder).
+
+- **Random play 0.00 at every speed,** caught in 49 or 50 of 50 rooms. The dataset's old simple rule, which does not look at the cart: 0.03 to 0.11, caught in 50 of 50.
+- **The simple rule (`fair_simple`) and the search program, by cart speed:**
+  - cart at 5 ticks: simple rule 0.434, search 0.671. **Search minus simple rule +0.237, 95 % interval +0.202 to +0.275, better in 48 rooms, worse in 0.** With random ties +0.222 (+0.183 to +0.262).
+  - cart at 6 ticks: 0.735 and 0.815. +0.080 (+0.054 to +0.108).
+  - cart at 7 ticks: 0.785 and 0.872. +0.088 (+0.065 to +0.114).
+  - cart at 8 ticks: 0.812 and 0.895. +0.083 (+0.066 to +0.102).
+  - no cart: 0.912 and 0.958. +0.046 (+0.032 to +0.060).
+- **No other rule beats the simple rule** at any speed with a cart. At 5 ticks the paper's lure rule scores 0.374 and the attacker's four-line rule 0.351.
+- **With the calls known** (unfair, upper reference): 0.712 at 5 ticks, 0.849 at 6. So the search is within 0.04 of it.
+- **Plan once at the start, then the simple rule:** 0.488 at 5 ticks, 0.620 at 6. Thinking again beats it by +0.183 and +0.195.
+- **A thinker that takes 3 seconds a thought:**
+  - stands wherever it is: 0.040 at 5 ticks, caught in 44 of 50 rooms; 0.046 at 6 ticks, caught in 46.
+  - thinks only on the safe strip: 0.457 at 5 ticks (level with the simple rule), 0.640 at 6 (0.095 below it).
+  - **keeps walking its old plan while it thinks: 0.562 at 5 ticks, which is 0.128 above the simple rule (+0.089 to +0.169) and 0.109 below the free search.** At 6 ticks 0.734, level with the simple rule.
+- **At 10 seconds a thought,** the thinker that keeps walking scores 0.451 at 5 ticks, level with the simple rule, and 0.606 at 6 ticks, 0.129 below it.
+
+What it says, with its limits:
+
+1. The cart's speed decides whether planning pays. Only at 5 ticks is the search clearly above the simple rule (above CR's 0.15 line). At 6, 7 and 8 ticks the gap is 0.08 to 0.09, and without a cart 0.05. The paper design's default was 6.
+2. At 5 ticks the task punishes a player that stops to think (caught in 44 of 50) and does not punish one that keeps moving while it thinks: a 3-second thinker keeps half of the search's lead. So the maze needs planning and a player that never stands in an aisle; it does not need a fast answer. The paper attack said this; it holds on the built version.
+3. Limits. One run per player and room; grid version only; nothing in the simulator. The repaired code was not reviewed a second time. The simple rule's clock check was chosen by the builder after seeing the example room. The search keeps 40 lines of play and is not proven best. The speed with the gap was found by running four speeds and reading the result, which is what CR warned about on Nov 24 ("i can always tweak anything to say anything"); all four are reported. Cart speeds are whole ticks, so nothing between 5 and 6 was tried.
