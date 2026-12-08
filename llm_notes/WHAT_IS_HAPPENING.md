@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 09:31 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 09:34 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -24,13 +24,14 @@ esults	asks_dec08\doc_ideas_A.md`.
   - Helper 4: idea 5 (people walking through the room), 7 (a person waiting), 12 (part of the room hidden), "a closing door", "two ways out". File: `G:\iw-thinking-fast
 esults	asks_dec08\doc_ideas_B.md`.
   - Idea 11 (a complicated path with a deadline) is the maze design. Idea 14 (a fixed number of AI calls) is a rule on the player and can be laid on any task; it is not a task of its own.
-- **A warning from the app at 09:30:** the attack helper was cut off with the message "You've hit your monthly spend limit, your Fable limit resets Dec 10, 9am". (Fable is the Claude model this chat runs on.) Its file was already complete; only its closing report was lost. I cannot see your plan's billing. The two helpers on the Google Doc ideas were still writing at 09:31. I start no further helpers until you have seen this.
+- **A builder helper is writing the maze task's grid version** (started 09:34, on your "Helpers are fine"). It makes new files only, `fastenough/design/maze_*.py`, with tests. It runs tests and 3 rooms, nothing more. When it returns, a second helper reviews its work against your standards before I show you anything. My default choices for it are in `ASSUMPTIONS.md`, entry A132.
+- **About the app's spend-limit message at 09:30:** you answered "Helpers are fine". If a helper is cut off again I restart it once and tell you.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
 
-1. I build the maze task on the grid version myself, in small pieces, with switches for the choices that are yours (see "Waiting for you"). Free, on the laptop. No helper.
-2. On it I run the players the attack lists: random play, the simple rule, the short rules, the search program, plan once.
+1. The builder returns. A fresh helper reviews the code and the tests.
+2. I show you what the built maze does on 3 rooms, and bring ONE ask for the 50-room runs (free, but a sweep).
 3. When the two helpers on the Google Doc ideas return, I read their files and show you what stands.
 
 ## Waiting for you (only things I may not decide)
@@ -73,6 +74,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **09:34. Builder helper started for the maze task's grid version.**
 - **09:31. The talk list for Tom has the maze result** in its section 5, with a "do not say" line.
 - **09:29. The attack on the maze design came back: stands if changed.** See "New tasks".
 - **09:28. Four built tasks checked against the 16 tests of the purpose brief** (fire, timed, alarm, glass). File: `G:\iw-thinking-fast
