@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 12:59 (Eastern time).
+Last updated: Tue Dec 8 2026, 13:02 (Eastern time).
 
 ## Words used here
 
@@ -17,7 +17,10 @@ Last updated: Tue Dec 8 2026, 12:59 (Eastern time).
 
 - **Nothing that costs money is running.** No AI model is being called.
 - **The second review of the two measured tasks is back (12:18).** It found that several of my sentences about the maze and the falling object said too much. They are corrected below, in the notes, and on the slides. Its file: `G:\iw-thinking-fast\results\tasks_dec08\second_review_two_tasks.md`.
-- **A helper is applying the second review's ten code fixes to the maze and the falling object** (started 12:23). It adds rows and counters and changes no rule, no existing player and no default, so the stored 50-room results stay valid. Two additions matter: a short rule written for the fast cart in the maze, and on the falling object a slow planner whose grab is a free reflex.
+- **The second review's ten code fixes are back (13:02) and committed.** No existing row changed on rooms 0 to 2 (the helper recorded every score before and after). All four new tasks' tests pass, 157 in all; I ran them myself. Not reviewed again.
+  - **Maze, a short rule written for the fast cart.** In words: if nothing is safe to fetch, walk to the junction that leaves the cart farthest away, and look again there. On the 3 rooms and the example room it was written on, at the fast cart: 7, 7, 6, 8 of 13 points. The simple rule: 3, 5, 9, 3. The search program: 9, 10, 9, 8. So a few plain lines close about half the gap on those rooms. Whether that holds on the 50 measured rooms is not known; it needs a run.
+  - **Falling object, a slow planner whose hand closes by itself.** With 3 seconds a thought, on 3 rooms: 0.36 if it thinks before every choice, 0.53 if it thinks once and follows its list. The simple rule there: 0.58. So even with a free grab, slow thinking does not beat the simple rule on these rooms.
+  - Both reports now print the lead of the search program for both search settings, and count thoughts and dropped plans.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -44,6 +47,7 @@ None of these blocks the free work above. They can wait until after 11:00.
   - Your doc's wording (a flask may be taken before it tips; every player then scores 0.88 to 1.00) or the changed version (it can only be caught as it tips).
   - May the command "fetch" stand under a flask and grab by itself? If yes, nobody has to be fast. If no, the player must answer within about 0.2 to 0.5 seconds.
   - Should two flasks tipping at once be common? Today it happens in about 5 rooms of 50.
+- **Two more 50-room runs are ready, both free and short:** the new short rule for the fast cart on the maze's measured rooms (about 5 minutes), and the new slow-planner rows on the falling object's measured rooms (about 5 minutes). They need the same yes as the people run below.
 - **The 50-room run of the people-walking task.** Free, but a sweep on the laptop. Rooms 100 to 149; 4, 6 and 8 people; people shown from the start and shown only as they come in; with and without "the robot steps aside". Every player, the search program under three seeds. The reviewer's estimate is 1.5 to 3 hours. My two estimates this morning were 10 times too long and about right, so treat this loosely.
 - **The hidden room (your doc's task 12): go on with it or leave it as it is?** It is built and reviewed, not repaired, not measured. The case, both ways:
   - For going on: it is the only idea in the doc where the robot is not told something about the room. A 50-room run with the "cannot learn from a look" rule beside the real one would say for certain whether looking informs anything. The repair and the run are free.
@@ -243,6 +247,7 @@ Scores are: fair simple rule, best short rule, search program. They come from he
 
 ## Done today, newest first
 
+- **13:02. The second review's ten code fixes came back and are committed.** 157 tests pass across the four new tasks.
 - **12:59. Four more built tasks checked against the purpose brief's 16 tests** (wind, flood, a person to bring out, extinguisher). File: `G:\iw-thinking-fast\results\tasks_dec08\built_tasks_against_tests_3b.md`. Not checked by a second helper.
   - All four are the fire task with one change. Without the fire, nothing is left of wind and the extinguisher.
   - All four fail the same three tests as the first batch: reference players were not fixed before the settings were tuned, no easy, middle and hard settings are named, and nobody has played by hand.

@@ -216,3 +216,18 @@ Rules the review found that no one had listed:
 - A pick's length is shown at the tick the pick ends.
 - Players are handed the room number as their seed.
 
+## Maze and falling object: choices of the helper that applied the second review's code fixes (Dec 8)
+
+1. The short rule for the fast cart: eleven versions were tried on rooms 0 to 2 and the example room. The one kept scores one point less than the best tried, which counts two commands deep. It also lures the cart while carrying. It reuses the simple rule's margin of 2 cells. It is worse than the simple rule in room 1.
+2. The slow planner with a free grab: the planner is shown the room as if the grab happened by itself; the body repeats the fetch each tick and grabs when the wobble shows. The reflex does not fire during a thought.
+3. A second such row that nobody asked for: one thought, then its list, with the free grab.
+4. The list with a blind grab has nothing after it, weighs a flask by its chance, waits by the clock, and does not react if it sees the wobble.
+5. On the falling object, "pays once per list" thinks again when the list is used up or a new wobble shows.
+6. One difference between the two tasks was left: the falling object's thinker answers from what it saw when the thought began, the maze's from when it ended.
+7. In the maze the other way of charging a standing thinker is added for 3 seconds and for 10 seconds.
+8. Counters: a thought is a question put to the planner. Time on the safe strip counts a step for the cell it leaves, so it runs 4 to 20 ticks above the reviewer's count.
+9. The printed gaps are mean differences with rooms better and worse, no intervals.
+10. The thinking time stays one number per run of the report.
+
+Three numbers pinned in an existing test changed because rows were added (14 rows to 18). One run by this helper took 184 seconds, over the 2-minute limit it was given.
+
