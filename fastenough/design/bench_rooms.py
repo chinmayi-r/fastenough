@@ -176,7 +176,13 @@ def make_room(room_number: int, n_flasks: int = 5, n_plain: int = 5, size: tuple
     WHICH NUMBERS TO USE. Rooms 0 to 2 and the example room have been seen with over 30 settings of the players: use
     them for smoke trials only, never in a result. Measured rooms are to be numbers 100 to 149. Numbers 150 to 199
     are kept back, not to be played until CR says so. (This split is the coordinator's choice of Dec 8, 2026, and is
-    still to be confirmed by CR.)"""
+    still to be confirmed by CR.)
+
+    WHAT A TEST COUNTS FROM HIDDEN MOMENTS. test_bench_switches.py builds rooms 0 to 99, never plays them, and counts
+    with forced_pairs (which reads the hidden moments) how many have a neighbouring pair that forces a choice, at
+    pair_overlap None, 0.5 and 1.0. It keeps those three totals and the number of rooms with a neighbouring pair,
+    nothing else. Until the second review of Dec 8, 2026 it built rooms 0 to 199, so the measured and the kept-back
+    rooms were built too and went into its totals (9, 53, 104). It no longer builds any room from 100 up."""
     rng, (w, h) = random.Random(f"bench room {room_number}"), size
     if not 1 <= n_flasks <= w - 2:
         raise ValueError(f"{n_flasks} flasks do not fit a bench of {w - 2} cells")

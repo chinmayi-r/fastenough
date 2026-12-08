@@ -18,6 +18,10 @@ A known weakness under tie="random", for CR: only the first command is held to t
 still built on one guess of the ties, and a new guess is made at every ask, so one plan can undo the last. In
 room 2 at follower speed 6 the search walked about for 13 seconds with two items in its bag and brought home 6 of
 13 (8 with the guard switched off; the simple rule 11). One seen room, the fixer's smoke trial: not a result.
+
+Counting (the second review of Dec 8, "must fix" 6). The players made here carry `counts`, a dict from new_counts,
+for maze_report's csv. Counting changes no command: thoughts (times `plan` was run), plans_dropped (a stored plan
+whose next command failed the check of next_safe), fall_back_commands (commands that did not come from a plan).
 """
 
 from __future__ import annotations
@@ -87,6 +91,22 @@ def next_safe(line, obs):
     return None
 
 
+def new_counts():
+    """The counters of one run of a player that plans: see "Counting" at the top of this file."""
+    return {"thoughts": 0, "plans_dropped": 0, "fall_back_commands": 0}
+
+
+def follow(line, obs, counts, then=None):
+    """`next_safe(line, obs) or then(obs)` (then: fall_back if not given), counted: a command that does not come
+    from the line is one fall-back command, and a line that still held a command and lost it is one plan dropped."""
+    held, command = bool(line), next_safe(line, obs)
+    if command is not None:
+        return command
+    counts["plans_dropped"] += int(held)
+    counts["fall_back_commands"] += 1
+    return (then or fall_back)(obs)
+
+
 def fall_back(obs):
     """What a player that searches does with no plan that holds. Under tie="random", in the maze: the first
     command of the way home that cannot fail (maze_ties.way_home), if there is one. In every other case `idle`:
@@ -96,25 +116,31 @@ def fall_back(obs):
     return (way_home(s) if careful else None) or idle(obs)
 
 
-def search_player(obs, width=WIDTH, foresight=False, calls=None):
+def search_player(obs, width=WIDTH, foresight=False, calls=None, counts=None):
     """The search program: it plans again every time it is asked and gives the first command of the plan. With no
     plan worth following it does `fall_back` (waits on the strip, or goes home). Under tie="random" that first
     command holds whichever way the ties fall (see plan).
-    foresight=True: UNFAIR. It must then be handed `calls`, the calls to come, by whoever runs the game."""
+    foresight=True: UNFAIR. It must then be handed `calls`, the calls to come, by whoever runs the game.
+    counts: a dict from new_counts to count into, or None. Every ask is one thought; it stores no plan, so it can
+    drop none; an ask with no plan worth following is one fall-back command."""
     if foresight and calls is None:
         raise ValueError("foresight needs the calls to come: pass calls=unfair_calls(state)")
     line = plan(obs, width, calls if foresight else None)
+    if counts is not None:
+        counts["thoughts"] += 1
+        counts["fall_back_commands"] += int(not line)
     return line[0] if line else fall_back(obs)
 
 
 def _plan_once(width, then):
-    memory = {}
+    memory, counts = {}, new_counts()
 
     def player(obs):
         if "line" not in memory:
-            memory["line"] = plan(obs, width)
-        return next_safe(memory["line"], obs) or then(obs)
+            memory["line"], counts["thoughts"] = plan(obs, width), 1
+        return follow(memory["line"], obs, counts, then)
 
+    player.counts = counts  # fall_back_commands here: every command given after the plan ended or was dropped
     return player
 
 

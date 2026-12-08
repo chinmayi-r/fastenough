@@ -86,10 +86,14 @@ def test_with_auto_grab_on_a_100_tick_thinker_still_catches():
 
 
 def test_pair_overlap_makes_a_neighbouring_pair_tip_together(capsys):
+    # What is counted: rooms 0 to 99 are built, never played. For each chance, forced_pairs reads the hidden moments
+    # and says whether the room has a neighbouring pair that forces a choice. Only the three totals and the number of
+    # rooms with a neighbouring pair are kept. Rooms 100 to 149 (measured) and 150 to 199 (kept back) are NOT built:
+    # until the second review of Dec 8 this test built rooms 0 to 199 and its totals were 9, 53 and 104.
     counts, close = {}, 0
     for p in (None, 0.5, 1.0):
         forced = []
-        for number in range(200):  # built, never played
+        for number in range(100):
             today, room = make_room(number), make_room(number, pair_overlap=p)
             assert (room.items, room.floor, room.start) == (today.items, today.floor, today.start)  # values and ranges as today
             assert all(it.lo <= m <= it.hi for it, m in zip(room.items, room.hidden) if it.kind == FLASK)
@@ -104,14 +108,14 @@ def test_pair_overlap_makes_a_neighbouring_pair_tip_together(capsys):
     assert all(b >= a for a, b in zip(counts[None], counts[0.5])) and all(b >= a for a, b in zip(counts[0.5], counts[1.0]))
     totals = {p: sum(forced) for p, forced in counts.items()}
     with capsys.disabled():
-        print(f"\nrooms 0 to 199 with a forced choice: pair_overlap None {totals[None]}, 0.5 {totals[0.5]}, 1.0 {totals[1.0]}"
+        print(f"\nrooms 0 to 99 with a forced choice: pair_overlap None {totals[None]}, 0.5 {totals[0.5]}, 1.0 {totals[1.0]}"
               f" ({close} rooms have two flasks on neighbouring cells)")
-    assert totals == {None: 9, 0.5: 53, 1.0: 104} and close == 104
+    assert totals == {None: 3, 0.5: 26, 1.0: 58} and close == 58
     assert make_room(0, pair_overlap=0.0) == make_room(0)
     a, b = make_room(0, pair_overlap=1.0).hidden[:2]  # room 0: flasks 0 and 1 are the first neighbouring pair
     assert abs(a - b) <= 3 and forced_pairs(make_room(0, pair_overlap=1.0)) == [(0, 1)]
-    wide = sum(bool(forced_pairs(make_room(n, pair_overlap=1.0, pair_within=10))) for n in range(200))
-    assert wide < 104  # starts "within 10 ticks" do not force a choice: 4 ticks apart, both can be caught
+    wide = sum(bool(forced_pairs(make_room(n, pair_overlap=1.0, pair_within=10))) for n in range(100))  # rooms 0 to 99 again
+    assert wide < 58  # starts "within 10 ticks" do not force a choice: 4 ticks apart, both can be caught
     with pytest.raises(ValueError):
         make_room(0, pair_overlap=1.5)
     with pytest.raises(ValueError):

@@ -2,15 +2,23 @@
 
   plan_once_then_fair_simple(width, think_ticks)   thinks at the first question only, then follows its line, then
                                                    the fair simple rule
-  charged(player, think_ticks, mode)   the same player, made to pay for its thinking in ticks of the run
+  charged(player, think_ticks, mode, per)   the same player, made to pay for its thinking in ticks of the run
 
-Nothing here is silent about what it drops, but nothing is counted either: Stand drops an answer that can no longer
-be given, PlanOnce and KeepGoing skip commands that can no longer be given. No count of these is printed yet.
+What is dropped is counted, and bench_report prints the counts in its rows (the second review of Dec 8, 2026, "must
+fix" 10). Each player made here carries whole numbers for one game: `thoughts`; `dropped` (Stand: answers that
+could no longer be given when the thought was done); `skipped` (PlanOnce, KeepGoing, StandOncePerList: commands of
+a list that could no longer be given when their turn came, a trip home with an empty bag among them). A list that
+a new list replaces is not counted as skipped. Counting changes no command.
+
+What a standing thought is charged for (the second review, "must fix" 8): this task's default is once for every
+COMMAND (Stand). The maze's default is once for every PLAN (maze_thinking, per="plan"). Neither default is
+changed; charged(..., "stand", per="plan") is the maze's way here (StandOncePerList), and bench_report prints a
+row for each way. No player in this file ever tries a blind grab: see bench_plan.py and bench_slow.py.
 """
 
 from __future__ import annotations
 
-from fastenough.design.bench_grid import FLASK, advance, legal, room_from
+from fastenough.design.bench_grid import FLASK, THERE, advance, legal, room_from
 from fastenough.design.bench_plan import best_plan
 from fastenough.design.bench_players import fair_simple
 from fastenough.design.bench_search import guess, usable
@@ -32,13 +40,14 @@ class PlanOnce:
 
     def __init__(self, width: int, think_ticks: int) -> None:
         self.width, self.think, self.todo, self.last = width, think_ticks, None, None
+        self.thoughts, self.skipped = 0, 0
 
     def __call__(self, obs: dict):
         if self.todo is None:
             room, state = room_from(obs, guess(obs))
             if self.think:  # it knows how long it thinks: the line is planned from the tick the thought is done
                 state = advance(room, state, ("wait", self.think))
-            self.todo = [c for _, c in best_plan(room, state, self.width)[1]]
+            self.todo, self.thoughts = [c for _, c in best_plan(room, state, self.width)[1]], 1
             if self.think:
                 return ("wait", self.think)
         if cut_short(obs, self.last):
@@ -47,6 +56,7 @@ class PlanOnce:
             self.last = self.todo.pop(0)
             if usable(obs, self.last):
                 return self.last
+            self.skipped += 1
         self.last = None
         return fair_simple(obs)
 
@@ -74,12 +84,13 @@ class Stand:
     still be given. If it cannot (the item went meanwhile), the next thought begins at once."""
 
     def __init__(self, player, think_ticks: int) -> None:
-        self.player, self.think, self.answer, self.thoughts = player, think_ticks, None, 0
+        self.player, self.think, self.answer, self.thoughts, self.dropped = player, think_ticks, None, 0, 0
 
     def __call__(self, obs: dict):
         answer, self.answer = self.answer, None
         if answer is not None and legal(obs, answer):
             return answer
+        self.dropped += int(answer is not None)
         command, self.thoughts = self.player(obs), self.thoughts + 1
         if command is None or self.think <= 0:
             return command
@@ -100,6 +111,7 @@ class KeepGoing:
 
     def __init__(self, player, think_ticks: int) -> None:
         self.player, self.think, self.old, self.new, self.due, self.thoughts = player, think_ticks, [], [], None, 0
+        self.skipped = 0
 
     def __call__(self, obs: dict):
         tick, nothing = obs["tick"], False
@@ -115,13 +127,58 @@ class KeepGoing:
             command = self.old.pop(0)
             if usable(obs, command):
                 return command
+            self.skipped += 1
         return None if nothing else ("wait", max(1, (self.due or tick) - tick))
 
 
-def charged(player, think_ticks: int, mode: str = "stand"):
-    """The player, made to pay think_ticks of the run for every thought. mode "stand": see Stand. mode
-    "keep_going": see KeepGoing. Both answer from what was seen when the thought began, not when it ended.
+class StandOncePerList:
+    """charged(..., "stand", per="plan"): the maze's way of charging a standing thinker, in this task. The robot
+    stands think_ticks once for a whole list of commands, not before every command. A thought begins when the player
+    is asked and its list is used up, or when a wobble shows that the list did not know of (the maze's "news"). Its
+    answer is made on what is seen then: player.line(obs, []) if the player has one, else the single command
+    player(obs). The robot stands think_ticks (one wait, never cut) and then follows the list with no thought.
+    Commands that can no longer be given, and a trip home with an empty bag, are skipped (as PlanOnce and KeepGoing
+    do; the maze drops the whole plan there). If nothing of a new list can be given, the next thought begins at once.
+    An empty answer: nothing more to do. With cut_walk on, a command whose walk was cut is not given again."""
+
+    def __init__(self, player, think_ticks: int) -> None:
+        self.player, self.think, self.todo, self.known, self.fresh = player, think_ticks, [], frozenset(), False
+        self.thoughts, self.skipped = 0, 0
+
+    def follow(self, obs: dict):
+        while self.todo:
+            command = self.todo.pop(0)
+            if usable(obs, command):
+                return command
+            self.skipped += 1
+        return None
+
+    def __call__(self, obs: dict):
+        showing = frozenset(i["id"] for i in obs["items"] if i["where"] == THERE and i["since"] is not None)
+        fresh, self.fresh = self.fresh, False
+        command = self.follow(obs) if fresh or showing <= self.known else None
+        if command is not None:
+            return command
+        answer = self.player.line(obs, []) if hasattr(self.player, "line") else [self.player(obs)]
+        self.todo, self.known, self.thoughts = [c for c in answer if c is not None], showing, self.thoughts + 1
+        if not self.todo:
+            return None
+        if self.think > 0:
+            self.fresh = True
+            return ("wait", self.think)
+        return self.follow(obs) or ("wait", 1)
+
+
+PER = ("command", "plan")
+
+
+def charged(player, think_ticks: int, mode: str = "stand", per: str = "command"):
+    """The player, made to pay think_ticks of the run for every thought. mode "stand": see Stand, or with
+    per="plan" StandOncePerList. mode "keep_going": see KeepGoing, which does not read `per`. All answer from what
+    was seen when the thought began, not when it ended.
     Whether the player KNOWS it is charged is the player's own setting (search_player's `think`), not this one's."""
-    if mode not in ("stand", "keep_going"):
-        raise ValueError(f"mode {mode!r}: use 'stand' or 'keep_going'")
-    return (Stand if mode == "stand" else KeepGoing)(player, think_ticks)
+    if mode not in ("stand", "keep_going") or per not in PER:
+        raise ValueError(f"mode {mode!r}, per {per!r}: use 'stand' or 'keep_going', and one of {PER}")
+    if mode == "keep_going":
+        return KeepGoing(player, think_ticks)
+    return (Stand if per == "command" else StandOncePerList)(player, think_ticks)

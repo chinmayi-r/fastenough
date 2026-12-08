@@ -40,12 +40,22 @@ With no plan to follow, every mode does the same.
 Not modelled: the copy of the rules knows no call to come, and under tie="random" it plays the old plan forward
 with one guess of the ties. So the state the answer was made for can differ from the state it is used in; the
 check above is what stops a stale answer. Thoughts are in ticks and do not grow with a room's time_scale.
+
+Counted, for maze_report's csv (the second review of Dec 8, "must fix" 6): the player that `charged` gives carries
+`counts`, a dict (maze_search.new_counts). thoughts: questions put to the planner, each charged think_ticks (a
+standing thought that the follower or the end of the run cuts short is not counted: no question was put).
+plans_dropped: a plan or answer whose next command failed the check. fall_back_commands: commands that did not
+come from a plan (maze_search.fall_back). The player's own forward play in `foresee` is not counted. Counting
+changes no command.
+
+per="plan" is this task's default and per="command" is the falling object's default (bench_thinking.Stand). The
+second review, "must fix" 8: neither default is changed; maze_report prints a row for each way.
 """
 
 from __future__ import annotations
 
 from fastenough.design.maze_grid import do, imagine, observe, over
-from fastenough.design.maze_search import fall_back, next_safe
+from fastenough.design.maze_search import fall_back, follow as counted_follow, new_counts, next_safe
 
 MODES = ("stand", "strip_only", "keep_walking")
 PER = ("plan", "command")
@@ -57,6 +67,12 @@ def charged(planner, think_ticks, mode, per="plan"):
     if mode not in MODES or per not in PER:
         raise ValueError(f"mode must be one of {MODES} and per one of {PER}")
     memory = {"line": [], "thought": False, "known": set(), "ready": None, "answer": []}
+    counts = new_counts()
+
+    def think(obs):
+        """One thought: the planner's answer to `obs`, or [] when there is nothing to show it. Counted."""
+        counts["thoughts"] += 1
+        return planner(obs) if obs else []
 
     def think_first():
         """True on the ask where a standing thought begins (the caller then waits); False once it is paid for."""
@@ -65,7 +81,7 @@ def charged(planner, think_ticks, mode, per="plan"):
 
     def follow(line, obs):
         """The next command of `line` if it passes the check; else the line is dropped and the robot falls back."""
-        return next_safe(line, obs) or fall_back(obs)
+        return counted_follow(line, obs, counts)
 
     def plan_when_needed(obs, may_think):
         """One standing thought for a new plan when the plan is used up or there is news, if `may_think`."""
@@ -73,7 +89,7 @@ def charged(planner, think_ticks, mode, per="plan"):
         if may_think and (news or not memory["line"]):
             if think_first():
                 return ("wait", think_ticks)
-            memory["line"], memory["known"] = planner(obs), set(obs["items"])
+            memory["line"], memory["known"] = think(obs), set(obs["items"])
         return follow(memory["line"], obs)
 
     def stand(obs):
@@ -81,7 +97,7 @@ def charged(planner, think_ticks, mode, per="plan"):
             return plan_when_needed(obs, True)
         if think_first():
             return ("wait", think_ticks)
-        return follow(planner(obs), obs)
+        return follow(think(obs), obs)
 
     def strip_only(obs):
         return plan_when_needed(obs, obs["map"][obs["robot"][1]][obs["robot"][0]] == "S")
@@ -91,7 +107,8 @@ def charged(planner, think_ticks, mode, per="plan"):
         copy of the rules to the first command that ends at tick `until` or later. None if the copy is caught."""
         s, line = imagine(obs), list(memory["line"])
         while s.t < until and not over(s):
-            s = do(s, follow(line, observe(s)))
+            now = observe(s)
+            s = do(s, next_safe(line, now) or fall_back(now))  # as `follow`, in the copy: not counted
         seen = observe(s)  # the copy holds no call to come and nothing banked before: both are put back
         return None if s.caught else {**seen, "calls_left": obs["calls_left"], "banked": obs["banked"] + seen["banked"]}
 
@@ -104,11 +121,13 @@ def charged(planner, think_ticks, mode, per="plan"):
         news = any(k not in memory["known"] for k in obs["items"])
         if memory["ready"] is None and memory["line"] and news:  # the question is put; the robot walks on
             ahead = foresee(obs, obs["tick"] + think_ticks)
-            memory["answer"], memory["ready"] = (planner(ahead) if ahead else []), obs["tick"] + think_ticks
+            memory["answer"], memory["ready"] = think(ahead), obs["tick"] + think_ticks
             memory["known"] = set(obs["items"])
             take_up()  # only a thought of no length is ready at once
         if memory["ready"] is None and not memory["line"]:
             return strip_only(obs)
         return follow(memory["line"], obs)  # the answer's first command is checked here like every other
 
-    return {"stand": stand, "strip_only": strip_only, "keep_walking": keep_walking}[mode]
+    player = {"stand": stand, "strip_only": strip_only, "keep_walking": keep_walking}[mode]
+    player.counts, player.per = counts, (per if mode == "stand" else "plan")  # read by maze_report; no command reads them
+    return player

@@ -11,6 +11,18 @@ CR's word. The laptop is for tests and trials of at most 3 rooms. More rooms is 
 unless --allow-sweep is passed, and a sweep needs CR's yes first (what, where, how long).
 No simulator and no AI model is used. One run of a room takes well under a second for a rule and a few seconds
 for a player that searches.
+
+Added after the second review of Dec 8, 2026 (no old row plays differently; old csv files lack the new columns):
+    - Five columns at the end of --out, and the same counts at the end of every printed line. strip_ticks: ticks
+      of the run the robot stood on the strip (while it steps it counts as on the cell it is leaving, as the
+      rules do). thoughts, plans_dropped, fall_back_commands: what the player counted (maze_search.new_counts);
+      empty for a player that makes no plan. charged_per: what this row's thinker is charged for, empty for a
+      player that is not charged. The column `per` is the run's --per setting, on every row as before.
+    - A thinker "that stops wherever it is, in an aisle too" is printed twice: charged once for every plan (this
+      task's default) and once for every command (the falling object's default). --per moves the first of the
+      two rows, as before; the other way is in the rows added at the end.
+    - A row for maze_fast_cart.fast_cart_rule, a short rule written for a cart at 5 ticks a cell on rooms 0 to 2
+      and the example room. It is not THE simple rule and no row is replaced by it.
 """
 
 from __future__ import annotations
@@ -20,11 +32,13 @@ import csv
 import time
 from functools import partial
 
+from fastenough.design.maze_fast_cart import fast_cart_rule
 from fastenough.design.maze_grid import play, unfair_calls
 from fastenough.design.maze_players import MARGIN, built_simple, fair_rule, random_play
 from fastenough.design.maze_replayed import author_simple, four_line_rule, lure_rule
 from fastenough.design.maze_rooms import LAYOUTS, NAMES, make_room
-from fastenough.design.maze_search import WIDTH, plan, plan_once_then_fair_simple, plan_once_then_stand, search_player
+from fastenough.design.maze_search import (WIDTH, new_counts, plan, plan_once_then_fair_simple, plan_once_then_stand,
+                                           search_player)
 from fastenough.design.maze_thinking import PER, charged
 
 MOST_ROOMS = 3
@@ -34,12 +48,26 @@ REMINDER = ("Reminder: more than 3 rooms is a sweep. A sweep needs CR's yes befo
 FORESIGHT = "UNFAIR reference: the search program with foresight of the calls"
 FROM_ROOM = ["follower_ticks", "robot_ticks", "run_ticks", "tie", "first", "contact", "bag"]  # as the room has them
 COLUMNS = (["room", "layout", "player", "points", "total", "best_with_foresight", "caught", "end_tick", "commands",
-            "seconds"] + FROM_ROOM + ["called", "follower", "time_scale", "margin", "per", "width"])
+            "seconds"] + FROM_ROOM + ["called", "follower", "time_scale", "margin", "per", "width"]
+           + ["thoughts", "plans_dropped", "fall_back_commands", "strip_ticks", "charged_per"])
+WHOSE = {"plan": "plan, this task's default", "command": "command, the falling object's default"}
+
+
+def searching(width, room=None):
+    """The search program as a fresh player that counts its thoughts (player.counts). With `room` it is UNFAIR:
+    the search told the calls to come, an upper reference and not a player to compare as fair."""
+    counts = new_counts()
+    if room is None:
+        player = partial(search_player, width=width, counts=counts)
+    else:
+        player = lambda obs: search_player(obs, width, foresight=True, calls=unfair_calls(room, obs["tick"]), counts=counts)
+    player.counts = counts
+    return player
 
 
 def foresight(room, width):
     """UNFAIR: the search program told the calls to come. An upper reference, not a player to compare as fair."""
-    return lambda obs: search_player(obs, width, foresight=True, calls=unfair_calls(room, obs["tick"]))
+    return searching(width, room)
 
 
 def players(margin=MARGIN, per="plan"):
@@ -50,7 +78,10 @@ def players(margin=MARGIN, per="plan"):
         return lambda room, number, width: charged(partial(plan, width=width), 10 * seconds, mode, per)
 
     fair, strict, near = fair_rule(margin), fair_rule(margin, home="direct"), fair_rule(margin, nearest=True)
-    stands = f"stands wherever it is (charged for every {per})"
+    stops = lambda per: f"stops wherever it is, in an aisle too (charged once for every {WHOSE[per]})"
+    other = [way for way in PER if way != per][0]
+    other_way = lambda seconds: (f"A thinker at {seconds} s a thought that {stops(other)}",
+                                 lambda room, number, width: charged(partial(plan, width=width), 10 * seconds, "stand", other))
     simple = ("THE simple rule: the fair simple rule" if margin == MARGIN else
               f"The fair simple rule with a margin of {margin} cells, which is NOT the simple rule's {MARGIN}")
     return [
@@ -67,30 +98,52 @@ def players(margin=MARGIN, per="plan"):
         ("The attacker's four-line rule, as the attacker's script played it",
          lambda room, number, width: four_line_rule()),
         ("The search program, free thinking, no foresight",
-         lambda room, number, width: partial(search_player, width=width)),
+         lambda room, number, width: searching(width)),
         (FORESIGHT, lambda room, number, width: foresight(room, width)),
         ("Plan once at tick 0, then stand", lambda room, number, width: plan_once_then_stand(width)),
         ("Plan once at tick 0, then the fair simple rule",
          lambda room, number, width: plan_once_then_fair_simple(width, fair)),
-        (f"A thinker at 3 s a thought that {stands}", thinker(3, "stand")),
+        (f"A thinker at 3 s a thought that {stops(per)}", thinker(3, "stand")),
         ("A thinker at 3 s a thought that thinks only on the strip", thinker(3, "strip_only")),
         ("A thinker at 3 s a thought that keeps following its old plan", thinker(3, "keep_walking")),
-        (f"A thinker at 10 s a thought that {stands}", thinker(10, "stand")),
+        (f"A thinker at 10 s a thought that {stops(per)}", thinker(10, "stand")),
         ("A thinker at 10 s a thought that thinks only on the strip", thinker(10, "strip_only")),
         ("A thinker at 10 s a thought that keeps following its old plan", thinker(10, "keep_walking")),
+        ("A short rule written for a cart at 5 ticks a cell (NOT the simple rule; made on rooms 0 to 2 and the "
+         "example room)", lambda room, number, width: fast_cart_rule),
+        other_way(3), other_way(10),
     ]
 
 
 PLAYERS = players()
 
 
+def strip_ticks(room, log):
+    """Ticks of a run that the robot stood on the strip, from the log of maze_grid.play. A step takes robot_ticks
+    and the robot counts as on the cell it is leaving until the step is made, as in the rules (maze_grid._advance)."""
+    maze, ticks = room.maze, 0
+    for obs, (kind, arg), after in log:
+        t, cell = obs["tick"], obs["robot"]
+        goal = None if kind == "wait" else arg if kind == "go" else room.items[arg][0]
+        for step_to in ([] if goal is None else maze.way(cell, goal, room.robot_tie)):
+            if t + room.robot_ticks > after.t:
+                break  # caught, or the run ended, before this step was made
+            ticks += room.robot_ticks * (cell in maze.on_strip)
+            t, cell = t + room.robot_ticks, step_to
+        ticks += (after.t - t) * (cell in maze.on_strip)  # a wait, a pick, or a step that was not made
+    return ticks
+
+
 def one_run(room, player):
-    """One run of a room as a row: points on the strip, the total of all items, caught, end tick, commands, seconds."""
+    """One run of a room as a row: points on the strip, the total of all items, caught, end tick, commands, seconds,
+    and what was counted: the player's own counts (empty for a player that makes no plan) and the ticks on the strip."""
     log, began = [], time.perf_counter()
     end = play(room, player, log)
     worth = lambda numbers: sum(room.items[k][1] for k in numbers)
+    counts = getattr(player, "counts", None) or dict.fromkeys(new_counts(), "")
     return {"points": worth(end.home), "total": worth(room.items), "caught": int(end.caught), "end_tick": end.t,
-            "commands": len(log), "seconds": round(time.perf_counter() - began, 2)}
+            "commands": len(log), "seconds": round(time.perf_counter() - began, 2), **counts,
+            "strip_ticks": strip_ticks(room, log), "charged_per": getattr(player, "per", "")}
 
 
 def report(rooms, width=WIDTH, show=print, rows=None, margin=MARGIN, per="plan", time_scale=1):
@@ -116,10 +169,14 @@ def report(rooms, width=WIDTH, show=print, rows=None, margin=MARGIN, per="plan",
         scores, caught = [run["points"] / run["total"] for run in mine], sum(run["caught"] for run in mine)
         results[wording] = (scores, caught)
         each = ", ".join(f"{run['points']} of {run['total']}" for run in mine)
+        counted = f" Ticks on the strip by room: {', '.join(str(run['strip_ticks']) for run in mine)}."
+        if mine[0]["thoughts"] != "":
+            counted += (" Thoughts / plans dropped / fall-back commands by room: " + ", ".join(
+                f"{run['thoughts']} / {run['plans_dropped']} / {run['fall_back_commands']}" for run in mine) + ".")
         show(f"{wording}: {sum(run['points'] for run in mine)} of {sum(run['total'] for run in mine)} points, "
              f"mean score {sum(scores) / len(scores):.3f} over {len(scores)} room(s). By room: {each} "
              f"(best found with foresight: {', '.join(str(best) for best in ceiling)}). "
-             f"Caught in {caught} of {len(mine)} run(s).")
+             f"Caught in {caught} of {len(mine)} run(s).{counted}")
     return results
 
 
@@ -163,7 +220,8 @@ def main(argv=None) -> int:
     print((f"Follower: {args.follower_ticks} ticks a cell (robot 4). " if not args.no_follower else "NO FOLLOWER. ")
           + f"Ties: {args.tie}. On one tick the {args.first_mover} moves first. Contact {args.contact}. Bag {args.bag}. "
           f"Items called during the run: {args.called} of 8. Search width {args.width}. Time scale {args.time_scale}. "
-          f"Margin of the fair rules {args.margin}. A standing thinker is charged for every {args.per}.")
+          f"Margin of the fair rules {args.margin}. A standing thinker is charged for every {args.per}; "
+          f"the other way of charging is in the rows added at the end.")
     print("Points: value on the strip at the end, out of the value of all items in the room. Score: points divided "
           "by that total. Best found with foresight: what the UNFAIR reference reached in that room.")
     if args.rooms <= MOST_ROOMS:

@@ -200,12 +200,12 @@ def test_the_report_refuses_a_sweep_without_crs_yes(capsys):
     assert bench_report.main(["--rooms", "4"]) == 2
     assert "CR's yes" in capsys.readouterr().out
     rows = bench_report.report(range(1), random_plays=2)
-    assert len(rows) == 14 and all(0.0 <= mean <= 1.0 and caught <= tipped for _, mean, caught, tipped, _, _ in rows)
+    assert len(rows) == 18 and all(0.0 <= mean <= 1.0 and caught <= tipped for _, mean, caught, tipped, _, _ in rows)  # 14 + 4 new
     names = [name for name, *_ in rows]
     assert [n for n in names if "UNFAIR" in n] == ["search with foresight (UNFAIR, upper reference)"]
-    assert "search A" in names and "search B" in names and sum("knows it is slow" in n for n in names) == 2
+    assert "search A" in names and "search B" in names and sum("knows it is slow" in n for n in names) == 4  # 2 + 2 new rows
     assert sum("does NOT know it is slow" in n for n in names) == 2 and sum("old reflex, for information" in n for n in names) == 1
-    assert "one thought of 30 ticks at the start, then its list, then the fair simple rule" in names
+    assert "one thought of 30 ticks at the start, then its list, then the fair simple rule (the list never tries a blind grab)" in names
     assert len(bench_report.report(range(1), random_plays=2, only="short rule")) == 2
     assert bench_report.switches(False, True, None).startswith(
         "Bench task. Switches: take_early off (version 2); auto_grab on (today: fetch grabs by itself); pair_overlap off")

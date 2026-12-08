@@ -36,7 +36,9 @@ another margin for the report's --margin switch; fair_simple itself always uses 
 
 Other players here: built_simple (the dataset's old simple rule), nearest_safe, and random_play(seed), which gives
 a fresh player for one run since it keeps its own stream of chance. The design author's and the attacker's rules,
-replayed as their scripts played them, are in maze_replayed.py.
+replayed as their scripts played them, are in maze_replayed.py. A short rule written for a cart at 5 ticks a cell,
+`fast_cart_rule`, is in maze_fast_cart.py (the second review of Dec 8, 2026, "must fix" 9). It is not the simple
+rule, and no rule or number in this file was changed for it.
 """
 
 from __future__ import annotations
