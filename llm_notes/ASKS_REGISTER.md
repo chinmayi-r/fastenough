@@ -40,6 +40,10 @@ Started Dec 8, 2026, 07:40, on CR's question: "i have asked you to consider lot 
 9. **What to run on Della before 11:00.**
    - Asked: this chat, Dec 8, 07:04. Offers were made; CR moved to the tasks. Nothing is running on Della.
 
+16. **A fresh enforcer for each task, and each task as its own chat under this one.**
+    - Asked: this chat, Dec 8, 07:36: "is t possible to swapwn fresh agents for each task being made nas an enforcer agent that looks at whether it is up to shandard? and each task becomes a sub message under liane?"
+    - Claude reads "under liane" as: under this chat, which CR labelled "liane" on Nov 25. Answered in chat Dec 8, 07:45: yes, possible. To be set up when the first task is ready to build (step 7), not before.
+
 ## Standing rules, not tasks
 
 10. **Write for a reader who has forgotten everything.** Words defined first, an example with a named task for every explanation, no jargon, a critique at the end.
