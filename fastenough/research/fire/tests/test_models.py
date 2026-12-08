@@ -186,3 +186,20 @@ def test_claude_posting_streams_and_keeps_every_pick_with_its_time():
     cut = SimpleNamespace(messages=SimpleNamespace(stream=lambda **k: _Stream(events[:3], SimpleNamespace(usage=usage, stop_reason="max_tokens"))))
     answer, timing = Claude(client=cut).ask_posting("T", OPTIONS, "I")
     assert answer.choice is None and answer.error == "no answer: max_tokens" and [i for _, i in timing["posts"]] == [1]
+
+
+def test_a_refused_posting_call_says_why_and_the_refused_wording_is_not_the_one_sent():
+    from fastenough.research.fire.models import POSTING, POSTING_REFUSED
+
+    assert "reason" not in POSTING.lower() and "reason in a few short lines" in POSTING_REFUSED
+    usage = SimpleNamespace(input_tokens=1200, output_tokens=0)
+    final = SimpleNamespace(usage=usage, stop_reason="refusal", stop_details=SimpleNamespace(category="reasoning_extraction"))
+    sent = {}
+
+    def stream(**kwargs):
+        sent.update(kwargs)
+        return _Stream([], final)
+
+    answer, timing = Claude(client=SimpleNamespace(messages=SimpleNamespace(stream=stream))).ask_posting("T", OPTIONS, "I")
+    assert answer.choice is None and answer.error == "no answer: refusal (reasoning_extraction)" and timing["posts"] == []
+    assert sent["system"].endswith(POSTING) and POSTING_REFUSED not in sent["system"]

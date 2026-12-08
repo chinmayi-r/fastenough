@@ -88,10 +88,15 @@ def anthropic_client(key_file=None):
     return anthropic.Anthropic(api_key=key, base_url=gateway_url(), max_retries=0), True
 
 
-# The posting trial (chunk 23): the model writes a pick at once and then improves it, in the open. CR's idea of Dec 1.
-POSTING = (" Work in the open. Your very first line must be `PICK: <letter>`: your best option at a glance, written "
-           "before any reasoning. Then reason in a few short lines. Each time your choice changes, or you have checked "
-           "it and it stands, write a new line `PICK: <letter>`. Finish with a last line `FINAL: <letter>`.")
+# The posting trial (chunk 23): the model writes a pick at once and may then change it. CR's idea of Dec 1.
+# POSTING_REFUSED is the first wording, of Dec 8 07:50. It asked the model to reason in the open between picks, and
+# the service refused every call with it (stop reason "refusal", category "reasoning_extraction"). Kept for the
+# record; never send it. POSTING asks for picks only.
+POSTING_REFUSED = (" Work in the open. Your very first line must be `PICK: <letter>`: your best option at a glance, written "
+                   "before any reasoning. Then reason in a few short lines. Each time your choice changes, or you have checked "
+                   "it and it stands, write a new line `PICK: <letter>`. Finish with a last line `FINAL: <letter>`.")
+POSTING = (" Answer in this form and nothing else. First line: `PICK: <letter>`, your quick first choice. If, on reflection, "
+           "another option is better, add a line `PICK: <letter>` with it. Last line: `FINAL: <letter>`. Letters only, no explanation.")
 POST = re.compile(r"(?:PICK|FINAL):\s*([A-Z])(?![A-Za-z])")
 
 
@@ -267,7 +272,9 @@ def _ask_posting(self, text: str, options: list, instructions: str) -> tuple:
     posts = posts_from(chunks, len(options))
     timing = {"posts": posts, "first_text_s": round(chunks[0][0], 3) if chunks else None, "first_block_s": first}
     if response.stop_reason != "end_turn":  # refusal, max_tokens, ...: no answer, but what was posted is kept in timing
-        return Answer(None, raw, seconds, *tokens, str(response.stop_reason), "no answer: " + str(response.stop_reason)), timing
+        category = getattr(getattr(response, "stop_details", None), "category", None)  # why the service refused, if it says
+        why = "no answer: " + str(response.stop_reason) + (f" ({category})" if category else "")
+        return Answer(None, raw, seconds, *tokens, str(response.stop_reason), why), timing
     choice = posts[-1][1] if posts else None
     return Answer(choice, raw, seconds, *tokens, "end_turn", "" if choice is not None else "no pick in the answer"), timing
 
