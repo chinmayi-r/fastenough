@@ -1,67 +1,90 @@
 # Purpose brief for the dataset
 
-Draft by Claude, Dec 8, 2026. Step 2 of `STEPS_NEW_TASKS.md`. **Not yet read by CR.** It is built from her words; where a line is Claude's wording or Claude's addition, it says so. CR's ask, Dec 8: "it makes sense looking at a breif you write about the purpose of the whole thing, think about the others going to use it."
+Second draft by Claude, Dec 8, 2026. Step 2 of `STEPS_NEW_TASKS.md`. **Not yet read by CR.** A helper that had seen none of the chat checked the first draft. It found that four of the six tests could be passed by anything, that three of CR's asks were missing, that lines were credited to CR that are Claude's or Liane's, and that the worked cases had wrong labels. This draft answers those.
+
+CR's ask, Dec 8, in full: "it makes sense looking at a breif you write about the purpose of the whole thing, think about the others going to use it. is it repetative adding nothing new? if so is it valuable in any other way that makes it worth the effort of making it by us and them for making an alsg for it?"
 
 ## Words
 
-- **Task:** one situation in the simulated lab room. **Room:** one random layout of a task.
-- **Player:** whatever chooses the robot's actions.
-- **Simple rule:** a player that never thinks. **Search program:** a player that tries many orders of actions and keeps the best.
-- **Real clock:** the room keeps changing for as long as the player really took to decide. **Paused clock:** the room waits.
-- **Score:** a number from 0 to 1, averaged over 50 rooms.
+- **Task:** one situation in the simulated lab room. **Room:** one random layout of a task. **Score:** a number from 0 to 1, averaged over 50 rooms.
+- **Player:** whatever chooses the robot's actions. **Command:** one instruction to the robot, for example "fetch item 3". Today a command runs to its end; the player is asked again only between commands.
+- **Simple rule:** a player that never thinks. **Search program:** a player that tries many orders of actions and keeps the best. **Opus:** a strong, slow AI model.
+- **Real clock:** the room keeps changing for as long as the player took to decide. **Paused clock:** the room waits.
+- **Grid version:** the task on a grid of squares, without the 3D room. It plays in seconds.
+- **Melt:** an item kind in an early design of the timed task. Ice, whose value only falls. It was dropped.
 
 ## 1. What the dataset is for
 
-In CR's words:
+CR has not stated a purpose as settled. The nearest thing is a sentence she put to Claude as a question on Nov 24, inside a message about how to write a document:
 
-- Nov 24: "we are trying to put pressure on thinking right? such that llms can no longer take unlimited time or attempts or be used alone, while at the same time a simple reflex algo cant just win easily."
-- Nov 24, on the ways to press: "one way to do this is time or destruction pressure. which is the fire task. other ways might be delicate complicate instant response".
+- "we are trying to put pressure on thinking right? such that llms can no longer take unlimited time or attempts or be used alone, while at the same time a simple reflex algo cant just win easily. for eg, one way to do this is time or destruction pressure. which is the fire task. other ways might be delicate complicate instant response, thingk of others right?"
+
+So her list of ways to press is open: time, destruction, something delicate, something complicated, an instant response, and others.
+
+Two more of her lines belong here:
+
 - Nov 29: "i was talking more about what did we want dataset to research yk?"
+- Nov 24, about Tom's written brief: "you put too much imp on the brief. tom wrote it on one thought."
 
-In Tom's words, Dec 1: "have those in a solid state where other people could use them later" and "make it easy to use".
+Tom, Dec 1: the tasks "in a solid state where other people could use them later", and "make it easy to use".
 
-In one sentence, which is Claude's wording: a set of small robot tasks in which the room keeps changing while the player decides, built so that a player that never thinks does not win and a player that thinks as long as it likes does not win either, and in which it is known what good play scores.
+One sentence, in Claude's wording, to be corrected by CR: a set of small robot tasks in which the room keeps changing while the player decides, built so that an AI model cannot do well by taking unlimited time or by working alone, and a simple rule cannot win easily.
 
-## 2. Who will use it
+## 2. Who will use it, and what they need
 
-Example user: a student in another lab who has a method that decides when to think. It may be a switch between a fast and a slow model, a thinker that can be stopped early, a program written before the run, or a mix. She wants to know whether her method beats the plain ways, and she has an afternoon.
+Example user: a student in another lab who has a method that decides when to think. Example of such a method: a small fast model that acts, and a large slow one that it may stop and ask. She has one afternoon and wants to know whether her method beats the plain ways.
 
-What she needs from the dataset (Claude's list, from CR's Nov 25 message on making tasks and players easy to add, and from what the five benchmarks of 2026 offer):
+- **Easy to add a task and a player.** CR, Nov 25: "easy to add new tasks, and within those tasks clear cut way ot add agents rules".
+- **A task that plays in minutes on a laptop.** That is the grid version. Claude's point.
+- **A scale to read a score against:** what random play, the simple rule and the search program score on the same rooms. From CR's three conditions.
+- **Rooms kept back** that nothing was tuned on, and **every setting tried written down, then fixed.** Both are Liane's, Nov 25.
+- **The clock can be paused,** so that the user sees what time alone costs her method. From the 2026 benchmarks; Claude read only their summary pages.
 
-- **A task that plays in minutes on a laptop.** That is the grid version.
-- **One way to plug in her own player,** the same for every task.
-- **A scale to read her score against:** what random play, the simple rule and the search program score on the same rooms.
-- **Thinking time charged the same way for everybody,** and a switch to pause the clock, so that she can see what time alone costs her.
-- **Rooms kept back** that nobody tuned anything on.
-- **Proof it was not bent to tell a story:** every setting tried is written down and then fixed.
+## 3. The tests a task must pass
 
-## 3. What makes a task worth adding: six yes-or-no tests
+Two kinds. **Paper tests** are answered before anything is built, by working one example room by hand, and then attacked by a helper that tries to break the answer. **Built tests** need the grid version and 50 rooms.
 
-Each test names whose it is.
+### Paper tests
 
-1. **Is the scale fair?** On 50 rooms random play scores 0.25 or less, the simple rule lands in the middle, and the search program with free thinking scores at least 0.15 above the simple rule. The simple rule is a fair one, not made weak on purpose. *CR's three conditions, Nov 17, and her Nov 30 worry "is reflex too bad".*
-2. **Does no short rule win?** The best rule of one to three lines that anyone can find stays at least 0.05 below the search program. *From CR's Nov 30 question about melt; the 0.05 is from the timed task's checklist.*
-3. **Is thinking needed during the run, and not only at the start?** A player that plans once and never again scores clearly below one that thinks again as things change. *Claude's addition, from the Dec 8 attack on the task ideas.*
-4. **Does thinking cost something?** The same thinker scores clearly less on the real clock than with the clock paused. *CR's Nov 24 sentence, turned into a test; the 2026 benchmarks do the same.*
-5. **Is it new?** It presses on thinking in a way that no task already in the set does. If it is an existing task with one change, it has another stated reason to exist. *CR, Dec 8: "is it repetative adding nothing new? if so is it valuable in any other way".*
-6. **Does it make sense?** Every thing in the room has a job the robot can be told. What is hidden is something a robot would really not know. One honest sentence says where a robot would meet it. *CR's Nov 29 questions: "whats the pont for the robot?", "a robot would know the rate of fermentation if it knew the item".*
+- **P1. Are the three reference players fixed before any tuning?** Written down: what the simple rule is for this task and why it is not weak on purpose; what the search program is allowed to see. *From CR's question of Nov 30: "is reflex too bad for it to be so low comparatively? of planner has more info".*
+- **P2. Does no short rule win?** Write the best rule of one to three lines you can find and work its score on the example room next to the best play. *From CR's question about melt, Nov 30. Example of a fail: with melt items, "melting things first" was the best play.*
+- **P3. Does every part change the best play?** *CR, Nov 30: "then youll never so plain".* Example of a fail: plain items next to melt items were never worth picking first.
+- **P4. Does the best plan change during the run, because of something that could not be known at the start?** Say what is hidden, when it is revealed, and how many times in a run. *Claude's, from the Dec 8 attack: in 14 of 20 new ideas all the thinking fitted into the first second.*
+- **P5. Is there a moment that needs a quick reaction, and does it exist under today's rule that a command is never interrupted?** Say whether that moment is a reflex with one right answer, or a change of plan under a deadline. Only the second needs both speed and thought. *CR, Dec 8: "tasks that require both thinking and fast reaction". The attack found this in 3 moments out of 20 ideas.*
+- **P6. Is a room known to be solvable?** *CR, Nov 29: "how you know solvable or close to solvable".* Example: in the timed task every clock's end is fixed when the room is made.
+- **P7. Are the ways to cheat written down?** *CR, Nov 29: "it is possible to hack this".*
+- **P8. New or a repeat, and if a repeat, is it worth the effort?** Name the closest built task. If it is that task with one change, say what building it costs us, and what a user would learn from it that the original does not show. *CR's full sentence, quoted at the top.* Nine of the 11 built tasks are the fire task with one change.
+- **P9. Where would a robot meet this?** One honest sentence. What is hidden must be something a robot would really not know. A stretch is allowed if it is called a stress test. *CR, Nov 29: "a robot would know the rate of fermentation if it knew the item", "realistic of just stretching realism tasks as stress tests".*
+- **P10. Are there levels?** Name two separate dials: how hard the reasoning is, and how tight the time is. Give an easy, a middle and a hard setting. *CR, Dec 8: "different levels of difficulties". Keeping the two dials apart is a design rule of one 2026 benchmark.*
 
-A seventh test waits on a decision of CR's: **is there a moment where a late reaction costs something?** Today a command is never interrupted, so such a moment can only sit between commands.
+### Built tests
 
-## 4. One task that passes, one that fails, one in between
+- **B1. The entry gate.** Random play scores at most 0.25. The search program, seeing only what a player sees and with free thinking, scores at least 0.15 above the simple rule. The simple rule is not near the top. *The idea of three conditions is CR's, Nov 17. The two numbers were Claude's proposal, accepted by CR on Nov 23.* CR on passing this gate, Nov 30: "u seless no one cares ... i could go rn tweak some things andeverything will will be compliant." So B1 lets a task in; it is not a finding.
+- **B2. The short rule, measured.** The best short rule found stays at least 0.05 below the search program.
+- **B3. Thinking again must pay when thinking costs time.** With each thought charged, a player that thinks again during the run beats one that plans once at the start, by at least 0.05. *Claude's proposal, the number included.*
+- **B4. What the clock costs, reported.** The same thinker with the clock paused and on the real clock. This is a number to report, not a pass or fail: on Liane's six tasks every score roughly halves, so everything would pass.
+- **B5. The paused version can be played well.** A player that is told everything scores high, and a person has played it by hand. *From two 2026 benchmarks.* Nobody has played any of the 11 tasks by hand.
+- **B6. The grid version gives the 3D room's scores,** room by room. *CR's practice since the fire task.*
 
-- **Fails: the first design of the timed task, with "melt" items.** Ice whose value only falls. Test 2 fails: the rule "melting things first, plain things last" is the best play. It was dropped on Nov 30 before it was built.
-- **Mostly passes: the timed task as built.** Items gain value and then spoil, each on its own clock.
-  - Test 1, yes: random 0.003, simple rule 0.562, search program 0.890.
-  - Test 2, yes: the best short rule tried, a simple rule that waits for an item to ripen, scores 0.626.
-  - Test 3, weak: planning once at the start scores 0.834, against 0.890 for thinking again before every action. The gap is 0.056.
-  - Test 4, yes: Opus scores 0.805 when its thinking is nearly free and 0.49 at its real speed.
-  - Tests 5 and 6, yes by CR's own work on Nov 29.
-- **In between: "burst",** the fire task until a pipe bursts and water comes. Test 5: it is the fire task with one change. Its other reason to exist was to see whether a program written for fire breaks on water it never saw. It did not: it lost 0.02. Whether that answer is worth keeping the task for is CR's and Liane's call.
+### To state for every task, though not a test
+
+- What the robot does while its player is thinking: stands, or lets the simple rule act. On the timed task that choice moves the score from 0.619 to 0.731 at 2 seconds a thought.
+- Whether thinking time also shortens the run.
+
+## 4. The tests tried on four cases
+
+- **The first design of the timed task, with melt: fails P2 and P3.** Dropped before it was built.
+- **The timed task as built: passes the gate, fails B3.**
+  - B1, yes: random 0.003, simple rule 0.562, search program 0.890 seeing only the shown ranges. Two other search programs exist: 0.917 planning over several possible futures, 0.959 when told the true clock ends.
+  - B2, yes: the best short rules tried score 0.626 (a simple rule that waits for an item to ripen) and 0.641 (always take the first option on the list).
+  - B3, no: with 2 seconds charged for each thought, planning once at the start scores 0.805. Thinking again before every action scores 0.619 standing still, and 0.731 if the simple rule acts meanwhile. With free thinking the order is the other way, but only by 0.056.
+  - B4: Opus scores 0.805 when each answer is charged 0.15 seconds, and 0.49 when charged its real 2.3 seconds. The 0.15 seconds is a pretended time, not a paused clock, and the 0.49 is as the Della chat reported it.
+- **Burst (the fire task until a pipe bursts and water comes): a repeat, P8 open.** The program written for fire scores 0.688 on burst, against 0.698 on fire, so it barely loses. But a program written for burst itself scores 0.844. Whether that is worth a task of its own is CR's and Liane's call.
+- **Wind: fails B1 as measured on Nov 26,** with a gap of 0.14 to the simple rule. That gap is to Liane's search player, not to a search program that sees only what a player sees.
 
 ## 5. What this brief does not settle
 
-- Whether a new command may cut a walk short. That decides the seventh test.
-- How to score a task where nothing is collected.
-- What a real robot should do. Nothing here was checked against a real robot.
-- Whether the purpose is the right one. CR said on Nov 24 that Tom's brief is not the source of truth and that she was still looking for a better idea. This brief only writes down the purpose her own messages point to.
+- Whether a new command may cut a walk short. Without it, P5 can only be answered "between commands".
+- How to score a task in which nothing is collected, and what its simple rule is.
+- What a real robot should do. Nothing here was checked against one.
+- Whether the purpose is the right one. That is CR's.
