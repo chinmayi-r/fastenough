@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 13:50 (Eastern time).
+Last updated: Tue Dec 8 2026, 14:07 (Eastern time).
 
 ## Words used here
 
@@ -21,6 +21,7 @@ Last updated: Tue Dec 8 2026, 13:50 (Eastern time).
   - **Maze, a short rule written for the fast cart.** In words: if nothing is safe to fetch, walk to the junction that leaves the cart farthest away, and look again there. On the 3 rooms and the example room it was written on, at the fast cart: 7, 7, 6, 8 of 13 points. The simple rule: 3, 5, 9, 3. The search program: 9, 10, 9, 8. So a few plain lines close about half the gap on those rooms. Whether that holds on the 50 measured rooms is not known; it needs a run.
   - **Falling object, a slow planner whose hand closes by itself.** With 3 seconds a thought, on 3 rooms: 0.36 if it thinks before every choice, 0.53 if it thinks once and follows its list. The simple rule there: 0.58. So even with a free grab, slow thinking does not beat the simple rule on these rooms.
   - Both reports now print the lead of the search program for both search settings, and count thoughts and dropped plans.
+- **A helper is writing the paper half of step 7: levels of difficulty** (started 14:07). For every task it looks for settings that already have stored numbers and proposes an easy, a middle and a hard setting on two dials: one that makes the planning harder, one that makes time tighter. It plays nothing. You asked for "different levels of difficulties" on Dec 8, and today no task has any named.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -248,6 +249,7 @@ Scores are: fair simple rule, best short rule, search program. They come from he
 
 ## Done today, newest first
 
+- **14:07. Helper started on step 7, the paper half** (levels of difficulty for every task).
 - **13:50. Step 6 done: the case for taking tasks out is laid out.** The decision is yours; see "Waiting for you".
 - **13:41. Helper started on step 6** (the case for taking tasks out).
 - **13:29. The last three built tasks checked against the purpose brief** (combo, burst, lockdown). File: `G:\iw-thinking-fast\results\tasks_dec08\built_tasks_against_tests_3c.md`. Step 3 of the step list is now done for all 11 built tasks. Not checked by a second helper.
