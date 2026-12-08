@@ -17,10 +17,12 @@ Started Dec 8, 2026, 07:40, on CR's question: "i have asked you to consider lot 
    - First asked: HAZARD chat, Dec 7, 02:53: "only 8 tasks tho? shoulndt we do al the dataset tasks?"
    - Asked again: HAZARD chat, Dec 7, 14:46: "so yesterday you did not do the rest of the tasks in the doc?" This chat, Dec 8, 07:09: "above i said i needed new tasks. are we doig new tasks?" This chat, Dec 8, 07:21: "cant you do the rest of the idea doc one by one?"
    - Asked four times. Where: steps 2 to 7 of `STEPS_NEW_TASKS.md`. Nothing built yet.
+   - **Changed by CR, Dec 8, about 07:40:** "the tasks in the doc, please note and treat them as just suggestions now." The doc is no longer a list to finish. See entry 3.
 2. **The checks each task must pass.** Makes sense against a purpose brief; think of the people who will use it; not a repeat, or worth it anyway; could a heavily new task replace it; real world.
    - Asked: this chat, Dec 8, 07:21. Where: steps 1 to 6. Step 1, the lessons, is done.
 3. **More and different tasks.** Levels of difficulty; tasks that need both thinking and fast reaction; maze; complexity; ideas.
-   - Asked: this chat, Dec 8, 07:21. Where: steps 5 and 7.
+   - Asked: this chat, Dec 8, 07:21. Asked again, Dec 8, about 07:40: "like liane said, i think we need to figure out more tasks, different levels of difficulties. including tasks that require both thinking and fast reaction. make new subagent. please get me new ideas."
+   - Where: step 5. Two helpers started Dec 8.
 4. **For every task, everything that was done for fire, and Liane's experiments on top.** Example: for fire the Nov 23 slides showed the small fast model Jev, the strong slow model Opus at a pretended speed and at its real speed, and a written program. Liane added a curve of score against thinking time.
    - First asked: HAZARD chat, Dec 7, 02:55: "can weincorporate what liane is doing tioo?"
    - Asked again: HAZARD chat, Dec 7, 12:48: "did you not complete the full dataset and llm runs that we did for fire then liane stuff on top to? ... can you replicate every slide for every task in the google doc?? why didnt you finish"
@@ -30,10 +32,12 @@ Started Dec 8, 2026, 07:40, on CR's question: "i have asked you to consider lot 
    - Asked again: HAZARD chat, Dec 7, 14:47: "does this look like enough to report tomorrw?" This chat, Dec 7, 14:54: "tell me what to do next and how much itll ccost so i can showtom". This chat, Dec 8, 07:04: "need to mmet prof at 11."
    - **Missing from the step list until now.** Added as step T, due by 10:15.
 6. **How to get the behaviour CR wants from the AI.** Skills, monitoring, how her messages and Claude's should be framed.
-   - Asked: this chat, Dec 8, 07:35. Where: step 1b.
+   - Asked: this chat, Dec 8, 07:35. Asked again, Dec 8, about 07:40: "suggestion to me to give better instructions: to yoursef how to frame tasks to youself better look up methods if you memery for it just simple"
+   - Where: step 1b. A helper started Dec 8 that reads the official documentation.
 7. **Claude's opinions on the research threads, with reasons.** The stop-early thinker and the rest.
    - First asked: this chat, Dec 8, 07:35. Asked again, Dec 8, 07:33 and after: "look at the anytime planner is there anything we should do?"
-   - Where: a first answer in chat on Dec 8, 07:45; the full version is step 1c.
+   - Asked a third time, Dec 8, about 07:40: "what about the research? what about anything other that do all aks that tom wanted like anytime planner? what to do for that? lit review?"
+   - Where: step 1c. A helper started Dec 8 on every ask of Tom's.
 8. **The joined code, and code Tom can pass on.** CR's code and Liane's put together, in a trial copy on the laptop only.
    - Asked: this chat, Dec 7, 11:57: "Yes, finish it". Tom's ask of Dec 1.
    - Done on the laptop. Open: it is not on GitHub, and nothing is sent to Tom. Needs CR's yes to publish the trial copy as a new branch of her own.

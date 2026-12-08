@@ -111,7 +111,7 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
   - Then two short guides. How CR's messages can be framed so that less is misread. Example: one ask per line, with the task named. How Claude's messages should be framed. Example: the answer first, then one example with a named task.
   - **Finish line:** sources named, with what each one did and whether it was read in full; a list of the mistakes Claude made with CR in this chat since Dec 7, each matched to the practice that would have caught it; a proposed text for a skill and for `CLAUDE.md`, shown to CR and not installed without her yes, because `CLAUDE.md` is her file.
 
-- [ ] **Step 1c. Claude's opinions on the research threads, with reasons.** (ask 12) CR asked for opinions here, so they are given, each marked as an opinion with the reasoning shown.
+- [ ] **Step 1c. The research side: every ask of Tom's, where it stands, and what to do.** (ask 12, and CR Dec 8: "what about the research? what about anything other that do all aks that tom wanted like anytime planner? what to do for that? lit review?") A helper started Dec 8 lists every ask from the 13 meetings, its status and the options: `G:\iw-thinking-fastesults	asks_dec08	oms_asks_status_and_options.md`. Claude's opinions come on top of that, marked as opinions. CR asked for opinions here, so they are given, each marked as an opinion with the reasoning shown.
   - The threads started so far: a thinker that can be stopped early ("anytime"), tried on the timed task with the search program; whether preparation before the run can replace thinking during it; whether a switch between fast and slow pays; what makes a task a fair test. They are laid out in `G:\iw-thinking-fast\what-next\Open questions.md`.
   - **Finish line:** for each thread, what Claude thinks should be done, what should not, and why, with the evidence from the runs and the earlier papers; and how each thread ties to the dataset work in steps 2 to 7, or does not.
 
@@ -125,7 +125,7 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
   - Not in this step: the case for taking tasks out. That comes in step 6, after the new ideas exist.
   - [ ] 3a [ ] 3b [ ] 3c
 
-- [ ] **Step 4. The idea doc, one idea per message.** (asks 2, 4, 7)
+- [ ] **Step 4. The idea doc, one idea per message.** (asks 2, 4, 7) **Changed Dec 8 on CR's word:** "the tasks in the doc, please note and treat them as just suggestions now." The doc's ideas are no longer a list to work through. They go into the same pool as the new ideas of step 5 and are checked there. This step is closed as a separate step.
   - The ideas not built, by their number in the doc. The examples are Claude's own, to show what is meant; the doc's wording is quoted when each idea has its turn.
     - 5, people walking through the room. Example: a person crosses the robot's path while it carries an item.
     - 6, an object about to fall off a counter. Example: a cup near the edge that will drop unless the robot gets there first.
@@ -144,7 +144,7 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
   - **After the last idea:** one message with all ideas side by side, so that repeats show. Building is step 7.
   - [ ] 5 [ ] 6 [ ] 7 [ ] 8 [ ] 9 [ ] 11 [ ] 12 [ ] 13 [ ] 14 [ ] two ways out [ ] closing door
 
-- [ ] **Step 5. New ideas beyond the doc.** (asks 5, 6, 7)
+- [ ] **Step 5. New ideas, with the doc's ideas as suggestions among them.** (asks 5, 6, 7, and CR Dec 8: "make new subagent. please get me new ideas.") Two helpers with fresh eyes started Dec 8: one starts from real situations a helper robot meets, one from what forces thinking during the run according to earlier papers. Ten ideas each, in `G:\iw-thinking-fastesults	asks_dec08\`.
   - Starts from CR's words: maze, complexity, levels of difficulty, tasks that need both thinking and fast reaction.
   - **Finish line:** at least 8 ideas. At least one is a maze: for example a room of corridors where the short way gets cut off by fire, so the robot must replan at once or have thought of a second way beforehand. At least one is about complexity: for example items that must be fetched in an order, like a key before a locked box. The ideas sit at different levels of difficulty. Each idea has a drawn example room and checks (b) to (h). No ranking. CR picks.
 
@@ -173,3 +173,4 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
 - Dec 8, 07:32. CR added asks 12 and 13. Steps 1b and 1c added, before step 2.
 - Dec 8, 07:35. `ASKS_REGISTER.md` made from every message CR typed since Dec 7 in both chats. It showed two asks missing from this list: what to say to Tom (asked four times) and the fire pieces plus Liane's experiments for every task (asked twice). Added as step T and step 8.
 - Dec 8, 07:35. The helper's check of the lessons. All 26 quotes and their times are exact. Faults: (1) six lessons say more than CR's words (5, 7, 8, 18, 20, 22), and two facts are wrong (lesson 6: the limit is 2.8 times the normal time, not what was shown; lesson 20: Claude proposed melt, bake and plain, and the other kinds were put off, not cut by her). (2) "By feel" is not covered: section D is all numbers. (3) The melt story cannot be retold from the file, and her key message of Nov 30, 01:36 is missing. (4) Eleven things she said about what a task should be are in no lesson, among them "robot has to do a series of task while tending to something decaying" and that random play must score low. (5) The fast side has no numbers, though they exist: on the timed task the model Jev scored 0.650 against 0.641 for always taking the first option. (6) About 20 words are unexplained and 8 lessons have no example. (7) Lessons are not marked as CR's, Claude's or Liane's. Step 1 is un-ticked until the file is rewritten.
+- Dec 8, 07:41. CR: the doc's tasks are suggestions now; new ideas wanted from a new helper; the research asks of Tom must not be dropped; suggestions wanted on how she instructs and how Claude frames tasks, looked up, not from memory. Four helpers started: two for ideas, one for Tom's asks, one for the instructions question (step 1b). The lessons file is in its second version; its second check is not done.
