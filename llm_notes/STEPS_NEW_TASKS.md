@@ -1,8 +1,42 @@
 # Steps: the tasks of the dataset, one by one
 
-Written Dec 8, 2026, 07:20, from CR's message of that morning. This file is the checklist. A step is ticked only when its result has been shown to CR in a message. One step, or one task of a step, per message.
+Written Dec 8, 2026, 07:20. Rewritten 07:26 after the first fresh-eyes check (see the Log at the end). This file is the checklist. A step is ticked only when its result has been shown to CR in a message.
 
-## CR's message, cut into its asks (her words)
+## Who and what, for a reader who has forgotten everything
+
+- **CR** is Chinmayi, the student whose project this is. **Claude** is the AI assistant writing this file. **Tom** is the advisor. **Liane** is the researcher who builds tasks alongside CR.
+- **The dataset** is a set of simulated tasks for a robot in a lab room. In each one the robot carries items to a safe strip while something goes wrong. The point: the room keeps changing while the robot thinks.
+- **A room** is one random layout of a task. Results are averages over 50 rooms.
+- **The score** is the share of the items' value that got saved, from 0 to 1.
+- **Three players** are used to judge a task:
+  - **random play**, which picks actions by chance;
+  - **the simple rule**, which never thinks: fetch the most valuable item, go home. The code calls it the reflex;
+  - **the search program**, which tries many orders of actions before each move and keeps the best order. The code calls it the planner.
+- **The three conditions** are CR's test that a task is fair. Random play scores 0.25 or less. The simple rule lands in the middle. The search program scores at least 0.15 above the simple rule. The three scores are "the three numbers".
+- **The grid version** is the same task on a grid of squares, without the 3D room. It plays in seconds and gives the same scores.
+- **Rules on one page** is a plain description of a task: what is in the room, what changes over time, what costs what.
+- **The idea doc** is CR's and Liane's Google Doc of 14 task ideas, numbered 1 to 14. Ideas 1, 2, 3, 4 and 10 are built. That is why the list below skips those numbers.
+- **The timed task** is the task CR calls "the time delay task": items gain value and then spoil, each on its own clock.
+- **The HAZARD chat** is CR's other chat with Claude, which plans and sends jobs. **This chat** is the one that writes the code.
+- **Della** is Princeton's shared computer. Runs on 50 rooms go there and need CR's yes.
+- **A helper** is a second copy of Claude that has seen none of this chat.
+- **`ASSUMPTIONS.md`** is the project file where every choice made without CR is written down for her to review.
+
+## The 11 tasks that are built, one line each
+
+- **fire** (CR's, idea 1): fire spreads; items in fire lose value; the robot loses health in fire.
+- **timed** (CR's, idea 3): items gain value, then spoil, each on its own clock whose end is shown only as a range.
+- **alarm** (Liane's, idea 4): fire, plus an alarm at a time not known at the start; 30 ticks later the only door shuts.
+- **glass** (Liane's, idea 10): fire, plus pieces on the floor that cost health to step on; the robot can go round, sweep, or step.
+- **wind** (Liane's, part of idea 2): the fire spreads faster downwind, and the wind turns once at a hidden time.
+- **flood** (Liane's, part of idea 2): fire, plus water from a leak; water slows the robot, spoils items and stops fire.
+- **people** (Liane's): fire, plus one person worth a lot who is slow to help up and slow to walk with.
+- **extinguisher** (Liane's, part of idea 2): fire, plus an extinguisher with 3 sprays.
+- **combo** (Liane's): alarm, glass and people at once.
+- **burst** (Liane's): the fire task until a pipe bursts at a hidden time; from then on it is the flood task.
+- **lockdown** (Liane's): the fire task, but in half the rooms an alarm the robot was never told about.
+
+## CR's message of Dec 8, cut into its asks (her words)
 
 1. "in every task? in one task? if so which task? when explaining always egs pls."
 2. "only one? thats nothig. cant you do the rest of the idea doc one by one?"
@@ -12,46 +46,96 @@ Written Dec 8, 2026, 07:20, from CR's message of that morning. This file is the 
 6. "i think we need to figure out more tasks, different levels of difficulties. including tasks that require both thinking and fast reaction) maze? complexity? ideas please."
 7. "if we make a new task, is it vaguely related to does it apply in real world."
 8. "read your own past chat and hazard past chat for all the back and forth i did when making the time delay task. then tell me extract general lessons from what i watn in terms of makes sense of plot, makes sense for robot to actually making a thinking slow thinking fast task subjectively and objectively."
-9. "please first convert all of thie above into chunks of steps ... linst everythings with examples and specific tasks you are talking boaut if any. then executing them only some every message."
+9. "please first convert all of thie above into chunks of steps. because i am worried. 1. youll miss doing somethig, 2. will gloss over something cause you put effort into something else. so linst everythings with examples and specific tasks you are talking boaut if any. then executing them only some every message."
 10. "is there any way for you to start new message yourself if i all asleep insted of me needed to go contantly yes yes?"
+11. Follow-up: "is this is simple from scratch form printed as if ive forgotten? in the conditions i listed above, iwant you to critique batch by batch is your exectution of what i told you to do going along well. maybe spawn an agent to do that in parallel with fresh context"
+
+## Three places where Claude is guessing what CR meant
+
+Claude goes on with the reading marked "taken" so that CR does not have to answer. She can overrule any of them.
+
+- **"can any of them if removed can we create a heavily new task?"** Two readings. (a) Take a built task out of the dataset to make room for a new one. (b) Take the fire out of a task and see whether what is left is a new task of its own. Example of (b): the alarm task without fire is "a door that shuts at an unknown time". **Taken: both.** Step 3 answers (b) for each task and lays out (a) at the end.
+- **"different levels of difficulties".** Two readings. (a) Each task in an easy, a middle and a hard setting. (b) Some tasks that are easy and some that are hard. **Taken: both.** Step 5 looks for ideas at different levels; step 7 gives each kept task three settings.
+- **Are the 11 built tasks to be checked, or only the new ideas?** Her words "can any of them if removed" point at the built ones. **Taken: yes, checked,** in step 3, kept short.
 
 ## Rules for every step
 
+- **One batch is one message.** A batch is one step, or one task of a step.
 - Every explanation carries an example with a named task.
-- Free work only: no AI model, no money. Laptop: tests and 3-room trials, on mains, under 20 minutes. 50-room runs go to Della and need CR's yes.
+- Money: none. No AI model is run. On the laptop only code tests and trials on 3 rooms, plugged in, under 20 minutes. Runs on 50 rooms go to Della and need CR's yes.
 - A choice made without CR is written in `ASSUMPTIONS.md` as "decided without CR, to review".
-- Nothing is removed from the dataset by Claude. Removing, merging or replacing a task is CR's decision; Claude lays out the case.
-- Research-direction rule: no ranking of ideas. Show the work.
-- **A check after every batch** (CR, Dec 8: "i want you to critique batch by batch is your exectution of what i told you to do going along well. maybe spawn an agent to do that in parallel with fresh context"). After each step, a helper that has seen none of this chat gets CR's asks word for word and the step's result. It answers: was anything she asked skipped or glossed over; is every explanation in plain from-scratch words with an example and a named task. Its findings go into the message to CR as they are, bad ones included, and are fixed before the next step.
-- Every message is written for a reader who has forgotten everything: the words defined first, no tables of short labels, who asked and why, and a check at the end.
+- Claude takes no task out of the dataset. It lays out the case; CR decides.
+- No ranking of ideas. The work is shown.
+- **The check after every batch.** While Claude prepares the next batch, a helper gets CR's asks word for word, this file, and the batch's result. It answers: was anything she asked skipped or glossed over; was her list of conditions applied (the brief, repeat or new, worth the effort for us and for the people who would write an algorithm for it, real world); is everything in plain from-scratch words with an example and a named task. Its findings go into the next message to CR as they are, and into the Log below with what was fixed.
+- Every message is written for a reader who has forgotten everything.
+
+## The checks every task and every idea goes through
+
+Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
+
+- **(a) What it is.** For an idea: what the idea doc says, word for word.
+- **(b) The story.** Would a robot in a home or a lab meet this? Does the reason things change make sense? Example of a story that fails: an item that loses value for no stated reason.
+- **(c) Repeat or new.** Is it an existing task with one change? Example: a slippery patch slows walking, and the flood task already slows walking in water.
+- **(d) If it is a repeat, is it worth it anyway?** For us to build, and for someone else to write an algorithm for. Example of a repeat worth keeping: one that breaks programs written for the original task.
+- **(e) Fast and slow.** Does it need both a quick reaction and slow thinking? Where exactly? Example: in the alarm task the quick part is leaving when the alarm sounds, and the slow part is deciding beforehand how far from the door to go.
+- **(f) Real world.** One sentence on where a real robot would face it.
+- **(g) Against the brief.** The yes-or-no tests written in step 2.
+- **(h) Against the lessons.** The lessons from step 1.
 
 ## The steps
 
+- [x] **Step 0. CR's two direct questions.** (asks 1, 10) Answered in the message of Dec 8, 07:25.
+  - The limit on the search program was tried on one task only, the timed task. Example: in a room with 8 items the search looks at about 1,500 situations before each move; stopped after about 8 it finds only plain plans such as "fetch the best item, go home". Scores on 50 rooms: simple rule 0.562, search stopped after about 8 situations 0.690, full search 0.890.
+  - Messages without her yes: set up. After each message Claude wakes itself and does the next batch. It stops when she writes "stop".
+
 - [ ] **Step 1. Lessons from making the timed task.** (ask 8)
-  - Read every message CR wrote while the timed task was made, in this chat's stored history and the HAZARD chat's, about Nov 27 to Dec 1.
-  - Write the lessons, each with her words. Four headings, hers: the story makes sense; it makes sense for a robot; it really needs slow thinking and fast reaction; judged by feel (subjective) and by numbers (objective).
-  - Example of the kind of lesson looked for: a reason in the story for why an item loses value. Real lessons come only from her words.
+  - Read every message CR typed from Nov 24 to Dec 1 in every chat of this project. They are collected in `G:\iw-thinking-fast\results\next_step_dec07\raw\cr_messages_nov24_dec01.txt`: 147 messages. The dates are Claude's guess at when the task was made; widened if her messages point earlier.
+  - **Finish line:** a list of lessons under her four headings (the story makes sense; it makes sense for a robot; it really needs slow thinking and fast reaction; by feel and by numbers). Every lesson has a dated quote of hers and an example from the timed task. The message says how many of the 147 messages were about the task.
+
 - [ ] **Step 2. The purpose brief, one page.** (ask 3)
-  - What the dataset is for. Who will use it: for example a student in another lab who has a method that decides when to think and wants to test it. What that person needs from a task. What makes a task worth adding.
-  - Claude writes it, CR corrects it. Every later step is checked against it.
-- [ ] **Step 3. The 11 built tasks, one by one, against steps 1 and 2.** (asks 4, 5)
-  - Tasks: fire, timed, alarm, glass, wind, flood, people, extinguisher, combo, burst, lockdown.
-  - For each: what it tests in one sentence; whether it is fire again with one change (example: burst is fire plus water that starts mid-run); what it adds that no other task adds; if nothing, any other reason it is worth building and worth someone's algorithm; real-world link.
-  - Then: which tasks could be taken out to make room for a heavily new one. Laid out as a case for CR, not decided.
-  - [ ] fire [ ] timed [ ] alarm [ ] glass [ ] wind [ ] flood [ ] people [ ] extinguisher [ ] combo [ ] burst [ ] lockdown [ ] the case for removals
+  - What the dataset is for. Who will use it. Example user: a student in another lab who has a method that decides when to think and wants to test it. What that person needs from a task. What makes a task worth adding.
+  - **Finish line:** saved as `llm_notes/PURPOSE_BRIEF.md`; ends in 4 to 6 yes-or-no tests; gives one example of a task that passes and one that fails. CR corrects it when she reads it; until then it is marked "not yet read by CR".
+
+- [ ] **Step 3. The 11 built tasks against the checks.** (asks 4, 5) Kept short: three messages.
+  - Batch 3a: fire, timed, alarm, glass. Batch 3b: wind, flood, people, extinguisher. Batch 3c: combo, burst, lockdown.
+  - **Finish line for each task:** checks (b) to (h), each a full sentence with an example; a plain "fire with one change: yes or no"; and one sentence on what is left if the fire is taken out.
+  - Not in this step: the case for taking tasks out. That comes in step 6, after the new ideas exist.
+  - [ ] 3a [ ] 3b [ ] 3c
+
 - [ ] **Step 4. The idea doc, one idea per message.** (asks 2, 4, 7)
-  - Ideas not built, by their number in the doc: 5 people walking through the room; 6 an object about to fall off a counter; 7 a person waiting; 8 a delicate object in hand (half built); 9 a slippery patch; 11 a complicated path with a deadline; 12 part of the room hidden; 13 no second try; 14 a fixed number of AI calls. Two leftovers: two ways out (of task 2), a closing door (of task 4).
-  - For each: (a) what the doc says; (b) the story, and whether a robot would meet it; (c) new, or a repeat (example: a slippery patch may be the flood's slow walking again); (d) whether it needs both fast reaction and slow thinking, and why; (e) real-world link; (f) if it passes: rules on one page, grid version, three conditions; (g) the three numbers.
+  - The ideas not built, by their number in the doc. The examples are Claude's own, to show what is meant; the doc's wording is quoted when each idea has its turn.
+    - 5, people walking through the room. Example: a person crosses the robot's path while it carries an item.
+    - 6, an object about to fall off a counter. Example: a cup near the edge that will drop unless the robot gets there first.
+    - 7, a person waiting. Example: someone waits for an item, and their waiting counts against the score. Liane's people task is near this.
+    - 8, a delicate object in hand. Half built: it plays on the grid version only, and five rule choices are open (TODO_ALL_TASKS.md section 11.3). Example: a full cup that spills if carried fast.
+    - 9, a slippery patch. Example: a wet spot where fast walking fails.
+    - 11, a complicated path with a deadline. Example: a maze-like room and a door that closes.
+    - 12, part of the room hidden. Example: the robot cannot see behind the partition until it goes there.
+    - 13, no second try. Example: an action that cannot be undone, such as a door that locks behind the robot.
+    - 14, a fixed number of AI calls. Example: the robot may ask the slow model only five times in a run.
+    - Two leftovers written in the doc under built tasks: "two ways out" under idea 2, and "a closing door" under idea 4.
+  - What is already known and must be carried in: "two ways out" was tried on Nov 22 and came in just under the line, +0.14 where the third condition asks for +0.15 (`NOTES.md` line 2377, `DESIGN.md` line 754). The same note calls ideas 8 and 14 "changes of the timed task".
+  - **For each idea, one message:** checks (a) to (h).
+  - **Then, the rule for building it** (decided without CR, to review): it is built on the grid version unless check (c) says it is a repeat and check (d) finds no reason to keep it. If it is not built, the message says why. Building means: rules on one page, the grid version with tests, and the three numbers on 3 rooms on the laptop. The 50-room numbers wait for CR's yes to a Della run.
+  - **Finish line for each idea:** the eight answers, and either the three numbers on 3 rooms or the stated reason it was not built.
   - [ ] 5 [ ] 6 [ ] 7 [ ] 8 [ ] 9 [ ] 11 [ ] 12 [ ] 13 [ ] 14 [ ] two ways out [ ] closing door
+
 - [ ] **Step 5. New ideas beyond the doc.** (asks 5, 6, 7)
-  - Start from CR's words: maze, complexity, levels of difficulty, tasks that need both thinking and fast reaction.
-  - Use the earlier-papers notes for kinds of task others built. Example: the robot benchmark Roboclock sorts its tasks into three kinds: act inside a time window, react to an event, keep up a rate.
-  - Each idea: an example room, and checks (b) to (e) of step 4. CR picks which to build.
-- [ ] **Step 6. Levels of difficulty.** (ask 6)
-  - For each kept task, an easy, a middle and a hard setting. Example: fire with 4, 8 and 12 items, or fire that spreads slower and faster. The three conditions checked at each level.
-- [ ] **Step 7. Build the new tasks CR picks.** As step 4 (f) and (g).
-- [ ] **Step 8. One page on the whole dataset.** Each task: what it tests, its three numbers, its real-world link. What was taken out and why.
+  - Starts from CR's words: maze, complexity, levels of difficulty, tasks that need both thinking and fast reaction.
+  - **Finish line:** at least 8 ideas. At least one is a maze: for example a room of corridors where the short way gets cut off by fire, so the robot must replan at once or have thought of a second way beforehand. At least one is about complexity: for example items that must be fetched in an order, like a key before a locked box. The ideas sit at different levels of difficulty. Each idea has a drawn example room and checks (b) to (h). No ranking. CR picks.
+
+- [ ] **Step 6. The case for taking tasks out.** (ask 5) One message.
+  - **Finish line:** for each built task that step 3 found to be fire with one change, what would be lost and what would be gained by replacing it with a named new idea from steps 4 and 5. CR decides.
+
+- [ ] **Step 7. Levels, and building what CR picks.** (asks 6, 2)
+  - Each kept task and each new task in an easy, a middle and a hard setting. Example: fire with 4, 8 and 12 items, or fire that spreads slower and faster.
+  - **Finish line:** the three numbers for each task at each level, on 3 rooms on the laptop; a list of the 50-room runs that wait for CR's yes, with how long each takes.
+
+- [ ] **Step 8. One page on the whole dataset.** Not asked by CR. Only if she wants it.
 
 ## Log
 
-- Dec 8, 07:20. File written. Nothing executed yet.
+- Dec 8, 07:20. File written.
+- Dec 8, 07:25. Step 0 answered in a message to CR.
+- Dec 8, 07:27. First check by a helper, on this file. It found: asks 1 and 10 had no step; no step had a finish line; three guesses about CR's meaning were not flagged; the checks on ideas left out the brief, the lessons and "worth the effort"; a forgotten reader would not know about 30 words and 7 task names; new ideas came after the case for removals; building came before CR had seen the ideas side by side; step 8 and the review of the built tasks were not clearly asked; earlier findings on "two ways out" and ideas 8 and 14 were not carried in.
+- Dec 8, 07:26. Fixed in this rewrite: step 0 added; a finish line on every step; the three guesses flagged with the reading taken; the checks listed once as (a) to (h); a word list and one line per task; the case for removals moved after the new ideas; step 8 marked as not asked; the earlier findings carried in. **Not changed, against the helper's advice:** each idea of step 4 is still built as it passes, because CR wrote "only one? thats nothig. cant you do the rest of the idea doc one by one?" in answer to an offer to build one task. The rule for when an idea is not built is now written out.
