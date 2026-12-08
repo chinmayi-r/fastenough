@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 12:05 (Eastern time).
+Last updated: Tue Dec 8 2026, 12:08 (Eastern time).
 
 ## Words used here
 
@@ -20,8 +20,10 @@ esults	asks_dec08
 eview_maze_build.md`.
 esults	asks_dec08
 eview_bench_build.md`.
-- **A builder helper is still writing the doc's task 5, people walking through the maze** (`fastenough/design/people_*.py`).
-- **A reviewer is checking the hidden-room build** (started 12:05). Its file will be `G:\iw-thinking-fastesults	asks_dec08eview_cupboard_build.md`.
+- **A reviewer is checking the people-walking build** (started 12:08). Its file will be `G:\iw-thinking-fast\results\tasks_dec08\review_people_build.md`.
+- **A reviewer is checking the hidden-room build** (started 12:05). Its file will be `G:\iw-thinking-fast
+esults	asks_dec08
+eview_cupboard_build.md`.
 - **A second reviewer is checking the two measured tasks** (started 11:57): it recomputes every 50-room number in the notes, the log and the slides, checks that the repairs were done, and tests the two headline claims about slow thinkers. Its file will be `G:\iw-thinking-fast
 esults	asks_dec08\second_review_two_tasks.md`.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
@@ -80,6 +82,21 @@ eview_maze_build.md`):**
   - **A warning from the repair helper:** when ties are settled at random, the search program is weak. In one room it scored 6 of 13 points where the simple rule scored 11. So I run both ways of settling ties, and the gap between search and simple rule should be read from the fixed-order runs until you decide.
 - **Two cautions from the builder:** the search is narrow and lost to a rule in one room; and the builder changed the simple rule's clock check after seeing the example room, which lifted it from 6 to 11 of 13. Both versions are kept as players.
 - **My choices for the build** are in `ASSUMPTIONS.md`, entry A132. The builder's own 29 choices are in its report and are added after the review.
+
+## The people-walking task (the doc's task 5) is built on the grid version (12:08), not reviewed yet
+
+- **What it is:** the robot fetches eight items in the maze while six pickers walk the same narrow aisles, stop at two or three shelves each for a few seconds, and leave. The robot never walks into a person. If a person walks into the robot, that costs 2 points. How long each stop takes is hidden.
+- **Files:** `fastenough/design/people_*.py`, eight code files and three test files. New files only. 30 tests pass; I ran them myself. On GitHub on your branch, marked "not reviewed".
+- **It reproduces the paper example** tick for tick: 9, 10 and 11 of 13 points.
+- **First look, 3 rooms only, so not a result.** Six people:
+  - Random play 0.00, with 5 to 9 contacts a room. The score is cut off at zero.
+  - Simple rule 0.69. The paper's short rule: also 0.69, the same in every room.
+  - Search program 0.90. With everything known (unfair, for reference) 0.92.
+  - Plan once at the start, then the simple rule: 0.69.
+  - A thinker that takes 3 seconds: 0.49 if it stands, 0.62 if it thinks only in the safe area, 0.64 if it keeps walking.
+- **Four people:** simple rule 0.85, search program 0.87. Easy for everyone, as on paper.
+- **Six people, shown only as they come in:** simple rule 0.67, search program 0.72.
+- The builder's 43 own choices are in `BUILDER_CHOICES_DEC08.md`.
 
 ## The hidden-room task (the doc's task 12) is built on the grid version (12:05), not reviewed yet
 
@@ -198,6 +215,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **12:08. The people-walking task's grid version came back from its builder; a reviewer started on it.** 30 tests pass.
 - **12:05. The hidden-room task's grid version came back from its builder; a reviewer started on it.** 31 tests pass.
 - **11:57. Second review started on the maze and the falling object** (the repairs and the 50-room numbers).
 - **11:31. Builders started for the doc's task 5 (people walking) and task 12 (hidden room).**

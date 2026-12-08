@@ -134,3 +134,64 @@ The cart is called "the follower" in the code.
 19. The report has one thought length at a time, 3 seconds by default.
 20. The refusal of kept-back rooms has no override.
 
+
+## The people-walking task (the doc's task 5). Files `fastenough/design/people_*.py`
+
+Four things the builder found that CR should see before any measured run:
+- The paper helper's script did not do what the paper's own sentence says for "clear now". The builder's simple rule follows the sentence; the script's version is kept as two comparison players.
+- The paper's "fast moment" rested on a tie in time counting as clear. With the default here, a tie is a contact, so that moment is gone for the rule.
+- With everything known, a contact is sometimes a toll worth paying: on the example room the best play found brings all 13 points home and pays one contact.
+- Scores on one room move by 1 to 3 points with the conventions.
+
+**Rules**
+1. A person stands on a cell for 6 ticks and is then on the next.
+2. The robot counts as on the cell it is leaving for all 4 ticks of a step.
+3. The robot's built-in wait looks at the next cell now and on the arrival tick. The script's 0.2 s look-ahead is a setting, off by default.
+4. "Who moves first" only decides whether a cell a person leaves on the same tick still counts as taken. Default: people.
+5. A tie in time is a contact (the coordinator's default).
+6. Pick lengths are whole ticks from 20 to 60.
+7. Ties in the way, for robot and people, go in the fixed order north, east, south, west. People's ties are shown.
+8. A wait of any length is legal; players wait 1 second. "Go" and "home" are legal from the strip.
+9. A step or pick that would end after the last tick is not made.
+10. Items count on any strip cell.
+11. Finished pick lengths are shown. With the roster hidden, the number of people still to come is not shown.
+12. A person coming in by a staff door on which the robot stands is a contact.
+13. The built-in wait belongs to the room: it knows of a person who has not been shown yet.
+14. Two people stepping in on one tick are two contacts.
+
+**Rooms**
+15. Staff doors: the aisle column farthest from the strip, its top and bottom cell.
+16. Ring corners: the corners of the box round all aisle cells.
+17. Items, values and the robot's start in room n are the maze task's room n.
+18. Five mazes; the paper's maze is one of them.
+19. The four aisle stops are drawn per room from ring cells.
+20. Each person has a random stream of their own, so a person keeps doors, list and pick lengths at every level of crowding.
+21. Entry times: 12 to 22 s, 24 to 34 s, otherwise 6 to 34 s.
+22. "Nobody in the room" is allowed as a control.
+23. Rooms 0 to 2 for trials, 100 to 149 to measure, 150 to 199 kept back.
+
+**Players that never search**
+24. The simple rule counts each of three guesses of the pick lengths by its own clock.
+25. What the paper leaves open follows the script: the shorter fetch among equal values, the nearer door first.
+26. A pick under way lasts at least one tick more than it has run.
+27. The dataset's old simple rule here: one item, then home.
+28. Random play also chooses "go" from the strip.
+29. Short rule ties: the lower item number, the upper door.
+
+**Search**
+30. Four guessed futures, drawn evenly, the same for a whole run; the average of points counts. (The script used three fixed counts and charged the worst.)
+31. 40 lines of play, 40 commands deep.
+32. A stored command passes its check if it meets a person in no more of the guessed futures than the plan counted on. The builder is unsure about this one.
+33. With no plan worth following: wait on the strip, or go home.
+34. With the roster hidden, fair players count nobody who has not come in.
+35. The report names the search's random stream by the room number.
+
+**Thinking time**
+36. A thinker that stands is charged for every command (the maze charges per plan).
+37. A plan is made from what is seen when the thought begins (the maze uses what is seen when it ends).
+38. "News" is a pick that has ended, or a person who has come in under a hidden roster.
+39. After a thought, the first command is always given before another thought can begin.
+40. A thinker that keeps walking does the old plan's commands until the answer arrives; the rest of the old plan is dropped.
+41. An added row: one thought of 3 seconds at the start, then its plan, then the simple rule.
+42. The report shows thinkers at 3 seconds only.
+43. The report has two comparison rows for the script's version of the rules.
