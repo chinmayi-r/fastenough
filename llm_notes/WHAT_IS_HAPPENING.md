@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 10:47 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 10:55 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -22,6 +22,7 @@ eview_maze_build.md`.
 - **A second fixer helper is repairing the falling-object build** (started 10:34): the review's nine items, plus a switch for each of three choices that are yours.
 esults	asks_dec08
 eview_bench_build.md`.
+- **50-room runs for the maze and the falling object: you said "Yes, run them" at 10:55.** On the laptop, plugged in, no cost. They have NOT started: both reviews said certain faults must be repaired first, and the two repair helpers are still editing the code. Each run starts when its repair is back and its tests pass. Rooms 100 to 149, which no one has looked at.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -146,7 +147,9 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
-- **10:47. A new version of the slide deck, made by me on your word ("you please do"):** `G:\iw-thinking-fastesults\slides_dec08_mine\preview.html`, ten slides. No names, no dates, plain wording. New: a slide on the maze in the shape of the old fire slide, a picture for the Opus rough-answer slide, a picture for the stopped-early slide. The questions and next-steps slides are removed. The other chat's deck in `slides_dec08` is untouched, and the online copy is not updated.
+- **10:55. Your yes for the 50-room runs** (maze and falling object, laptop, about 1.5 hours, free). Waiting for the two repairs.
+- **10:47. A new version of the slide deck, made by me on your word ("you please do"):** `G:\iw-thinking-fast
+esults\slides_dec08_mine\preview.html`, ten slides. No names, no dates, plain wording. New: a slide on the maze in the shape of the old fire slide, a picture for the Opus rough-answer slide, a picture for the stopped-early slide. The questions and next-steps slides are removed. The other chat's deck in `slides_dec08` is untouched, and the online copy is not updated.
 - **10:34. The review of the falling-object build came back, and corrected me:** as built, no player has to be fast. A fixer helper started.
 - **10:31. The builders' own choices are in one file:** `llm_notes/BUILDER_CHOICES_DEC08.md` (29 for the maze, 27 for the falling object). `ASSUMPTIONS.md`, entry A133.
 - **10:30. Fixer helper started on the maze.**
