@@ -2556,3 +2556,15 @@ CR, Dec 8, to "Go ahead with the stop-early trial with Opus on 3 rooms, about 1 
 - **07:53: the trial was not sent.** The Della session refused the message: "SSH authentication failed: all configured authentication methods failed". It needs CR to log in again. The brief is kept in `G:\iw-thinking-fastesults	asks_dec08\della_brief_posting_trial.md`. Nothing paid has run.
 
 - **08:41: the trial is running on the laptop, not Della.** Della is down. CR replaced the laptop's Opus key herself at 08:39 and asked "does it work now". One test call: Opus answered in 1.25 s, 49 tokens in, 27 out, 0.0007 dollars. Laptop on mains, battery 56 %. Started 08:42: `FIRELAB_BUDGET_USD=2 python -m fastenough.research.fire.run_rooms --tag posting_trial_dec08 --task fire --agents model_posting --model claude-opus-5-5 --key-file <the laptop's Anthropic key file> --call-time declared --seconds-per-call 0.15 --first 0 --rooms 3 --no-board`, with `pydeps_anthropic` (anthropic 2.14.0) on the path. Log: `G:\iw-thinking-fast\logs\posting_trial_dec08.log`. CR's yes of this morning was for about 1 dollar on 3 rooms; her words on the laptop: "ill make sure pluggen it at all time".
+
+## Dec 8 (08:42 to 08:44): the posting trial ran on the laptop. Every call was refused by the service.
+
+**Laptop on mains. Opus, fire task, rooms 0 to 2. 08:41:41 to 08:43:23.** Tag `posting_trial_dec08`; rows and games under `fastenough/research/fire/results/firelab_sim/posting_trial_dec08/`; log `G:\iw-thinking-fast\logs\posting_trial_dec08.log`.
+
+- **67 calls, 67 refusals.** Every answer came back with stop reason `refusal`, no text and 0 output tokens, in about 1 second. The robot waited every time. Score 0.000 in all three rooms.
+- **Why, from one more call with the same text** (the code did not keep the reason): `stop_details.category` is `reasoning_extraction`. The service's explanation: "This request was blocked as it seems to violate Anthropic's Terms of Service restrictions on reverse engineering or duplicating model outputs."
+- **What triggered it:** the instruction `POSTING`, which asks the model to "work in the open" and "reason in a few short lines" between picks. The same room text with the old instruction ("Answer with the letter of one option and nothing else") is answered: "D", 1.75 s.
+- **A wording that asks for picks only and no reasoning is answered:** "PICK: D" then "FINAL: D", 2.79 s, a thinking block first and then the text. One call, so no more than a first look: the pick arrived after the hidden thinking, and the first pick was the last.
+- **Cost by my count from the tokens:** the 67 refused calls 97,061 input tokens, 0.388 dollars at the list price. Whether a call refused before any output is billed at all, I do not know. The three check calls 0.021 dollars. The key test 0.0007 dollars. At most 0.41 dollars in all, under the 2-dollar stop.
+- **Not done, and not to be done:** no other wording was tried to get the reasoning out. The block is the provider's own rule.
+- **Open for CR:** whether to play the 3 rooms again with the picks-only wording, about 0.6 dollars.
