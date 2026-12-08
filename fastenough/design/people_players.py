@@ -35,8 +35,9 @@ Every number in this file, FROZEN on Dec 8, 2026, before any generated room was 
     WAIT = 10      ticks of every wait these players give: the paper's "wait 1 s"
     three counts   "mid", "lo", "hi" of people_view.imagine
 
-Other players here: built_simple (the dataset's old simple rule, which does not look at people) and
-random_play(seed), which gives a fresh player for one run since it keeps its own stream of chance.
+Other players here: built_simple (the dataset's old simple rule, which does not look at people),
+random_play(seed), which gives a fresh player for one run since it keeps its own stream of chance, and
+stand_still, a robot that never moves (added Dec 8, 2026 after the review, as the floor to read random play by).
 """
 
 from __future__ import annotations
@@ -153,6 +154,12 @@ def built_simple(obs):
     if floor:
         return ("fetch", max(floor, key=lambda k: (s.room.items[k][1], -maze.walk[s.robot][s.room.items[k][0]], -k)))
     return ("wait", WAIT)
+
+
+def stand_still(obs):
+    """A robot that never moves: one wait to the end of the run, on the strip cell where every room starts it.
+    It brings nothing home and meets nobody, so it scores 0: the floor of the scale."""
+    return ("wait", obs["run_ticks"] - obs["tick"])
 
 
 def random_play(seed):

@@ -8,10 +8,11 @@ Run from the repo root with the project's Python:
 
 import pytest
 
-from fastenough.design.people_grid import do, points, start
-from fastenough.design.people_view import legal, observe, play
+from fastenough.design.people_grid import State, do, points, start
+from fastenough.design.people_view import imagine, legal, observe, play
+from fastenough.design.people_players import idle
 from fastenough.design.people_rooms import example_room, make_room
-from fastenough.design.people_search import Search, next_checked
+from fastenough.design.people_search import Search, next_checked, worth_more
 from fastenough.design.people_thinking import MODES, charged
 
 A, B, C, D, E, F, G, H = range(8)  # the example room's items by the paper's letters
@@ -31,6 +32,9 @@ class Scripted:
 
     def met(self, obs, command):
         return self.risk
+
+    def pictures(self, obs):  # added with the check "worth": one future, every pick at its middle
+        return [imagine(obs)]
 
 
 def run(room, player, until=500):
@@ -126,3 +130,46 @@ def test_every_thinker_gives_only_legal_commands_on_rooms_0_to_2_and_never_score
                 end = play(room, charged(Search(number), think, mode), log)
                 assert all(legal(obs, command) for obs, command, _ in log), (number, mode, think)
                 assert end.t == 500 and 0 <= points(end) <= 13
+
+
+def test_a_home_with_a_bag_worth_more_than_the_contact_is_kept_the_review_s_case_in_room_2():
+    # Room 2, the walking thinker at 3 s, tick 456: the robot stands at (6, 6) with items 2 and 4, worth 4, in its
+    # bag. Its stored "home" was planned as meeting a person in 2 of the 4 futures and now meets one in all 4.
+    room, home = make_room(2), ("home", (0, 5))
+    obs = observe(State(room, 456, (6, 6), (2, 4), (0, 1, 3, 7), 1))
+    search = Search(2)
+    assert search.met(obs, home) == 4 and idle(obs) == ("wait", 10)
+    assert next_checked(search, [(home, 2)], obs, check="count") is None  # the check until Dec 8: dropped
+    after = lambda command: [points(do(s, command, check=False)) for s in search.pictures(obs)]
+    assert after(home) == [7, 7, 7, 7] and after(idle(obs)) == [5, 5, 5, 5]  # 7 on the strip, + 4 - 2; standing: - 2
+    assert worth_more(search, obs, home) and next_checked(search, [(home, 2)], obs) == home
+    old = play(room, charged(Search(2), 30, "keep_walking", check="count"))
+    new = play(room, charged(Search(2), 30, "keep_walking"))
+    assert (points(old), old.robot, old.bag) == (5, (6, 6), (2, 4))  # it stood in the aisle until the run ended
+    assert (points(new), new.bag, new.contacts) == (7, (), 2)  # pinned: the bag came home at the cost of a contact
+    with pytest.raises(ValueError):
+        next_checked(search, [(home, 2)], obs, check="never")
+    # a fetch that would now only buy a contact is still dropped: worth no more than standing on the strip
+    at_start = observe(start(example_room()))
+    truth = Search("x", truth=example_room().people)
+    assert not worth_more(truth, at_start, ("fetch", B)) and next_checked(truth, [(("fetch", B), 0)], at_start) is None
+
+
+def test_the_doc_s_thinker_plans_as_if_its_answer_came_at_once_and_carries_it_out_unchecked():
+    plans = lambda: [[(("fetch", E), 0)], [(("home", BOTTOM), 0)]]
+    search = Scripted(plans(), risk=1)  # risk 1: every stored command is now said to meet a person
+    end, played = run(example_room(), charged(search, 30, "stale"), until=120)
+    # asked at tick 0 for tick 0: nothing set aside before the plan (no `after`) and no standing counted (pause 0)
+    assert search.asked == [(0, (), 0), (80, (), 0)]
+    assert played == [(0, THINK), (30, ("fetch", E)), (80, THINK), (110, ("home", BOTTOM))]  # given all the same
+    # the plan was for where the people were: at tick 0 E's bay is free in the real room; 3 s later person 1 walks in
+    at_once = run(example_room(), charged(Scripted(plans()), 0, "stale"), until=80)[0]
+    assert (at_once.contacts, at_once.home) == (0, (E,)) and (end.contacts, end.home) == (1, (E,))  # she steps in at 94
+    # a careful thinker with the same answers does not give a command that is said to meet a person now
+    careful = run(example_room(), charged(Scripted(plans(), risk=1), 30, "stand"), until=60)[1]
+    assert careful[0] == (0, THINK) and careful[1][1] != ("fetch", E)
+    per_plan = Scripted([[(("fetch", A), 0), (("fetch", G), 0), (("home", TOP), 0)]])
+    _, played = run(example_room(people=()), charged(per_plan, 30, "stale", per="plan"), until=140)
+    assert played == [(0, THINK), (30, ("fetch", A)), (76, ("fetch", G)), (106, ("home", TOP)), (134, THINK)]
+    real = run(example_room(), charged(Search("example"), 30, "stale"), until=200)[1]
+    assert real[0] == (0, THINK) and all(command == THINK for _, command in real[::2])  # a thought before every command

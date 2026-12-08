@@ -29,13 +29,23 @@ THE SETTINGS. Every convention is a named setting of a Room. The defaults:
     look_ahead=0         the built-in wait asks whether a person is on the next cell `look_ahead` ticks from now,
                          and on the tick the robot would arrive. 0: now, the paper's words. 2: the paper helper's
                          script, which let the robot start toward a cell that a person leaves within 0.2 s.
+    step_aside=False     False: NOBODY STEPS ASIDE; A HEAD-ON MEETING IN AN AISLE IS A CONTACT (see below).
+                         True: the robot's body steps aside by itself where it can. The rule is in
+                         people_aside.py. The simulator cannot do it today; whether the task uses it is CR's choice.
     robot_ticks=4 (one cell), pick_ticks=10, person_ticks=6 (one cell), run_ticks=500, bag=3
+                         person_ticks must be above robot_ticks: the built-in wait looks at the next cell now and
+                         on the tick the robot would arrive, and a quicker person could cross it between the looks.
 Rules with no setting, written here so that none is silent:
+    - Nobody steps aside; a head-on meeting in an aisle is a contact. The robot stands behind the built-in wait
+      because her cell is taken, she walks into the robot's cell, and they pass through each other at the cost
+      of one contact. A person never waits for the robot and never walks round it. (step_aside=True changes
+      this for the robot's body only, and only where a side cell is free.)
     - The robot's built-in wait, the same for every player: it does not start a step into a cell where a person
       is now (see look_ahead) or will be on the tick it would arrive. It stands wait_ticks and tries again,
       inside the command. A walk can so stand behind a person until the run ends. The wait is the room's, not
       the player's: it knows where every person truly is and steps next, also one who is about to come in by a
-      staff door while the roster is hidden.
+      staff door while the roster is hidden. Under first="robot" the test of the cell just left is skipped at
+      tick 0, when nobody has moved yet.
     - A contact: a person steps into the cell the robot is on. The person squeezes past, the cost is taken off the
       score and the run goes on. Robot and person may then share the cell; only the step in counts. People never
       enter the strip, so there is no contact there. Two people stepping in on one tick are two contacts.
@@ -57,10 +67,11 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from fastenough.design.maze_map import maze_of
+from fastenough.design.people_aside import do_with_side_steps
 from fastenough.design.people_walk import Crowd, places
 
 RULES = ("robot_ticks", "pick_ticks", "person_ticks", "wait_ticks", "look_ahead", "contact_cost", "pick_range",
-         "pick_step", "roster_shown", "robot_tie", "people_tie", "first", "tie_in_time")
+         "pick_step", "roster_shown", "robot_tie", "people_tie", "first", "tie_in_time", "step_aside")
 
 
 @dataclass(frozen=True)
@@ -85,12 +96,14 @@ class Room:
     tie_in_time: str = "contact"
     look_ahead: int = 0
     pick_step: int = 1
+    step_aside: bool = False
 
     def __post_init__(self):
         letters = lambda order: sorted(order) == sorted("NESW")
         if not (letters(self.robot_tie) and letters(self.people_tie) and self.first in ("people", "robot")
                 and self.tie_in_time in ("contact", "clear") and self.wait_ticks >= 1
-                and 0 <= self.look_ahead <= self.robot_ticks
+                and 0 <= self.look_ahead <= self.robot_ticks and self.person_ticks > self.robot_ticks >= 1
+                and self.step_aside in (True, False)
                 and 1 <= self.pick_range[0] <= self.pick_range[1] and self.pick_step >= 1
                 and not any(end % self.pick_step for end in self.pick_range)):
             raise ValueError("a setting has a value that is not listed at the top of people_grid.py")
@@ -156,6 +169,8 @@ def do(s, command, check=True):
     if why:
         raise ValueError(f"{command!r}: {why}")
     room, (kind, arg) = s.room, command
+    if room.step_aside:  # the same rules with the side step: people_aside.py. Below: "nobody steps aside"
+        return do_with_side_steps(s, command)
     crowd, end, step, look = room.crowd, room.run_ticks, room.robot_ticks, room.look_ahead
     t, r, bag, home, hits = s.t, s.robot, s.bag, s.home, s.contacts
     if kind == "wait":

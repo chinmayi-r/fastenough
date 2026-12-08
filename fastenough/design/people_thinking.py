@@ -1,13 +1,14 @@
 """Thinking time for players of "people walking through the room": what the robot does while its player thinks.
 
-`charged(search, think_ticks, mode, per, sees)` gives a fresh player whose every thought takes `think_ticks`.
+`charged(search, think_ticks, mode, per, sees, check)` gives a fresh player whose every thought takes `think_ticks`.
 `search` is a people_search.Search. The game itself is not changed: a thought is charged by commands the wrapper
 gives ("wait"), and a command under way is still never interrupted. Built the way maze_thinking.py was repaired.
 
 News: a pick has ended since the last plan was made (its length is now shown), or, with the roster hidden, a
 person has come in. That is all that is ever revealed in this task.
 
-The three modes:
+The first three modes are CAREFUL thinkers: each knows how long its thought takes and plans for the moment the
+thought ends. None of them is the doc's "LLM alone". The fourth is.
     "stand"         The robot stands where it is for think_ticks, in an aisle too. How often it thinks is `per`.
     "strip_only"    It thinks only while it stands on the strip, and there only when its plan is used up or there
                     is news. Elsewhere it follows its last plan, and with the plan used up or dropped it goes home
@@ -19,7 +20,15 @@ The three modes:
                     the search plans for the state after them, in each of its guessed futures. The robot does
                     those commands, stands until the answer has come if they were done sooner, and then follows
                     the answer. News that comes during a thought waits for the next thought.
-What a thought is charged for, in mode "stand" (the other two modes always think once for a plan):
+    "stale"         THE DOC'S THINKER (CR's doc, idea 5: "LLM alone: its plan is for where the people were when
+                    it started thinking"). It does not know that it is slow. Its plan is made from what is seen
+                    when the thought begins, as if the answer came at once: for that tick, with no standing
+                    counted before the first command or between commands. The robot stands think_ticks, as in
+                    "stand", and then the answer is carried out as it is: a stored command is NOT checked against
+                    where the people are now (only a command that is no longer legal is dropped). How often it
+                    thinks is `per`, as in "stand". `sees` and `check` are not read. With no plan to follow it
+                    does people_players.idle, like every player here. Added on Dec 8, 2026 after the review.
+What a thought is charged for, in modes "stand" and "stale" (the other two always think once for a plan):
     per="command"   (the default) One thought before every command, as the paper's "thinker everywhere". The
                     player's own picture of itself knows this: it plans with think_ticks of standing before
                     every later command (Search.plan, pause).
@@ -35,10 +44,11 @@ What a standing thinker sees:
 After a thought the first command of the new plan is always given before another thought can begin, so a thinker
 cannot stand thinking for ever.
 
-Every command taken from a stored plan or answer is checked before it is given (people_search.next_checked): it
-must be legal and must meet a person in no more of the guessed futures, as they stand now, than the plan counted
-on. A plan whose next command fails is dropped and the robot does people_players.idle: wait on the strip, or go
-home by a door that is clear.
+Every command a careful thinker takes from a stored plan or answer is checked before it is given
+(people_search.next_checked): it must be legal, and it must meet a person in no more of the guessed futures, as
+they stand now, than the plan counted on, or (check="worth", the default) still be worth more than standing.
+check="count" is the check without the second half, as it was until Dec 8, 2026. A plan whose next command fails
+is dropped and the robot does people_players.idle: wait on the strip, or go home by a door that is clear.
 
 Not modelled: a plan counts no thought to come except under per="command", since the player cannot know when
 news will come. Thoughts are in ticks.
@@ -47,20 +57,21 @@ news will come. Thoughts are in ticks.
 from __future__ import annotations
 
 from fastenough.design.people_grid import do, over
-from fastenough.design.people_view import imagine
+from fastenough.design.people_view import imagine, legal
 from fastenough.design.people_players import idle
-from fastenough.design.people_search import next_checked
+from fastenough.design.people_search import CHECKS, next_checked
 
-MODES = ("stand", "strip_only", "keep_walking")
+MODES = ("stand", "strip_only", "keep_walking", "stale")
 PER = ("command", "plan")
 SEES = ("start", "end")
 
 
-def charged(search, think_ticks, mode, per="command", sees="start"):
+def charged(search, think_ticks, mode, per="command", sees="start", check="worth"):
     """A fresh player for one run: `search` with every thought charged `think_ticks`, in one of MODES.
-    per: one of PER, read by mode "stand" only. sees: one of SEES (see the top of this file)."""
-    if mode not in MODES or per not in PER or sees not in SEES:
-        raise ValueError(f"mode must be one of {MODES}, per one of {PER} and sees one of {SEES}")
+    per: one of PER, read by modes "stand" and "stale". sees: one of SEES. check: one of people_search.CHECKS
+    (see the top of this file)."""
+    if mode not in MODES or per not in PER or sees not in SEES or check not in CHECKS:
+        raise ValueError(f"mode must be one of {MODES}, per one of {PER}, sees one of {SEES}, check one of {CHECKS}")
     memory = {"line": [], "thinking": False, "known": None, "ready": None, "answer": [], "to_do": []}
     seen = lambda obs: tuple((p["id"], len(p["picks_done"])) for p in obs["people"])
     on_strip = lambda obs: obs["map"][obs["robot"][1]][obs["robot"][0]] == "S"
@@ -81,7 +92,7 @@ def charged(search, think_ticks, mode, per="command", sees="start"):
 
     def follow(obs):
         """The next command of the plan if it passes the check; else the plan is dropped and the robot idles."""
-        return next_checked(search, memory["line"], obs) or idle(obs)
+        return next_checked(search, memory["line"], obs, check) or idle(obs)
 
     def plan_when_needed(obs, may_think):
         """One standing thought for a new plan when the plan is used up or there is news, if `may_think`."""
@@ -113,7 +124,7 @@ def charged(search, think_ticks, mode, per="command", sees="start"):
             ask(obs)
         if memory["ready"] is not None:  # a question is out
             if memory["to_do"]:
-                command = next_checked(search, memory["to_do"], obs)
+                command = next_checked(search, memory["to_do"], obs, check)
                 if command:
                     return command
                 memory.update(ready=None, answer=[])  # the old plan failed the check: the answer is for another place
@@ -125,4 +136,19 @@ def charged(search, think_ticks, mode, per="command", sees="start"):
             return strip_only(obs)
         return follow(obs)
 
-    return {"stand": stand, "strip_only": strip_only, "keep_walking": keep_walking}[mode]
+    def stale(obs):
+        """The doc's thinker: the plan is for the world as it was when the thought began, carried out afterwards."""
+        if memory["thinking"]:  # the thought has ended: the answer is used as it is
+            memory["line"], memory["thinking"] = memory["answer"], False
+        elif per == "command" or not memory["line"] or seen(obs) != memory["known"]:
+            memory["answer"], memory["known"] = search.plan(obs), seen(obs)  # no `after`: as if it came at once
+            if think_ticks:
+                memory["thinking"] = True
+                return ("wait", think_ticks)
+            memory["line"] = memory["answer"]
+        if memory["line"] and legal(obs, memory["line"][0][0]):
+            return memory["line"].pop(0)[0]
+        memory["line"] = []
+        return idle(obs)
+
+    return {"stand": stand, "strip_only": strip_only, "keep_walking": keep_walking, "stale": stale}[mode]

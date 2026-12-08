@@ -18,6 +18,8 @@ A, B, C, D, E, F, G, H = range(8)  # the example room's items by the paper's let
 TOP, BOTTOM = (0, 1), (0, 7)
 ONE_AT_D = (Person(40, (10, 1), ((3, 4),), (30,), (10, 7)),)  # walks 12 cells and steps into D's cell at tick 112
 ONE_ON_TOP = (Person(0, (10, 1), ((5, 1),), (60,), (10, 7)),)  # stands on (5, 1) from tick 30 to 96, then walks back
+WEST_ON_TOP = (Person(0, (10, 1), ((2, 5),), (30,), (10, 7)),)  # walks west along the top aisle: (4, 1) at tick 36
+BY_THE_DOOR = (Person(60, (10, 1), ((5, 1),), (30,), (10, 7)),)  # comes in by the upper staff door at tick 60
 
 
 def replay(room, commands):
@@ -189,3 +191,47 @@ def test_time_runs_out_and_commands_that_are_not_legal_are_refused():
         with pytest.raises(ValueError):
             example_room(**wrong)
     assert isinstance(example_room(), Room)
+
+
+def test_nobody_steps_aside_so_a_head_on_meeting_in_an_aisle_is_a_contact():
+    assert example_room().step_aside is False  # the default: the task as built
+    for tie in ("contact", "clear"):
+        room = example_room(people=WEST_ON_TOP, tie_in_time=tie)
+        assert room.crowd.into[(4, 1)] == [36] and room.crowd.into[(3, 1)] == [42]
+        s = replay(room, [("go", (10, 1))])
+        # the robot is on (4, 1) from tick 28 and waits, because she is on (5, 1). At 36 she walks into its cell.
+        assert (s.t, s.robot, s.contacts) == (60, (10, 1), 1)  # they passed through each other: 52 with nobody there
+        s = replay(room, [("wait", 8), ("go", (10, 1))])  # 8 ticks later they meet one cell on, at (3, 1)
+        assert (s.t, s.contacts) == (70, 1)
+    # the built-in wait looks at the next cell now and on arrival: sound only while a person is slower than the robot
+    for ticks in ({"person_ticks": 4}, {"person_ticks": 3}, {"robot_ticks": 6}, {"step_aside": "yes"}):
+        with pytest.raises(ValueError):
+            example_room(**ticks)
+
+
+def test_two_people_stepping_in_on_one_tick_are_two_contacts():
+    line = [("fetch", D), ("wait", 80)]
+    assert replay(example_room(people=ONE_AT_D), line).contacts == 1
+    both = example_room(people=ONE_AT_D * 2)
+    assert both.crowd.into[(3, 4)] == [112, 112] and replay(both, line).contacts == 2
+    assert points(do(replay(both, line), ("home", BOTTOM))) == 0  # D is worth 1, the two contacts cost 4
+
+
+def test_a_person_coming_in_by_the_staff_door_the_robot_stands_on_is_a_contact():
+    for roster in (True, False):  # the same whether or not the player was shown that she would come
+        room = example_room(people=BY_THE_DOOR, roster_shown=roster)
+        s = replay(room, [("go", (10, 1))])
+        assert (s.t, s.robot, s.contacts) == (52, (10, 1), 0) and room.crowd.into[(10, 1)][0] == 60
+        assert do(s, ("wait", 7)).contacts == 0 and do(s, ("wait", 8)).contacts == 1  # she comes in at tick 60
+        assert replay(room, [("go", (10, 7)), ("wait", 20)]).contacts == 0  # on the other staff door nobody comes in
+
+
+def test_home_and_go_to_the_robot_s_own_cell_are_refused():
+    at_door = replay(example_room(people=()), [("home", TOP)])
+    assert at_door.robot == TOP and not legal(observe(at_door), ("home", TOP)) and legal(observe(at_door), ("home", BOTTOM))
+    at_corner = replay(example_room(people=()), [("go", (10, 1))])
+    assert at_corner.robot == (10, 1) and not legal(observe(at_corner), ("go", (10, 1)))
+    assert legal(observe(at_corner), ("go", (10, 7))) and legal(observe(at_door), ("go", (10, 1)))
+    for s, own in ((at_door, ("home", TOP)), (at_corner, ("go", (10, 1)))):
+        with pytest.raises(ValueError):
+            do(s, own)

@@ -27,7 +27,10 @@ UNFAIR and is kept as an upper reference (the foresight reference).
 
 A player that follows a stored plan checks every command before it gives it (`next_checked`): the command must be
 legal, and played in the futures as they are guessed NOW it must meet a person in no more of them than the plan
-counted on when it was made. If not, the whole plan is dropped.
+counted on when it was made, or still leave more points on average than what people_players.idle would do now.
+If not, the whole plan is dropped. The second half was added on Dec 8, 2026 after the review: counting futures
+alone dropped a "home" with a bag worth 4 to stand in an aisle until the run ended (room 2). check="count" is
+the old check, kept as a named setting.
 """
 
 from __future__ import annotations
@@ -39,6 +42,7 @@ from fastenough.design.people_view import imagine, legal
 from fastenough.design.people_players import WAIT, fair_simple, idle
 
 FUTURES, WIDTH, DEPTH = 4, 40, 40
+CHECKS = ("worth", "count")  # how a stored command is checked (next_checked); "worth" is the default
 
 
 class Search:
@@ -114,14 +118,28 @@ class Search:
         return commands[::-1]
 
 
-def next_checked(search, line, obs):
-    """The next command of `line`, taken off its front, if it may be given now and meets a person in no more of
-    the futures (as `search` guesses them now) than the plan counted on. If not, the whole line is dropped.
-    Returns the command, or None when the line is used up or was dropped."""
+def worth_more(search, obs, command):
+    """True if `command`, given now, leaves more points than what people_players.idle would give now, on average
+    over the futures as `search` guesses them now. Points as the game counts them, after the one command."""
+    states = search.pictures(obs)
+    total = lambda given: sum(points(do(s, given, check=False)) for s in states)
+    return total(command) > total(idle(obs))
+
+
+def next_checked(search, line, obs, check="worth"):
+    """The next command of `line`, taken off its front, if it may be given now and passes the check. If not, the
+    whole line is dropped. Returns the command, or None when the line is used up or was dropped.
+    The check, in the futures as `search` guesses them now: the command meets a person in no more of them than
+    the plan counted on; or (check="worth", the default) it is still worth more than standing: `worth_more`.
+    So a "home" is kept when the bag is worth more than the contacts on the way, and a fetch that would only
+    buy a contact is dropped. check="count": the first test alone, the rule until Dec 8, 2026."""
+    if check not in CHECKS:
+        raise ValueError(f"check must be one of {CHECKS}")
     if not line:
         return None
     command, met = line.pop(0)
-    if legal(obs, command) and search.met(obs, command) <= met:
+    if legal(obs, command) and (search.met(obs, command) <= met
+                                or (check == "worth" and worth_more(search, obs, command))):
         return command
     line.clear()
     return None
@@ -144,9 +162,9 @@ def search_player(seed, width=WIDTH, futures=FUTURES, foresight=False, truth=Non
     return player
 
 
-def plan_once_then_fair_simple(seed, width=WIDTH, futures=FUTURES, rule=fair_simple, think_ticks=0):
+def plan_once_then_fair_simple(seed, width=WIDTH, futures=FUTURES, rule=fair_simple, think_ticks=0, check="worth"):
     """A fresh player that plans once over what it sees at tick 0, follows the plan, and then plays fair_simple
-    (or `rule`). It gives up its plan at a command that fails the check (next_checked).
+    (or `rule`). It gives up its plan at a command that fails the check (next_checked; check: one of CHECKS).
     think_ticks: the one thought is charged. The robot stands that long first, and the plan is made at tick 0
     for the moment the thought ends, from what is seen at tick 0."""
     search, memory = Search(seed, width, futures), {}
@@ -157,6 +175,6 @@ def plan_once_then_fair_simple(seed, width=WIDTH, futures=FUTURES, rule=fair_sim
             memory["line"] = search.plan(obs, after=thought)
             if thought:
                 return thought[0]
-        return next_checked(search, memory["line"], obs) or rule(obs)
+        return next_checked(search, memory["line"], obs, check) or rule(obs)
 
     return player

@@ -6,6 +6,12 @@ entry tick and door, exit door, list of stops, the cell they are on, the lengths
 (the paper: a pick's length is revealed when that person walks on), and how long a pick under way has run.
 Hidden: the length of every pick that is under way or to come; only the range is shown, under "rules". With
 roster_shown=False also every person who has not come in yet, and how many there are.
+
+A person's "id": with the roster shown, their place in the roster. With the roster hidden, their place in the
+order of coming in (the earlier place in the roster first among people who come in on one tick), so that the
+ids shown are always 0, 1, 2, ... with no gap, and no id tells that somebody is still to come. A person keeps
+their id for the whole run. (Until Dec 8, 2026 the id was the roster place under a hidden roster too, and a gap
+gave away a person still to come: the review's finding.)
 """
 
 from __future__ import annotations
@@ -16,12 +22,20 @@ from fastenough.design.people_walk import Person, places
 PERSON_KEYS = ("id", "enter_tick", "enter_door", "exit_door", "stops", "cell", "picks_done", "picking_for")
 
 
-def _shown(room, t, number, person):
+def ids(room):
+    """The id shown of every person, by their place in the roster (see the top of this file)."""
+    if room.roster_shown:
+        return list(range(len(room.people)))
+    by_entry = sorted(range(len(room.people)), key=lambda number: (room.people[number].enter_tick, number))
+    return [by_entry.index(number) for number in range(len(room.people))]
+
+
+def _shown(room, t, number, person, shown_id):
     """What is shown of one person at tick t. No pick length that is still to come or under way."""
     cells, begins = room.crowd.walks[number]
     times = list(zip(begins, person.picks))
     running = [t - begin for begin, pick in times if begin <= t < begin + pick]
-    return {"id": number, "enter_tick": person.enter_tick, "enter_door": person.enter_door,
+    return {"id": shown_id, "enter_tick": person.enter_tick, "enter_door": person.enter_door,
             "exit_door": person.exit_door, "stops": person.stops, "cell": cells[t],
             "picks_done": tuple(pick for begin, pick in times if begin + pick <= t),  # shown once they walk on
             "picking_for": running[0] if running else None}
@@ -33,9 +47,11 @@ def observe(s):
     PERSON_KEYS: entry tick and door, exit door, list of stops, the cell they are on now (None: not in the room),
     the lengths of the picks they have finished, and how long a pick under way has run. It holds no length of a
     pick that is under way or to come; the range is under "rules". With the roster hidden it holds nothing about a
-    person who has not come in, not even how many are to come."""
+    person who has not come in, not even how many are to come: the people are listed and numbered in the order
+    they came in (`ids`)."""
     room, maze = s.room, s.room.maze
-    people = [_shown(room, s.t, number, person) for number, person in enumerate(room.people)
+    people = [_shown(room, s.t, number, person, shown_id)
+              for shown_id, number, person in sorted(zip(ids(room), range(len(room.people)), room.people))
               if room.roster_shown or person.enter_tick <= s.t]
     return {"tick": s.t, "run_ticks": room.run_ticks, "robot": s.robot, "contacts": s.contacts,
             "bag": {k: room.items[k][1] for k in s.bag}, "bag_size": room.bag,
