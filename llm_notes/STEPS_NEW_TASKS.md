@@ -70,6 +70,7 @@ Claude goes on with the reading marked "taken" so that CR does not have to answe
 - No ranking of ideas. The work is shown.
 - **The check after every batch.** While Claude prepares the next batch, a helper gets CR's asks word for word, this file, and the batch's result. It answers: was anything she asked skipped or glossed over; was her list of conditions applied (the brief, repeat or new, worth the effort for us and for the people who would write an algorithm for it, real world); is everything in plain from-scratch words with an example and a named task. Its findings go into the next message to CR as they are, and into the Log below with what was fixed.
 - Every message is written for a reader who has forgotten everything.
+- **`ASKS_REGISTER.md` is read at the start of every batch.** It holds every ask of CR's since Dec 7 with repeats merged. A new message of hers is cut into asks and entered there before any work starts.
 
 ## The checks every task and every idea goes through
 
@@ -101,6 +102,9 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
   - Read every message CR typed from Nov 24 to Dec 1 in every chat of this project. They are collected in `G:\iw-thinking-fast\results\next_step_dec07\raw\cr_messages_nov24_dec01.txt`: 147 messages. The dates are Claude's guess at when the task was made; widened if her messages point earlier.
   - CR, Dec 8, 07:30: "wait where is the part where there used to be ment ect and we changes to ferment bake ect?" That part is the night of Nov 29 to 30, when melt was dropped and bake and ferment were chosen. It must be the centre of this step. Its records: her messages of Nov 30, 04:05 to 06:36 UTC, in the collected file; `NOTES.md` entry "Nov 30 (01:40)"; `PLAN.md` section 12.1, "How we got there, in her questions"; and `TIMED_ITEMS_SPEC.md`, which holds the rule in maths and the checklist of 32 things the task has to fulfil, written on her order "make a checklist of every nitpicky objecctives this task has to fulfilll".
   - **Finish line:** a list of lessons under her four headings (the story makes sense; it makes sense for a robot; it really needs slow thinking and fast reaction; by feel and by numbers). Every lesson has a dated quote of hers and an example from the timed task. The message says how many of the 147 messages were about the task.
+
+- [ ] **Step T. What to say to Tom at 11:00 on Dec 8.** Due by 10:15. Asked four times since Dec 7 and missing from this list until `ASKS_REGISTER.md` was made.
+  - **Finish line:** a plain list CR can say out loud in five minutes: what was done since Dec 1, by her and by Liane; the one new finding from earlier papers (five benchmarks with a real clock came out in Oct and Nov 2026); what she is doing next (the tasks, with the checks); the questions for Tom. Every line traceable to a file.
 
 - [ ] **Step 1b. How to get the behaviour CR wants from the AI.** (ask 13) Placed here because it changes how every later step is done.
   - Look up how people who built datasets and benchmarks with AI helpers kept the AI on track, and what Claude's own tools offer for it. Three tools CR named or hinted at: a **skill**, which is a saved set of instructions that every chat loads for one kind of work (example: one called "new task" that holds the checks (a) to (i)); **monitoring**, which is a second AI or an automatic check that reads each result before CR does (example: the fresh helper used since this morning); and standing instructions in the project's `CLAUDE.md` file.
@@ -152,7 +156,12 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
   - Each kept task and each new task in an easy, a middle and a hard setting. Example: fire with 4, 8 and 12 items, or fire that spreads slower and faster.
   - **Finish line:** the three numbers for each task at each level, on 3 rooms on the laptop; a list of the 50-room runs that wait for CR's yes, with how long each takes.
 
-- [ ] **Step 8. One page on the whole dataset.** Not asked by CR. Only if she wants it.
+- [ ] **Step 8. For every task, what was done for fire, and Liane's experiments on top.** (register entry 4) Missing from this list until `ASKS_REGISTER.md` was made.
+  - CR, Dec 7: "can you replicate every slide for every task in the google doc?" and "then liane stuff on top to". Example: fire has scores for the small fast model Jev, for the strong slow model Opus at a pretended speed and at its real speed, and for a written program; Liane added a curve of score against thinking time.
+  - Needs AI model runs, so money and CR's yes. Before any price: the list is cut to what a reader of the dataset needs, because CR called the earlier 130 to 190 dollar proposals "bloated".
+  - **Finish line:** for each task, which of these pieces exist, which are worth running and why, the cost from a 3-room trial, and CR's yes or no.
+
+- [ ] **Step 9. One page on the whole dataset.** Not asked by CR. Only if she wants it.
 
 ## Log
 
@@ -162,3 +171,4 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
 - Dec 8, 07:26. Fixed in this rewrite: step 0 added; a finish line on every step; the three guesses flagged with the reading taken; the checks listed once as (a) to (h); a word list and one line per task; the case for removals moved after the new ideas; step 8 marked as not asked; the earlier findings carried in. **Not changed, against the helper's advice:** each idea of step 4 is still built as it passes, because CR wrote "only one? thats nothig. cant you do the rest of the idea doc one by one?" in answer to an offer to build one task. The rule for when an idea is not built is now written out.
 - Dec 8, 07:31. CR asked where the night was when melt was dropped for bake and ferment, why it was not in this list, and which order is better. It was not in the list because the list was written before the history was read. Step 1 done: 147 messages read, 23 lessons. Step 4 changed: nothing is built until every idea has been attacked on paper and shown side by side. The earlier line "Not changed, against the helper's advice" is withdrawn: the helper was right.
 - Dec 8, 07:32. CR added asks 12 and 13. Steps 1b and 1c added, before step 2.
+- Dec 8, 07:35. `ASKS_REGISTER.md` made from every message CR typed since Dec 7 in both chats. It showed two asks missing from this list: what to say to Tom (asked four times) and the fire pieces plus Liane's experiments for every task (asked twice). Added as step T and step 8.
