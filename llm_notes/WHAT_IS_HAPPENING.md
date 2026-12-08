@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 10:15 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 10:31 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -16,10 +16,12 @@ Last updated: Tue Dec 8 2026, 10:15 (Eastern time). Your meeting with Tom and Li
 ## Right now
 
 - **Nothing that costs money is running.** No AI model is being called.
-- **A reviewer helper is checking the maze build** (started 10:07). It reads the code against the paper design, checks that no player can see what it should not, checks that the tests are real tests, and tries a wider search on 3 rooms. Its file will be `G:\iw-thinking-fast
+- **A fixer helper is applying the maze reviewer's ten must-fix items** (started 10:32). It may not tune anything on scores. It ends with 3 rooms at two cart speeds.
 esults	asks_dec08
 eview_maze_build.md`.
-- **A second reviewer helper is checking the falling-object build** (started 10:15). Its file will be `G:\iw-thinking-fastesults	asks_dec08eview_bench_build.md`.
+- **A second reviewer helper is checking the falling-object build** (started 10:15). Its file will be `G:\iw-thinking-fast
+esults	asks_dec08
+eview_bench_build.md`.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -59,6 +61,13 @@ None of these blocks the free work above. They can wait until after 11:00.
   - Plan once at the start, then the simple rule: 0.54.
   - A thinker that takes 3 seconds a thought and stands wherever it is: 0.00, caught in 3 of 3. One that thinks only on the safe strip: 0.69.
   - A thinker that keeps walking its old plan while it thinks: 0.00, caught in 3 of 3. The paper attack had predicted it loses nothing. The builder says its version may be too literal.
+- **The review (back 10:30, file `G:\iw-thinking-fastesults	asks_dec08eview_maze_build.md`):**
+  - The rules are sound. No player can see the coming calls, the seed or the tie draws.
+  - **"No gap" is the setting, not a weak search.** At this cart speed the best anyone reaches is 11 of 13 points, which is two full bags. The simple rule already gets 10 or 11. A much wider search found nothing better.
+  - **With a faster cart a gap opens.** Cart at 0.5 seconds a square (robot 0.4), same 3 rooms: search program 27 of 39 points (0.69), simple rule 18 (0.46). Three rooms, so a lead and not a result.
+  - **The keep-walking thinker was built wrongly.** It acted on an answer worked out for another place. Its 0.00 means nothing. Being fixed.
+  - Under random ties the search trusted one guess of how a tie falls and was caught for it in one room. Being fixed.
+  - Ten must-fix items in all, before any 50-room run.
 - **Two cautions from the builder:** the search is narrow and lost to a rule in one room; and the builder changed the simple rule's clock check after seeing the example room, which lifted it from 6 to 11 of 13. Both versions are kept as players.
 - **My choices for the build** are in `ASSUMPTIONS.md`, entry A132. The builder's own 29 choices are in its report and are added after the review.
 
@@ -120,6 +129,9 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **10:31. The builders' own choices are in one file:** `llm_notes/BUILDER_CHOICES_DEC08.md` (29 for the maze, 27 for the falling object). `ASSUMPTIONS.md`, entry A133.
+- **10:32. Fixer helper started on the maze.**
+- **10:30. The review of the maze build came back.** See the maze part above.
 - **10:15. Reviewer started on the falling-object build.**
 - **10:13. The falling-object task's grid version came back from its builder.** 25 tests pass. See its part above.
 - **10:07. Reviewer started on the maze build.**
