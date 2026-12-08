@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 11:06 (Eastern time).
+Last updated: Tue Dec 8 2026, 11:30 (Eastern time).
 
 ## Words used here
 
@@ -16,7 +16,6 @@ Last updated: Tue Dec 8 2026, 11:06 (Eastern time).
 ## Right now
 
 - **Nothing that costs money is running.** No AI model is being called.
-- **The maze task is running on 50 rooms** (rooms 100 to 149, started 11:06, laptop on mains, no cost, on your "Yes, run them"). Nine runs at once: the cart at four speeds, each with ties settled at random and in a fixed order, and one run with no cart at all. Every player in each. Outputs go to `fastenough/design/results/maze_rooms_100/`. My guess is 15 to 30 minutes; my last guess was far too long.
 esults	asks_dec08
 eview_maze_build.md`.
 esults	asks_dec08
@@ -79,6 +78,25 @@ eview_maze_build.md`):**
   - **A warning from the repair helper:** when ties are settled at random, the search program is weak. In one room it scored 6 of 13 points where the simple rule scored 11. So I run both ways of settling ties, and the gap between search and simple rule should be read from the fixed-order runs until you decide.
 - **Two cautions from the builder:** the search is narrow and lost to a rule in one room; and the builder changed the simple rule's clock check after seeing the example room, which lifted it from 6 to 11 of 13. Both versions are kept as players.
 - **My choices for the build** are in `ASSUMPTIONS.md`, entry A132. The builder's own 29 choices are in its report and are added after the review.
+
+## The maze task: numbers on 50 rooms (11:28)
+
+Grid version, rooms 100 to 149, which nobody had looked at. Laptop, no cost, 22 minutes. Details and limits: `NOTES.md`, last section. One row per player and room: `fastenough/design/results/maze_rooms_100/`.
+
+- **The cart's speed decides whether planning pays.** The robot takes 0.4 seconds a square.
+  - Cart at 0.5 seconds a square: simple rule 0.43, search program 0.67. **The search program is 0.24 above the simple rule** (95 % interval 0.20 to 0.28, better in 48 of 50 rooms, worse in none).
+  - Cart at 0.6, 0.7 and 0.8 seconds a square: the lead is only 0.08 to 0.09. For example at 0.6: simple rule 0.74, search program 0.82.
+  - No cart at all: 0.91 and 0.96.
+- **Random play scores 0.00** and is caught in every room. The dataset's old simple rule, which does not look at the cart, is caught in every room too.
+- **No short rule beats the simple rule.** The two short rules from the paper score 0.35 and 0.37 at the fast cart.
+- **Thinking again during the run beats planning once** by 0.18 at the fast cart.
+- **A player that needs 3 seconds a thought, at the fast cart:**
+  - if it stands wherever it is: 0.04, caught in 44 of 50 rooms;
+  - if it thinks only in the safe area: 0.46, the same as the simple rule;
+  - **if it keeps walking its old plan while it thinks: 0.56. That is 0.13 above the simple rule.**
+- So the maze needs planning, and a player that never stands still in an aisle. It does not need a fast answer. At 10 seconds a thought the walking thinker is back at the simple rule (0.45).
+- Settling ties at random or in a fixed order changes these numbers by 0.02 or less.
+- **Limits:** one run; grid version only; the repaired code was not reviewed a second time; the speed with the gap was found by running four speeds and reading the result, and all four are reported.
 
 ## The falling-object task: first numbers on 50 rooms (11:03)
 
@@ -166,6 +184,8 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **11:30. The slide deck in `results/slides_dec08_mine` has the 50-room numbers for both new tasks,** and one new slide with a chart of the two side by side (11 slides now).
+- **11:28. The maze task ran on 50 rooms at four cart speeds.** See its part above.
 - **11:06. The maze repair came back; its 50-room runs started.**
 - **11:03. The falling-object task ran on 50 rooms.** See its part above. The slide deck in `results/slides_dec08_mine` has the numbers.
 - **11:00. The falling-object repair came back; its 50-room runs started.**
