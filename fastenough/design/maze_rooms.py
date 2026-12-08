@@ -103,11 +103,23 @@ def make_room(room_number, layout=None, bag=3, called=4, follower_ticks=6, time_
     comes from random.Random(room_number), drawn in one fixed order, so a change of bag, called, follower_ticks,
     time_scale or a setting leaves the shelves, values, start cells and the order of the calls as they were.
 
+    WHICH NUMBERS ARE FOR WHAT. This numbering is the coordinator's choice of Dec 8, 2026, to be confirmed by CR:
+        0 to 2        seen during building, by the builder, the reviewer and the fixer, with every player. So was
+                      the example room. Smoke trials only; never part of a result.
+        100 to 149    the fifty measured rooms, ten of each maze. Not played by anyone before the measured run.
+        150 to 199    kept back. They must not be played until CR says so.
+    A room is a pure function of its number, so nothing in the code can stop a player from making it: the numbers
+    above are a rule for the people and programs that run trials, not a lock.
+
     layout       one of NAMES; None: layout number room_number modulo 5, so 50 rooms are 10 of each maze
     called       how many of the 8 items are called during the run (0, 4 or 6: none, half, three quarters). Call n
                  comes at tick 50 n, moved by up to 10 ticks either way: "about every 5 seconds from second 5"
-    time_scale   a whole number that multiplies every duration (robot step, follower step, pick, run, call ticks):
-                 the attack's time dial, which leaves the planning problem the same cell for cell
+    time_scale   a whole number that multiplies every duration of the room: robot step, follower step, pick, run,
+                 call ticks and follower_offset. This is the attack's time dial. The game is then the same cell
+                 for cell: the same commands, with every wait multiplied too, lead through the same cells at
+                 time_scale times the ticks, under tie="random" as well (the tie draws are counted by the
+                 follower's steps). What does NOT grow with it: the waits the players give (10, 4 and 2 ticks) and
+                 a thinker's think_ticks. So a player may choose otherwise at another time_scale.
     follower     False: no follower in the room, as a control
     settings     tie, first, contact, robot_tie, follower_offset (see maze_grid.py)
 
@@ -130,5 +142,7 @@ def make_room(room_number, layout=None, bag=3, called=4, follower_ticks=6, time_
     shift = [rng.randrange(-10, 11) for _ in VALUES]
     ticks = {k: (50 * (n + 1) + shift[n]) * time_scale for n, k in enumerate(order[:called])}
     items = {k: (cells[k], values[k], ticks.get(k, 0)) for k in range(len(VALUES))}
+    if "follower_offset" in settings:
+        settings["follower_offset"] *= time_scale
     return Room(rows, items, robot, cart if follower else None, bag, follower_ticks * time_scale, 4 * time_scale,
                 10 * time_scale, 500 * time_scale, seed=room_number, **settings)

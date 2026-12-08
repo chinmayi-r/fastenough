@@ -1,76 +1,114 @@
 """Thinking time for players of the follower in the maze: what the robot does while its player thinks.
 
-`charged(planner, think_ticks, mode)` gives a fresh player whose every thought takes `think_ticks`. `planner` maps
-an observation to a list of commands, for example maze_search.plan. A player that gives one command can be used
-as `lambda obs: [player(obs)]`. The game itself is not changed: a thought is charged by commands the wrapper
+`charged(planner, think_ticks, mode, per)` gives a fresh player whose every thought takes `think_ticks`. `planner`
+maps an observation to a list of commands, for example maze_search.plan. A player that gives one command can be
+used as `lambda obs: [player(obs)]`. The game itself is not changed: a thought is charged by commands the wrapper
 gives ("wait"), and a command under way is still never interrupted.
 
 The three modes:
-    "stand"         Before every command the robot stands where it is for think_ticks, in an aisle too. The
-                    planner is then shown the world as it is when the thought ends, and its first command is done
-                    (the timed task's rule: the agent decides for the state it will be in when the thought ends).
+    "stand"         The robot stands where it is for think_ticks, in an aisle too. The planner is then shown the
+                    world as it is when the thought ends (the timed task's rule: the agent decides for the state
+                    it will be in when the thought ends). How often it thinks is the setting `per`, below.
     "strip_only"    It thinks only while it stands on the strip, and there only when its plan is used up or an item
                     lies on the floor that its plan did not know ("news"). A thought is as in "stand". Elsewhere
                     it follows its last plan, and with the plan used up it goes home to think.
     "keep_walking"  With no plan to follow it is "strip_only". With a plan and news, anywhere, it puts the question
-                    at once with what it sees at that moment, and the robot goes on with its old plan meanwhile.
-                    The answer is taken up the first time the player is asked think_ticks or more later. It was
-                    worked out for the place and tick of the question, so it is stale by think_ticks or more.
-                    Commands at its start that the old plan has done meanwhile are not done again, and commands
-                    that may no longer be given are skipped. News that comes during a thought waits for the next.
-With no plan to follow, every mode does maze_players.idle: wait 2 ticks on the strip, go home from anywhere else.
+                    at once, and the robot goes on with its old plan meanwhile. The question is put for the state
+                    in which the answer will be used: the player plays its old plan forward in its own copy of the
+                    rules (`imagine`) to the first command that ends think_ticks or more later, and the planner is
+                    shown that state, with the floor as known at the question. The answer is taken up the first
+                    time the player is asked think_ticks or more later. News that comes during a thought waits for
+                    the next thought.
+What a thought is charged for, in mode "stand" (the other two modes always think once for a plan):
+    per="plan"      (the default) One thought when a new plan is made: when the plan is used up, was dropped, or
+                    there is news. No thought while the plan's commands are followed.
+    per="command"   One thought before every command, and only the first command of each answer is used. This was
+                    the build's first behaviour.
+    Why there is a choice: the paper design's player was asked about 20 times a run and thought at each ask; its
+    commands were whole fetches. The search's plans here are short hops from junction to junction, 29 to 76
+    commands a run (the review), so per="command" charges more thoughts than the design counted, and per="plan"
+    fewer: 2 to 5 a run in rooms 0 to 2 (the fixer's count, strip_only and keep_walking; a thinker that stands in
+    the aisles was caught after 2 or 3 thoughts either way). The default was chosen by the coordinator on Dec 8,
+    2026, for CR to confirm.
 
-Not modelled: a thinker that predicts where it will be when its answer arrives and plans from there. The attack's
-own background thinker planned from the true state at the moment the answer was due, which a real one cannot see.
+Every command taken from a stored plan or answer is checked before it is given (maze_search.next_safe): it must be
+legal and must hold in the player's own copy of the rules (maze_ties.holds: not caught, whichever way the ties
+fall). A plan or answer whose next command fails is dropped, and the robot does maze_search.fall_back: go home by
+a way that cannot fail or by a door it can reach, or flee, as the simple rule does; wait 2 ticks on the strip.
+With no plan to follow, every mode does the same.
+
+Not modelled: the copy of the rules knows no call to come, and under tie="random" it plays the old plan forward
+with one guess of the ties. So the state the answer was made for can differ from the state it is used in; the
+check above is what stops a stale answer. Thoughts are in ticks and do not grow with a room's time_scale.
 """
 
 from __future__ import annotations
 
-from fastenough.design.maze_players import idle
-from fastenough.design.maze_search import next_legal
+from fastenough.design.maze_grid import do, imagine, observe, over
+from fastenough.design.maze_search import fall_back, next_safe
 
 MODES = ("stand", "strip_only", "keep_walking")
+PER = ("plan", "command")
 
 
-def charged(planner, think_ticks, mode):
-    """A fresh player for one run: `planner` with every thought charged `think_ticks`, in one of MODES."""
-    if mode not in MODES:
-        raise ValueError(f"mode must be one of {MODES}")
-    memory = {"line": [], "thought": False, "known": set(), "ready": None, "answer": [], "since": []}
+def charged(planner, think_ticks, mode, per="plan"):
+    """A fresh player for one run: `planner` with every thought charged `think_ticks`, in one of MODES.
+    per: one of PER, read by mode "stand" only (see the top of this file)."""
+    if mode not in MODES or per not in PER:
+        raise ValueError(f"mode must be one of {MODES} and per one of {PER}")
+    memory = {"line": [], "thought": False, "known": set(), "ready": None, "answer": []}
 
     def think_first():
         """True on the ask where a standing thought begins (the caller then waits); False once it is paid for."""
         memory["thought"] = not memory["thought"] and think_ticks > 0
         return memory["thought"]
 
-    def stand(obs):
-        if think_first():
-            return ("wait", think_ticks)
-        return next_legal(planner(obs), obs) or idle(obs)
+    def follow(line, obs):
+        """The next command of `line` if it passes the check; else the line is dropped and the robot falls back."""
+        return next_safe(line, obs) or fall_back(obs)
 
-    def strip_only(obs):
-        on_strip = obs["map"][obs["robot"][1]][obs["robot"][0]] == "S"
+    def plan_when_needed(obs, may_think):
+        """One standing thought for a new plan when the plan is used up or there is news, if `may_think`."""
         news = any(k not in memory["known"] for k in obs["items"])
-        if on_strip and (news or not memory["line"]):
+        if may_think and (news or not memory["line"]):
             if think_first():
                 return ("wait", think_ticks)
             memory["line"], memory["known"] = planner(obs), set(obs["items"])
-        return next_legal(memory["line"], obs) or idle(obs)
+        return follow(memory["line"], obs)
+
+    def stand(obs):
+        if per == "plan":
+            return plan_when_needed(obs, True)
+        if think_first():
+            return ("wait", think_ticks)
+        return follow(planner(obs), obs)
+
+    def strip_only(obs):
+        return plan_when_needed(obs, obs["map"][obs["robot"][1]][obs["robot"][0]] == "S")
+
+    def foresee(obs, until):
+        """What the player expects to see when a thought begun now ends: its old plan played forward in its own
+        copy of the rules to the first command that ends at tick `until` or later. None if the copy is caught."""
+        s, line = imagine(obs), list(memory["line"])
+        while s.t < until and not over(s):
+            s = do(s, follow(line, observe(s)))
+        seen = observe(s)  # the copy holds no call to come and nothing banked before: both are put back
+        return None if s.caught else {**seen, "calls_left": obs["calls_left"], "banked": obs["banked"] + seen["banked"]}
 
     def keep_walking(obs):
+        def take_up():
+            if memory["ready"] is not None and obs["tick"] >= memory["ready"]:  # the answer has come
+                memory["line"], memory["ready"] = memory["answer"], None
+
+        take_up()
         news = any(k not in memory["known"] for k in obs["items"])
         if memory["ready"] is None and memory["line"] and news:  # the question is put; the robot walks on
-            memory["answer"], memory["ready"] = planner(obs), obs["tick"] + think_ticks
-            memory["since"], memory["known"] = [], set(obs["items"])
-        if memory["ready"] is not None and obs["tick"] >= memory["ready"]:  # the answer has come
-            answer, done, same = memory["answer"], memory["since"], 0
-            while same < min(len(answer), len(done)) and answer[same] == done[same]:
-                same += 1  # the answer begins with commands the old plan has done meanwhile: not done again
-            memory["line"], memory["ready"] = answer[same:], None
+            ahead = foresee(obs, obs["tick"] + think_ticks)
+            memory["answer"], memory["ready"] = (planner(ahead) if ahead else []), obs["tick"] + think_ticks
+            memory["known"] = set(obs["items"])
+            take_up()  # only a thought of no length is ready at once
         if memory["ready"] is None and not memory["line"]:
             return strip_only(obs)
-        command = next_legal(memory["line"], obs) or idle(obs)
-        memory["since"].append(command)
-        return command
+        return follow(memory["line"], obs)  # the answer's first command is checked here like every other
 
     return {"stand": stand, "strip_only": strip_only, "keep_walking": keep_walking}[mode]

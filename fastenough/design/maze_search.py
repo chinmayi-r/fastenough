@@ -8,7 +8,16 @@ more and takes longer. WIDTH was set to 40 for speed on the laptop, not for stre
 
 What the search knows: the items on the floor and in the bag, the map, the follower's rule. It does not know the
 calls to come. Only with foresight=True is it told them, which is UNFAIR and is kept as an upper reference.
-Under tie="random" it cannot know the room's draws either; it plans with a stream of its own (see imagine).
+Under tie="random" it cannot know the room's draws either; it plans with a stream of its own (see imagine), which
+is one guess of the ties. So under tie="random" the first command of every plan must also hold whichever way the
+ties fall (maze_ties.holds: not caught during it, and a way home that cannot fail is left after it). A player that
+follows a stored plan checks each command the same way before giving it (next_safe), and a player with no plan
+that holds starts the way home that cannot fail (fall_back). Under a fixed tie order `plan` is as it was.
+
+A known weakness under tie="random", for CR: only the first command is held to that. The rest of each plan is
+still built on one guess of the ties, and a new guess is made at every ask, so one plan can undo the last. In
+room 2 at follower speed 6 the search walked about for 13 seconds with two items in its bag and brought home 6 of
+13 (8 with the guard switched off; the simple rule 11). One seen room, the fixer's smoke trial: not a result.
 """
 
 from __future__ import annotations
@@ -17,6 +26,7 @@ from collections import defaultdict
 
 from fastenough.design.maze_grid import do, imagine, legal, on_floor, over
 from fastenough.design.maze_players import fair_simple, gap, idle
+from fastenough.design.maze_ties import holds, way_home
 
 WIDTH = 40  # lines of play kept at every tick
 
@@ -26,6 +36,7 @@ def plan(obs, width=WIDTH, calls=None):
     Lines of play are grouped by the tick they have reached, and tick by tick the best `width` of a group are
     played on by every command: fetch each item on the floor, go to each junction or door that can be reached
     without passing another, wait 10 ticks. Best is the most value on the strip, then the earliest tick.
+    Under tie="random" a line may only begin with a command that holds whichever way the ties fall.
     calls: UNFAIR, the calls to come as maze_grid.unfair_calls gives them; None for every fair player."""
     root = imagine(obs, calls)
     room, maze = root.room, root.room.maze
@@ -48,6 +59,8 @@ def plan(obs, width=WIDTH, calls=None):
             commands = [("fetch", k) for k in on_floor(s)] if len(s.bag) < room.bag else []
             commands += [("go", cell) for cell in maze.near[s.robot]] + [("wait", 10)]
             for command in commands:
+                if line is None and room.tie == "random" and not holds(root, command):
+                    continue  # the first command of a line: the guess of the ties is not trusted for it
                 after = do(s, command, check=False)
                 longer = (line, command)
                 if (worth(after.home), -after.t) > best[:2]:
@@ -61,23 +74,37 @@ def plan(obs, width=WIDTH, calls=None):
     return commands[::-1]
 
 
-def next_legal(line, obs):
-    """Take commands off the front of `line` until one may be given now. Returns it, or None if the line is used up."""
-    while line:
-        command = line.pop(0)
-        if legal(obs, command):
-            return command
+def next_safe(line, obs):
+    """The next command of `line`, taken off its front, if it may be given now and holds (maze_ties.holds, in the
+    copy of the rules built from `obs`): it cannot get the robot caught, whichever way the ties fall. If not, the
+    whole line is dropped. Returns the command, or None when the line is used up or was dropped."""
+    if not line:
+        return None
+    command = line.pop(0)
+    if legal(obs, command) and holds(imagine(obs), command):
+        return command
+    line.clear()
     return None
+
+
+def fall_back(obs):
+    """What a player that searches does with no plan that holds. Under tie="random", in the maze: the first
+    command of the way home that cannot fail (maze_ties.way_home), if there is one. In every other case `idle`:
+    wait 2 ticks on the strip; elsewhere go home by a door it can reach, or flee, as the simple rule does."""
+    s = imagine(obs)
+    careful = s.room.tie == "random" and s.robot not in s.room.maze.on_strip
+    return (way_home(s) if careful else None) or idle(obs)
 
 
 def search_player(obs, width=WIDTH, foresight=False, calls=None):
     """The search program: it plans again every time it is asked and gives the first command of the plan. With no
-    plan worth following it does `idle` (waits on the strip, or goes home).
+    plan worth following it does `fall_back` (waits on the strip, or goes home). Under tie="random" that first
+    command holds whichever way the ties fall (see plan).
     foresight=True: UNFAIR. It must then be handed `calls`, the calls to come, by whoever runs the game."""
     if foresight and calls is None:
         raise ValueError("foresight needs the calls to come: pass calls=unfair_calls(state)")
     line = plan(obs, width, calls if foresight else None)
-    return line[0] if line else idle(obs)
+    return line[0] if line else fall_back(obs)
 
 
 def _plan_once(width, then):
@@ -86,17 +113,20 @@ def _plan_once(width, then):
     def player(obs):
         if "line" not in memory:
             memory["line"] = plan(obs, width)
-        return next_legal(memory["line"], obs) or then(obs)
+        return next_safe(memory["line"], obs) or then(obs)
 
     return player
 
 
 def plan_once_then_stand(width=WIDTH):
     """A fresh player that thinks at tick 0 only: it plans over what it sees then, follows the plan, and then
-    stands where it is, 10 ticks at a time."""
-    return _plan_once(width, lambda obs: ("wait", 10))
+    stands on the strip, 10 ticks at a time. It gives up its plan at a command that no longer holds (next_safe);
+    if that leaves it in the maze it first goes home (fall_back), since standing in an aisle is only caught."""
+    on_strip = lambda obs: obs["map"][obs["robot"][1]][obs["robot"][0]] == "S"
+    return _plan_once(width, lambda obs: ("wait", 10) if on_strip(obs) else fall_back(obs))
 
 
-def plan_once_then_fair_simple(width=WIDTH):
-    """A fresh player that plans at tick 0 over what it sees, follows the plan, and then plays fair_simple."""
-    return _plan_once(width, fair_simple)
+def plan_once_then_fair_simple(width=WIDTH, rule=fair_simple):
+    """A fresh player that plans at tick 0 over what it sees, follows the plan, and then plays fair_simple (or
+    `rule`). It gives up its plan at a command that no longer holds (next_safe)."""
+    return _plan_once(width, rule)

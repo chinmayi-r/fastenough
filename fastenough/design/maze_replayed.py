@@ -7,6 +7,10 @@ remembers something between commands.
 
 SPARE = (4, 10): the two clock allowances in ticks of the author's script (it had (2, 5) of its 0.2 s ticks). The
 author tried six pairs and the attack calls that tuning. They are used by these three rules only.
+
+Under the fixed tie orders of the two documents these rules play as the scripts did. Under tie="random" they
+share the guard of maze_players.py: safe_now, home_command and flee_command count every way the follower's ties can
+fall, which the scripts did not do (they had fixed ties).
 """
 
 from __future__ import annotations

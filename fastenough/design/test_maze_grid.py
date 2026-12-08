@@ -86,6 +86,24 @@ def test_who_moves_first_on_one_tick_is_a_setting():
         assert caught or (s.robot, s.follower) == ((6, 1), (5, 1))
 
 
+def test_the_follower_s_offset_and_the_robot_s_tie_are_settings():
+    def follower_after(ticks, **settings):  # the follower walks west along the top aisle, toward a robot that stands
+        room = Room(LAYOUTS["one_ring"], {}, robot=(2, 1), follower=(10, 1), tie="NESW", **settings)
+        return do(start(room), ("wait", ticks)).follower[0]
+    assert [follower_after(t) for t in (5, 6, 11, 12)] == [10, 9, 9, 8]  # offset 0: it steps at ticks 6, 12, 18
+    assert [follower_after(t, follower_offset=3) for t in (2, 3, 8, 9)] == [10, 9, 9, 8]  # offset 3: at 3, 9, 15
+    assert [follower_after(t, follower_offset=-1) for t in (4, 5, 10, 11)] == [10, 9, 9, 8]  # offset -1: at 5, 11
+    assert [follower_after(t, follower_offset=6) for t in (5, 6, 12)] == [10, 9, 8]  # a whole step later: as offset 0
+    for order, first_cell in (("NESW", (2, 3)), ("SWNE", (2, 5)), ("WSEN", (2, 5)), ("ENWS", (2, 3))):
+        # from (2, 4) to (10, 4) it is 14 cells round the top and 14 round the bottom: the robot's tie decides
+        one_step = Room(LAYOUTS["one_ring"], {}, robot=(2, 4), follower=None, robot_tie=order, run_ticks=4)
+        assert do(start(one_step), ("go", (10, 4))).robot == first_cell
+        whole = Room(LAYOUTS["one_ring"], {}, robot=(2, 4), follower=None, robot_tie=order)
+        assert (do(start(whole), ("go", (10, 4))).t, do(start(whole), ("go", (10, 4))).robot) == (56, (10, 4))
+    with pytest.raises(ValueError):
+        example_room(robot_tie="north")
+
+
 def test_ties_between_ways_and_between_doors_follow_the_setting():
     def after_wait(tie, robot, ticks, seed=0):
         room = Room(LAYOUTS["one_ring"], {}, robot=robot, follower=(10, 4), tie=tie, seed=seed)

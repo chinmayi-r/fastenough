@@ -8,13 +8,16 @@ Numbers marked "design" or "attack" are from results/tasks_dec08/designs_round2.
 are reproduced here. Numbers marked "pinned" are this build's own, written down so a change is noticed.
 """
 
+import csv
+import random
 from functools import partial
 
 import pytest
 
+from fastenough.design import maze_players
 from fastenough.design.maze_grid import Room, imagine, legal, observe, on_floor, play, score, start, unfair_calls
-from fastenough.design.maze_players import (built_simple, fair_simple, fair_simple_direct_home, nearest_safe,
-                                            random_play, safe_now)
+from fastenough.design.maze_players import (built_simple, fair_rule, fair_simple, fair_simple_direct_home,
+                                            nearest_safe, random_play, safe_now)
 from fastenough.design.maze_replayed import author_simple, four_line_rule, lure_rule
 from fastenough.design.maze_report import PLAYERS, main, report
 from fastenough.design.maze_rooms import example_room, make_room
@@ -103,7 +106,7 @@ def test_the_search_program_on_the_example_room():
 
 def test_thinking_time_is_charged_in_three_ways():
     planner = partial(plan, width=20)
-    stood, end, line = run(charged(planner, 30, "stand"), **AUTHOR)
+    stood, end, line = run(charged(planner, 30, "stand", per="command"), **AUTHOR)
     assert stood == 0 and end.caught  # design, part 7: a thinker that stands 3 s wherever it is scores 0, caught
     assert [command for command, _ in line[0::2]] == [("wait", 30)] * len(line[0::2])  # a thought before every command
     for mode in ("strip_only", "keep_walking"):
@@ -111,11 +114,15 @@ def test_thinking_time_is_charged_in_three_ways():
         end = play(example_room(**AUTHOR), charged(planner, 30, mode), log)
         thoughts = [obs for obs, command, _ in log if command == ("wait", 30)]
         assert thoughts and all(obs["robot"][0] == 0 for obs in thoughts)  # it stands to think on the strip only
-        assert not end.caught and score(end) > 0.5  # pinned
+        assert not end.caught and score(end) > 0.5  # pinned, on this one room and one tie order. That says little:
+        # the review of Dec 8 found the walking thinker caught in rooms 0 to 2 while this line passed. What it does
+        # in those rooms, and why, is asserted in test_maze_thinking.py.
     free = run(partial(search_player, width=20), **AUTHOR)
-    assert run(charged(planner, 0, "stand"), **AUTHOR)[2] == free[2]  # a thought of no length: the free search
+    assert run(charged(planner, 0, "stand", per="command"), **AUTHOR)[2] == free[2]  # a thought of no length: the free search
     with pytest.raises(ValueError):
         charged(planner, 30, "run")
+    with pytest.raises(ValueError):
+        charged(planner, 30, "stand", per="hop")
 
 
 def test_every_player_returns_only_legal_commands_on_three_generated_rooms():
@@ -142,3 +149,54 @@ def test_the_report_refuses_a_sweep_and_gives_one_plain_line_per_player(capsys):
     lines = []
     results = report({0: make_room(0)}, width=6, show=lines.append)
     assert len(lines) == len(PLAYERS) == len(results) and all("mean score" in line and "Caught in" in line for line in lines)
+    assert all("of 13 (best found with foresight: " in line and " of 13 points" in line for line in lines)
+
+
+def test_the_report_writes_one_row_for_each_player_and_room_and_has_the_asked_switches(capsys, tmp_path):
+    assert main(["--rooms", "1", "--first-room", "150"]) == 2 and "kept back" in capsys.readouterr().out
+    out = tmp_path / "trial.csv"
+    done = main(["--rooms", "1", "--first-room", "2", "--width", "2", "--follower-ticks", "5", "--time-scale", "2",
+                 "--margin", "3", "--per", "command", "--out", str(out)])
+    said = capsys.readouterr().out
+    assert done == 0 and "Rooms 2 to 2" in said and "Time scale 2" in said and "Not a result" in said
+    with open(out, newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == len(PLAYERS) == len({row["player"] for row in rows})  # one row for each player and room
+    assert {(row["room"], row["layout"]) for row in rows} == {("2", "close_doors")}
+    for row in rows:
+        assert row["total"] == "13" and 0 <= int(row["points"]) <= 13 and row["caught"] in "01"
+        assert (row["follower_ticks"], row["robot_ticks"], row["run_ticks"], row["time_scale"]) == ("10", "8", "1000", "2")
+        assert (row["tie"], row["margin"], row["per"], row["width"], row["follower"]) == ("random", "3", "command", "2", "1")
+    best = {row["room"]: row["points"] for row in rows if row["player"].startswith("UNFAIR")}
+    assert all(row["best_with_foresight"] == best[row["room"]] for row in rows)  # the ceiling stands beside every player
+    assert main(["--rooms", "1", "--width", "2", "--no-follower", "--follower-ticks", "8"]) == 0
+    alone = capsys.readouterr().out
+    assert "NO FOLLOWER" in alone and "Caught in 1 of 1" not in alone  # the control: nobody can be caught
+
+
+def test_random_play_has_a_stream_of_its_own_and_the_margin_is_a_setting_of_the_fair_rule(monkeypatch):
+    obs = observe(start(make_room(0)))
+    picks = [random_play(seed)(obs) for seed in range(40)]
+    assert picks == [random_play(seed)(obs) for seed in range(40)] and len(set(picks)) > 5  # a seed fixes its choices
+    options = [("fetch", k) for k in sorted(obs["items"])] + [("go", cell) for cell in obs["junctions"] + obs["doors"]
+                                                              if cell != obs["robot"]] + [("wait", 10)]
+    assert picks != [random.Random(seed).choice(options) for seed in range(40)]  # not the stream that makes room `seed`
+    log = []
+    play(make_room(0), fair_simple, log)
+    for seen, command, _ in log:
+        s = imagine(seen)
+        floor = on_floor(s) if len(s.bag) < s.room.bag else []
+        safe = {margin: {k for k in floor if safe_now(s, k, margin, "one_stop")} for margin in (1, 2, 3)}
+        assert safe[3] <= safe[2] <= safe[1]  # a wider margin never makes more items safe
+        assert fair_rule()(seen) == command and fair_rule(2)(seen) == command  # the margin of THE simple rule is 2
+
+    def handed(rule):
+        """Which margin and clock check `rule` hands to safe_now, asked at the start of room 0."""
+        asked = []
+        monkeypatch.setattr(maze_players, "safe_now", lambda s, k, margin=None, home=None: asked.append((margin, home)))
+        rule(obs)
+        return set(asked)
+
+    assert handed(fair_simple) == handed(nearest_safe) == {(2, "one_stop")}  # the frozen rules: always 2 cells
+    assert handed(fair_simple_direct_home) == {(2, "direct")}
+    assert handed(fair_rule(3)) == {(3, "one_stop")} and handed(fair_rule(1, home="direct")) == {(1, "direct")}

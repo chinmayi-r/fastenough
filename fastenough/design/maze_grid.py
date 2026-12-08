@@ -13,10 +13,11 @@ Commands, each a pair. A command runs to its end and is never interrupted; the p
 THE SETTINGS. Every convention the design left unwritten is a named setting of a Room. The defaults:
     tie="random"        The follower's choice between equally short ways, and between two doors when the robot on
                         the strip is equally far from both. "random": by chance, from a stream fixed by the room's
-                        seed (one draw per tick for a way, one draw per run for the door). Or the four letters in a
-                        fixed order, such as "NESW" (the design author's) or "WSEN": the follower takes the first
-                        direction in the string that is a shortest way, and of two doors the one lying further in
-                        the direction of the first letter that tells them apart ("NESW": the upper door).
+                        seed (one draw per step of the follower for a way, one draw per run for the door; the
+                        steps are counted, not the ticks). Or the four letters in a fixed order, such as "NESW"
+                        (the design author's) or "WSEN": the follower takes the first direction in the string that
+                        is a shortest way, and of two doors the one lying further in the direction of the first
+                        letter that tells them apart ("NESW": the upper door).
     first="follower"    Who moves first when both step on one tick. "follower" (the author's): it steps toward the
                         cell the robot is leaving, then the robot steps. "robot": the robot steps, then the follower.
     contact="ends"      "ends": robot and follower on one cell end the run, the bag is lost, the strip's items count.
@@ -195,7 +196,8 @@ def observe(s):
 def imagine(obs, calls=None):
     """A state in a copy of the rules built from an observation alone, for a player to try commands on with `do`.
     The copy holds the items on the floor and in the bag and no call to come. Under tie="random" its ties are
-    settled by a stream of the player's own, named by the tick: the room's draws cannot be read from it.
+    settled by a stream of the player's own, named by the tick: the room's draws cannot be read from it. That is
+    one guess; maze_ties.outcomes plays a command under every way the ties can fall.
     calls: UNFAIR, for the foresight reference only. {k: (cell, value, tick)} as unfair_calls gives them."""
     items = {k: (cell, value, 0) for k, (cell, value) in obs["items"].items()}
     items.update({k: (None, value, 0) for k, value in obs["bag"].items()})
