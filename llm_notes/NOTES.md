@@ -2621,3 +2621,29 @@ What it says, with its limits:
   2. Under the real clock almost no room is below the line. There are also far fewer calls a room (about 6 against 16 to 18), because each slow call eats game time. Which calls dropped out is not known from these rows.
   3. Glass and combo get much longer answers (285 to 451 tokens a call). Opus thinks longer on them.
   4. Limits: the 100-token line comes from 37 calls of one morning with a different instruction wording than the stored runs. A room average hides the mix inside the room. To count single answers, the per-answer files on Della are needed.
+
+## Dec 8 (11:00 to 11:03): the falling-object task on 50 rooms of the grid version. First numbers on rooms nobody had looked at.
+
+**Laptop on mains. No model, no cost. Grid version only, no simulator. Rooms 100 to 149. On CR's "Yes, run them".** Code at commit 7e5da36 (after the review's nine fixes; not reviewed a second time). Command, once per setting: `python -m fastenough.design.bench_report --allow-sweep --rooms 50 --first 100` with `--no-auto-grab`, `--no-auto-grab --pair-overlap 1.0`, or `--take-early`. Outputs with every room's score: `fastenough/design/results/bench_rooms_100/`. Each setting took 1 to 2.5 minutes. One run per player and room; random play is the mean of 20 plays a room.
+
+The task: 5 flasks on a shaking bench, each tips at a moment shown only as a range; a flask must be grabbed in its one second of wobble; 5 plain items on the floor; 50 seconds. The version played here is the one where a flask can only be caught as it tips (the paper helper's change), except in setting D.
+
+- **Setting B, the player must give the grab itself (`auto_grab` off).**
+  - Random play 0.003. The dataset's old simple rule, which knows nothing of the bench: 0.307.
+  - Fair simple rule 0.541. Short rule 0.634.
+  - Search program: 0.678 with 4 new futures at every question; 0.719 with 8 futures fixed per run, searching every 2 s. The second setting was named before these rooms were played.
+  - With the tipping moments known (unfair, upper reference): 0.861.
+  - **Search program (second setting) minus fair simple rule: +0.178, 95 % interval +0.146 to +0.213, better in 45 rooms and worse in 1.** Minus the short rule: +0.085, +0.061 to +0.109, better in 38, worse in 4.
+  - Plan once at the start, then the fair simple rule: 0.460. Thinking again beats it by +0.259, +0.226 to +0.293.
+  - **A search that takes 3 seconds a thought caught 0 of 250 flasks,** in all four versions of it (stands or keeps going, knows it is slow or not). Scores 0.142 to 0.304. The one that keeps going is below the fair simple rule in 50 of 50 rooms, by 0.237.
+- **Setting A, as first built (the grab happens by itself when the robot stands under a flask).**
+  - Fair simple rule 0.541, short rule 0.634, search 0.702 and 0.716, foresight 0.861. Search minus fair simple rule +0.175 (+0.141 to +0.208).
+  - A 3-second search that keeps going scores 0.526 to 0.540, level with the fair simple rule (-0.015, -0.045 to +0.015). So in this setting a slow player loses nothing, as the review said.
+- **Setting C, the player must grab and two neighbouring flasks tip together.** Fair simple rule 0.530, short rule 0.592, search 0.635 and 0.684, foresight 0.831. Search minus fair simple rule +0.154 (+0.122 to +0.187). 3-second thinkers again catch 0 of 250.
+- **Setting D, the doc's own wording (a flask may be taken before it tips).** Old simple rule 0.806, fair simple rule 0.905, short rule 0.984, search 0.995 to 0.998. Nothing to gain.
+
+What it says, with its limits:
+
+1. In setting B the task has both sides at once, on these 50 rooms: a search program is clearly above the simple rule and above the short rule, and a player that needs 3 seconds an answer cannot catch anything. No built task had shown both.
+2. The gap to the simple rule has its mean above 0.15 and the low end of its interval just under it (0.146).
+3. Limits. One run, 50 rooms, grid version only; nothing is built in the simulator. The repaired code was not reviewed a second time. The short rule was tuned by the paper helper on the example room. The search's better setting was chosen from a look at rooms 0 to 2. Which rule is THE simple rule is CR's choice. Whether the player may be made to give the grab itself is CR's choice. Thinking times other than 3 s were not run on these rooms.
