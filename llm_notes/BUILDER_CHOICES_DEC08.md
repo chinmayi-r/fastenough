@@ -49,7 +49,7 @@ The cart is called "the follower" in the code.
 28. A thinker that thinks only on the strip thinks when its plan is used up or when an item lies on the floor that its plan did not know.
 29. A thinker that keeps walking asks only on such news, skips answer commands its old plan already did, and stands on the strip to think when it has no plan. **The reviewer found this player was built wrongly** (it acts on an answer worked out for another place). It is being fixed.
 
-**Coordinator's choice, added Dec 8, 10:32:** rooms 0 to 2 and the example room have been seen during building. Measured rooms are to be numbers 100 to 149; rooms 150 to 199 are kept back until CR says so.
+**Coordinator's choice, added Dec 8, 10:30:** rooms 0 to 2 and the example room have been seen during building. Measured rooms are to be numbers 100 to 149; rooms 150 to 199 are kept back until CR says so.
 
 ## The falling-object task (the doc's task 6). Files `fastenough/design/bench_*.py`
 
