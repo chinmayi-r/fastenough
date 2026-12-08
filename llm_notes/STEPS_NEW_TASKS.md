@@ -70,6 +70,8 @@ Claude goes on with the reading marked "taken" so that CR does not have to answe
 - No ranking of ideas. The work is shown.
 - **The check after every batch.** While Claude prepares the next batch, a helper gets CR's asks word for word, this file, and the batch's result. It answers: was anything she asked skipped or glossed over; was her list of conditions applied (the brief, repeat or new, worth the effort for us and for the people who would write an algorithm for it, real world); is everything in plain from-scratch words with an example and a named task. Its findings go into the next message to CR as they are, and into the Log below with what was fixed.
 - Every message is written for a reader who has forgotten everything.
+- **No yes/no for free work** (CR, Dec 8, 09:00: "i thought i said provent the constant yes yes yes"). Claude says in one line what it starts and starts it. It asks only for: money, a Della run, taking a task out, a branch that is not CR's own, the vault, sending a message. Several paid things are brought as one ask with one total.
+- **`WHAT_IS_HAPPENING.md` is updated in every batch** (CR, Dec 8, 09:00: "will i get updats on what happenng in a md log or somehitng everytie everythin imp happens?"). It says what is running now, what waits on CR, what was done today, where new tasks stand, and the money spent.
 - **`ASKS_REGISTER.md` is read at the start of every batch.** It holds every ask of CR's since Dec 7 with repeats merged. A new message of hers is cut into asks and entered there before any work starts.
 
 ## The checks every task and every idea goes through

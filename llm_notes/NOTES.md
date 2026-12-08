@@ -2590,3 +2590,34 @@ What it says, with its limits:
 1. Asked for a first pick and then a better one, Opus gives one pick. On this wording there is no early answer to stop at.
 2. "Opus takes about 3 seconds" is a mix of two kinds of call, about half a second and about two and a half. Opus at low effort already decides, call by call, whether to think.
 3. Limits: 37 calls, one morning, network time inside every number, a new wording of the instruction, time charged by hand. Whether the stored 50-room runs show the same two kinds of call has not been looked at; their games hold the seconds of every call.
+
+## Dec 8 (09:00 to 09:05): a free look at the stored Opus runs. Two speeds when time is free; nearly always thinking under the real clock.
+
+**No model was called. Laptop, stored result rows only.** Asked by CR ("Yes, look") after the rerun above.
+
+- **The question.** The rerun showed two kinds of Opus call: without a thinking block (14 output tokens, about 0.5 s) and with one (224 output tokens at the median, about 2.5 s). Do the stored 50-room runs show the same mix?
+- **What could be looked at.** The file with one line per answer exists only on Della, which is down. The laptop holds one row per room: calls, seconds and output tokens, summed. So single answers cannot be counted. What can be counted: rooms whose average is under 100 output tokens a call. A room like that must hold calls without thinking, because in the rerun every thinking call used at least 100 output tokens and every other call used 14.
+- **Numbers** (run: calls, seconds a call, output tokens a call, rooms under 100 tokens a call out of 50). Source: the per-room rows of each stored run under `fastenough/research/fire/results/`; read by a one-off script, not kept.
+  - Time free or charged at 0.15 s:
+    - `opus_run50_fire`: 780 calls, 2.34 s, 150 tokens, 13 rooms.
+    - `think_fire_0s` (Liane's set-time runs, 0 s): 898, 2.01 s, 122, 18 rooms.
+    - `think_fire_0.5s`: 670, 2.30 s, 152, 15 rooms.
+    - `think_burst_0s`: 921, 1.98 s, 116, 21 rooms.
+    - `think_alarm_0s`: 1255, 2.72 s, 183, 7 rooms.
+    - `think_combo_0s`: 1469, 4.00 s, 312, 0 rooms.
+    - `think_glass_0s`: 2654, 4.88 s, 416, 2 rooms.
+  - Real clock, or a long set time:
+    - `opus_run50_fire_measured`: 299, 3.36 s, 255, 2 rooms.
+    - `real_fire`: 314, 2.98 s, 218, 2 rooms.
+    - `real_alarm`: 354, 2.98 s, 214, 1 room.
+    - `real_glass`: 314, 3.64 s, 285, 2 rooms.
+    - `real_combo`: 303, 3.54 s, 272, 0 rooms.
+    - `real_burst`: 337, 2.71 s, 192, 3 rooms.
+    - `real_lockdown`: 324, 3.11 s, 224, 3 rooms.
+    - `think_fire_1.5s`: 446, 2.95 s, 210, 4 rooms. `think_fire_3s`: 304, 3.25 s, 244, 1 room. `think_fire_5s`: 228, 3.18 s, 232, 4 rooms.
+  - `tasks_opus_alarm`: 315, 2.86 s, 204. `tasks_opus_glass`: 237, 5.31 s, 451. (Rooms under 100 not counted for these two.)
+- **What it says, with its limits.**
+  1. When time is free on the fire task and on burst, a quarter to four tenths of the rooms average below what one thinking call needs. That fits the mix seen in the rerun: many quick calls, some slow.
+  2. Under the real clock almost no room is below the line. There are also far fewer calls a room (about 6 against 16 to 18), because each slow call eats game time. Which calls dropped out is not known from these rows.
+  3. Glass and combo get much longer answers (285 to 451 tokens a call). Opus thinks longer on them.
+  4. Limits: the 100-token line comes from 37 calls of one morning with a different instruction wording than the stored runs. A room average hides the mix inside the room. To count single answers, the per-answer files on Della are needed.
