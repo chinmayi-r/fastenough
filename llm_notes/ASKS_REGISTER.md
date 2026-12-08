@@ -50,13 +50,20 @@ Started Dec 8, 2026, 07:40, on CR's question: "i have asked you to consider lot 
 
 17. **Research to inform the new task ideas.**
     - Asked: this chat, Dec 8, 07:46: "any way of doing research to inform better?"
-    - Where: a helper started Dec 8 on how other benchmarks, human studies and planning work choose and grade tasks that need both reaction and thought. File: `G:\iw-thinking-fastesults	asks_dec08esearch_for_task_ideas.md`.
+    - Where: a helper started Dec 8 on how other benchmarks, human studies and planning work choose and grade tasks that need both reaction and thought. File: `G:\iw-thinking-fast
+esults	asks_dec08
+esearch_for_task_ideas.md`.
 18. **Who builds the ideas once they are decided.**
     - Asked: this chat, Dec 8, 07:46: "after new ideas are decided someone will make them? like a new round of subagent each on one ideas construction and tests on della?" Close to entry 16.
     - Answered in chat Dec 8: yes, one builder per idea, an enforcer on each, the 50-room check on Della. Open: CR's standing yes for free Della runs of new tasks.
 19. **Pick one of Tom's research asks and try it now.**
     - Asked: this chat, Dec 8, 07:46: "should we snap and try one of them which on if so?" Close to entry 7.
     - Answered in chat Dec 8 with a pick and reasons. Open: CR's yes to about 1 dollar.
+
+20. **Build the doc's own ideas under a looser bar, but not blindly.** Asked: this chat, Dec 8, 09:15 ("is there nothing in ideas doc that can be done?"), 09:38 ("did you see the tasks on the daoc can you implement sany??") and 09:40: "wiat tho if they are truly irrelevent disregard, but basially whatever restrictions given, make them a bit looser for ideas llreasy in doc. i dont mean the quantitative stuff on how good a benchmark task is like random low planner high reflex middle ect, i mean is this good to implement ocnditions. dont implement blindly tho". This reopens entry 1.
+    - Claude's reading: for an idea already in the doc, the paper tests on whether it is good to implement (a fast moment, thinking that does not fit in the first second, not an offshoot of fire, a strict real-world story, separate difficulty dials) are written down but do not block the build. The three numeric conditions stay and are measured on the built grid version. An idea that adds nothing is skipped and the reason is told to her.
+    - "Not blindly": rules on one page first; one line on which pressure from the doc's list it adds; a 3-room trial before any sweep.
+    - Where: `STEPS_NEW_TASKS.md`, step 4 (reopened) and the Log.
 
 ## Standing rules, not tasks
 

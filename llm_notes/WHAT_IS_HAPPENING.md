@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 09:38 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 09:40 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -30,9 +30,12 @@ esults	asks_dec08\doc_ideas_B.md`.
 
 ## What happens next, without asking you
 
-1. The builder returns. A fresh helper reviews the code and the tests.
-2. I show you what the built maze does on 3 rooms, and bring ONE ask for the 50-room runs (free, but a sweep).
-3. When the two helpers on the Google Doc ideas return, I read their files and show you what stands.
+**New rule from you at 09:40:** for ideas already in your Google Doc, the "is this good to implement" tests are looser. The three numeric conditions stay. Nothing is built blindly. (Step 4b in `STEPS_NEW_TASKS.md`.)
+
+1. The two helpers on the doc's ideas return with rules on one page for each idea. They were told at 09:40 not to drop an idea for lacking a fast moment.
+2. For each idea that is not irrelevant I start a builder for its grid version, then a reviewer. Order: 9 slippery patch, 12 hidden part, 13 no second try, 5 people walking, 7 person waiting, 6 falling object.
+3. The maze builder returns. A fresh helper reviews the code and the tests.
+4. I show you every built task on 3 rooms, and bring ONE ask for the 50-room runs of all of them (free, but a sweep).
 
 ## Waiting for you (only things I may not decide)
 
@@ -74,6 +77,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **09:40. Your new rule written down:** a looser bar for the doc's own ideas, numbers kept, nothing built blindly. Both helpers on the doc's ideas told.
 - **09:38. You asked: "did you see the tasks on the daoc can you implement sany??"** I read the Google Doc's task list in full (before, I had worked from short names). Answer given in chat: the maze being built is the doc's task 11 plus Tom's chaser; tasks 5, 9, 12, 13 can be built on the grid version and are built as each paper test returns; task 6 needs a walk that can be cut short; task 8 is on the grid already and waits on your choice of clock.
 - **09:34. Builder helper started for the maze task's grid version.**
 - **09:31. The talk list for Tom has the maze result** in its section 5, with a "do not say" line.
