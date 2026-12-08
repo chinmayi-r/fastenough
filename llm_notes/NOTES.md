@@ -2552,3 +2552,5 @@ CR, Dec 8, to "Go ahead with the stop-early trial with Opus on 3 rooms, about 1 
 **The trial, to run on Della:** fire task, rooms 0 to 2, 8 items, Opus at low effort, each call charged 0.15 s so that the rooms play as in the stored Opus row; the real seconds of every call and every pick are logged. Spending cap 2 dollars in the process.
 
 **Not done:** the trial itself. Scoring each pick with the search program on the grid. Cutting the model at a pick.
+
+- **07:53: the trial was not sent.** The Della session refused the message: "SSH authentication failed: all configured authentication methods failed". It needs CR to log in again. The brief is kept in `G:\iw-thinking-fastesults	asks_dec08\della_brief_posting_trial.md`. Nothing paid has run.
