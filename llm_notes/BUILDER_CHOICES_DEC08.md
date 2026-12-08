@@ -102,3 +102,35 @@ The cart is called "the follower" in the code.
 10. The report prints both "fair simple rule" and "short rule" and says that which one is THE simple rule is CR's choice.
 11. Some combinations of switches are tested with fewer players, to keep the tests short.
 
+## The hidden-room task (the doc's task 12). Files `fastenough/design/cupboard_*.py`
+
+**Rooms**
+1. In generated rooms a cupboard's zone is the straight aisle its bay opens onto. This gives 3 to 5 zones, and a zone can hold one cupboard, which then tells nothing about any other. The example room keeps the paper's three zones.
+2. Hidden room number n is maze room number n: same shelves, values and start cells, with every item there from the start. What the cupboards hold comes from a random stream of its own.
+3. In the example room with the cart, the cart starts where it does in the maze example.
+
+**Rules of the game**
+4. "Take k" walks to cupboard k if the robot is not there. A full bag does not stop an opening. Opening a cupboard twice is refused. An opening cut short shows nothing.
+5. "Go" takes junctions only, "home" takes doors only.
+6. Ties, who moves first and what contact does are the maze task's defaults.
+7. The player sees the points on the strip and which opened cupboards still hold their item. It does not see the value really in the room.
+
+**Players that never search**
+8. "Time is short" counts the full pick. The paper's script counted it at its expected length, which can strand a full bag. This makes both rules stronger. Chosen before any generated room.
+9. With the cart, the short rule gets the same "safe now" check as the simple rule, and both behave on the strip as the maze's simple rule does.
+10. Between cupboards that count the same: fewer ticks first, then the lower number.
+11. The dataset's old simple rule goes home after every single item.
+12. Random play picks among open, take, both doors, every junction, and a wait of 1 second.
+
+**Search**
+13. It is not the paper's search. It follows one fixed order of visits over 8 guessed fillings; only the taking depends on what is found. It does not weigh both outcomes of the next opening.
+14. **Two changes to the search were made after the builder saw the example room with the cart,** before any generated room: it keeps its line and plans again only after an opening, when the line is used up, or when a command fails its check; and it compares lines by time reached.
+15. 8 guesses, 20 lines, steps of 2 seconds: set for speed.
+16. The guesses come from a stream named by what has been opened, not by the room number.
+17. With the contents known and random ties, it plans over 8 guesses of how the cart's ties fall.
+
+**Thinking and the report**
+18. "News" is any opening. A thinker that keeps walking supposes each cupboard it will open meanwhile is full if its chance is one half or more.
+19. The report has one thought length at a time, 3 seconds by default.
+20. The refusal of kept-back rooms has no override.
+

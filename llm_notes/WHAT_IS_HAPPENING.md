@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 11:57 (Eastern time).
+Last updated: Tue Dec 8 2026, 12:05 (Eastern time).
 
 ## Words used here
 
@@ -20,8 +20,10 @@ esults	asks_dec08
 eview_maze_build.md`.
 esults	asks_dec08
 eview_bench_build.md`.
-- **Two builder helpers are writing the next two tasks from your doc** (started 11:31): task 5, people walking through the maze (`fastenough/design/people_*.py`), and task 12, part of the room hidden behind cupboard doors (`fastenough/design/cupboard_*.py`). New files only, tests and 3 rooms, no sweeps. For the hidden room the clock under it is a switch: the maze's cart (my default) or a short run with no cart. That choice is yours.
-- **A second reviewer is checking the two measured tasks** (started 11:57): it recomputes every 50-room number in the notes, the log and the slides, checks that the repairs were done, and tests the two headline claims about slow thinkers. Its file will be `G:\iw-thinking-fastesults	asks_dec08\second_review_two_tasks.md`.
+- **A builder helper is still writing the doc's task 5, people walking through the maze** (`fastenough/design/people_*.py`).
+- **A reviewer is checking the hidden-room build** (started 12:05). Its file will be `G:\iw-thinking-fastesults	asks_dec08eview_cupboard_build.md`.
+- **A second reviewer is checking the two measured tasks** (started 11:57): it recomputes every 50-room number in the notes, the log and the slides, checks that the repairs were done, and tests the two headline claims about slow thinkers. Its file will be `G:\iw-thinking-fast
+esults	asks_dec08\second_review_two_tasks.md`.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -78,6 +80,18 @@ eview_maze_build.md`):**
   - **A warning from the repair helper:** when ties are settled at random, the search program is weak. In one room it scored 6 of 13 points where the simple rule scored 11. So I run both ways of settling ties, and the gap between search and simple rule should be read from the fixed-order runs until you decide.
 - **Two cautions from the builder:** the search is narrow and lost to a rule in one room; and the builder changed the simple rule's clock check after seeing the example room, which lifted it from 6 to 11 of 13. Both versions are kept as players.
 - **My choices for the build** are in `ASSUMPTIONS.md`, entry A132. The builder's own 29 choices are in its report and are added after the review.
+
+## The hidden-room task (the doc's task 12) is built on the grid version (12:05), not reviewed yet
+
+- **What it is:** the maze, but every item sits in a closed cupboard. Yesterday's list says what each cupboard held. Some aisles were emptied overnight. The robot has to open a cupboard to see what is left, and one look tells it something about the other cupboards in that aisle.
+- **Two clocks under it, as a switch:** the maze's cart follows the robot (my default), or there is no cart and the run is only 30 seconds.
+- **Files:** `fastenough/design/cupboard_*.py`, eight code files and three test files. New files only. 31 tests pass; I ran them myself. On GitHub on your branch, marked "not reviewed".
+- **It reproduces the paper example** (no cart): simple rule 5 of 8 points, short rule 6, search program 6, with the contents known 7.
+- **First look, 3 rooms only, so not a result:**
+  - No cart: simple rule 0.59, search program 0.74, with the contents known 0.80.
+  - With the cart: simple rule 0.49, search program 0.44. **The search program is below the simple rule.** With the contents known only 0.67.
+- **The builder's own cautions:** its search is weak and is not the paper's search; it changed the search twice after seeing the example room with the cart; opening and taking costs 2 seconds of standing, so with the cart even perfect knowledge gets only 15 of 24 points; some aisles hold a single cupboard, and then a look tells nothing about any other.
+- The builder's 20 own choices are in `BUILDER_CHOICES_DEC08.md`.
 
 ## The maze task: numbers on 50 rooms (11:28)
 
@@ -184,6 +198,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **12:05. The hidden-room task's grid version came back from its builder; a reviewer started on it.** 31 tests pass.
 - **11:57. Second review started on the maze and the falling object** (the repairs and the 50-room numbers).
 - **11:31. Builders started for the doc's task 5 (people walking) and task 12 (hidden room).**
 - **11:30. The slide deck in `results/slides_dec08_mine` has the 50-room numbers for both new tasks,** and one new slide with a chart of the two side by side (11 slides now).
