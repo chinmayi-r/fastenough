@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 11:30 (Eastern time).
+Last updated: Tue Dec 8 2026, 11:31 (Eastern time).
 
 ## Words used here
 
@@ -20,16 +20,15 @@ esults	asks_dec08
 eview_maze_build.md`.
 esults	asks_dec08
 eview_bench_build.md`.
+- **Two builder helpers are writing the next two tasks from your doc** (started 11:31): task 5, people walking through the maze (`fastenough/design/people_*.py`), and task 12, part of the room hidden behind cupboard doors (`fastenough/design/cupboard_*.py`). New files only, tests and 3 rooms, no sweeps. For the hidden room the clock under it is a switch: the maze's cart (my default) or a short run with no cart. That choice is yours.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
 
-Your rule of 09:40: for ideas already in your Google Doc the "is this good to implement" tests are looser, the three numeric conditions stay, nothing is built blindly.
-
-1. The maze builder and the falling-object builder return. A fresh helper reviews each.
-2. Then the doc's task 5 (people walking) and task 12 (part of the room hidden) are built on the maze's code.
+1. The two builders return. A fresh helper reviews each build, as for the maze and the falling object.
+2. After the reviews and repairs I bring ONE ask for their 50-room runs.
 3. Then task 9 (slippery patch) and task 13 (no second try, as a switch).
-4. I show you every built task on 3 rooms, and bring ONE ask for the 50-room runs of all of them.
+4. Still open on the two measured tasks: a second review of each repaired build, and the 3D simulator.
 
 ## Waiting for you (only things I may not decide)
 
@@ -184,6 +183,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **11:31. Builders started for the doc's task 5 (people walking) and task 12 (hidden room).**
 - **11:30. The slide deck in `results/slides_dec08_mine` has the 50-room numbers for both new tasks,** and one new slide with a chart of the two side by side (11 slides now).
 - **11:28. The maze task ran on 50 rooms at four cart speeds.** See its part above.
 - **11:06. The maze repair came back; its 50-room runs started.**
