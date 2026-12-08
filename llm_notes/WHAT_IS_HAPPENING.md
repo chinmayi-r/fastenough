@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 10:34 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 10:47 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -92,7 +92,9 @@ eview_maze_build.md`):**
   - Plan once at the start, then the simple rule: 0.58.
   - A search that takes 3 seconds a thought scored 0.18 if the robot stands while it thinks and 0.52 if it keeps doing its old plan. **I wrote here at 10:15 that this shows being slow costs. The review showed that is wrong;** see "The review" below.
 - **The doc's own wording** ("an object about to fall", which may be taken before it tips): every player scores 0.88 to 1.00 and nothing is ever caught as it tips. Built as a switch.
-- **The review (back 10:34, file `G:\iw-thinking-fastesults	asks_dec08eview_bench_build.md`):**
+- **The review (back 10:34, file `G:\iw-thinking-fast
+esults	asks_dec08
+eview_bench_build.md`):**
   - The rules are coded soundly. The 25 tests pass and the paper's numbers come out exactly.
   - **No player has to be fast, as built.** The command "fetch this flask" makes the robot stand under the flask and grab by itself when it wobbles. A player that thinks once for 10 seconds scores 0.55 and catches 6 of 15 flasks. With no thinking time it scores 0.58 and catches the same 6. So the doc's line "LLM alone: any model call is too slow" is not true of this build.
   - The two slow players in the builder's report were built badly: they did not know they were slow, and their plans opened with wasted walks. Their low scores say little.
@@ -144,6 +146,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **10:47. A new version of the slide deck, made by me on your word ("you please do"):** `G:\iw-thinking-fastesults\slides_dec08_mine\preview.html`, ten slides. No names, no dates, plain wording. New: a slide on the maze in the shape of the old fire slide, a picture for the Opus rough-answer slide, a picture for the stopped-early slide. The questions and next-steps slides are removed. The other chat's deck in `slides_dec08` is untouched, and the online copy is not updated.
 - **10:34. The review of the falling-object build came back, and corrected me:** as built, no player has to be fast. A fixer helper started.
 - **10:31. The builders' own choices are in one file:** `llm_notes/BUILDER_CHOICES_DEC08.md` (29 for the maze, 27 for the falling object). `ASSUMPTIONS.md`, entry A133.
 - **10:30. Fixer helper started on the maze.**
