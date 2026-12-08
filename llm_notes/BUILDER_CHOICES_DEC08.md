@@ -195,3 +195,24 @@ Four things the builder found that CR should see before any measured run:
 41. An added row: one thought of 3 seconds at the start, then its plan, then the simple rule.
 42. The report shows thinkers at 3 seconds only.
 43. The report has two comparison rows for the script's version of the rules.
+
+## The people-walking task: choices of the helper that repaired it (Dec 8)
+
+1. When people are shown only as they come in, a person's number is their place in the order of entry.
+2. A stored command is kept when it leaves more points than doing nothing would, on average over the guessed futures. A "home" that would meet two people can still be dropped.
+3. The search program is played under three seeds; the report prints the lowest and highest sum.
+4. The report refuses rooms 100 to 149 without the sweep flag and rooms 150 to 199 without a second flag.
+5. "Stands still" is one wait to the last tick.
+6. A person must be slower than the robot; the room refuses otherwise.
+7. The doc's "LLM alone" thinker thinks before every command, and its commands are checked only for being legal, not against where people are now.
+8. The side step: the robot's body moves to the first free aisle cell beside it that is not on the person's way, the time is charged, and it steps back afterwards. It does not step aside twice in a row. In a dead end there is no side cell, so it is a contact as before.
+9. Under "steps aside", the report names the dataset's old simple rule as the row nearest the doc's "Reflex alone". That is the helper's reading.
+
+Rules the review found that no one had listed:
+- Nobody steps aside by default, so a head-on meeting is always a contact.
+- Plan once is not the paper's player: it plans at the same width as the search and then plays the simple rule.
+- The search's own numbers: ranking weights 0.9 and 0.003, one line kept per 2 seconds, never three waits in a row.
+- A dropped plan can leave the robot standing in an aisle with a full bag until the run ends.
+- A pick's length is shown at the tick the pick ends.
+- Players are handed the room number as their seed.
+

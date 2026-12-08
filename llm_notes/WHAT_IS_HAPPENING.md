@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 12:49 (Eastern time).
+Last updated: Tue Dec 8 2026, 12:59 (Eastern time).
 
 ## Words used here
 
@@ -16,7 +16,6 @@ Last updated: Tue Dec 8 2026, 12:49 (Eastern time).
 ## Right now
 
 - **Nothing that costs money is running.** No AI model is being called.
-- **A helper is repairing the people-walking build** (started 12:29): the review's nine items, plus one switch, "the robot steps aside", off by default.
 - **The second review of the two measured tasks is back (12:18).** It found that several of my sentences about the maze and the falling object said too much. They are corrected below, in the notes, and on the slides. Its file: `G:\iw-thinking-fast\results\tasks_dec08\second_review_two_tasks.md`.
 - **A helper is applying the second review's ten code fixes to the maze and the falling object** (started 12:23). It adds rows and counters and changes no rule, no existing player and no default, so the stored 50-room results stay valid. Two additions matter: a short rule written for the fast cart in the maze, and on the falling object a slow planner whose grab is a free reflex.
 - **A helper is checking four more built tasks against the purpose brief's 16 tests** (started 12:49): wind, flood, a person to bring out, and the extinguisher. Stored numbers only. This is step 3 of the step list, second batch.
@@ -46,6 +45,7 @@ None of these blocks the free work above. They can wait until after 11:00.
   - Your doc's wording (a flask may be taken before it tips; every player then scores 0.88 to 1.00) or the changed version (it can only be caught as it tips).
   - May the command "fetch" stand under a flask and grab by itself? If yes, nobody has to be fast. If no, the player must answer within about 0.2 to 0.5 seconds.
   - Should two flasks tipping at once be common? Today it happens in about 5 rooms of 50.
+- **The 50-room run of the people-walking task.** Free, but a sweep on the laptop. Rooms 100 to 149; 4, 6 and 8 people; people shown from the start and shown only as they come in; with and without "the robot steps aside". Every player, the search program under three seeds. The reviewer's estimate is 1.5 to 3 hours. My two estimates this morning were 10 times too long and about right, so treat this loosely.
 - **The hidden room (your doc's task 12): go on with it or leave it as it is?** It is built and reviewed, not repaired, not measured. The case, both ways:
   - For going on: it is the only idea in the doc where the robot is not told something about the room. A 50-room run with the "cannot learn from a look" rule beside the real one would say for certain whether looking informs anything. The repair and the run are free.
   - Against: on 3 rooms the hidden part changed nothing in the simple rule's play, and it made the search program's lead smaller, not larger. Your doc says the same in its own words. As built it is the maze with noise added.
@@ -113,6 +113,13 @@ eview_maze_build.md`):**
   - **Both lines of your doc are missing from the build.** Your doc says "Reflex alone: it steps aside". Here nobody can step aside: meeting a person head-on in an aisle is always a contact. And no thinker plans "for where the people were": each plans for where people will be.
   - One leak: when people are shown only as they come in, their numbers gave away that someone was still to come.
   - Nine must-fix items. A repair helper is on them.
+- **The repair is back (12:59) and committed.** 46 tests pass; I ran them myself. All nine items done. No default changed. Not reviewed a second time.
+  - The leak is closed.
+  - A new row, your doc's "LLM alone": it plans for where the people were when it started thinking. On rooms 0 to 2 it scored 1 point of 39.
+  - A new switch, "the robot steps aside", off by default. With it on, the robot's body moves into a side cell by itself to let a person pass.
+  - A row for a robot that stands still all run, and every row now prints its points before the cut at zero. Random play on rooms 0 to 2: minus 6, minus 10, minus 13 points.
+  - Two earlier rows moved because of one fix (a stored "home" command is no longer dropped): plan once 27 to 29 points, the careful walker 25 to 27.
+  - **Its 50-room run has not started. It needs your yes** (see "Waiting for you").
 - The builder's 43 own choices are in `BUILDER_CHOICES_DEC08.md`.
 
 ## The hidden-room task (the doc's task 12) is built on the grid version (12:05), not reviewed yet
@@ -237,6 +244,7 @@ Scores are: fair simple rule, best short rule, search program. They come from he
 
 ## Done today, newest first
 
+- **12:59. The people-walking repair came back and is committed.** 46 tests pass.
 - **12:49. Helper started on step 3, second batch** (wind, flood, a person to bring out, extinguisher against the brief's tests).
 - **12:29. The review of the people-walking build came back; a repair helper started.**
 - **12:23. Helper started on the second review's ten code fixes.**
