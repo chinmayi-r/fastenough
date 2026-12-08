@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 10:31 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 10:34 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -19,7 +19,7 @@ Last updated: Tue Dec 8 2026, 10:31 (Eastern time). Your meeting with Tom and Li
 - **A fixer helper is applying the maze reviewer's ten must-fix items** (started 10:30). It may not tune anything on scores. It ends with 3 rooms at two cart speeds.
 esults	asks_dec08
 eview_maze_build.md`.
-- **A second reviewer helper is checking the falling-object build** (started 10:15). Its file will be `G:\iw-thinking-fast
+- **A second fixer helper is repairing the falling-object build** (started 10:34): the review's nine items, plus a switch for each of three choices that are yours.
 esults	asks_dec08
 eview_bench_build.md`.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
@@ -46,6 +46,10 @@ None of these blocks the free work above. They can wait until after 11:00.
   - Does the cart end the run when it touches the robot, or only block the aisle? A real follow-me cart stops and blocks. Default: both built, "ends the run" first, because that is what was tested.
   - Is the maze sold as "needs a fast reaction"? On paper it does not: a thinker that keeps walking while it thinks loses nothing. The honest name today is "count where the cart will be, and choose where to think".
   - Is turning the cart round on purpose reasoning, or a trick to forbid?
+- **Three choices on the falling-object task.** Each is being built as a switch, so nothing waits on you.
+  - Your doc's wording (a flask may be taken before it tips; every player then scores 0.88 to 1.00) or the changed version (it can only be caught as it tips).
+  - May the command "fetch" stand under a flask and grab by itself? If yes, nobody has to be fast. If no, the player must answer within about 0.2 to 0.5 seconds.
+  - Should two flasks tipping at once be common? Today it happens in about 5 rooms of 50.
 - **Any run on Della or with Opus** for the built tasks (step 8 of the step list). I will bring these as ONE ask with one total, not one at a time.
 
 ## The maze task is built on the grid version (10:05), not reviewed yet
@@ -61,7 +65,9 @@ None of these blocks the free work above. They can wait until after 11:00.
   - Plan once at the start, then the simple rule: 0.54.
   - A thinker that takes 3 seconds a thought and stands wherever it is: 0.00, caught in 3 of 3. One that thinks only on the safe strip: 0.69.
   - A thinker that keeps walking its old plan while it thinks: 0.00, caught in 3 of 3. The paper attack had predicted it loses nothing. The builder says its version may be too literal.
-- **The review (back 10:28, file `G:\iw-thinking-fastesults	asks_dec08eview_maze_build.md`):**
+- **The review (back 10:28, file `G:\iw-thinking-fast
+esults	asks_dec08
+eview_maze_build.md`):**
   - The rules are sound. No player can see the coming calls, the seed or the tie draws.
   - **"No gap" is the setting, not a weak search.** At this cart speed the best anyone reaches is 11 of 13 points, which is two full bags. The simple rule already gets 10 or 11. A much wider search found nothing better.
   - **With a faster cart a gap opens.** Cart at 0.5 seconds a square (robot 0.4), same 3 rooms: search program 27 of 39 points (0.69), simple rule 18 (0.46). Three rooms, so a lead and not a result.
@@ -84,8 +90,17 @@ None of these blocks the free work above. They can wait until after 11:00.
   - The search program: 0.68 when asked at every moment, 0.75 when asked every 2 seconds.
   - With the tipping moments known (unfair, for reference): 0.82.
   - Plan once at the start, then the simple rule: 0.58.
-  - **A search that takes 3 seconds a thought:** 0.18 if the robot stands while it thinks, 0.52 if it keeps doing its old plan. Both are below the simple rule. So being slow costs here even for a thinker that keeps moving.
+  - A search that takes 3 seconds a thought scored 0.18 if the robot stands while it thinks and 0.52 if it keeps doing its old plan. **I wrote here at 10:15 that this shows being slow costs. The review showed that is wrong;** see "The review" below.
 - **The doc's own wording** ("an object about to fall", which may be taken before it tips): every player scores 0.88 to 1.00 and nothing is ever caught as it tips. Built as a switch.
+- **The review (back 10:34, file `G:\iw-thinking-fastesults	asks_dec08eview_bench_build.md`):**
+  - The rules are coded soundly. The 25 tests pass and the paper's numbers come out exactly.
+  - **No player has to be fast, as built.** The command "fetch this flask" makes the robot stand under the flask and grab by itself when it wobbles. A player that thinks once for 10 seconds scores 0.55 and catches 6 of 15 flasks. With no thinking time it scores 0.58 and catches the same 6. So the doc's line "LLM alone: any model call is too slow" is not true of this build.
+  - The two slow players in the builder's report were built badly: they did not know they were slow, and their plans opened with wasted walks. Their low scores say little.
+  - **If the player must give the grab itself:** an answer within 0.2 seconds always catches, within 0.5 seconds sometimes, from 0.6 seconds never. (The short rule made to wait before every command: 8 of 15 flasks caught at no wait, 5 at 0.3 seconds, 0 at 0.6.)
+  - **"Two falling, choose the one that matters more" almost never happens.** In 5 rooms of 50 the real wobbles of neighbouring flasks start within a second of each other.
+  - The search program is not shown to beat the short rule: 0.68 against 0.68 to 0.78 over 22 settings, and all the difference came from one room. Even with the moments known the lead over the short rule is 0.14.
+  - Nine must-fix items. Three choices only you can make: which version; whether "fetch" may stand and grab by itself; whether two flasks tipping together should be made common.
+- **A fixer helper is applying the nine items and adding a switch for each of your three choices** (started 10:34). No default is changed. It may not tune on scores.
 - **Caution from the builder:** the search program is not yet a fair top player. It is level with the short rule. With more guessed futures (32 in place of 4) it reached 0.76 on the 3 rooms.
 - The builder's 27 own choices are in its report and are added to `ASSUMPTIONS.md` after the review.
 
@@ -129,6 +144,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **10:34. The review of the falling-object build came back, and corrected me:** as built, no player has to be fast. A fixer helper started.
 - **10:31. The builders' own choices are in one file:** `llm_notes/BUILDER_CHOICES_DEC08.md` (29 for the maze, 27 for the falling object). `ASSUMPTIONS.md`, entry A133.
 - **10:30. Fixer helper started on the maze.**
 - **10:28. The review of the maze build came back.** See the maze part above.
