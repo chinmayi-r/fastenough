@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 09:10 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 09:09 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -16,17 +16,18 @@ Last updated: Tue Dec 8 2026, 09:10 (Eastern time). Your meeting with Tom and Li
 ## Right now
 
 - **Nothing that costs money is running.** No AI model is being called.
-- **One helper is writing the second round of new task designs.** It started at 08:09. It must write at most 6 designs, and each one has to pass the three objections that sank the first 20 ideas. One of the 6 is Tom's idea from Nov 10: a maze with a slow chaser. Its file will be `G:\iw-thinking-fast\results\tasks_dec08\designs_round2.md`. Not there yet.
-- **The loop is on.** It wakes me every 20 to 30 minutes, or sooner when the helper comes back.
+- **Helper 1 is attacking the one new task design that stood** (the follower in the maze, see "New tasks" below). It redoes the arithmetic, tries to write a short rule that beats the design, and applies the ten paper tests of the purpose brief. Started 09:06. Its file will be `G:\iw-thinking-fastesults	asks_dec08ttack_on_round2.md`.
+- **Helper 2 is checking four built tasks** (fire, timed, alarm, glass) against the 16 tests of the purpose brief, from stored numbers only. Started 09:05. This is step 3 of the step list. Its file will be `G:\iw-thinking-fastesults	asks_dec08uilt_tasks_against_tests_3a.md`.
+- **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
 
 Free work is no longer put to you as a yes/no. I say what I start and start it.
 
-1. When the designs come back: a fresh helper attacks them.
-2. I show you the designs that survive, side by side, with the attack.
-3. I build the survivors on the grid version, one at a time, and run random play, the simple rule and the search program on each. That is free and runs on the laptop.
-4. Each built task is checked against the tests in the purpose brief (`PURPOSE_BRIEF.md`).
+1. When the attack on the maze design comes back: I put the design and the attack side by side in one message to you.
+2. If the design survives, I build it on the grid version and run random play, the simple rule and the search program on it. Free, on the laptop.
+3. A built task is checked against the tests in the purpose brief (`PURPOSE_BRIEF.md`).
+4. When helper 2 comes back: a fresh helper checks its work, then the same for the next four built tasks (wind, flood, people, extinguisher).
 
 ## Waiting for you (only things I may not decide)
 
@@ -41,17 +42,25 @@ None of these blocks the free work above. They can wait until after 11:00.
 ## New tasks: where it stands
 
 - **No new task is built yet.**
-- 20 ideas were written this morning by two helpers. A third helper attacked all 20. **None stands as written.** 7 stand if changed. 13 fall.
+- **Round 1 (07:50 to 08:09):** 20 ideas written by two helpers. A third helper attacked all 20. None stood as written.
 - The three objections that sank most of them:
-  1. There is no "react fast" moment, because a walk cannot be cut short (see above).
+  1. There is no "react fast" moment, because a walk cannot be cut short (see "Waiting for you").
   2. All the thinking fits in the first second, so nothing forces thinking during the game.
   3. A short rule scores close to the best player, so thinking is not needed.
-- Round 2 (running now) must pass these three with numbers worked by hand.
-- Files, all in `G:\iw-thinking-fast\results\tasks_dec08\`: `ideas_real_situations.md`, `ideas_structure_first.md`, `attack_on_the_ideas.md`, `research_for_task_ideas.md`.
+- **Round 2 (08:09 to 09:05):** one helper wrote three designs in full and tested each against those three objections with a small calculator script. **One stands. Two fell.**
+  - **Stands: the follower in the maze.** This is Tom's Nov 10 idea. A stockroom robot fetches items from narrow aisles with dead ends. A slow heavy cart follows the robot by the shortest way. If the cart reaches the robot, the run is over. New items are called for during the run. Scores on ten small example rooms (the helper's calculator, not the real simulator): random play 0.00, a fair simple rule 0.52, the best short rule the helper found 0.59, the search program 0.76.
+  - **Fell: "orders with a yes or no" and "the one at the bottom"** (stacked crates). In both, a short rule scored as high as the search program.
+  - Weak points the helper names itself: the gap appears only when the cart moves at two thirds of the robot's speed, not at one half. A slow thinker can dodge the fast moment by thinking only in the safe area. The story of a cart that hunts the robot is a stretch.
+  - **What the helper could not make:** a "complexity" task, a second task that is not an offshoot of fire, and difficulty levels with two separate dials.
+- Files, all in `G:\iw-thinking-fastesults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `ideas_real_situations.md`, `ideas_structure_first.md`, `research_for_task_ideas.md`.
 
 ## Done today, newest first
 
-- **09:05. A free look at the stored Opus runs.** Question: this morning's 3-room trial showed Opus answers in two speeds, about half a second without thinking and about two and a half seconds with thinking. Do the stored 50-room runs show the same? Answer: yes when time is free (on the fire task, 13 to 18 rooms of 50 average fewer output tokens than a single thinking call needs), and no when the real clock is charged (nearly every call thought). Details in `NOTES.md`, last section.
+- **09:06. Attack on the round-2 maze design started.**
+- **09:05. Round 2 of new task designs came back:** one stands (the follower in the maze), two fell.
+- **09:05. The talk list for Tom now has this morning's Opus trial** in its section 3, with two "do not say" lines. File: `G:\iw-thinking-fastesults	asks_dec08\what_to_say_to_tom_dec08.md`.
+- **09:04. This file made. Rule written down: no yes/no for free work.**
+- **09:01. A free look at the stored Opus runs.** Question: this morning's 3-room trial showed Opus answers in two speeds, about half a second without thinking and about two and a half seconds with thinking. Do the stored 50-room runs show the same? Answer: yes when time is free (on the fire task, 13 to 18 rooms of 50 average fewer output tokens than a single thinking call needs), and no when the real clock is charged (nearly every call thought). Details in `NOTES.md`, last section.
 - **08:54. The Opus trial, second try** (3 rooms of the fire task, 37 calls, 0.25 dollars). I asked Opus for a quick first pick and then a better one. It gave the same pick twice, every time. So there is no early answer to stop at. But it thought in only 19 of 37 calls.
 - **08:45. The Opus trial, first try.** All 67 calls were refused by the service, because my instruction asked Opus to write out its reasoning. My mistake: I tested the key and not the instruction.
 - **08:43. Purpose brief, second draft** (`PURPOSE_BRIEF.md`): ten tests an idea must pass on paper, six tests a built task must pass.
