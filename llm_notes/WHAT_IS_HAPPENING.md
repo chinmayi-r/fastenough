@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 12:23 (Eastern time).
+Last updated: Tue Dec 8 2026, 12:29 (Eastern time).
 
 ## Words used here
 
@@ -16,7 +16,7 @@ Last updated: Tue Dec 8 2026, 12:23 (Eastern time).
 ## Right now
 
 - **Nothing that costs money is running.** No AI model is being called.
-- **A reviewer is checking the people-walking build.** Its file will be `G:\iw-thinking-fast\results\tasks_dec08\review_people_build.md`.
+- **A helper is repairing the people-walking build** (started 12:29): the review's nine items, plus one switch, "the robot steps aside", off by default.
 - **The second review of the two measured tasks is back (12:18).** It found that several of my sentences about the maze and the falling object said too much. They are corrected below, in the notes, and on the slides. Its file: `G:\iw-thinking-fast\results\tasks_dec08\second_review_two_tasks.md`.
 - **A helper is applying the second review's ten code fixes to the maze and the falling object** (started 12:23). It adds rows and counters and changes no rule, no existing player and no default, so the stored 50-room results stay valid. Two additions matter: a short rule written for the fast cart in the maze, and on the falling object a slow planner whose grab is a free reflex.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
@@ -102,6 +102,16 @@ eview_maze_build.md`):**
   - A thinker that takes 3 seconds: 0.49 if it stands, 0.62 if it thinks only in the safe area, 0.64 if it keeps walking.
 - **Four people:** simple rule 0.85, search program 0.87. Easy for everyone, as on paper.
 - **Six people, shown only as they come in:** simple rule 0.67, search program 0.72.
+- **The review (back 12:29, file `G:\iw-thinking-fast\results\tasks_dec08\review_people_build.md`):**
+  - The rules are coded soundly. 30 tests pass. The builder's numbers reproduce.
+  - **Six people, all shown from the start: the lead looks real on these 3 rooms.** Simple rule 27 of 39 points. Search program 33 to 36 over seven settings, above the simple rule in every room every time.
+  - **Four people: no lead** (34 against 33).
+  - **People shown only as they come in: nothing can be said.** The search program scored 23 to 35 against the simple rule's 26, and was below it in two of seven settings. It plans as if nobody else will come in.
+  - **Random play's 0.00 is only the cut at zero.** Before the cut it is at minus 4 to minus 6 points a room. A robot that never moves also scores 0.00. So your first condition, "random play scores badly", is passed by the cut and not by the task.
+  - **No player has to be fast.** A thinker that takes 10 seconds a thought and keeps walking scored 30 of 39, above the simple rule's 27.
+  - **Both lines of your doc are missing from the build.** Your doc says "Reflex alone: it steps aside". Here nobody can step aside: meeting a person head-on in an aisle is always a contact. And no thinker plans "for where the people were": each plans for where people will be.
+  - One leak: when people are shown only as they come in, their numbers gave away that someone was still to come.
+  - Nine must-fix items. A repair helper is on them.
 - The builder's 43 own choices are in `BUILDER_CHOICES_DEC08.md`.
 
 ## The hidden-room task (the doc's task 12) is built on the grid version (12:05), not reviewed yet
@@ -226,6 +236,7 @@ Scores are: fair simple rule, best short rule, search program. They come from he
 
 ## Done today, newest first
 
+- **12:29. The review of the people-walking build came back; a repair helper started.**
 - **12:23. Helper started on the second review's ten code fixes.**
 - **12:22. The review of the hidden-room build came back:** sound rules, but the hidden part adds little on 3 rooms. No repair started; the case is under "Waiting for you".
 - **12:18. The second review of the maze and the falling object came back.** Every number was right; eleven sentences in the notes, twelve here and eight on the slides said too much. All corrected.
