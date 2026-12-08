@@ -20,7 +20,7 @@ Last updated: Tue Dec 8 2026, 09:17 (Eastern time). Your meeting with Tom and Li
 esults	asks_dec08ttack_on_round2.md`.
 - **Helper 2 is checking four built tasks** (fire, timed, alarm, glass) against the 16 tests of the purpose brief, from stored numbers only. Started 09:05. This is step 3 of the step list. Its file will be `G:\iw-thinking-fast
 esults	asks_dec08uilt_tasks_against_tests_3a.md`.
-- **Helpers 3 and 4 are writing up the unbuilt ideas of your Google Doc as full designs and testing each**, the same way round 2 was done. Started 09:20, on your question "is there nothing in ideas doc that can be done?". Before this, those ideas had never been tested one by one; that was a gap of mine.
+- **Helpers 3 and 4 are writing up the unbuilt ideas of your Google Doc as full designs and testing each**, the same way round 2 was done. Started 09:17, on your question "is there nothing in ideas doc that can be done?". Before this, those ideas had never been tested one by one; that was a gap of mine.
   - Helper 3: idea 6 (an object about to fall off a counter), 9 (a slippery patch), 13 (no second try), 8 (a delicate object in hand). File: `G:\iw-thinking-fastesults	asks_dec08\doc_ideas_A.md`.
   - Helper 4: idea 5 (people walking through the room), 7 (a person waiting), 12 (part of the room hidden), "a closing door", "two ways out". File: `G:\iw-thinking-fastesults	asks_dec08\doc_ideas_B.md`.
   - Idea 11 (a complicated path with a deadline) is the maze design. Idea 14 (a fixed number of AI calls) is a rule on the player and can be laid on any task; it is not a task of its own.
@@ -63,7 +63,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
-- **09:20. Two helpers started on the unbuilt ideas of the Google Doc** (see "Right now").
+- **09:17. Two helpers started on the unbuilt ideas of the Google Doc** (see "Right now").
 - **09:06. Attack on the round-2 maze design started.**
 - **09:05. Round 2 of new task designs came back:** one stands (the follower in the maze), two fell.
 - **09:05. The talk list for Tom now has this morning's Opus trial** in its section 3, with two "do not say" lines. File: `G:\iw-thinking-fast
