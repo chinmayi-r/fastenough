@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 10:55 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 11:00 (Eastern time).
 
 ## Words used here
 
@@ -19,7 +19,7 @@ Last updated: Tue Dec 8 2026, 10:55 (Eastern time). Your meeting with Tom and Li
 - **A fixer helper is applying the maze reviewer's ten must-fix items** (started 10:30). It may not tune anything on scores. It ends with 3 rooms at two cart speeds.
 esults	asks_dec08
 eview_maze_build.md`.
-- **A second fixer helper is repairing the falling-object build** (started 10:34): the review's nine items, plus a switch for each of three choices that are yours.
+- **The falling-object task is running on 50 rooms** (rooms 100 to 149, started 11:00, laptop on mains, no cost, on your "Yes, run them"). Four settings at once: as built; the player must give the grab itself; the same with two flasks tipping together; your doc's own wording. Every player in each. Outputs go to `fastenough/design/results/bench_rooms_100/`. My guess is 20 to 30 minutes.
 esults	asks_dec08
 eview_bench_build.md`.
 - **50-room runs for the maze and the falling object: you said "Yes, run them" at 10:55.** On the laptop, plugged in, no cost. They have NOT started: both reviews said certain faults must be repaired first, and the two repair helpers are still editing the code. Each run starts when its repair is back and its tests pass. Rooms 100 to 149, which no one has looked at.
@@ -103,7 +103,10 @@ eview_bench_build.md`):**
   - **"Two falling, choose the one that matters more" almost never happens.** In 5 rooms of 50 the real wobbles of neighbouring flasks start within a second of each other.
   - The search program is not shown to beat the short rule: 0.68 against 0.68 to 0.78 over 22 settings, and all the difference came from one room. Even with the moments known the lead over the short rule is 0.14.
   - Nine must-fix items. Three choices only you can make: which version; whether "fetch" may stand and grab by itself; whether two flasks tipping together should be made common.
-- **A fixer helper is applying the nine items and adding a switch for each of your three choices** (started 10:34). No default is changed. It may not tune on scores.
+- **The repair is back (11:00) and committed.** 35 tests pass; I ran them myself. All nine items done. Three switches added, no default changed: the grab happens by itself or the player must give it; how often two neighbouring flasks tip together; your doc's wording or the changed version.
+  - With "the player must give the grab": a player that answers within 0.2 seconds always catches, one that takes 0.6 seconds or more never does. On rooms 0 to 2 no 3-second thinker caught a single flask.
+  - The slow players now come in two kinds: one that knows it is slow and one that does not.
+  - Not reviewed a second time.
 - **Caution from the builder:** the search program is not yet a fair top player. It is level with the short rule. With more guessed futures (32 in place of 4) it reached 0.76 on the 3 rooms.
 - The builder's 27 own choices are in its report and are added to `ASSUMPTIONS.md` after the review.
 
@@ -147,6 +150,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **11:00. The falling-object repair came back; its 50-room runs started.**
 - **10:55. Your yes for the 50-room runs** (maze and falling object, laptop, about 1.5 hours, free). Waiting for the two repairs.
 - **10:47. A new version of the slide deck, made by me on your word ("you please do"):** `G:\iw-thinking-fast
 esults\slides_dec08_mine\preview.html`, ten slides. No names, no dates, plain wording. New: a slide on the maze in the shape of the old fire slide, a picture for the Opus rough-answer slide, a picture for the stopped-early slide. The questions and next-steps slides are removed. The other chat's deck in `slides_dec08` is untouched, and the online copy is not updated.

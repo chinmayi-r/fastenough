@@ -87,3 +87,18 @@ The cart is called "the follower" in the code.
 27. The report: 20 random plays a room, a thought is 30 ticks, real milliseconds per question printed beside each player.
 
 **Open, said by the builder:** how many futures the search draws (4 today; 32 scored better on 3 rooms), and whether the futures are fixed once per game. To be settled before any 50-room run.
+
+## The falling-object task: choices of the helper that repaired it (Dec 8)
+
+1. "Two flasks tip together" means their wobbles start within 3 ticks of each other, not 10 as the brief said. From 4 ticks apart both can still be caught. With 10 ticks only 37 of 104 neighbouring pairs would force a choice.
+2. Only the first neighbouring pair of a room is redrawn to tip together, from a random stream of its own.
+3. With "the player must give the grab": the command "fetch" on a flask never grabs. Standing under it is the fetch given again, which costs one tick.
+4. With that switch, a plan written in advance cannot time a grab, so plan-once lists hold no flask.
+5. The row "one thought, then its list": the list is planned for the moment the thought ends; following it is free.
+6. "Fixed futures": each guessed future keeps one draw per flask for the whole run.
+7. The slow-thinker rows use the first search setting (4 new futures at every question).
+8. A slow thinker that "knows it is slow" uses the short rule as its picture of itself. For the kind that keeps going, this picture is only approximate.
+9. Rooms 150 to 199 give a printed warning, not a refusal.
+10. The report prints both "fair simple rule" and "short rule" and says that which one is THE simple rule is CR's choice.
+11. Some combinations of switches are tested with fewer players, to keep the tests short.
+
