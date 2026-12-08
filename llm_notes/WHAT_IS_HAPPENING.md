@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 12:22 (Eastern time).
+Last updated: Tue Dec 8 2026, 12:23 (Eastern time).
 
 ## Words used here
 
@@ -18,6 +18,7 @@ Last updated: Tue Dec 8 2026, 12:22 (Eastern time).
 - **Nothing that costs money is running.** No AI model is being called.
 - **A reviewer is checking the people-walking build.** Its file will be `G:\iw-thinking-fast\results\tasks_dec08\review_people_build.md`.
 - **The second review of the two measured tasks is back (12:18).** It found that several of my sentences about the maze and the falling object said too much. They are corrected below, in the notes, and on the slides. Its file: `G:\iw-thinking-fast\results\tasks_dec08\second_review_two_tasks.md`.
+- **A helper is applying the second review's ten code fixes to the maze and the falling object** (started 12:23). It adds rows and counters and changes no rule, no existing player and no default, so the stored 50-room results stay valid. Two additions matter: a short rule written for the fast cart in the maze, and on the falling object a slow planner whose grab is a free reflex.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -225,6 +226,7 @@ Scores are: fair simple rule, best short rule, search program. They come from he
 
 ## Done today, newest first
 
+- **12:23. Helper started on the second review's ten code fixes.**
 - **12:22. The review of the hidden-room build came back:** sound rules, but the hidden part adds little on 3 rooms. No repair started; the case is under "Waiting for you".
 - **12:18. The second review of the maze and the falling object came back.** Every number was right; eleven sentences in the notes, twelve here and eight on the slides said too much. All corrected.
 - **12:08. The people-walking task's grid version came back from its builder; a reviewer started on it.** 30 tests pass.
