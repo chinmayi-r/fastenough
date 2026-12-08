@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 12:08 (Eastern time).
+Last updated: Tue Dec 8 2026, 12:18 (Eastern time).
 
 ## Words used here
 
@@ -16,16 +16,9 @@ Last updated: Tue Dec 8 2026, 12:08 (Eastern time).
 ## Right now
 
 - **Nothing that costs money is running.** No AI model is being called.
-esults	asks_dec08
-eview_maze_build.md`.
-esults	asks_dec08
-eview_bench_build.md`.
-- **A reviewer is checking the people-walking build** (started 12:08). Its file will be `G:\iw-thinking-fast\results\tasks_dec08\review_people_build.md`.
-- **A reviewer is checking the hidden-room build** (started 12:05). Its file will be `G:\iw-thinking-fast
-esults	asks_dec08
-eview_cupboard_build.md`.
-- **A second reviewer is checking the two measured tasks** (started 11:57): it recomputes every 50-room number in the notes, the log and the slides, checks that the repairs were done, and tests the two headline claims about slow thinkers. Its file will be `G:\iw-thinking-fast
-esults	asks_dec08\second_review_two_tasks.md`.
+- **A reviewer is checking the people-walking build.** Its file will be `G:\iw-thinking-fast\results\tasks_dec08\review_people_build.md`.
+- **A reviewer is checking the hidden-room build.** Its file will be `G:\iw-thinking-fast\results\tasks_dec08\review_cupboard_build.md`.
+- **The second review of the two measured tasks is back (12:18).** It found that several of my sentences about the maze and the falling object said too much. They are corrected below, in the notes, and on the slides. Its file: `G:\iw-thinking-fast\results\tasks_dec08\second_review_two_tasks.md`.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -52,6 +45,15 @@ None of these blocks the free work above. They can wait until after 11:00.
   - Your doc's wording (a flask may be taken before it tips; every player then scores 0.88 to 1.00) or the changed version (it can only be caught as it tips).
   - May the command "fetch" stand under a flask and grab by itself? If yes, nobody has to be fast. If no, the player must answer within about 0.2 to 0.5 seconds.
   - Should two flasks tipping at once be common? Today it happens in about 5 rooms of 50.
+- **Eight choices from the second review of the two measured tasks.** None blocks the builds.
+  - Maze: the cart's speed. The fastest speed was found by looking; the paper's speed gives a lead of only 0.08.
+  - Maze: ties settled at random or in a fixed order.
+  - Maze: whether a standing thinker pays once for a plan or once for every command.
+  - Maze: whether the kept-back rooms 150 to 199 are spent on one confirming run at the chosen speed.
+  - Maze: whether "pull the cart away on purpose" may go into a short rule.
+  - Falling object: whether "a robot with no grab reflex" is an honest stress test. By your own lessons a mechanic needs a reason, and a real arm closes its hand without asking its planner.
+  - Falling object: which search is THE search and which rule is THE simple rule.
+  - Both: whether either is called a task of the dataset before a short rule for the fast cart is tried and before "thinking again beats planning once" holds with thoughts charged.
 - **Any run on Della or with Opus** for the built tasks (step 8 of the step list). I will bring these as ONE ask with one total, not one at a time.
 
 ## The maze task is built on the grid version (10:05), not reviewed yet
@@ -67,8 +69,7 @@ None of these blocks the free work above. They can wait until after 11:00.
   - Plan once at the start, then the simple rule: 0.54.
   - A thinker that takes 3 seconds a thought and stands wherever it is: 0.00, caught in 3 of 3. One that thinks only on the safe strip: 0.69.
   - A thinker that keeps walking its old plan while it thinks: 0.00, caught in 3 of 3. The paper attack had predicted it loses nothing. The builder says its version may be too literal.
-- **The review (back 10:28, file `G:\iw-thinking-fast
-esults	asks_dec08
+- **The review (back 10:28, file `G:\iw-thinking-fast\results\tasks_dec08
 eview_maze_build.md`):**
   - The rules are sound. No player can see the coming calls, the seed or the tie draws.
   - **"No gap" is the setting, not a weak search.** At this cart speed the best anyone reaches is 11 of 13 points, which is two full bags. The simple rule already gets 10 or 11. A much wider search found nothing better.
@@ -115,18 +116,18 @@ eview_maze_build.md`):**
 Grid version, rooms 100 to 149, which nobody had looked at. Laptop, no cost, 22 minutes. Details and limits: `NOTES.md`, last section. One row per player and room: `fastenough/design/results/maze_rooms_100/`.
 
 - **The cart's speed decides whether planning pays.** The robot takes 0.4 seconds a square.
-  - Cart at 0.5 seconds a square: simple rule 0.43, search program 0.67. **The search program is 0.24 above the simple rule** (95 % interval 0.20 to 0.28, better in 48 of 50 rooms, worse in none).
-  - Cart at 0.6, 0.7 and 0.8 seconds a square: the lead is only 0.08 to 0.09. For example at 0.6: simple rule 0.74, search program 0.82.
+  - Cart at 0.5 seconds a square: simple rule 0.43, search program 0.67. **The search program is 0.24 above the simple rule** (95 % interval 0.20 to 0.28, better in 48 of 50 rooms, worse in none). This is with ties settled in a fixed order, at the fastest of four speeds, and the speed was picked after the run.
+  - Cart at 0.6, 0.7 and 0.8 seconds a square: the lead is only 0.08 to 0.09 with fixed ties, and 0.06 with random ties. For example at 0.6: simple rule 0.74, search program 0.82.
   - No cart at all: 0.91 and 0.96.
-- **Random play scores 0.00** and is caught in every room. The dataset's old simple rule, which does not look at the cart, is caught in every room too.
-- **No short rule beats the simple rule.** The two short rules from the paper score 0.35 and 0.37 at the fast cart.
-- **Thinking again during the run beats planning once** by 0.18 at the fast cart.
+- **Random play scores 0.00** and is caught in 49 or 50 of 50 rooms. The dataset's old simple rule, which does not look at the cart, is caught in every room too.
+- **None of the five other rules beats the simple rule.** But none was written for the fast cart. There the simple rule itself paces between the two doors for much of the run, so part of the search program's lead is this rule doing poorly.
+- **With free thinking, thinking again beats planning once by 0.18.** With 3 seconds a thought: by 0.07 if the thinker keeps walking, and not at all if it thinks in the safe area.
 - **A player that needs 3 seconds a thought, at the fast cart:**
-  - if it stands wherever it is: 0.04, caught in 44 of 50 rooms;
+  - if it stops wherever it is, in an aisle too: 0.04, caught in 44 of 50 rooms. This player was built to stop in the aisle when an item is called;
   - if it thinks only in the safe area: 0.46, the same as the simple rule;
   - **if it keeps walking its old plan while it thinks: 0.56. That is 0.13 above the simple rule.**
-- So the maze needs planning, and a player that never stands still in an aisle. It does not need a fast answer. At 10 seconds a thought the walking thinker is back at the simple rule (0.45).
-- Settling ties at random or in a fixed order changes these numbers by 0.02 or less.
+- So at the fast cart the search beats this simple rule, and a slow thinker does well if it never stands in an aisle: it loses 0.11 to free thinking. The maze does not need a fast answer. Whether a short rule written for the fast cart closes the gap is not tested. At 10 seconds a thought the walking thinker is back at the simple rule (0.45).
+- Random or fixed ties move the simple rule and the search by 0.02 or less. The slow thinkers lose up to 0.05 more with random ties.
 - **Limits:** one run; grid version only; the repaired code was not reviewed a second time; the speed with the gap was found by running four speeds and reading the result, and all four are reported.
 
 ## The falling-object task: first numbers on 50 rooms (11:03)
@@ -135,12 +136,11 @@ Grid version, rooms 100 to 149, which nobody had looked at. Laptop, no cost, 2.5
 
 - **When the player has to give the grab itself:**
   - Random play 0.00. Simple rule 0.54. Short rule 0.63. Search program 0.72. With the tipping times known (unfair, for reference) 0.86.
-  - **The search program is 0.18 above the simple rule** (95 % interval 0.15 to 0.21, better in 45 of 50 rooms). It is 0.09 above the short rule.
-  - Thinking again during the run beats planning once at the start by 0.26.
-  - **A player that needs 3 seconds an answer caught 0 of 250 flasks.** It scores 0.14 to 0.30. Even when it keeps moving while it thinks, it is below the simple rule in all 50 rooms.
-  - So in this setting the task needs both: planning (which flask to wait under, when to leave for the floor items) and a fast answer (the grab).
+  - **The search program is 0.18 above the simple rule** (95 % interval 0.146 to 0.213, better in 45 of 50 rooms), with the better of two search settings. With the default setting the lead is 0.14. It is 0.09 above the short rule with the better setting and 0.04 with the default.
+  - With free thinking, thinking again beats planning once by 0.26. With 3 seconds a thought, planning once (0.44) beats thinking again (0.29 to 0.30).
+  - **A player that needs 3 seconds an answer caught 0 of 250 flasks.** That is the rule, not a result: an answer slower than 0.5 seconds cannot catch. A slow planner with a quick grab reflex was not played, so "the task needs both" is NOT shown. I wrote that it was; that was too much.
 - **When the grab happens by itself** (as first built): the search program is still 0.18 above the simple rule, but a 3-second thinker that keeps moving scores the same as the simple rule. Being slow costs nothing.
-- **Your doc's own wording** (a flask may be taken before it tips): every player scores 0.81 to 1.00. Nothing to gain.
+- **Your doc's own wording** (a flask may be taken before it tips): the rules and the search score 0.81 to 1.00. Nothing to gain.
 - **Limits:** one run; grid version only, nothing in the 3D simulator; the repaired code was not reviewed a second time; the short rule was tuned on the example room by the paper helper; only 3 seconds of thinking was tried.
 
 ## The falling-object task (the doc's task 6) is built on the grid version (10:13), not reviewed yet
@@ -158,8 +158,7 @@ Grid version, rooms 100 to 149, which nobody had looked at. Laptop, no cost, 2.5
   - Plan once at the start, then the simple rule: 0.58.
   - A search that takes 3 seconds a thought scored 0.18 if the robot stands while it thinks and 0.52 if it keeps doing its old plan. **I wrote here at 10:15 that this shows being slow costs. The review showed that is wrong;** see "The review" below.
 - **The doc's own wording** ("an object about to fall", which may be taken before it tips): every player scores 0.88 to 1.00 and nothing is ever caught as it tips. Built as a switch.
-- **The review (back 10:34, file `G:\iw-thinking-fast
-esults	asks_dec08
+- **The review (back 10:34, file `G:\iw-thinking-fast\results\tasks_dec08
 eview_bench_build.md`):**
   - The rules are coded soundly. The 25 tests pass and the paper's numbers come out exactly.
   - **No player has to be fast, as built.** The command "fetch this flask" makes the robot stand under the flask and grab by itself when it wobbles. A player that thinks once for 10 seconds scores 0.55 and catches 6 of 15 flasks. With no thinking time it scores 0.58 and catches the same 6. So the doc's line "LLM alone: any model call is too slow" is not true of this build.
@@ -210,11 +209,11 @@ Scores are: fair simple rule, best short rule, search program. They come from he
     - Everything is one small maze and two helpers' scripts.
     - Nine changes are asked for before it is a task: write the tie rule down, more than one maze, fix the reference players first, say honestly what it measures, and others.
   - **What the helper could not make:** a "complexity" task, a second task that is not an offshoot of fire, and difficulty levels with two separate dials.
-- Files, all in `G:\iw-thinking-fast
-esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `ideas_real_situations.md`, `ideas_structure_first.md`, `research_for_task_ideas.md`.
+- Files, all in `G:\iw-thinking-fast\results\tasks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `ideas_real_situations.md`, `ideas_structure_first.md`, `research_for_task_ideas.md`.
 
 ## Done today, newest first
 
+- **12:18. The second review of the maze and the falling object came back.** Every number was right; eleven sentences in the notes, twelve here and eight on the slides said too much. All corrected.
 - **12:08. The people-walking task's grid version came back from its builder; a reviewer started on it.** 30 tests pass.
 - **12:05. The hidden-room task's grid version came back from its builder; a reviewer started on it.** 31 tests pass.
 - **11:57. Second review started on the maze and the falling object** (the repairs and the 50-room numbers).
@@ -225,8 +224,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 - **11:03. The falling-object task ran on 50 rooms.** See its part above. The slide deck in `results/slides_dec08_mine` has the numbers.
 - **11:00. The falling-object repair came back; its 50-room runs started.**
 - **10:55. Your yes for the 50-room runs** (maze and falling object, laptop, about 1.5 hours, free). Waiting for the two repairs.
-- **10:47. A new version of the slide deck, made by me on your word ("you please do"):** `G:\iw-thinking-fast
-esults\slides_dec08_mine\preview.html`, ten slides. No names, no dates, plain wording. New: a slide on the maze in the shape of the old fire slide, a picture for the Opus rough-answer slide, a picture for the stopped-early slide. The questions and next-steps slides are removed. The other chat's deck in `slides_dec08` is untouched, and the online copy is not updated.
+- **10:47. A new version of the slide deck, made by me on your word ("you please do"):** `G:\iw-thinking-fast\results\slides_dec08_mine\preview.html`, ten slides. No names, no dates, plain wording. New: a slide on the maze in the shape of the old fire slide, a picture for the Opus rough-answer slide, a picture for the stopped-early slide. The questions and next-steps slides are removed. The other chat's deck in `slides_dec08` is untouched, and the online copy is not updated.
 - **10:34. The review of the falling-object build came back, and corrected me:** as built, no player has to be fast. A fixer helper started.
 - **10:31. The builders' own choices are in one file:** `llm_notes/BUILDER_CHOICES_DEC08.md` (29 for the maze, 27 for the falling object). `ASSUMPTIONS.md`, entry A133.
 - **10:30. Fixer helper started on the maze.**
@@ -244,8 +242,7 @@ esults\slides_dec08_mine\preview.html`, ten slides. No names, no dates, plain wo
 - **09:34. Builder helper started for the maze task's grid version.**
 - **09:31. The talk list for Tom has the maze result** in its section 5, with a "do not say" line.
 - **09:29. The attack on the maze design came back: stands if changed.** See "New tasks".
-- **09:28. Four built tasks checked against the 16 tests of the purpose brief** (fire, timed, alarm, glass). File: `G:\iw-thinking-fast
-esults	asks_dec08uilt_tasks_against_tests_3a.md`.
+- **09:28. Four built tasks checked against the 16 tests of the purpose brief** (fire, timed, alarm, glass). File: `G:\iw-thinking-fast\results\tasks_dec08uilt_tasks_against_tests_3a.md`.
   - All four fail two tests: no easy, middle and hard settings are named, and nobody has played a task by hand.
   - "Thinking again during the run beats planning once" can be judged on the timed task only. There it fails (0.805 for planning once against 0.619 and 0.653 at 2 seconds a thought). For fire, alarm and glass no plan-once player was ever run.
   - Glass has no fast moment of its own: the pieces on the floor never move.
@@ -253,8 +250,7 @@ esults	asks_dec08uilt_tasks_against_tests_3a.md`.
 - **09:17. Two helpers started on the unbuilt ideas of the Google Doc** (see "Right now").
 - **09:06. Attack on the round-2 maze design started.**
 - **09:05. Round 2 of new task designs came back:** one stands (the follower in the maze), two fell.
-- **09:05. The talk list for Tom now has this morning's Opus trial** in its section 3, with two "do not say" lines. File: `G:\iw-thinking-fast
-esults	asks_dec08\what_to_say_to_tom_dec08.md`.
+- **09:05. The talk list for Tom now has this morning's Opus trial** in its section 3, with two "do not say" lines. File: `G:\iw-thinking-fast\results\tasks_dec08\what_to_say_to_tom_dec08.md`.
 - **09:04. This file made. Rule written down: no yes/no for free work.**
 - **09:01. A free look at the stored Opus runs.** Question: this morning's 3-room trial showed Opus answers in two speeds, about half a second without thinking and about two and a half seconds with thinking. Do the stored 50-room runs show the same? Answer: yes when time is free (on the fire task, 13 to 18 rooms of 50 average fewer output tokens than a single thinking call needs), and no when the real clock is charged (nearly every call thought). Details in `NOTES.md`, last section.
 - **08:54. The Opus trial, second try** (3 rooms of the fire task, 37 calls, 0.25 dollars). I asked Opus for a quick first pick and then a better one. It gave the same pick twice, every time. So there is no early answer to stop at. But it thought in only 19 of 37 calls.

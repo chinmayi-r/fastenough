@@ -50,8 +50,7 @@ Started Dec 8, 2026, 07:40, on CR's question: "i have asked you to consider lot 
 
 17. **Research to inform the new task ideas.**
     - Asked: this chat, Dec 8, 07:46: "any way of doing research to inform better?"
-    - Where: a helper started Dec 8 on how other benchmarks, human studies and planning work choose and grade tasks that need both reaction and thought. File: `G:\iw-thinking-fast
-esults	asks_dec08
+    - Where: a helper started Dec 8 on how other benchmarks, human studies and planning work choose and grade tasks that need both reaction and thought. File: `G:\iw-thinking-fast\results\tasks_dec08
 esearch_for_task_ideas.md`.
 18. **Who builds the ideas once they are decided.**
     - Asked: this chat, Dec 8, 07:46: "after new ideas are decided someone will make them? like a new round of subagent each on one ideas construction and tests on della?" Close to entry 16.

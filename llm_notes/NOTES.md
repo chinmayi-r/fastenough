@@ -2490,7 +2490,7 @@ CR, Dec 7, to "Measure the planner's quality against real thinking time next? It
 CR, Dec 7: "Della is reconnected". The brief of 14:48 was sent again at 14:53 and delivered. The Della session's report came back after its run ended at 14:59. **No model, no cost. Nothing committed or pushed on Della.**
 
 - Ran on commit f1bc6ad in a detached worktree, compute node della-r3c2n3, Slurm job 19150420, 14:54:21 to 14:59:31, 4,200 plays in 308 s. 8 tests passed.
-- Rows on Della: `/scratch/gpfs/TSILVER/cr7998/dec07/timed_anytime/` (rows.csv, summary.csv). The summary as reported is kept on the laptop in `G:\iw-thinking-fastesults	ime_plot_dec07nytime_della_summary.csv`. rows.csv is not on the laptop, so no intervals below.
+- Rows on Della: `/scratch/gpfs/TSILVER/cr7998/dec07/timed_anytime/` (rows.csv, summary.csv). The summary as reported is kept on the laptop in `G:\iw-thinking-fast\results	ime_plot_dec07nytime_della_summary.csv`. rows.csv is not on the laptop, so no intervals below.
 - Both checks pass: the no-cap column is 0.890, 0.826, 0.755, 0.660, 0.619, 0.448, 0.275, the stored rows; cap 0 with no wait is 0.562, the reflex.
 
 Mean score, rooms 0 to 49, timed task, grid version. Rows: seconds the robot stands before every command. Columns: the most states the search may open.
@@ -2514,7 +2514,7 @@ What it says (read by `scratchpad/read_anytime.py` from the summary; means only)
 3. **A thinker of any fixed speed should stop at the shortest time tried.** Taking the cap to grow with the time given (states a second times seconds), at 20, 60, 130, 200, 435 and 600 states a second the best of the waits 0.5 to 5 s is 0.5 s every time: 0.662, 0.682, 0.711, 0.727, 0.747, 0.756. Longer thinking loses more to the wait than the answer gains. No wait between 0 and 0.5 s was played, so the best time may be shorter still.
 4. Opus charged 0.15 s scores 0.805 on this task (simulator, Nov 30), which is the planner at 106 to 273 states. Opus at its real 2.3 s scores 0.49. A thinker that reaches 106 to 273 states in 2.3 s is 46 to 119 states a second; stopped at 0.5 s it would score about 0.68 to 0.71 by this table. That is a first number for how far Opus as it is stands from an anytime thinker of its own quality: about 0.2. It rests on A129.
 
-Also on Dec 7: both transcripts with Tom (Nov 23, Dec 1), his brief and Liane's `TASKS.md` at 542346e were read again in full, and noted with the next steps and their costs in `G:\iw-thinking-fastesults
+Also on Dec 7: both transcripts with Tom (Nov 23, Dec 1), his brief and Liane's `TASKS.md` at 542346e were read again in full, and noted with the next steps and their costs in `G:\iw-thinking-fast\results
 ext_step_dec07\what_tom_said_and_what_is_next.md`.
 
 **Not done:** a plot. Waits between 0 and 0.5 s. Intervals. Any model run.
@@ -2523,8 +2523,9 @@ ext_step_dec07\what_tom_said_and_what_is_next.md`.
 
 CR, Dec 7: "can you make an md of all discussion a questions considerations about what to do? ... than also ad the ori objectives with toms brief. then everything i have todne. then prior research. you keep proposing stuff without pror research." And: "lets make another web of stuff in same stule as current obsidian. propose something pls".
 
-- Seven notes in `G:\iw-thinking-fast\what-next\`, in the style of the vault's Lit Review (a map, long notes that link to each other). **Nothing is written into the vault.** Raw helper files in `G:\iw-thinking-fastesults
-ext_step_dec07aw\`.
+- Seven notes in `G:\iw-thinking-fast\what-next\`, in the style of the vault's Lit Review (a map, long notes that link to each other). **Nothing is written into the vault.** Raw helper files in `G:\iw-thinking-fast\results
+ext_step_dec07
+aw\`.
   - `What Next - Map.md`, `Objectives - Tom's brief and how the asks changed.md`, `Discussions - meeting by meeting.md` (13 Granola transcripts, each read in full), `Done so far.md`, `Open questions.md`, and three prior research notes (anytime thinking with language models; preparation against thinking on the spot, 51 papers; gates and benchmarks with a real clock, 69 entries).
 - Four helper agents did the collecting. Most papers were read as abstract or summary page only; the numbers are not checked against PDFs.
 - **Found: five benchmarks that charge thinking time appeared in Oct and Nov 2026** (Realtime-Bench 2610.22155, The World Won't Wait 2610.20665, ROAR 2610.24282, Roboclock 2611.32233, VLALagBench 2611.03103). All five arXiv pages opened and checked. None has a written program as a player, preparation and run time varied together, or a switch with its own time charged.
@@ -2553,7 +2554,7 @@ CR, Dec 8, to "Go ahead with the stop-early trial with Opus on 3 rooms, about 1 
 
 **Not done:** the trial itself. Scoring each pick with the search program on the grid. Cutting the model at a pick.
 
-- **07:53: the trial was not sent.** The Della session refused the message: "SSH authentication failed: all configured authentication methods failed". It needs CR to log in again. The brief is kept in `G:\iw-thinking-fastesults	asks_dec08\della_brief_posting_trial.md`. Nothing paid has run.
+- **07:53: the trial was not sent.** The Della session refused the message: "SSH authentication failed: all configured authentication methods failed". It needs CR to log in again. The brief is kept in `G:\iw-thinking-fast\results\tasks_dec08\della_brief_posting_trial.md`. Nothing paid has run.
 
 - **08:41: the trial is running on the laptop, not Della.** Della is down. CR replaced the laptop's Opus key herself at 08:39 and asked "does it work now". One test call: Opus answered in 1.25 s, 49 tokens in, 27 out, 0.0007 dollars. Laptop on mains, battery 56 %. Started 08:42: `FIRELAB_BUDGET_USD=2 python -m fastenough.research.fire.run_rooms --tag posting_trial_dec08 --task fire --agents model_posting --model claude-opus-5-5 --key-file <the laptop's Anthropic key file> --call-time declared --seconds-per-call 0.15 --first 0 --rooms 3 --no-board`, with `pydeps_anthropic` (anthropic 2.14.0) on the path. Log: `G:\iw-thinking-fast\logs\posting_trial_dec08.log`. CR's yes of this morning was for about 1 dollar on 3 rooms; her words on the laptop: "ill make sure pluggen it at all time".
 
@@ -2631,11 +2632,11 @@ The task: 5 flasks on a shaking bench, each tips at a moment shown only as a ran
 - **Setting B, the player must give the grab itself (`auto_grab` off).**
   - Random play 0.003. The dataset's old simple rule, which knows nothing of the bench: 0.307.
   - Fair simple rule 0.541. Short rule 0.634.
-  - Search program: 0.678 with 4 new futures at every question; 0.719 with 8 futures fixed per run, searching every 2 s. The second setting was named before these rooms were played.
+  - Search program: 0.678 with 4 new futures at every question; 0.719 with 8 futures fixed per run, searching every 2 s. Both settings were printed by the report before the run. Neither was written down as THE search. The second is used below because it scored higher. With the first: +0.137 to the fair simple rule, +0.044 to the short rule.
   - With the tipping moments known (unfair, upper reference): 0.861.
   - **Search program (second setting) minus fair simple rule: +0.178, 95 % interval +0.146 to +0.213, better in 45 rooms and worse in 1.** Minus the short rule: +0.085, +0.061 to +0.109, better in 38, worse in 4.
-  - Plan once at the start, then the fair simple rule: 0.460. Thinking again beats it by +0.259, +0.226 to +0.293.
-  - **A search that takes 3 seconds a thought caught 0 of 250 flasks,** in all four versions of it (stands or keeps going, knows it is slow or not). Scores 0.142 to 0.304. The one that keeps going is below the fair simple rule in 50 of 50 rooms, by 0.237.
+  - Plan once at the start, then the fair simple rule: 0.460. Thinking again beats it by +0.259, +0.226 to +0.293, with free thinking; and a list written in advance cannot hold a grab in this setting. With 3 seconds a thought, plan once (0.443) beats thinking again (0.292 to 0.304).
+  - **A search that takes 3 seconds a thought caught 0 of 250 flasks,** in all four versions of it (stands or keeps going, knows it is slow or not). Scores 0.142 to 0.304. The one that keeps going is below the fair simple rule in 50 of 50 rooms, by 0.237. **This follows from the rule, it is not a measurement:** a grab must start within 5 ticks of the wobble and a thought is 30 ticks. From 6 ticks no catch by reaction is possible. No player tried a grab timed to the end of the shown range, which would catch about 1 flask in 18.
 - **Setting A, as first built (the grab happens by itself when the robot stands under a flask).**
   - Fair simple rule 0.541, short rule 0.634, search 0.702 and 0.716, foresight 0.861. Search minus fair simple rule +0.175 (+0.141 to +0.208).
   - A 3-second search that keeps going scores 0.526 to 0.540, level with the fair simple rule (-0.015, -0.045 to +0.015). So in this setting a slow player loses nothing, as the review said.
@@ -2644,15 +2645,15 @@ The task: 5 flasks on a shaking bench, each tips at a moment shown only as a ran
 
 What it says, with its limits:
 
-1. In setting B the task has both sides at once, on these 50 rooms: a search program is clearly above the simple rule and above the short rule, and a player that needs 3 seconds an answer cannot catch anything. No built task had shown both.
+1. In setting B the better of two searches is 0.18 above the simple rule, and a player with no reflex cannot catch. The second is the rule, not a finding. A slow planner whose grab is a free reflex was not played, so "needs both" is not shown. (Corrected after the second review; the first wording said the task "has both sides at once".)
 2. The gap to the simple rule has its mean above 0.15 and the low end of its interval just under it (0.146).
 3. Limits. One run, 50 rooms, grid version only; nothing is built in the simulator. The repaired code was not reviewed a second time. The short rule was tuned by the paper helper on the example room. The search's better setting was chosen from a look at rooms 0 to 2. Which rule is THE simple rule is CR's choice. Whether the player may be made to give the grab itself is CR's choice. Thinking times other than 3 s were not run on these rooms.
 
-## Dec 8 (11:06 to 11:28): the maze task on 50 rooms of the grid version, four cart speeds. A gap at the fastest cart only; a slow thinker that keeps walking is not punished.
+## Dec 8 (11:06 to 11:28): the maze task on 50 rooms of the grid version, four cart speeds. A gap at the fastest cart only; a slow thinker that keeps walking stays above the simple rule and loses 0.11 to free thinking. (Heading corrected after the second review, see the end of this section.)
 
 **Laptop on mains. No model, no cost. Grid version only, no simulator. Rooms 100 to 149, which nobody had looked at. On CR's "Yes, run them".** Code at commit 40843a4 (after the review's ten fixes; not reviewed a second time). Command, once per run: `python -m fastenough.design.maze_report --allow-sweep --rooms 50 --first-room 100 --follower-ticks F --tie T --out ...csv`, F = 5, 6, 7, 8 and T = random, NESW; one more run with `--no-follower`. Nine runs in parallel, 22 minutes. One row per player and room: `fastenough/design/results/maze_rooms_100/`. Search width 40, bag 3, 4 of 8 items called during the run, contact ends the run. Five maze layouts, 10 rooms each.
 
-The task: a robot fetches 8 items from narrow aisles with dead ends; a cart follows it by the shortest way and ends the run on contact; the robot takes 4 ticks a cell and the cart 5 to 8. Numbers below are with ties settled in the fixed order NESW; the random-tie runs are within 0.02 of them for the rules and the search (the two tie settings are both in the folder).
+The task: a robot fetches 8 items from narrow aisles with dead ends; a cart follows it by the shortest way and ends the run on contact; the robot takes 4 ticks a cell and the cart 5 to 8. Numbers below are with ties settled in the fixed order NESW; both tie settings are in the folder. With random ties, the code's default, the simple rule and the search move by at most 0.02 and the gaps are +0.222, +0.063, +0.063, +0.060. Other players move by up to 0.07.
 
 - **Random play 0.00 at every speed,** caught in 49 or 50 of 50 rooms. The dataset's old simple rule, which does not look at the cart: 0.03 to 0.11, caught in 50 of 50.
 - **The simple rule (`fair_simple`) and the search program, by cart speed:**
@@ -2661,17 +2662,29 @@ The task: a robot fetches 8 items from narrow aisles with dead ends; a cart foll
   - cart at 7 ticks: 0.785 and 0.872. +0.088 (+0.065 to +0.114).
   - cart at 8 ticks: 0.812 and 0.895. +0.083 (+0.066 to +0.102).
   - no cart: 0.912 and 0.958. +0.046 (+0.032 to +0.060).
-- **No other rule beats the simple rule** at any speed with a cart. At 5 ticks the paper's lure rule scores 0.374 and the attacker's four-line rule 0.351.
+- **No other rule beats the simple rule** at any speed with a cart. At 5 ticks the paper's lure rule scores 0.374 and the attacker's four-line rule 0.351. None of the six rules was written for a cart at 5 ticks. There the simple rule paces between the two doors for much of the run.
 - **With the calls known** (unfair, upper reference): 0.712 at 5 ticks, 0.849 at 6. So the search is within 0.04 of it.
-- **Plan once at the start, then the simple rule:** 0.488 at 5 ticks, 0.620 at 6. Thinking again beats it by +0.183 and +0.195.
+- **Plan once at the start, then the simple rule:** 0.488 at 5 ticks, 0.620 at 6. Thinking again beats it by +0.183 and +0.195 with free thinking. With 3 seconds a thought, at 5 ticks: +0.074 if the thinker keeps walking, -0.031 if it thinks on the strip.
 - **A thinker that takes 3 seconds a thought:**
-  - stands wherever it is: 0.040 at 5 ticks, caught in 44 of 50 rooms; 0.046 at 6 ticks, caught in 46.
+  - stands wherever it is (it stops in the aisle when an item is called): 0.040 at 5 ticks, caught in 44 of 50 rooms; 0.046 at 6 ticks, caught in 46.
   - thinks only on the safe strip: 0.457 at 5 ticks (level with the simple rule), 0.640 at 6 (0.095 below it).
-  - **keeps walking its old plan while it thinks: 0.562 at 5 ticks, which is 0.128 above the simple rule (+0.089 to +0.169) and 0.109 below the free search.** At 6 ticks 0.734, level with the simple rule.
+  - **keeps walking its old plan while it thinks: 0.562 at 5 ticks, which is 0.128 above the simple rule (+0.089 to +0.169) and 0.109 below the free search.** At 6 ticks 0.734, level with the simple rule. It thinks 4 to 6 times a run, each thought a whole plan, and it has a free check of every command.
 - **At 10 seconds a thought,** the thinker that keeps walking scores 0.451 at 5 ticks, level with the simple rule, and 0.606 at 6 ticks, 0.129 below it.
 
 What it says, with its limits:
 
 1. The cart's speed decides whether planning pays. Only at 5 ticks is the search clearly above the simple rule (above CR's 0.15 line). At 6, 7 and 8 ticks the gap is 0.08 to 0.09, and without a cart 0.05. The paper design's default was 6.
-2. At 5 ticks the task punishes a player that stops to think (caught in 44 of 50) and does not punish one that keeps moving while it thinks: a 3-second thinker keeps half of the search's lead. So the maze needs planning and a player that never stands in an aisle; it does not need a fast answer. The paper attack said this; it holds on the built version.
+2. At 5 ticks the task punishes a player that stops to think (caught in 44 of 50) and does not punish one that keeps moving while it thinks: a 3-second thinker keeps half of the search's lead. At the fastest cart the search beats this simple rule clearly. Whether a short rule written for that cart closes the gap is not tested. The maze does not need a fast answer. The paper attack said this; it holds on the built version.
 3. Limits. One run per player and room; grid version only; nothing in the simulator. The repaired code was not reviewed a second time. The simple rule's clock check was chosen by the builder after seeing the example room. The search keeps 40 lines of play and is not proven best. The speed with the gap was found by running four speeds and reading the result, which is what CR warned about on Nov 24 ("i can always tweak anything to say anything"); all four are reported. Cart speeds are whole ticks, so nothing between 5 and 6 was tried.
+
+## Dec 8 (12:17): the second review of the two 50-room write-ups. The arithmetic was right; several sentences said too much.
+
+A fresh helper recomputed every number in the two sections above from the stored files: all match to the third decimal. Its file: `results/tasks_dec08/second_review_two_tasks.md`. The sentences it found overstated are corrected in place above, each marked. What it found, in short:
+
+- **Maze.** The 0.24 lead holds at the fastest of four cart speeds only, picked after the run; at the paper design's speed it is 0.08 (0.06 with random ties, the code's default). By maze layout it runs from 0.13 to 0.37. At the fast cart the simple rule fails partly for a poor reason: it paces between the two doors and waits (214 and 328 of 500 ticks on the strip in rooms 0 and 2). No short rule was ever written for that cart, so "no short rule comes close" is untested there.
+- **Maze, thinkers.** The keep-walking thinker is now a fair model and its 0.56 stands; it loses 0.11 to free thinking. "Caught in 44 of 50" is true of a player built to stop dead in an aisle.
+- **Falling object.** "0 of 250 flasks" follows from the rule. With thoughts charged, planning once (0.443) beats thinking again (0.29 to 0.30). The gaps hold with the second search setting only: +0.178 and +0.085 with it, +0.137 and +0.044 with the default.
+- **A made-up mechanic, by CR's own lessons A2 and B1:** "a robot with no grab reflex" and "taken early is ruined" have no stated reason. A real arm closes its hand without asking its planner.
+- **Repairs:** 18 of 19 done fully. One test builds rooms 0 to 199 of the falling object (built, not played) to count pairs.
+- **Ten code fixes asked for, eight decisions that are CR's.** Listed in the review file.
+
