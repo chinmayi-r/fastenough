@@ -90,6 +90,7 @@ Used in steps 3, 4 and 5. Each answer is a full sentence with an example.
 
 - [ ] **Step 1. Lessons from making the timed task.** (ask 8)
   - Read every message CR typed from Nov 24 to Dec 1 in every chat of this project. They are collected in `G:\iw-thinking-fast\results\next_step_dec07\raw\cr_messages_nov24_dec01.txt`: 147 messages. The dates are Claude's guess at when the task was made; widened if her messages point earlier.
+  - CR, Dec 8, 07:30: "wait where is the part where there used to be ment ect and we changes to ferment bake ect?" That part is the night of Nov 29 to 30, when melt was dropped and bake and ferment were chosen. It must be the centre of this step. Its records: her messages of Nov 30, 04:05 to 06:36 UTC, in the collected file; `NOTES.md` entry "Nov 30 (01:40)"; `PLAN.md` section 12.1, "How we got there, in her questions"; and `TIMED_ITEMS_SPEC.md`, which holds the rule in maths and the checklist of 32 things the task has to fulfil, written on her order "make a checklist of every nitpicky objecctives this task has to fulfilll".
   - **Finish line:** a list of lessons under her four headings (the story makes sense; it makes sense for a robot; it really needs slow thinking and fast reaction; by feel and by numbers). Every lesson has a dated quote of hers and an example from the timed task. The message says how many of the 147 messages were about the task.
 
 - [ ] **Step 2. The purpose brief, one page.** (ask 3)
