@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 09:46 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 09:59 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -85,6 +85,8 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **09:59. Both builders are still writing.** The maze has nine code files and two test files so far; the falling object has two files. Neither has reported, so nothing is checked yet.
+- **10:00. Today's slide deck read and gone through slide by slide in chat** (the deck itself is made in your other chat; I changed nothing in it).
 - **09:46. Builder started for the doc's task 6, the falling object.**
 - **09:45. Both paper helpers on the doc's ideas came back.** Every idea has rules on one page. See "The doc's own ideas".
 - **09:40. Your new rule written down:** a looser bar for the doc's own ideas, numbers kept, nothing built blindly. Both helpers on the doc's ideas told.
