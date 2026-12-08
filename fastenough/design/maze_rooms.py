@@ -1,0 +1,134 @@
+"""The rooms of the follower in the maze: the design's example room and a generator over five maze layouts.
+
+Legend of a drawing (maze_map.py):  # shelf   . aisle   o aisle cell with a shelf place   S safe strip.
+Every layout is rings of aisles one cell wide with dead-end bays 1 to 4 cells deep and two doors. `make_room`
+checks this with maze_map.facts before it makes a room, and refuses a drawing that fails.
+
+    one_ring      the maze of the design's example room: 1 ring, doors 6 steps apart on the strip
+    two_rings     2 rings that share the middle aisle; the doors are 10 steps apart, at the two ends of the strip
+    close_doors   1 ring, both doors in the middle of the strip, 2 steps apart
+    three_rings   3 rings side by side, shallow bays
+    deep_bays     1 large ring, bays up to 4 deep on both sides, doors 4 steps apart and not at the strip's ends
+"""
+
+from __future__ import annotations
+
+import random
+
+from fastenough.design.maze_grid import Room
+from fastenough.design.maze_map import facts, maze_of
+
+LAYOUTS = {
+    "one_ring": ("############",
+                 "S..........#",
+                 "S#.#.#o#o#.#",
+                 "S#.#o#####.#",
+                 "S#.o##o.o..#",
+                 "S#.##o####.#",
+                 "S#.##.#o##.#",
+                 "S..........#",
+                 "############"),
+    "two_rings": ("#############",
+                  "S...........#",
+                  "S#.#.#o####.#",
+                  "S#.#.####o..#",
+                  "S#.#o##o###.#",
+                  "S#.####.###.#",
+                  "S#..........#",
+                  "S#.######.#.#",
+                  "S#.o#o###o#.#",
+                  "S#.##.####o.#",
+                  "S#.##.##o##.#",
+                  "S...........#",
+                  "#############"),
+    "close_doors": ("#############",
+                    "S#..........#",
+                    "S#.#.#o#o##.#",
+                    "S..#o######.#",
+                    "S#.#.#o#o.o.#",
+                    "S..#o#.####.#",
+                    "S#.###o##o#.#",
+                    "S#..........#",
+                    "#############"),
+    "three_rings": ("###############",
+                    "S.............#",
+                    "S#.#o#.#o#.##.#",
+                    "S#.#.#.###.o#.#",
+                    "S#.#o#.oo#.##.#",
+                    "S#.###.###.#o.#",
+                    "S#.#o#.#o#.##.#",
+                    "S.............#",
+                    "###############"),
+    "deep_bays": ("##############",
+                  "S............#",
+                  "S#.#.#.#.#.#.#",
+                  "S#.#o#o#.#o#.#",
+                  "S#.#.###o###.#",
+                  "S..#o#o#####.#",
+                  "S#.###.#o.o..#",
+                  "S#.#o#o#####.#",
+                  "S#.#.#.##o##.#",
+                  "S#...........#",
+                  "##############"),
+}
+NAMES = list(LAYOUTS)
+VALUES = [3, 2, 2, 2, 1, 1, 1, 1]  # the eight values of the design's example room: 13 in all
+
+
+def example_room(**settings):
+    """Exactly the 12 by 9 example room of the design, part 5. Items 0 to 7 are the design's A to H.
+    Values: A 2, B 1, C 3, D 1, E 2, F 1, G 1, H 2. There at the start: A, C, F, H. Called: B at tick 50, D at 100,
+    E at 150, G at 200. The robot starts at (0, 4) on the strip, the follower at (10, 4). The bag holds 3."""
+    items = {0: ((4, 3), 2, 0), 1: ((8, 2), 1, 50), 2: ((6, 4), 3, 0), 3: ((3, 4), 1, 100),
+             4: ((5, 5), 2, 150), 5: ((7, 6), 1, 0), 6: ((6, 2), 1, 200), 7: ((8, 4), 2, 0)}
+    settings.setdefault("seed", "example")
+    return Room(LAYOUTS["one_ring"], items, (0, 4), (10, 4), **settings)
+
+
+def check(rows):
+    """Raise ValueError unless the drawing is a maze this task can use. Returns its facts."""
+    seen = facts(rows)
+    wrong = [name for name, bad in (("not rectangular", not seen["rectangular"]), ("not connected", not seen["connected"]),
+                                    ("an aisle is wider than one cell", not seen["one_cell_wide"]),
+                                    ("no ring", seen["rings"] < 1), ("not two doors", len(seen["doors"]) != 2),
+                                    ("a bay deeper than 4", any(depth > 4 for depth in seen["bays"])),
+                                    ("fewer than 8 shelf places", seen["shelves"] < 8)) if bad]
+    if wrong:
+        raise ValueError("the drawing cannot be used: " + ", ".join(wrong))
+    return seen
+
+
+def make_room(room_number, layout=None, bag=3, called=4, follower_ticks=6, time_scale=1, follower=True, **settings):
+    """Room number `room_number`: the same number and arguments always give the same room. Every choice by chance
+    comes from random.Random(room_number), drawn in one fixed order, so a change of bag, called, follower_ticks,
+    time_scale or a setting leaves the shelves, values, start cells and the order of the calls as they were.
+
+    layout       one of NAMES; None: layout number room_number modulo 5, so 50 rooms are 10 of each maze
+    called       how many of the 8 items are called during the run (0, 4 or 6: none, half, three quarters). Call n
+                 comes at tick 50 n, moved by up to 10 ticks either way: "about every 5 seconds from second 5"
+    time_scale   a whole number that multiplies every duration (robot step, follower step, pick, run, call ticks):
+                 the attack's time dial, which leaves the planning problem the same cell for cell
+    follower     False: no follower in the room, as a control
+    settings     tie, first, contact, robot_tie, follower_offset (see maze_grid.py)
+
+    Items lie on 8 of the layout's shelf places (bay ends and a few places inside deep bays), with the 8 values of
+    the example room shuffled over them. The robot starts on a strip cell, the follower on one of the 3 junctions
+    farthest from the doors.
+    """
+    rng = random.Random(room_number)
+    name = NAMES[room_number % len(NAMES)] if layout is None else layout
+    rows = LAYOUTS[name]
+    check(rows)
+    maze = maze_of(rows)
+    cells = rng.sample(maze.shelves, len(VALUES))
+    values = VALUES[:]
+    rng.shuffle(values)
+    robot = rng.choice(maze.strip)
+    to_doors = lambda cell: min(maze.roll[cell][maze.front[door]] for door in maze.doors)
+    cart = rng.choice(sorted(maze.junctions, key=to_doors, reverse=True)[:3])
+    order = rng.sample(range(len(VALUES)), len(VALUES))  # the first `called` of these are the called items
+    shift = [rng.randrange(-10, 11) for _ in VALUES]
+    ticks = {k: (50 * (n + 1) + shift[n]) * time_scale for n, k in enumerate(order[:called])}
+    items = {k: (cells[k], values[k], ticks.get(k, 0)) for k in range(len(VALUES))}
+    return Room(rows, items, robot, cart if follower else None, bag, follower_ticks * time_scale, 4 * time_scale,
+                10 * time_scale, 500 * time_scale, seed=room_number, **settings)
