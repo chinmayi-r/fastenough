@@ -2,17 +2,23 @@
 
 The rules that play a room are in bench_grid.py. Its top docstring lists every setting; they are the fields of Room.
 
-What make_room draws, in this order, from the stream "bench room <number>" (nothing else moves a layout, so the
-same number gives the same room under every setting):
+What make_room draws, in this order, from the stream "bench room <number>". The layout (walls, start, flask columns
+and values, plain items) depends on the number, n_flasks, n_plain and size only. The shown ranges depend also on
+range_widths and on `end`: a range is cut at tick end - 100, and the hidden moments are drawn inside the shown
+ranges one after another, so a cut range can change every moment after it (room 0 with end=400: flask 1 shows
+(203, 300), not (203, 336), and four of the five moments differ). No other setting of Room changes a room.
   1. one or two inner walls (2 to 4 cells long, lying along a row, never in the row under the bench), and the
      robot's start cell on the strip; drawn again together until every floor cell can be reached from the start
   2. whether the room is "close" (an even chance): close = at least two flasks on neighbouring bench cells, so both
      can tip within one cell of the robot; not close = no two flasks on neighbouring cells
-  3. the flask columns (drawn again until they fit 2), then each flask's value (2 to 5), where its range starts
-     (tick 50 to 260) and how wide it is (evenly between the two range_widths). In a close room the right flask of
-     the first neighbouring pair gets a range that starts inside the first half of the left one's, so they overlap.
+  3. the flask columns (drawn again until they fit 2; an error if 1000 draws do not), then each flask's value
+     (2 to 5), where its range starts (tick 50 to 260) and how wide it is (evenly between the two range_widths).
+     In a close room the right flask of the first neighbouring pair gets a range that starts inside the first half
+     of the left one's, so they overlap.
   4. the plain items: free floor cells off the strip, each worth 1 or 2
 The hidden wobble starts come from a second stream, "bench hidden <number> draw <draw>": each evenly inside its range.
+pair_overlap (not the default) then draws the starts of the first neighbouring pair again, from a third stream: see
+`together`. Which room numbers have been seen, and which are kept back, is in make_room's own text.
 """
 
 from __future__ import annotations
@@ -26,7 +32,7 @@ from typing import NamedTuple
 FLASK, PLAIN = "flask", "plain"
 THERE, BAG, RUINED, SAVED, GONE, WASTED = "there", "bag", "ruined", "saved", "gone", "wasted"  # where an item is
 NEIGHBOURS = ((0, -1), (1, 0), (0, 1), (-1, 0))  # up, right, down, left
-SETTINGS = ("take_early", "wobble", "grab", "reach", "bag", "step", "pick", "end", "cut_walk")
+SETTINGS = ("take_early", "wobble", "grab", "reach", "bag", "step", "pick", "end", "cut_walk", "auto_grab")
 
 
 class Item(NamedTuple):
@@ -55,6 +61,7 @@ class Room:
     pick: int = 10
     end: int = 500
     cut_walk: bool = False
+    auto_grab: bool = True
 
     @cached_property
     def stands(self) -> tuple:
@@ -128,10 +135,48 @@ def example_room(draw: int | None = None, **settings) -> Room:
     return Room(floor, strip, spot["R"], items, hidden, (14, 8), "example", **settings)
 
 
-def make_room(room_number: int, n_flasks: int = 5, n_plain: int = 5, size: tuple = (14, 8),
-              range_widths: tuple = (80, 140), draw: int = 0, **settings) -> Room:
+def together(room: Room, pair: int, chance: float, within: int | None, seed: str) -> Room:
+    """pair_overlap. With chance `chance` (stream `seed`) the wobble starts of flasks `pair` and `pair + 1`, which
+    stand on neighbouring cells, are drawn again: the left one evenly in the part of its shown range that the right
+    one's range shares, the right one evenly at most `within` ticks from it, inside its own range. within None: the
+    most ticks apart at which both can NOT be caught, 2 * grab + step - wobble - 1 (3 with today's settings)."""
+    within = 2 * room.grab + room.step - room.wobble - 1 if within is None else within
+    left, right = room.items[pair], room.items[pair + 1]
+    lo, hi = max(left.lo, right.lo), min(left.hi, right.hi)
+    if within < 0 or lo > hi:
+        raise ValueError(f"{room.name}: no pair of starts {within} ticks apart fits the ranges {left[3:]} and {right[3:]}")
+    rng = random.Random(seed)
+    if rng.random() >= chance:
+        return room
+    first = rng.randint(lo, hi)
+    second = rng.randint(max(right.lo, first - within), min(right.hi, first + within))
+    return dataclasses.replace(room, hidden=room.hidden[:pair] + (first, second) + room.hidden[pair + 2:])
+
+
+def forced_pairs(room: Room) -> list:
+    """The pairs of flasks on neighbouring bench cells of which only one can be caught, as (left item, right item):
+    their wobbles start fewer than 2 * grab + step - wobble ticks apart (4 today: a grab, one step and a grab must end
+    inside the second wobble). Counted for reach 0. It reads the hidden moments: for counting rooms, never for a player."""
+    gap = 2 * room.grab + room.step - room.wobble
+    flasks = sorted((it.cell[0], k) for k, it in enumerate(room.items) if it.kind == FLASK)
+    return [(a, b) for (xa, a), (xb, b) in zip(flasks, flasks[1:])
+            if xb - xa == 1 and abs(room.hidden[b] - room.hidden[a]) < gap]
+
+
+def make_room(room_number: int, n_flasks: int = 5, n_plain: int = 5, size: tuple = (14, 8), range_widths: tuple = (80, 140),
+              draw: int = 0, pair_overlap: float | None = None, pair_within: int | None = None, **settings) -> Room:
     """Room `room_number`: flasks along the bench (items 0 to n_flasks - 1, left to right), then the plain items.
-    The same number gives the same room; `draw` draws only the hidden moments again. See the top of this file."""
+    The same number gives the same room; `draw` draws only the hidden moments again. See the top of this file.
+
+    pair_overlap None: today's rooms. A chance p from 0 to 1: in a room with two flasks on neighbouring cells, with
+    chance p the true starts of the first such pair are drawn again at most pair_within ticks apart (see `together`;
+    stream "bench pair <number> draw <draw>"), so that both cannot be caught and one must be chosen. Layout, values
+    and shown ranges stay as today. A room forced at a smaller p is forced, with the same moments, at a larger p.
+
+    WHICH NUMBERS TO USE. Rooms 0 to 2 and the example room have been seen with over 30 settings of the players: use
+    them for smoke trials only, never in a result. Measured rooms are to be numbers 100 to 149. Numbers 150 to 199
+    are kept back, not to be played until CR says so. (This split is the coordinator's choice of Dec 8, 2026, and is
+    still to be confirmed by CR.)"""
     rng, (w, h) = random.Random(f"bench room {room_number}"), size
     if not 1 <= n_flasks <= w - 2:
         raise ValueError(f"{n_flasks} flasks do not fit a bench of {w - 2} cells")
@@ -152,6 +197,9 @@ def make_room(room_number: int, n_flasks: int = 5, n_plain: int = 5, size: tuple
         gaps = [b - a for a, b in zip(columns, columns[1:])]
         if not gaps or (min(gaps) == 1) == close:
             break
+    else:
+        raise ValueError(f"room {room_number}: no {n_flasks} flask columns found that are {'' if close else 'not '}close "
+                         f"on a bench of {w - 2} cells (1000 draws)")
     latest, flasks = settings.get("end", 500) - 100, []
     for x in columns:
         value, lo, share = rng.randint(2, 5), rng.randint(50, 260), rng.random()
@@ -164,7 +212,14 @@ def make_room(room_number: int, n_flasks: int = 5, n_plain: int = 5, size: tuple
     cells = rng.sample(sorted(floor - set(strip)), n_plain)  # 4.
     items += tuple(Item(PLAIN, cell, rng.randint(1, 2)) for cell in cells)
     hidden = moments(items, f"bench hidden {room_number} draw {draw}")
-    return Room(floor, strip, start, items, hidden, size, f"room {room_number}", **settings)
+    room = Room(floor, strip, start, items, hidden, size, f"room {room_number}", **settings)
+    if pair_overlap is None:
+        return room
+    if not 0 <= pair_overlap <= 1 or room.reach:
+        raise ValueError(f"pair_overlap {pair_overlap!r}, reach {room.reach}: it is a chance, worked out for reach 0 only")
+    if pair is None:  # no two flasks on neighbouring cells: nothing to draw again
+        return room
+    return together(room, pair, pair_overlap, pair_within, f"bench pair {room_number} draw {draw}")
 
 
 def connected(room: Room) -> bool:

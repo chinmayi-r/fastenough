@@ -23,6 +23,11 @@ One addition to both rules that is NOT in the paper design (as_paper=True takes 
 (no flask it can be under in time, no plain item it can still bring home, an empty bag), the paper's version-2 rules
 stop or stand where they are, even while a flask whose range has begun is still on the bench. Here they go and
 stand under such a flask. The paper's own version-1 fair rule already does this.
+
+With the setting auto_grab off (bench_grid.py) "fetch" on a flask only walks under it, so the two rules give the
+grab themselves (own_grab): where they would fetch a flask that they see wobbling, or that may be taken early, they
+give ("grab", k). Under a quiet flask their fetch stands one tick and they are asked again. With auto_grab on
+(today's rule) own_grab changes nothing. random_play and built_simple always took flasks with "grab".
 """
 
 from __future__ import annotations
@@ -82,6 +87,14 @@ class Look:
         return tick + self.step * nearest(self.floor, self.spot(k)[1], self.obs["strip"])[0] <= self.obs["end"]
 
 
+def own_grab(obs: dict, command):
+    """With auto_grab off: a fetch of a flask that is seen wobbling, or may be taken early, becomes a grab."""
+    if command is None or obs["auto_grab"] or command[0] != "fetch":
+        return command
+    item = obs["items"][command[1]]
+    return ("grab", command[1]) if item["kind"] == FLASK and (item["since"] is not None or obs["take_early"]) else command
+
+
 def random_play(seed):
     """The built tasks' random play (fastenough.tasks.fire.agents.random_agent), with this task's commands. Each time
     one of these, all equally likely: walk to where item k is taken (one choice per item, gone or not; a walk only),
@@ -134,7 +147,7 @@ def fair_simple(obs: dict, as_paper: bool = False):
     With take_early on (version 1), the paper's "most valuable thing I can surely still get, bag full then home":
     step 1 ranks flasks that are in_time and plain items together; steps 2 and 3 as above (3 is the paper's here)."""
     see = Look(obs)
-    dearest = lambda ks: ("fetch", max(ks, key=lambda k: (see.value(k), -see.arrive(k), -k)))
+    dearest = lambda ks: own_grab(obs, ("fetch", max(ks, key=lambda k: (see.value(k), -see.arrive(k), -k))))
     if see.free:
         sure = [k for k in see.flasks if see.in_time(k)]
         plain = [k for k in see.plain if see.home_by(k, see.picked(k))]
@@ -172,7 +185,7 @@ def short_rule(obs: dict, as_paper: bool = False):
     nearest_first = lambda ks: ("fetch", min(ks, key=lambda k: (see.arrive(k), k)))
     catch = [k for k in see.flasks if see.wobbling(k) and see.in_time(k)]
     if see.free and catch:
-        return ("fetch", max(catch, key=lambda k: (see.value(k), -k)))
+        return own_grab(obs, ("fetch", max(catch, key=lambda k: (see.value(k), -k))))
     if not see.free:
         return ("home",)
     quiet = [k for k in see.flasks if not see.wobbling(k)]
@@ -211,7 +224,7 @@ def _short_early(see: Look, as_paper: bool):
     """Version 1's short rule: a free place: fetch the flask that is in_time with the least soonest (the nearer on a
     tie); none: the nearest plain item that can still be brought home. Otherwise home if the bag holds anything.
     Otherwise (the addition) fetch the flask that may_catch with the least soonest. Otherwise nothing more to do."""
-    first = lambda ks: ("fetch", min(ks, key=lambda k: (see.soonest(k), see.arrive(k), k)))
+    first = lambda ks: own_grab(see.obs, ("fetch", min(ks, key=lambda k: (see.soonest(k), see.arrive(k), k))))
     if see.free:
         sure = [k for k in see.flasks if see.in_time(k)]
         if sure:

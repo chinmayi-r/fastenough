@@ -11,9 +11,9 @@ import dataclasses
 
 import pytest
 
-from fastenough.design.bench_grid import (BAG, GONE, RUINED, SAVED, THERE, WASTED, State, example_room, legal, make_room,
-                                          observe, play, room_from, step)
-from fastenough.design.bench_rooms import connected
+from fastenough.design.bench_grid import (BAG, GONE, RUINED, SAVED, THERE, WASTED, State, advance, example_room, legal,
+                                          make_room, observe, play, room_from, step)
+from fastenough.design.bench_rooms import SETTINGS, connected
 
 A, B, C, D, E, P, Q, S, M, N = range(10)
 HOME = ("home",)
@@ -137,6 +137,28 @@ def test_the_observation_holds_no_hidden_moment():
     model, state = room_from(at_99, [99, 150, 150, 250, 300] + [None] * 5)
     assert state == start._replace(tick=99) and model.floor == room.floor and model.items == room.items
     assert step(dataclasses.replace(model, hidden=room.hidden), state, ("fetch", C)) == step(room, state, ("fetch", C))
+    # The exact keys of an observation: a new key (a room's name or number, a moment) must be put here on purpose.
+    keys = {"tick", "robot", "items", "floor", "strip", "size", "in_bag", "saved", "total"} | set(SETTINGS)
+    assert set(obs) == keys and len(obs) == len(keys) == 19 and "name" not in obs
+    assert set(observe(room, start, unfair=True)) == keys | {"hidden"}
+    assert all(set(i) == {"id", "kind", "cell", "stand", "value", "range", "where", "since"} for i in at_99["items"])
+
+
+def test_a_command_that_changes_nothing_costs_one_tick():
+    room = example_room()
+    start = State(0, room.start, (THERE,) * 10)
+    for nothing in (("go", room.start), HOME):  # a walk to where it stands; a trip home on the strip with an empty bag
+        assert step(room, start, nothing) == start  # the bare rule: nothing changes, not even the tick
+        assert advance(room, start, nothing) == start._replace(tick=1)
+    gone = step(room, start, ("wait", 120))  # a is gone; b's range has begun
+    copy = dataclasses.replace(room, hidden=(209,) + room.hidden[1:])  # in this copy flask a wobbles from tick 209
+    late = step(copy, start._replace(cell=(3, 1)), ("wait", 215))  # under a, six ticks after its wobble began
+    assert late.where[A] == THERE and step(copy, late, ("fetch", A)) == late  # too late to grab: nothing happens
+    assert advance(copy, late, ("fetch", A)) == late._replace(tick=216)
+    assert advance(room, gone, ("wait", 3)).tick == 123  # a command that does change something costs what it costs
+    game = play(room, script([("go", room.start), HOME, ("go", (1, 4))]))
+    assert game.commands == [(0, ("go", (0, 4)), 1), (1, HOME, 2), (2, ("go", (1, 4)), 6)]
+    assert play(dataclasses.replace(room, end=3), script([("go", room.start)] * 9)).commands[-1][2] == 3  # never past the end
 
 
 def test_only_home_saves_and_the_score_is_the_share_on_the_strip():
@@ -169,12 +191,19 @@ def test_the_same_room_number_gives_the_same_room_and_game_twice():
         assert play(make_room(number), random_play(7)) == play(make_room(number), random_play(7))
         again = make_room(number, draw=1)  # the hidden moments drawn again: the same room, other moments
         assert again.items == make_room(number).items and again.hidden != make_room(number).hidden
-        for name, value in (("wobble", 6), ("grab", 3), ("bag", 2), ("take_early", True), ("cut_walk", True)):
+        for name, value in (("wobble", 6), ("grab", 3), ("bag", 2), ("take_early", True), ("cut_walk", True),
+                            ("auto_grab", False), ("step", 3), ("pick", 8)):
             changed = make_room(number, **{name: value})
             assert (changed.items, changed.floor, changed.start, changed.hidden) == (
                 make_room(number).items, make_room(number).floor, make_room(number).start, make_room(number).hidden)
+        short = make_room(number, end=400)  # `end` keeps the layout but cuts the shown ranges at tick end - 100
+        assert (short.floor, short.start, [it[:3] for it in short.items]) == (
+            make_room(number).floor, make_room(number).start, [it[:3] for it in make_room(number).items])
+        assert all(it.hi <= 300 for it in short.items[:5])
         wide = make_room(number, range_widths=(150, 150))
         assert [it.cell for it in wide.items] == [it.cell for it in make_room(number).items]
+    assert (make_room(0).items[1][3:], make_room(0, end=400).items[1][3:]) == ((203, 336), (203, 300))
+    assert make_room(0, end=400).hidden != make_room(0).hidden  # so `end` is the one setting of Room that changes a room
 
 
 def test_generated_rooms_are_connected_and_some_are_close_and_some_are_not():
@@ -194,3 +223,15 @@ def test_generated_rooms_are_connected_and_some_are_close_and_some_are_not():
             assert flasks[i].lo <= flasks[i + 1].lo <= flasks[i].hi
     assert 5 <= sum(close) <= 25
     assert len(make_room(0, n_flasks=3, n_plain=2).items) == 5 and connected(make_room(0, size=(20, 10)))
+
+
+def test_the_room_maker_raises_an_error_when_no_columns_fit():
+    refused = 0
+    for number in range(12):  # 9 flasks on 12 bench cells always have neighbours: a "not close" room cannot be made
+        try:
+            columns = [it.cell[0] for it in make_room(number, n_flasks=9).items[:9]]
+            assert min(b - a for a, b in zip(columns, columns[1:])) == 1
+        except ValueError as error:
+            refused += 1
+            assert "not close" in str(error)
+    assert 1 <= refused <= 11  # some coins say "close" and those rooms are made; the others are refused, not kept

@@ -1,4 +1,5 @@
-"""Tests for the players of the bench task (idea 6): bench_players.py, bench_search.py, bench_report.py.
+"""Tests for the players of the bench task (idea 6): bench_players.py, bench_search.py, bench_thinking.py,
+bench_report.py. The tests of the switches auto_grab and pair_overlap are in test_bench_switches.py.
 
 Run: python -m pytest -p no:cacheprovider -q fastenough/design/test_bench_players.py
 
@@ -13,7 +14,8 @@ import pytest
 from fastenough.design import bench_report
 from fastenough.design.bench_grid import THERE, State, example_room, legal, make_room, observe, play, room_from
 from fastenough.design.bench_players import built_simple, fair_simple, random_play, short_rule
-from fastenough.design.bench_search import best_plan, charged, guess, plan_once_then_fair_simple, search_player
+from fastenough.design.bench_search import best_plan, guess, search_player
+from fastenough.design.bench_thinking import charged, plan_once_then_fair_simple
 
 A, B, C, D, E, P, Q, S, M, N = range(10)
 HOME = ("home",)
@@ -29,9 +31,12 @@ def every_player(seed):
     return {"random": random_play(seed), "built": built_simple, "fair": fair_simple, "short": short_rule,
             "fair as paper": lambda obs: fair_simple(obs, as_paper=True), "short as paper": lambda obs: short_rule(obs, as_paper=True),
             "search": search_player(seed=seed, rethink=20), "search every tick": search_player(seed=seed),
-            "foresight": search_player(seed=seed, foresight=True),
+            "search fixed": search_player(seed=seed, futures=8, fixed=True, rethink=20),
+            "foresight": search_player(seed=seed, foresight=True), "one thought": plan_once_then_fair_simple(think_ticks=30),
             "plan once": plan_once_then_fair_simple(), "stand": charged(search_player(seed=seed, rethink=20), 30, "stand"),
             "keep going": charged(search_player(seed=seed, rethink=20), 30, "keep_going"),
+            "stand aware": charged(search_player(seed=seed, think=30), 30, "stand"),
+            "keep going aware": charged(search_player(seed=seed, think=30), 30, "keep_going"),
             "short stand": charged(short_rule, 30, "stand"), "short keep going": charged(short_rule, 30, "keep_going")}
 
 
@@ -69,10 +74,21 @@ def test_foresight_finds_the_papers_22_of_24_and_is_marked_unfair():
     value, line = best_plan(room, State(0, room.start, (THERE,) * 10))
     assert value == 22
     player = search_player(foresight=True)
-    game = play(room, player)
+    game = play(room, player, unfair=True)  # "unfair" is the caller's word
     assert player.foresight and round(game.score * 24) == 22 and [c for _, c in moves(game)] == [c for _, c in line]
     with pytest.raises(KeyError):
         player(observe(room, State(0, room.start, (THERE,) * 10)))  # without the unfair observation it has nothing to read
+    with pytest.raises(KeyError):
+        play(room, search_player(foresight=True))  # a player cannot switch foresight on for itself
+    seen = []
+
+    def claims_foresight(obs):
+        seen.append("hidden" in obs)
+        return ("wait", 100)
+
+    claims_foresight.foresight = True
+    play(room, claims_foresight)
+    assert seen == [False] * 5
 
 
 def test_the_search_player_cannot_see_the_hidden_moments():
@@ -106,12 +122,18 @@ def test_the_search_player_cannot_see_the_hidden_moments():
 
 def test_every_player_gives_only_legal_commands_on_three_generated_rooms():
     for number in range(3):
-        for settings in ({}, {"take_early": True}, {"cut_walk": True}):
+        for settings in ({}, {"take_early": True}, {"cut_walk": True}, {"auto_grab": False},
+                         {"auto_grab": False, "take_early": True}, {"auto_grab": False, "cut_walk": True}):
             room = make_room(number, **settings)
             for name, player in every_player(number).items():
                 if settings and name in ("random", "fair as paper", "short as paper", "short keep going", "short stand",
                                          "search every tick"):
                     continue  # played once, under the default settings, to keep this test short
+                new = name in ("search fixed", "one thought", "stand aware", "keep going aware")  # the Dec 8 players
+                if new and settings not in ({}, {"auto_grab": False}):
+                    continue  # the new players: under the defaults and with auto_grab off
+                if len(settings) == 2 and name not in ("built", "fair", "short", "search", "foresight", "plan once", "keep going"):
+                    continue  # two switches at once: a core of the players
                 asked = []
 
                 def checked(obs, player=player, asked=asked):
@@ -120,8 +142,7 @@ def test_every_player_gives_only_legal_commands_on_three_generated_rooms():
                     asked.append(command)
                     return command
 
-                checked.foresight = getattr(player, "foresight", False)
-                game = play(room, checked)  # play raises ValueError on an illegal command as well
+                game = play(room, checked, unfair=name == "foresight")  # play raises on an illegal command as well
                 assert 0.0 <= game.score <= 1.0 and game.caught <= game.tipped <= 5 and asked, name
 
 
@@ -172,11 +193,20 @@ def test_with_cut_walk_on_a_plan_made_once_finishes_a_command_that_was_cut():
     assert game.state.where[N] == "saved"
     room = example_room(cut_walk=True)
     assert best_plan(room, State(0, room.start, (THERE,) * 10))[0] == 22  # planned as if no walk were cut
-    assert round(play(room, search_player(foresight=True)).score * 24) == 22
+    assert round(play(room, search_player(foresight=True), unfair=True).score * 24) == 22
 
 
 def test_the_report_refuses_a_sweep_without_crs_yes(capsys):
     assert bench_report.main(["--rooms", "4"]) == 2
     assert "CR's yes" in capsys.readouterr().out
     rows = bench_report.report(range(1), random_plays=2)
-    assert len(rows) == 11 and all(0.0 <= mean <= 1.0 and caught <= tipped for _, mean, caught, tipped, _, _ in rows)
+    assert len(rows) == 14 and all(0.0 <= mean <= 1.0 and caught <= tipped for _, mean, caught, tipped, _, _ in rows)
+    names = [name for name, *_ in rows]
+    assert [n for n in names if "UNFAIR" in n] == ["search with foresight (UNFAIR, upper reference)"]
+    assert "search A" in names and "search B" in names and sum("knows it is slow" in n for n in names) == 2
+    assert sum("does NOT know it is slow" in n for n in names) == 2 and sum("old reflex, for information" in n for n in names) == 1
+    assert "one thought of 30 ticks at the start, then its list, then the fair simple rule" in names
+    assert len(bench_report.report(range(1), random_plays=2, only="short rule")) == 2
+    assert bench_report.switches(False, True, None).startswith(
+        "Bench task. Switches: take_early off (version 2); auto_grab on (today: fetch grabs by itself); pair_overlap off")
+    assert "auto_grab OFF" in bench_report.switches(True, False, 0.5) and "take_early ON" in bench_report.switches(True, False, 0.5)
