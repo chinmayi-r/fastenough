@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 13:29 (Eastern time).
+Last updated: Tue Dec 8 2026, 13:41 (Eastern time).
 
 ## Words used here
 
@@ -21,6 +21,7 @@ Last updated: Tue Dec 8 2026, 13:29 (Eastern time).
   - **Maze, a short rule written for the fast cart.** In words: if nothing is safe to fetch, walk to the junction that leaves the cart farthest away, and look again there. On the 3 rooms and the example room it was written on, at the fast cart: 7, 7, 6, 8 of 13 points. The simple rule: 3, 5, 9, 3. The search program: 9, 10, 9, 8. So a few plain lines close about half the gap on those rooms. Whether that holds on the 50 measured rooms is not known; it needs a run.
   - **Falling object, a slow planner whose hand closes by itself.** With 3 seconds a thought, on 3 rooms: 0.36 if it thinks before every choice, 0.53 if it thinks once and follows its list. The simple rule there: 0.58. So even with a free grab, slow thinking does not beat the simple rule on these rooms.
   - Both reports now print the lead of the search program for both search settings, and count thoughts and dropped plans.
+- **A helper is writing step 6 of your step list: the case for taking tasks out** (started 13:41). For each of the nine built tasks that are fire with a change, it lays out what would be lost and what would be gained by replacing it with one of the new ideas. It recommends nothing and removes nothing; you decide.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -247,6 +248,7 @@ Scores are: fair simple rule, best short rule, search program. They come from he
 
 ## Done today, newest first
 
+- **13:41. Helper started on step 6** (the case for taking tasks out).
 - **13:29. The last three built tasks checked against the purpose brief** (combo, burst, lockdown). File: `G:\iw-thinking-fast\results\tasks_dec08\built_tasks_against_tests_3c.md`. Step 3 of the step list is now done for all 11 built tasks. Not checked by a second helper.
   - **Burst is the fire task in numbers.** The simple rule scores 0.60 on both and has the same score in 41 of 50 rooms. The burst itself moves scores by about 0.01.
   - **On lockdown the written program's lead is not about the alarm.** It leads by 0.15 in the rooms that have no alarm at all.
