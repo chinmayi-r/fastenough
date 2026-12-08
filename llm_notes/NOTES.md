@@ -2570,3 +2570,23 @@ CR, Dec 8, to "Go ahead with the stop-early trial with Opus on 3 rooms, about 1 
 - **Open for CR:** whether to play the 3 rooms again with the picks-only wording, about 0.6 dollars.
 
 - **08:52: the rerun with picks only, on CR's "Yes, rerun".** `models.POSTING` now asks for picks only; the refused wording is kept as `POSTING_REFUSED` and a test checks it is never sent; a refused call now records the service's category. 11 tests of `test_models.py` pass. One single streamed test question first, this time: answer "PICK: D", "FINAL: D"; the thinking block began at 0.98 s, the first visible text at 3.26 s, the call ended at 3.36 s; 0.0095 dollars. Then started: tag `posting_trial2_dec08`, the same command as the first trial, stop at 2 dollars, log `G:\iw-thinking-fast\logs\posting_trial2_dec08.log`. Laptop on mains.
+
+## Dec 8 (08:52 to 08:54): the rerun with picks only. Opus never changed its pick, and it thought in only half of its calls.
+
+**Laptop on mains. Opus at low effort, fire task, rooms 0 to 2, each call charged 0.15 s. 08:52:04 to 08:53:22.** Tag `posting_trial2_dec08`. **3 rooms, 37 calls: a first look, not a result.**
+
+- All 37 calls answered. Scores 0.916, 0.810, 0.958. (The stored Opus row on 50 rooms, same charge, is 0.861; 3 rooms cannot show a difference.)
+- **Every answer was the same pick twice:** `PICK: X` then `FINAL: X`, written within 0.1 s of each other. The pick changed in 0 of 37 calls.
+- **The first pick arrives at the end of the call,** at 97 % of its length at the median. Nothing readable arrives earlier.
+- **Opus chose by itself whether to think.** From the streamed events:
+  - 18 of 37 calls had no thinking block. Whole call: 0.49 s at the median, 0.44 to 0.80 s. 14 output tokens.
+  - 19 of 37 calls had a thinking block. It began at 0.48 s; then 1.93 s of silence at the median (0.69 to 6.67 s) before the first word. Whole call: 2.49 s at the median, 1.19 to 7.26 s. 224 output tokens.
+  - 5 calls took over 3 s. 18 took under 1 s.
+- It picked the first option on the list in 25 of 37 calls: 14 of the 18 calls without thinking, 11 of the 19 with.
+- Cost from the tokens: 38,707 in, 4,877 out, 0.252 dollars, 0.0068 a call. With the first trial, the checks and the test calls: at most 0.67 dollars today.
+
+What it says, with its limits:
+
+1. Asked for a first pick and then a better one, Opus gives one pick. On this wording there is no early answer to stop at.
+2. "Opus takes about 3 seconds" is a mix of two kinds of call, about half a second and about two and a half. Opus at low effort already decides, call by call, whether to think.
+3. Limits: 37 calls, one morning, network time inside every number, a new wording of the instruction, time charged by hand. Whether the stored 50-room runs show the same two kinds of call has not been looked at; their games hold the seconds of every call.
