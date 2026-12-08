@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 09:28 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 09:31 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -16,7 +16,6 @@ Last updated: Tue Dec 8 2026, 09:28 (Eastern time). Your meeting with Tom and Li
 ## Right now
 
 - **Nothing that costs money is running.** No AI model is being called.
-- **Helper 1 is attacking the one new task design that stood** (the follower in the maze, see "New tasks" below). It redoes the arithmetic, tries to write a short rule that beats the design, and applies the ten paper tests of the purpose brief. Started 09:06. Its file will be `G:\iw-thinking-fast
 esults	asks_dec08ttack_on_round2.md`.
 esults	asks_dec08uilt_tasks_against_tests_3a.md`.
 - **Helpers 3 and 4 are writing up the unbuilt ideas of your Google Doc as full designs and testing each**, the same way round 2 was done. Started 09:17, on your question "is there nothing in ideas doc that can be done?". Before this, those ideas had never been tested one by one; that was a gap of mine.
@@ -25,16 +24,14 @@ esults	asks_dec08\doc_ideas_A.md`.
   - Helper 4: idea 5 (people walking through the room), 7 (a person waiting), 12 (part of the room hidden), "a closing door", "two ways out". File: `G:\iw-thinking-fast
 esults	asks_dec08\doc_ideas_B.md`.
   - Idea 11 (a complicated path with a deadline) is the maze design. Idea 14 (a fixed number of AI calls) is a rule on the player and can be laid on any task; it is not a task of its own.
+- **A warning from the app at 09:30:** the attack helper was cut off with the message "You've hit your monthly spend limit, your Fable limit resets Dec 10, 9am". (Fable is the Claude model this chat runs on.) Its file was already complete; only its closing report was lost. I cannot see your plan's billing. The two helpers on the Google Doc ideas were still writing at 09:31. I start no further helpers until you have seen this.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
 
-Free work is no longer put to you as a yes/no. I say what I start and start it.
-
-1. When the attack on the maze design comes back: I put the design and the attack side by side in one message to you.
-2. If the design survives, I build it on the grid version and run random play, the simple rule and the search program on it. Free, on the laptop.
-3. A built task is checked against the tests in the purpose brief (`PURPOSE_BRIEF.md`).
-4. The next four built tasks (wind, flood, people, extinguisher) get the same check once a helper is free.
+1. I build the maze task on the grid version myself, in small pieces, with switches for the choices that are yours (see "Waiting for you"). Free, on the laptop. No helper.
+2. On it I run the players the attack lists: random play, the simple rule, the short rules, the search program, plan once.
+3. When the two helpers on the Google Doc ideas return, I read their files and show you what stands.
 
 ## Waiting for you (only things I may not decide)
 
@@ -45,6 +42,10 @@ None of these blocks the free work above. They can wait until after 11:00.
 - **Publishing the joined copy** of your code and Liane's (the local branch `merge-check-dec07`) and telling Liane. Not pushed.
 - **"Jev in front, Opus behind":** Tom's Oct 1 idea, promised to him on Nov 23, not run. About 5 dollars. Run it, or tell Tom it is dropped.
 - **A plan-once player on fire, alarm and glass** (grid version, 50 rooms each, free but a sweep, so it needs your yes). Without it the test "thinking again beats planning once" cannot be judged on those tasks. It will come inside the one ask below.
+- **Three choices on the maze task.** I build with a switch for each, so nothing waits on you.
+  - Does the cart end the run when it touches the robot, or only block the aisle? A real follow-me cart stops and blocks. Default: both built, "ends the run" first, because that is what was tested.
+  - Is the maze sold as "needs a fast reaction"? On paper it does not: a thinker that keeps walking while it thinks loses nothing. The honest name today is "count where the cart will be, and choose where to think".
+  - Is turning the cart round on purpose reasoning, or a trick to forbid?
 - **Any run on Della or with Opus** for the built tasks (step 8 of the step list). I will bring these as ONE ask with one total, not one at a time.
 
 ## New tasks: where it stands
@@ -58,14 +59,24 @@ None of these blocks the free work above. They can wait until after 11:00.
 - **Round 2 (08:09 to 09:05):** one helper wrote three designs in full and tested each against those three objections with a small calculator script. **One stands. Two fell.**
   - **Stands: the follower in the maze.** This is Tom's Nov 10 idea. A stockroom robot fetches items from narrow aisles with dead ends. A slow heavy cart follows the robot by the shortest way. If the cart reaches the robot, the run is over. New items are called for during the run. Scores on ten small example rooms (the helper's calculator, not the real simulator): random play 0.00, a fair simple rule 0.52, the best short rule the helper found 0.59, the search program 0.76.
   - **Fell: "orders with a yes or no" and "the one at the bottom"** (stacked crates). In both, a short rule scored as high as the search program.
-  - Weak points the helper names itself: the gap appears only when the cart moves at two thirds of the robot's speed, not at one half. A slow thinker can dodge the fast moment by thinking only in the safe area. The story of a cart that hunts the robot is a stretch.
+  - **The attack on it (back 09:29, file `attack_on_round2.md`): stands if changed.**
+    - The arithmetic was redone and agrees.
+    - The attacker wrote a better short rule. On the one example room it equals the best play (0.85). On ten rooms it stays 0.09 behind the search program (0.69 against 0.785). On 16 fresh rooms: rules 0.68 to 0.69, search program 0.84. So a gap survived.
+    - The cart's speed is a dial, not a knife edge: search minus best rule is 0.37, 0.20, 0.10, 0.06 as the cart slows from 0.5 to 0.8 seconds a square.
+    - **The fast moment does not hold.** A thinker that keeps walking its old plan while thinking scores 0.79 at 3 seconds a thought, against 0.77 with free thinking. Only a thinker that stands still is destroyed (0.07).
+    - **An unwritten rule moved a score a lot.** Which way the cart turns on a tie: the simple rule scores 0.46 or 0.77 on the example room.
+    - Everything is one small maze and two helpers' scripts.
+    - Nine changes are asked for before it is a task: write the tie rule down, more than one maze, fix the reference players first, say honestly what it measures, and others.
   - **What the helper could not make:** a "complexity" task, a second task that is not an offshoot of fire, and difficulty levels with two separate dials.
 - Files, all in `G:\iw-thinking-fast
 esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `ideas_real_situations.md`, `ideas_structure_first.md`, `research_for_task_ideas.md`.
 
 ## Done today, newest first
 
-- **09:28. Four built tasks checked against the 16 tests of the purpose brief** (fire, timed, alarm, glass). File: `G:\iw-thinking-fastesults	asks_dec08uilt_tasks_against_tests_3a.md`.
+- **09:31. The talk list for Tom has the maze result** in its section 5, with a "do not say" line.
+- **09:29. The attack on the maze design came back: stands if changed.** See "New tasks".
+- **09:28. Four built tasks checked against the 16 tests of the purpose brief** (fire, timed, alarm, glass). File: `G:\iw-thinking-fast
+esults	asks_dec08uilt_tasks_against_tests_3a.md`.
   - All four fail two tests: no easy, middle and hard settings are named, and nobody has played a task by hand.
   - "Thinking again during the run beats planning once" can be judged on the timed task only. There it fails (0.805 for planning once against 0.619 and 0.653 at 2 seconds a thought). For fire, alarm and glass no plan-once player was ever run.
   - Glass has no fast moment of its own: the pieces on the floor never move.
