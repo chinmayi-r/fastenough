@@ -99,3 +99,28 @@ def test_the_runner_plays_both_model_agents_and_saves_what_the_model_saw(robot, 
     game = [json.loads(line) for line in (tmp_path / "room_003_rrara1.jsonl").read_text().splitlines()]
     call = next(g for g in game if g["type"] == "thought")
     assert {"text", "options", "raw", "choice", "previous_check", "measured_s", "declared_s", "charged", "tokens_in", "stop_reason"} <= set(call)
+
+
+def test_the_posting_agent_logs_every_pick_and_acts_on_the_last(robot):
+    from fastenough.research.fire.model_agents import model_posting
+
+    records, session = [], _fresh(robot)
+    log = model_posting(session, Fake(0, seconds=2.0), call_time="declared", declared_seconds=0.15, records=records)
+    first = records[0]
+    assert log[0][0] == "get" and first["posts"] == [[0.0, 0]] and first["first_pick_is_last"] and first["charged"] == 2
+    assert first["first_text_s"] == 0.0 and first["command"][0] == "get"
+
+
+def test_the_posting_report_reads_the_picks_back_from_a_saved_game(tmp_path, monkeypatch, capsys):
+    from fastenough.research.fire import posting_report
+
+    games = tmp_path / "trial" / "games"
+    games.mkdir(parents=True)
+    thought = {"type": "thought", "posts": [[0.6, 1], [2.1, 0]], "first_text_s": 0.5, "first_block_s": {"thinking": 0.2, "text": 0.5},
+               "first_pick_is_last": False, "measured_s": 2.4, "choice": 0, "tokens_in": 1000, "tokens_out": 100}
+    (games / "room_000_model_posting.jsonl").write_text(
+        json.dumps({"type": "episode", "model": "claude-opus-5-5"}) + "\n" + json.dumps(thought) + "\n" + json.dumps({"type": "end"}) + "\n")
+    monkeypatch.setattr(posting_report, "RUNS", tmp_path)
+    assert posting_report.main(["--tag", "trial"]) == 0
+    out = capsys.readouterr().out
+    assert "calls 1 in 1 rooms" in out and "first pick was also the last pick: 0 of 1" in out and "cost 0.006 dollars" in out

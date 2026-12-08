@@ -2537,3 +2537,18 @@ ext_step_dec07aw\`.
 - CR, Dec 7: "Yes, copy it". The eight notes were copied to `PRPL Research\What Next\` in the vault. Copies checked identical; all 11 links resolve. Not committed in the vault.
 - CR, Dec 7: "accecpt asta". Asta's terms of use accepted in the browser pane, the optional data-sharing box left unticked, no sign-in. Three "Find papers" searches: 37, 71 and 58 papers. Asta found the same closest papers as the helpers. New ones are listed in `G:\iw-thinking-fast\what-next\Prior research - what Asta added.md` (working folder only; none of those pages opened). One of them, Ge 2026 "Make Code as Policy Great Again", is described by Asta as finding programs written beforehand worse than reasoning during the run: to be opened.
 - No model run. No money spent.
+
+## Dec 8 (07:48 to 07:53): the stop-early trial with Opus, built; CR's yes to about 1 dollar on 3 rooms
+
+CR, Dec 8, to "Go ahead with the stop-early trial with Opus on 3 rooms, about 1 dollar?": "Yes, 1 dollar trial". This is her Dec 1 idea, which Tom called "a good idea. Worth trying": the model posts a first pick at once and then improves it.
+
+**Laptop on battery (status 1). Only tests were run here: 19 tests of the model code pass, the two files in 48 s. No model was called. Nothing paid has run yet.**
+
+1. `models.py`: `POSTING`, the instruction added to the system text; `posts_from`, which reads the picks out of the streamed pieces and times each at the piece that completed it; `Claude.ask_posting`, which streams the answer with the SDK's `messages.stream` and returns the answer and the timing; `Fake.ask_posting` for tests. Written from the claude-api skill's Python streaming reference, read Dec 8.
+2. `model_agents.py`: the agent `model_posting`. It asks before every command as `model` does, acts on the last pick, and writes every pick with its second into the game file.
+3. `posting_report.py`: reads a run's game files and prints when the first text, the first pick and the last pick arrived, how often the first pick was the last, the tokens and the cost.
+4. Tests: 2 in `test_models.py`, 2 in `test_model_agents.py`.
+
+**The trial, to run on Della:** fire task, rooms 0 to 2, 8 items, Opus at low effort, each call charged 0.15 s so that the rooms play as in the stored Opus row; the real seconds of every call and every pick are logged. Spending cap 2 dollars in the process.
+
+**Not done:** the trial itself. Scoring each pick with the search program on the grid. Cutting the model at a pick.

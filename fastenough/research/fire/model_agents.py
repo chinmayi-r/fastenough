@@ -116,4 +116,32 @@ def rrara_v1(session: Session, model, accounting: str = "free", call_time: str =
     return log
 
 
-AGENTS = {"model": model_every_command, "rrara1": rrara_v1}
+def model_posting(session: Session, model, call_time: str = "measured", declared_seconds: float = 0.3,
+                  records: list | None = None, log: list | None = None, **_) -> list:
+    """As model_every_command, but the model posts a pick at once and then improves it (models.POSTING), and every
+    pick is logged with the second it could first be read. The robot still acts on the last pick and stands for the
+    time charged; this agent measures when picks arrive, it does not cut the model short."""
+    records, log = ([] if records is None else records), ([] if log is None else log)
+    skills = session.skills
+    while not skills.over:
+        obs = session.observe()
+        menu = session.legal(obs)
+        options = [say(c, obs) for c in menu]
+        text = describe(obs, options, session.history)
+        answer, timing = model.ask_posting(text, options, ASK)
+        cost = call_cost(answer, call_time, declared_seconds)
+        command = menu[answer.choice] if answer.choice is not None else ("wait", 10)
+        posts = [[seconds, index] for seconds, index in timing["posts"]]
+        records.append(_record(obs, text, options, answer, cost, command=list(command), posts=posts,
+                               first_text_s=timing["first_text_s"], first_block_s=timing["first_block_s"],
+                               first_pick_is_last=bool(posts) and posts[0][1] == posts[-1][1]))
+        skills.wait(cost["charged"])
+        if skills.over:
+            break
+        log.append(_entry(command, session, session.do(command)))
+        if skills.ticks == obs["tick"]:
+            skills.wait(1)
+    return log
+
+
+AGENTS = {"model": model_every_command, "rrara1": rrara_v1, "model_posting": model_posting}
