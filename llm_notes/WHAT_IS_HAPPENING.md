@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 09:59 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 10:08 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -16,9 +16,8 @@ Last updated: Tue Dec 8 2026, 09:59 (Eastern time). Your meeting with Tom and Li
 ## Right now
 
 - **Nothing that costs money is running.** No AI model is being called.
-esults	asks_dec08ttack_on_round2.md`.
-esults	asks_dec08uilt_tasks_against_tests_3a.md`.
-- **A second builder helper is writing the doc's task 6, the falling object, as a grid version** (started 09:46). New files only, `fastenough/design/bench_*.py`, with tests. It builds the doc's wording and the changed version as a switch.
+- **A reviewer helper is checking the maze build** (started 10:07). It reads the code against the paper design, checks that no player can see what it should not, checks that the tests are real tests, and tries a wider search on 3 rooms. Its file will be `G:\iw-thinking-fastesults	asks_dec08eview_maze_build.md`.
+- **A builder helper is writing the doc's task 6, the falling object, as a grid version** (started 09:46). New files only, `fastenough/design/bench_*.py`, with tests.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -44,6 +43,22 @@ None of these blocks the free work above. They can wait until after 11:00.
   - Is the maze sold as "needs a fast reaction"? On paper it does not: a thinker that keeps walking while it thinks loses nothing. The honest name today is "count where the cart will be, and choose where to think".
   - Is turning the cart round on purpose reasoning, or a trick to forbid?
 - **Any run on Della or with Opus** for the built tasks (step 8 of the step list). I will bring these as ONE ask with one total, not one at a time.
+
+## The maze task is built on the grid version (10:05), not reviewed yet
+
+- **Files:** `fastenough/design/maze_*.py`, nine code files and two test files, about 1,100 lines. New files only. On GitHub on your branch, marked "not reviewed".
+- **Tests:** 24 pass. I ran them myself.
+- **It reproduces the paper example:** the design author's simple rule scores 6 of 13 points, the best play 11 of 13, as on paper.
+- **First look, 3 rooms only, so not a result.** Cart at two thirds of the robot's speed.
+  - Random play 0.00. It is caught in all 3 rooms.
+  - A fixed simple rule that counts the cart: 0.80.
+  - The search program: 0.82. With knowledge of the coming calls (unfair, for reference): 0.85.
+  - **So no gap between the simple rule and the search program on these 3 rooms.** On paper the scripts had 0.52 against 0.76.
+  - Plan once at the start, then the simple rule: 0.54.
+  - A thinker that takes 3 seconds a thought and stands wherever it is: 0.00, caught in 3 of 3. One that thinks only on the safe strip: 0.69.
+  - A thinker that keeps walking its old plan while it thinks: 0.00, caught in 3 of 3. The paper attack had predicted it loses nothing. The builder says its version may be too literal.
+- **Two cautions from the builder:** the search is narrow and lost to a rule in one room; and the builder changed the simple rule's clock check after seeing the example room, which lifted it from 6 to 11 of 13. Both versions are kept as players.
+- **My choices for the build** are in `ASSUMPTIONS.md`, entry A132. The builder's own 29 choices are in its report and are added after the review.
 
 ## The doc's own ideas: where each stands (09:46)
 
@@ -85,6 +100,8 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **10:07. Reviewer started on the maze build.**
+- **10:05. The maze task's grid version came back from its builder.** 24 tests pass. See the part "The maze task is built".
 - **09:59. Both builders are still writing.** The maze has nine code files and two test files so far; the falling object has two files. Neither has reported, so nothing is checked yet.
 - **10:00. Today's slide deck read and gone through slide by slide in chat** (the deck itself is made in your other chat; I changed nothing in it).
 - **09:46. Builder started for the doc's task 6, the falling object.**
