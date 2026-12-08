@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 11:03 (Eastern time).
+Last updated: Tue Dec 8 2026, 11:06 (Eastern time).
 
 ## Words used here
 
@@ -16,12 +16,11 @@ Last updated: Tue Dec 8 2026, 11:03 (Eastern time).
 ## Right now
 
 - **Nothing that costs money is running.** No AI model is being called.
-- **A fixer helper is applying the maze reviewer's ten must-fix items** (started 10:30). It may not tune anything on scores. It ends with 3 rooms at two cart speeds.
+- **The maze task is running on 50 rooms** (rooms 100 to 149, started 11:06, laptop on mains, no cost, on your "Yes, run them"). Nine runs at once: the cart at four speeds, each with ties settled at random and in a fixed order, and one run with no cart at all. Every player in each. Outputs go to `fastenough/design/results/maze_rooms_100/`. My guess is 15 to 30 minutes; my last guess was far too long.
 esults	asks_dec08
 eview_maze_build.md`.
 esults	asks_dec08
 eview_bench_build.md`.
-- **50-room runs for the maze and the falling object: you said "Yes, run them" at 10:55.** On the laptop, plugged in, no cost. They have NOT started: both reviews said certain faults must be repaired first, and the two repair helpers are still editing the code. Each run starts when its repair is back and its tests pass. Rooms 100 to 149, which no one has looked at.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -74,6 +73,10 @@ eview_maze_build.md`):**
   - **The keep-walking thinker was built wrongly.** It acted on an answer worked out for another place. Its 0.00 means nothing. Being fixed.
   - Under random ties the search trusted one guess of how a tie falls and was caught for it in one room. Being fixed.
   - Ten must-fix items in all, before any 50-room run.
+- **The repair is back (11:06) and committed.** 36 tests pass; I ran them myself. All ten items done. Not reviewed a second time.
+  - The thinker that keeps walking now plans for where it will be when its answer arrives, and checks the answer before using it. Before the repair it was caught in 3 of 3 rooms; after, in none of 12 runs.
+  - No rule and no search now gives a command that gets the robot caught if a tie falls the other way.
+  - **A warning from the repair helper:** when ties are settled at random, the search program is weak. In one room it scored 6 of 13 points where the simple rule scored 11. So I run both ways of settling ties, and the gap between search and simple rule should be read from the fixed-order runs until you decide.
 - **Two cautions from the builder:** the search is narrow and lost to a rule in one room; and the builder changed the simple rule's clock check after seeing the example room, which lifted it from 6 to 11 of 13. Both versions are kept as players.
 - **My choices for the build** are in `ASSUMPTIONS.md`, entry A132. The builder's own 29 choices are in its report and are added after the review.
 
@@ -163,6 +166,7 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **11:06. The maze repair came back; its 50-room runs started.**
 - **11:03. The falling-object task ran on 50 rooms.** See its part above. The slide deck in `results/slides_dec08_mine` has the numbers.
 - **11:00. The falling-object repair came back; its 50-room runs started.**
 - **10:55. Your yes for the 50-room runs** (maze and falling object, laptop, about 1.5 hours, free). Waiting for the two repairs.
