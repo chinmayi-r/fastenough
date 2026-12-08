@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 12:18 (Eastern time).
+Last updated: Tue Dec 8 2026, 12:22 (Eastern time).
 
 ## Words used here
 
@@ -17,7 +17,6 @@ Last updated: Tue Dec 8 2026, 12:18 (Eastern time).
 
 - **Nothing that costs money is running.** No AI model is being called.
 - **A reviewer is checking the people-walking build.** Its file will be `G:\iw-thinking-fast\results\tasks_dec08\review_people_build.md`.
-- **A reviewer is checking the hidden-room build.** Its file will be `G:\iw-thinking-fast\results\tasks_dec08\review_cupboard_build.md`.
 - **The second review of the two measured tasks is back (12:18).** It found that several of my sentences about the maze and the falling object said too much. They are corrected below, in the notes, and on the slides. Its file: `G:\iw-thinking-fast\results\tasks_dec08\second_review_two_tasks.md`.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
@@ -45,6 +44,11 @@ None of these blocks the free work above. They can wait until after 11:00.
   - Your doc's wording (a flask may be taken before it tips; every player then scores 0.88 to 1.00) or the changed version (it can only be caught as it tips).
   - May the command "fetch" stand under a flask and grab by itself? If yes, nobody has to be fast. If no, the player must answer within about 0.2 to 0.5 seconds.
   - Should two flasks tipping at once be common? Today it happens in about 5 rooms of 50.
+- **The hidden room (your doc's task 12): go on with it or leave it as it is?** It is built and reviewed, not repaired, not measured. The case, both ways:
+  - For going on: it is the only idea in the doc where the robot is not told something about the room. A 50-room run with the "cannot learn from a look" rule beside the real one would say for certain whether looking informs anything. The repair and the run are free.
+  - Against: on 3 rooms the hidden part changed nothing in the simple rule's play, and it made the search program's lead smaller, not larger. Your doc says the same in its own words. As built it is the maze with noise added.
+  - A third way the review points to: use "hidden contents" as a switch on another task, not as a task.
+  - Nothing is removed either way. Until you say, I leave it built and unrepaired.
 - **Eight choices from the second review of the two measured tasks.** None blocks the builds.
   - Maze: the cart's speed. The fastest speed was found by looking; the paper's speed gives a lead of only 0.08.
   - Maze: ties settled at random or in a fixed order.
@@ -108,6 +112,14 @@ eview_maze_build.md`):**
 - **First look, 3 rooms only, so not a result:**
   - No cart: simple rule 0.59, search program 0.74, with the contents known 0.80.
   - With the cart: simple rule 0.49, search program 0.44. **The search program is below the simple rule.** With the contents known only 0.67.
+- **The review (back 12:22, file `G:\iw-thinking-fast\results\tasks_dec08\review_cupboard_build.md`):**
+  - The rules are built soundly. No player can see inside a closed cupboard.
+  - **The hidden part did not change what the simple rule does.** The reviewer made a second simple rule that cannot learn anything from a look. It scored the same points as the real one in 15 of 16 runs.
+  - With the cart, a run has time for only 2 to 4 looks. The best possible score is so low that players cannot be told apart.
+  - A wider search still does not beat the simple rule with the cart.
+  - With nothing hidden, in the same rooms with the same cart, the search program leads the simple rule 19 to 15 points. With the contents hidden it leads 11 to 10. So hiding shrinks the lead. What the search lacks is knowledge, which is your doc's own line: "thinking cannot replace looking."
+  - Three in four aisles hold only one or two cupboards, so one look says little about the others.
+  - Nine must-fix items. **I have not started a repair.** See "Waiting for you".
 - **The builder's own cautions:** its search is weak and is not the paper's search; it changed the search twice after seeing the example room with the cart; opening and taking costs 2 seconds of standing, so with the cart even perfect knowledge gets only 15 of 24 points; some aisles hold a single cupboard, and then a look tells nothing about any other.
 - The builder's 20 own choices are in `BUILDER_CHOICES_DEC08.md`.
 
@@ -213,6 +225,7 @@ Scores are: fair simple rule, best short rule, search program. They come from he
 
 ## Done today, newest first
 
+- **12:22. The review of the hidden-room build came back:** sound rules, but the hidden part adds little on 3 rooms. No repair started; the case is under "Waiting for you".
 - **12:18. The second review of the maze and the falling object came back.** Every number was right; eleven sentences in the notes, twelve here and eight on the slides said too much. All corrected.
 - **12:08. The people-walking task's grid version came back from its builder; a reviewer started on it.** 30 tests pass.
 - **12:05. The hidden-room task's grid version came back from its builder; a reviewer started on it.** 31 tests pass.
