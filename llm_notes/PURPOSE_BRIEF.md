@@ -68,7 +68,7 @@ Two kinds. **Paper tests** are answered before anything is built, by working one
 
 ### To state for every task, though not a test
 
-- What the robot does while its player is thinking: stands, or lets the simple rule act. On the timed task that choice moves the score from 0.619 to 0.731 at 2 seconds a thought.
+- What the robot does while its player is thinking: stands, or lets the simple rule act. On the timed task that choice moves the score from 0.619 to 0.731 at 2 seconds a thought, but only if the simple rule's walk can be cut short when the thought arrives. With today's rule, where a walk always runs to its end, it is 0.653 (`NOTES.md`, table of Nov 30, grid version and 3D room equal in 50 of 50 rooms).
 - Whether thinking time also shortens the run.
 
 ## 4. The tests tried on four cases
@@ -77,10 +77,10 @@ Two kinds. **Paper tests** are answered before anything is built, by working one
 - **The timed task as built: passes the gate, fails B3.**
   - B1, yes: random 0.003, simple rule 0.562, search program 0.890 seeing only the shown ranges. Two other search programs exist: 0.917 planning over several possible futures, 0.959 when told the true clock ends.
   - B2, yes: the best short rules tried score 0.626 (a simple rule that waits for an item to ripen) and 0.641 (always take the first option on the list).
-  - B3, no: with 2 seconds charged for each thought, planning once at the start scores 0.805. Thinking again before every action scores 0.619 standing still, and 0.731 if the simple rule acts meanwhile. With free thinking the order is the other way, but only by 0.056.
-  - B4: Opus scores 0.805 when each answer is charged 0.15 seconds, and 0.49 when charged its real 2.3 seconds. The 0.15 seconds is a pretended time, not a paused clock, and the 0.49 is as the Della chat reported it.
+  - B3, no: with 2 seconds charged for each thought, planning once at the start scores 0.805. Thinking again before every action scores 0.619 standing still. If the simple rule acts meanwhile it scores 0.653 under today's rule (a walk is never cut short) and 0.731 if a walk may be cut short. All three are below 0.805. With free thinking the order is the other way, but only by 0.056.
+  - B4: Opus scores 0.805 when each answer is charged 0.15 seconds, and 0.49 when charged its real 2.3 seconds. The 0.15 seconds is a pretended time, not a paused clock, and both numbers are as the Della chat reported them: neither row file is on the laptop.
 - **Burst (the fire task until a pipe bursts and water comes): a repeat, P8 open.** The program written for fire scores 0.688 on burst, against 0.698 on fire, so it barely loses. But a program written for burst itself scores 0.844. Whether that is worth a task of its own is CR's and Liane's call.
-- **Wind: fails B1 as measured on Nov 26,** with a gap of 0.14 to the simple rule. That gap is to Liane's search player, not to a search program that sees only what a player sees.
+- **Wind: fails B1 as measured on Nov 26,** with a gap of 0.14 to the simple rule. That gap is to Liane's search player (run Nov 27 to 28, worked out in the Nov 30 audit), not to a search program that sees only what a player sees. CR's own search program on wind scores 0.746 against 0.505 for the simple rule, 0.240 above, on 50 rooms of the grid version (`NOTES.md`, table of Dec 1). By that number wind passes B1. So wind's B1 depends on which search program is used. (Corrected Dec 8, 09:30, after the check of the built tasks.)
 
 ## 5. What this brief does not settle
 

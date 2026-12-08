@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 09:17 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 09:28 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -18,11 +18,12 @@ Last updated: Tue Dec 8 2026, 09:17 (Eastern time). Your meeting with Tom and Li
 - **Nothing that costs money is running.** No AI model is being called.
 - **Helper 1 is attacking the one new task design that stood** (the follower in the maze, see "New tasks" below). It redoes the arithmetic, tries to write a short rule that beats the design, and applies the ten paper tests of the purpose brief. Started 09:06. Its file will be `G:\iw-thinking-fast
 esults	asks_dec08ttack_on_round2.md`.
-- **Helper 2 is checking four built tasks** (fire, timed, alarm, glass) against the 16 tests of the purpose brief, from stored numbers only. Started 09:05. This is step 3 of the step list. Its file will be `G:\iw-thinking-fast
 esults	asks_dec08uilt_tasks_against_tests_3a.md`.
 - **Helpers 3 and 4 are writing up the unbuilt ideas of your Google Doc as full designs and testing each**, the same way round 2 was done. Started 09:17, on your question "is there nothing in ideas doc that can be done?". Before this, those ideas had never been tested one by one; that was a gap of mine.
-  - Helper 3: idea 6 (an object about to fall off a counter), 9 (a slippery patch), 13 (no second try), 8 (a delicate object in hand). File: `G:\iw-thinking-fastesults	asks_dec08\doc_ideas_A.md`.
-  - Helper 4: idea 5 (people walking through the room), 7 (a person waiting), 12 (part of the room hidden), "a closing door", "two ways out". File: `G:\iw-thinking-fastesults	asks_dec08\doc_ideas_B.md`.
+  - Helper 3: idea 6 (an object about to fall off a counter), 9 (a slippery patch), 13 (no second try), 8 (a delicate object in hand). File: `G:\iw-thinking-fast
+esults	asks_dec08\doc_ideas_A.md`.
+  - Helper 4: idea 5 (people walking through the room), 7 (a person waiting), 12 (part of the room hidden), "a closing door", "two ways out". File: `G:\iw-thinking-fast
+esults	asks_dec08\doc_ideas_B.md`.
   - Idea 11 (a complicated path with a deadline) is the maze design. Idea 14 (a fixed number of AI calls) is a rule on the player and can be laid on any task; it is not a task of its own.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
@@ -33,7 +34,7 @@ Free work is no longer put to you as a yes/no. I say what I start and start it.
 1. When the attack on the maze design comes back: I put the design and the attack side by side in one message to you.
 2. If the design survives, I build it on the grid version and run random play, the simple rule and the search program on it. Free, on the laptop.
 3. A built task is checked against the tests in the purpose brief (`PURPOSE_BRIEF.md`).
-4. When helper 2 comes back: a fresh helper checks its work, then the same for the next four built tasks (wind, flood, people, extinguisher).
+4. The next four built tasks (wind, flood, people, extinguisher) get the same check once a helper is free.
 
 ## Waiting for you (only things I may not decide)
 
@@ -43,6 +44,7 @@ None of these blocks the free work above. They can wait until after 11:00.
 - **Installing three helper files** (a rules file, a reviewer, a shared progress file) described in `HOW_TO_GET_THE_BEHAVIOUR.md`. Not installed.
 - **Publishing the joined copy** of your code and Liane's (the local branch `merge-check-dec07`) and telling Liane. Not pushed.
 - **"Jev in front, Opus behind":** Tom's Oct 1 idea, promised to him on Nov 23, not run. About 5 dollars. Run it, or tell Tom it is dropped.
+- **A plan-once player on fire, alarm and glass** (grid version, 50 rooms each, free but a sweep, so it needs your yes). Without it the test "thinking again beats planning once" cannot be judged on those tasks. It will come inside the one ask below.
 - **Any run on Della or with Opus** for the built tasks (step 8 of the step list). I will bring these as ONE ask with one total, not one at a time.
 
 ## New tasks: where it stands
@@ -63,6 +65,11 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **09:28. Four built tasks checked against the 16 tests of the purpose brief** (fire, timed, alarm, glass). File: `G:\iw-thinking-fastesults	asks_dec08uilt_tasks_against_tests_3a.md`.
+  - All four fail two tests: no easy, middle and hard settings are named, and nobody has played a task by hand.
+  - "Thinking again during the run beats planning once" can be judged on the timed task only. There it fails (0.805 for planning once against 0.619 and 0.653 at 2 seconds a thought). For fire, alarm and glass no plan-once player was ever run.
+  - Glass has no fast moment of its own: the pieces on the floor never move.
+  - The helper found three mistakes in my purpose brief. I checked them in the notes, it was right, and the brief is corrected. One matters: your own search program passes the wind task (0.746 against 0.505 for the simple rule). The brief had said wind fails.
 - **09:17. Two helpers started on the unbuilt ideas of the Google Doc** (see "Right now").
 - **09:06. Attack on the round-2 maze design started.**
 - **09:05. Round 2 of new task designs came back:** one stands (the follower in the maze), two fell.
