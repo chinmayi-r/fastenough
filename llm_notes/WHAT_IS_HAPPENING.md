@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 13:02 (Eastern time).
+Last updated: Tue Dec 8 2026, 13:15 (Eastern time).
 
 ## Words used here
 
@@ -21,6 +21,7 @@ Last updated: Tue Dec 8 2026, 13:02 (Eastern time).
   - **Maze, a short rule written for the fast cart.** In words: if nothing is safe to fetch, walk to the junction that leaves the cart farthest away, and look again there. On the 3 rooms and the example room it was written on, at the fast cart: 7, 7, 6, 8 of 13 points. The simple rule: 3, 5, 9, 3. The search program: 9, 10, 9, 8. So a few plain lines close about half the gap on those rooms. Whether that holds on the 50 measured rooms is not known; it needs a run.
   - **Falling object, a slow planner whose hand closes by itself.** With 3 seconds a thought, on 3 rooms: 0.36 if it thinks before every choice, 0.53 if it thinks once and follows its list. The simple rule there: 0.58. So even with a free grab, slow thinking does not beat the simple rule on these rooms.
   - Both reports now print the lead of the search program for both search settings, and count thoughts and dropped plans.
+- **A helper is checking the last three built tasks against the purpose brief's 16 tests** (started 13:15): combo, burst and lockdown. Stored numbers only. It also answers from the stored numbers whether combo and burst need both thinking and a fast reaction. This is the last batch of step 3.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
@@ -247,6 +248,7 @@ Scores are: fair simple rule, best short rule, search program. They come from he
 
 ## Done today, newest first
 
+- **13:15. Helper started on step 3, last batch** (combo, burst, lockdown).
 - **13:02. The second review's ten code fixes came back and are committed.** 157 tests pass across the four new tasks.
 - **12:59. Four more built tasks checked against the purpose brief's 16 tests** (wind, flood, a person to bring out, extinguisher). File: `G:\iw-thinking-fast\results\tasks_dec08\built_tasks_against_tests_3b.md`. Not checked by a second helper.
   - All four are the fire task with one change. Without the fire, nothing is left of wind and the extinguisher.
