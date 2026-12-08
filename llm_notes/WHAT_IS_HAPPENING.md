@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 09:40 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
+Last updated: Tue Dec 8 2026, 09:46 (Eastern time). Your meeting with Tom and Liane is today at 11:00.
 
 ## Words used here
 
@@ -18,24 +18,17 @@ Last updated: Tue Dec 8 2026, 09:40 (Eastern time). Your meeting with Tom and Li
 - **Nothing that costs money is running.** No AI model is being called.
 esults	asks_dec08ttack_on_round2.md`.
 esults	asks_dec08uilt_tasks_against_tests_3a.md`.
-- **Helpers 3 and 4 are writing up the unbuilt ideas of your Google Doc as full designs and testing each**, the same way round 2 was done. Started 09:17, on your question "is there nothing in ideas doc that can be done?". Before this, those ideas had never been tested one by one; that was a gap of mine.
-  - Helper 3: idea 6 (an object about to fall off a counter), 9 (a slippery patch), 13 (no second try), 8 (a delicate object in hand). File: `G:\iw-thinking-fast
-esults	asks_dec08\doc_ideas_A.md`.
-  - Helper 4: idea 5 (people walking through the room), 7 (a person waiting), 12 (part of the room hidden), "a closing door", "two ways out". File: `G:\iw-thinking-fast
-esults	asks_dec08\doc_ideas_B.md`.
-  - Idea 11 (a complicated path with a deadline) is the maze design. Idea 14 (a fixed number of AI calls) is a rule on the player and can be laid on any task; it is not a task of its own.
-- **A builder helper is writing the maze task's grid version** (started 09:34, on your "Helpers are fine"). It makes new files only, `fastenough/design/maze_*.py`, with tests. It runs tests and 3 rooms, nothing more. When it returns, a second helper reviews its work against your standards before I show you anything. My default choices for it are in `ASSUMPTIONS.md`, entry A132.
-- **About the app's spend-limit message at 09:30:** you answered "Helpers are fine". If a helper is cut off again I restart it once and tell you.
+- **A second builder helper is writing the doc's task 6, the falling object, as a grid version** (started 09:46). New files only, `fastenough/design/bench_*.py`, with tests. It builds the doc's wording and the changed version as a switch.
 - **The loop is on.** It wakes me when a helper comes back, or after 20 to 30 minutes.
 
 ## What happens next, without asking you
 
-**New rule from you at 09:40:** for ideas already in your Google Doc, the "is this good to implement" tests are looser. The three numeric conditions stay. Nothing is built blindly. (Step 4b in `STEPS_NEW_TASKS.md`.)
+Your rule of 09:40: for ideas already in your Google Doc the "is this good to implement" tests are looser, the three numeric conditions stay, nothing is built blindly.
 
-1. The two helpers on the doc's ideas return with rules on one page for each idea. They were told at 09:40 not to drop an idea for lacking a fast moment.
-2. For each idea that is not irrelevant I start a builder for its grid version, then a reviewer. Order: 9 slippery patch, 12 hidden part, 13 no second try, 5 people walking, 7 person waiting, 6 falling object.
-3. The maze builder returns. A fresh helper reviews the code and the tests.
-4. I show you every built task on 3 rooms, and bring ONE ask for the 50-room runs of all of them (free, but a sweep).
+1. The maze builder and the falling-object builder return. A fresh helper reviews each.
+2. Then the doc's task 5 (people walking) and task 12 (part of the room hidden) are built on the maze's code.
+3. Then task 9 (slippery patch) and task 13 (no second try, as a switch).
+4. I show you every built task on 3 rooms, and bring ONE ask for the 50-room runs of all of them.
 
 ## Waiting for you (only things I may not decide)
 
@@ -51,6 +44,21 @@ None of these blocks the free work above. They can wait until after 11:00.
   - Is the maze sold as "needs a fast reaction"? On paper it does not: a thinker that keeps walking while it thinks loses nothing. The honest name today is "count where the cart will be, and choose where to think".
   - Is turning the cart round on purpose reasoning, or a trick to forbid?
 - **Any run on Della or with Opus** for the built tasks (step 8 of the step list). I will bring these as ONE ask with one total, not one at a time.
+
+## The doc's own ideas: where each stands (09:46)
+
+Scores are: fair simple rule, best short rule, search program. They come from helpers' small scripts, not from the simulator. Files: `G:\iw-thinking-fast\results\tasks_dec08\doc_ideas_A.md` and `doc_ideas_B.md`.
+
+- **Task 11, the maze:** being built. 0.52, 0.59, 0.76.
+- **Task 6, falling object:** being built. As the doc words it, the robot just takes the flask before it tips (0.83, 1.00, 1.00). If the flask can only be caught as it tips: 0.59, 0.73, 0.77. Both are built.
+- **Task 5, people walking:** next. Six people: 0.69, 0.78, 0.88. Four people is easy for everyone.
+- **Task 12, part of the room hidden:** after that. 0.59, 0.76, 0.80. The short rule is close.
+- **Task 9, slippery patch:** held, not dropped. The search program is only 0.11 above the simple rule on paper (0.79, 0.87, 0.90). It needs a clock, and which clock is your choice.
+- **Task 13, no second try:** works as a switch on a task. It changes little: 0.49, 0.65, 0.73 with it, 0.51, 0.69, 0.75 without.
+- **Task 7, a person waiting:** held, not dropped. On paper the search program is 0.04 above the simple rule (0.47, 0.48, 0.51), and random play scores 0.20. A waiting person is an item whose value only falls, like the melt items you threw out on Nov 30.
+- **Task 8, delicate object:** on the grid already. Choosing the speed adds only 0.04 with 3 cups. Four rule choices are yours.
+- **A closing door:** already covered by Liane's alarm task.
+- **Two ways out:** the Nov 22 trial used a room split in two, so it was two rooms, not two exits. The real room exists on Liane's branch. A small code change is needed to play the search program in it.
 
 ## New tasks: where it stands
 
@@ -77,6 +85,8 @@ esults	asks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `i
 
 ## Done today, newest first
 
+- **09:46. Builder started for the doc's task 6, the falling object.**
+- **09:45. Both paper helpers on the doc's ideas came back.** Every idea has rules on one page. See "The doc's own ideas".
 - **09:40. Your new rule written down:** a looser bar for the doc's own ideas, numbers kept, nothing built blindly. Both helpers on the doc's ideas told.
 - **09:38. You asked: "did you see the tasks on the daoc can you implement sany??"** I read the Google Doc's task list in full (before, I had worked from short names). Answer given in chat: the maze being built is the doc's task 11 plus Tom's chaser; tasks 5, 9, 12, 13 can be built on the grid version and are built as each paper test returns; task 6 needs a walk that can be cut short; task 8 is on the grid already and waits on your choice of clock.
 - **09:34. Builder helper started for the maze task's grid version.**
