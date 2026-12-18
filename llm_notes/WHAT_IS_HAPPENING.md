@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 09:51 (Eastern time).
+Last updated: Fri Dec 18 2026, 10:04 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Fri Dec 18 2026, 09:51 (Eastern time).
 
 ## Right now
 
+- **Dec 18 10:04: THE WORK HAS MOVED TO DELLA.** Your words: "from now on, all activity allowed till all tasks at same level of fire. need to disconnect laptop please move all to delle right now".
+  - Three branches are on your GitHub now: `release-prep`, `grid-tasks-3d`, `maze-tasks-3d`.
+  - The Della chat ("Della: cache fix, rule array, clocked sweeps") answered from della-vis1 and has the whole brief. It writes its progress to `llm_notes/DELLA_PROGRESS_DEC18.md` in its copy on Della.
+  - My reading of "all activity allowed": free runs, builds and tests. Still yours: paid model runs, removing a task, the kept-back rooms of people walking and the hidden room.
+  - To see where it stands later: open the Della chat, or ask any session to read that progress file.
 - **Dec 18 09:51: flood brought up to fire by its helper; I checked its three result files.** Flood now has 21 of 24 lines fully there.
   - Planner in the 3D room, rooms 0 to 49: 0.88, equal to the grid version in 50 of 50 rooms.
   - Planner made to wait, fixed planner: 0.81 at 0.5 s, 0.67 at 1 s, 0.58 at 2 s (level with the reflex rule, 0.59), 0.32 at 3 s, 0.21 at 5 s.
