@@ -31,6 +31,8 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
   The Della wind and glass helpers now cross-check those rows instead of filing their own; the laptop's two commits will be
   merged into della-release-prep once the comparison is in. Glass's waiting rows (all 50 rooms) stay a Della deliverable.
 
+- 10:18 Alarm done and committed (84d79ae): 3D room equals the grid version in 50 of 50 (mean 0.8016); made to wait 0.786, 0.699, 0.603, 0.546, 0.368, 0.244 at 2, 5, 10, 20, 30, 50 ticks against the reflex rule's 0.526 (below from 30; level at 20); plan against room 87 of 87 commands on rooms 0 to 9, test on rooms 4 and 6; lead 0.276 [0.217, 0.333] rooms 0-49, 0.229 [0.184, 0.278] rooms 50-99; largest plan 20086 steps (room 29). Finding for CR: every task's `_careful_rooms_50.csv` was made at `--limit 20000` (commit 3ee9b20), not the 200000 of rooms 0-49; alarm rooms 66 and 96 were cut off. Not remade (a choice for CR).
+
 ## Running (launched 10:12)
 - Eight subagents (copies of Claude), one per item, two writers never in the same files:
   wind, glass, alarm, people (a person to bring out), timed items: in ~/fastenough_wt_release, no commits of their own.
