@@ -1,0 +1,901 @@
+room,layout,player,points,total,best_with_foresight,caught,end_tick,commands,seconds,follower_ticks,robot_ticks,run_ticks,tie,first,contact,bag,called,follower,time_scale,margin,per,width
+100,one_ring,Random play,0,13,13,1,144,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,Random play,0,13,12,1,56,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,Random play,0,13,12,1,48,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,Random play,0,13,12,1,32,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,Random play,0,13,11,1,40,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,Random play,0,13,13,1,56,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,Random play,0,13,12,1,210,6,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,Random play,0,13,12,1,32,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,Random play,0,13,12,1,60,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,Random play,0,13,11,1,168,5,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,Random play,0,13,13,1,24,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,Random play,0,13,11,1,56,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,Random play,0,13,12,1,144,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,Random play,0,13,12,1,40,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,Random play,0,13,11,1,244,5,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,Random play,0,13,13,1,112,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,Random play,0,13,12,1,144,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,Random play,0,13,13,1,112,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,Random play,0,13,13,1,48,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,Random play,0,13,11,1,50,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,Random play,0,13,13,1,68,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,Random play,0,13,11,1,88,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,Random play,0,13,11,1,32,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,Random play,0,13,12,1,84,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,Random play,0,13,11,1,48,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,Random play,0,13,13,1,66,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,Random play,0,13,12,1,318,8,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,Random play,0,13,12,1,88,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,Random play,0,13,12,1,96,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,Random play,0,13,11,1,136,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,Random play,0,13,13,1,40,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,Random play,0,13,12,1,44,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,Random play,0,13,12,1,42,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,Random play,0,13,12,1,72,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,Random play,0,13,11,1,40,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,Random play,0,13,13,1,48,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,Random play,0,13,12,1,220,7,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,Random play,0,13,12,1,40,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,Random play,0,13,12,1,34,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,Random play,0,13,11,1,60,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,Random play,0,13,13,1,64,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,Random play,0,13,12,1,72,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,Random play,0,13,13,1,48,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,Random play,0,13,12,1,40,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,Random play,0,13,11,1,142,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,Random play,0,13,13,1,96,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,Random play,0,13,12,1,56,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,Random play,0,13,12,1,104,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,Random play,0,13,12,1,54,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,Random play,0,13,11,1,192,6,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,13,1,24,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",5,13,12,1,212,5,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",3,13,12,1,168,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,32,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,11,1,112,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",3,13,13,1,152,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,76,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,96,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,12,1,104,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,11,1,48,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,13,1,102,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,11,1,98,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,32,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,40,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,11,1,48,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,13,1,152,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",3,13,12,1,90,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,13,1,130,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,13,1,168,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,11,1,44,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,13,1,104,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",9,13,11,1,476,9,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,11,1,32,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,44,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,11,1,48,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,13,1,40,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,64,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,98,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,62,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",3,13,11,1,104,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,13,1,40,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,56,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,96,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,48,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,11,1,98,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,13,1,28,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",7,13,12,1,402,7,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",5,13,12,1,298,6,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,28,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",3,13,11,1,120,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",3,13,13,1,120,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,12,1,184,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,13,1,152,4,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,40,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,11,1,40,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,13,1,36,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",5,13,12,1,328,5,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"The built simple rule (most valuable item, then home; it does not look at the follower)",2,13,12,1,96,3,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,12,1,70,2,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"The built simple rule (most valuable item, then home; it does not look at the follower)",0,13,11,1,48,1,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",12,13,13,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,14,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",9,13,12,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,17,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,11,0,500,15,0.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,13,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",12,13,12,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",9,13,11,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,11,0,500,10,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,24,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",9,13,11,0,500,30,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",8,13,12,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,13,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,13,0,500,21,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,11,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,11,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,11,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,13,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,12,0,500,23,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,18,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,11,0,500,29,0.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,13,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",9,13,12,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,12,0,500,29,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,11,0,500,31,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",12,13,13,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",9,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",12,13,12,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",7,13,11,0,500,27,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,13,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",12,13,12,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,13,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,18,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",10,13,11,0,500,10,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,13,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,24,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"THE simple rule: the fair simple rule (fixed; two doors, the follower counted in its clock check)",11,13,11,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),12,13,13,0,500,11,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),10,13,12,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),9,13,12,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,12,0,500,24,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),8,13,11,0,500,27,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,13,0,500,11,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,12,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,12,0,500,37,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),12,13,12,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),10,13,11,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),12,13,13,0,500,11,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),10,13,11,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,12,0,500,30,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,12,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),9,13,11,0,500,30,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),8,13,13,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),8,13,12,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),10,13,13,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,13,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),7,13,11,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),12,13,13,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),10,13,11,0,500,10,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,11,0,500,32,0.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,12,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),10,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),9,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),7,13,12,0,500,47,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,12,0,500,18,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),3,13,11,0,500,58,0.09,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),9,13,13,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),9,13,12,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),8,13,12,0,500,34,0.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),8,13,11,0,500,22,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,13,0,500,11,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),9,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),6,13,12,0,500,65,0.05,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),10,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),10,13,11,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),13,13,13,0,500,11,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),12,13,12,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),6,13,13,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,12,0,500,18,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),7,13,11,0,500,34,0.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),12,13,13,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),8,13,12,0,500,35,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),10,13,12,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,The fair simple rule with the stricter clock check (a door must be reachable by one direct walk),11,13,11,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,Nearest safe item first,10,13,13,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,Nearest safe item first,10,13,12,0,500,24,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,Nearest safe item first,8,13,12,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,Nearest safe item first,11,13,12,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,Nearest safe item first,10,13,11,0,500,37,0.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,Nearest safe item first,10,13,13,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,Nearest safe item first,11,13,12,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,Nearest safe item first,11,13,12,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,Nearest safe item first,12,13,12,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,Nearest safe item first,8,13,11,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,Nearest safe item first,12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,Nearest safe item first,7,13,11,0,500,21,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,Nearest safe item first,10,13,12,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,Nearest safe item first,11,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,Nearest safe item first,9,13,11,0,500,30,0.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,Nearest safe item first,12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,Nearest safe item first,8,13,12,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,Nearest safe item first,11,13,13,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,Nearest safe item first,8,13,13,0,500,26,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,Nearest safe item first,8,13,11,0,500,24,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,Nearest safe item first,12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,Nearest safe item first,7,13,11,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,Nearest safe item first,4,13,11,0,500,35,0.05,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,Nearest safe item first,11,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,Nearest safe item first,5,13,11,0,500,28,0.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,Nearest safe item first,11,13,13,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,Nearest safe item first,9,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,Nearest safe item first,10,13,12,0,500,23,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,Nearest safe item first,9,13,12,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,Nearest safe item first,9,13,11,0,500,31,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,Nearest safe item first,11,13,13,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,Nearest safe item first,8,13,12,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,Nearest safe item first,8,13,12,0,500,35,0.05,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,Nearest safe item first,10,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,Nearest safe item first,9,13,11,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,Nearest safe item first,10,13,13,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,Nearest safe item first,8,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,Nearest safe item first,11,13,12,0,500,34,0.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,Nearest safe item first,10,13,12,0,500,18,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,Nearest safe item first,7,13,11,0,500,27,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,Nearest safe item first,12,13,13,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,Nearest safe item first,11,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,Nearest safe item first,11,13,13,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,Nearest safe item first,11,13,12,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,Nearest safe item first,9,13,11,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,Nearest safe item first,12,13,13,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,Nearest safe item first,10,13,12,0,500,23,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,Nearest safe item first,6,13,12,0,500,37,0.04,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,Nearest safe item first,10,13,12,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,Nearest safe item first,9,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"The design author's simple rule, as the author's script played it",12,13,13,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"The design author's simple rule, as the author's script played it",11,13,12,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"The design author's simple rule, as the author's script played it",11,13,12,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"The design author's simple rule, as the author's script played it",12,13,12,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"The design author's simple rule, as the author's script played it",10,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"The design author's simple rule, as the author's script played it",10,13,13,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"The design author's simple rule, as the author's script played it",11,13,12,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"The design author's simple rule, as the author's script played it",11,13,12,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"The design author's simple rule, as the author's script played it",12,13,12,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"The design author's simple rule, as the author's script played it",10,13,11,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"The design author's simple rule, as the author's script played it",12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"The design author's simple rule, as the author's script played it",11,13,11,0,500,10,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"The design author's simple rule, as the author's script played it",11,13,12,0,500,24,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"The design author's simple rule, as the author's script played it",11,13,12,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"The design author's simple rule, as the author's script played it",6,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"The design author's simple rule, as the author's script played it",12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"The design author's simple rule, as the author's script played it",6,13,12,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"The design author's simple rule, as the author's script played it",10,13,13,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"The design author's simple rule, as the author's script played it",12,13,13,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"The design author's simple rule, as the author's script played it",10,13,11,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"The design author's simple rule, as the author's script played it",12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"The design author's simple rule, as the author's script played it",10,13,11,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"The design author's simple rule, as the author's script played it",10,13,11,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"The design author's simple rule, as the author's script played it",11,13,12,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"The design author's simple rule, as the author's script played it",6,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"The design author's simple rule, as the author's script played it",11,13,13,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"The design author's simple rule, as the author's script played it",10,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"The design author's simple rule, as the author's script played it",6,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"The design author's simple rule, as the author's script played it",11,13,12,0,500,18,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"The design author's simple rule, as the author's script played it",7,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"The design author's simple rule, as the author's script played it",11,13,13,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"The design author's simple rule, as the author's script played it",5,13,12,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"The design author's simple rule, as the author's script played it",11,13,12,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"The design author's simple rule, as the author's script played it",11,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"The design author's simple rule, as the author's script played it",10,13,11,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"The design author's simple rule, as the author's script played it",12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"The design author's simple rule, as the author's script played it",9,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"The design author's simple rule, as the author's script played it",12,13,12,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"The design author's simple rule, as the author's script played it",10,13,12,0,500,18,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"The design author's simple rule, as the author's script played it",7,13,11,0,500,27,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"The design author's simple rule, as the author's script played it",11,13,13,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"The design author's simple rule, as the author's script played it",12,13,12,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"The design author's simple rule, as the author's script played it",11,13,13,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"The design author's simple rule, as the author's script played it",10,13,12,0,500,11,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"The design author's simple rule, as the author's script played it",10,13,11,0,500,10,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"The design author's simple rule, as the author's script played it",11,13,13,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"The design author's simple rule, as the author's script played it",11,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"The design author's simple rule, as the author's script played it",11,13,12,0,500,24,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"The design author's simple rule, as the author's script played it",11,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"The design author's simple rule, as the author's script played it",11,13,11,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"The design author's lure rule, as the author's script played it",12,13,13,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"The design author's lure rule, as the author's script played it",11,13,12,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"The design author's lure rule, as the author's script played it",11,13,12,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"The design author's lure rule, as the author's script played it",12,13,12,0,500,14,0.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"The design author's lure rule, as the author's script played it",10,13,11,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"The design author's lure rule, as the author's script played it",10,13,13,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"The design author's lure rule, as the author's script played it",11,13,12,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"The design author's lure rule, as the author's script played it",11,13,12,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"The design author's lure rule, as the author's script played it",9,13,12,0,500,34,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"The design author's lure rule, as the author's script played it",10,13,11,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"The design author's lure rule, as the author's script played it",12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"The design author's lure rule, as the author's script played it",11,13,11,0,500,10,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"The design author's lure rule, as the author's script played it",11,13,12,0,500,24,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"The design author's lure rule, as the author's script played it",11,13,12,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"The design author's lure rule, as the author's script played it",6,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"The design author's lure rule, as the author's script played it",12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"The design author's lure rule, as the author's script played it",6,13,12,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"The design author's lure rule, as the author's script played it",10,13,13,0,500,25,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"The design author's lure rule, as the author's script played it",12,13,13,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"The design author's lure rule, as the author's script played it",10,13,11,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"The design author's lure rule, as the author's script played it",10,13,13,0,500,24,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"The design author's lure rule, as the author's script played it",10,13,11,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"The design author's lure rule, as the author's script played it",8,13,11,0,500,25,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"The design author's lure rule, as the author's script played it",11,13,12,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"The design author's lure rule, as the author's script played it",6,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"The design author's lure rule, as the author's script played it",11,13,13,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"The design author's lure rule, as the author's script played it",10,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"The design author's lure rule, as the author's script played it",10,13,12,0,500,27,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"The design author's lure rule, as the author's script played it",11,13,12,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"The design author's lure rule, as the author's script played it",7,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"The design author's lure rule, as the author's script played it",10,13,13,0,500,27,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"The design author's lure rule, as the author's script played it",5,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"The design author's lure rule, as the author's script played it",11,13,12,0,500,20,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"The design author's lure rule, as the author's script played it",11,13,12,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"The design author's lure rule, as the author's script played it",10,13,11,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"The design author's lure rule, as the author's script played it",12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"The design author's lure rule, as the author's script played it",9,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"The design author's lure rule, as the author's script played it",12,13,12,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"The design author's lure rule, as the author's script played it",6,13,12,0,500,23,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"The design author's lure rule, as the author's script played it",7,13,11,0,500,27,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"The design author's lure rule, as the author's script played it",11,13,13,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"The design author's lure rule, as the author's script played it",12,13,12,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"The design author's lure rule, as the author's script played it",11,13,13,0,500,24,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"The design author's lure rule, as the author's script played it",10,13,12,0,500,11,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"The design author's lure rule, as the author's script played it",10,13,11,0,500,10,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"The design author's lure rule, as the author's script played it",11,13,13,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"The design author's lure rule, as the author's script played it",11,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"The design author's lure rule, as the author's script played it",11,13,12,0,500,25,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"The design author's lure rule, as the author's script played it",11,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"The design author's lure rule, as the author's script played it",11,13,11,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"The attacker's four-line rule, as the attacker's script played it",12,13,13,0,500,26,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"The attacker's four-line rule, as the attacker's script played it",11,13,12,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"The attacker's four-line rule, as the attacker's script played it",9,13,12,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"The attacker's four-line rule, as the attacker's script played it",10,13,12,0,500,19,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"The attacker's four-line rule, as the attacker's script played it",10,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"The attacker's four-line rule, as the attacker's script played it",11,13,13,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"The attacker's four-line rule, as the attacker's script played it",7,13,12,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"The attacker's four-line rule, as the attacker's script played it",11,13,12,0,500,21,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"The attacker's four-line rule, as the attacker's script played it",12,13,12,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"The attacker's four-line rule, as the attacker's script played it",7,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"The attacker's four-line rule, as the attacker's script played it",12,13,13,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"The attacker's four-line rule, as the attacker's script played it",11,13,11,0,500,10,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"The attacker's four-line rule, as the attacker's script played it",11,13,12,0,500,24,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"The attacker's four-line rule, as the attacker's script played it",12,13,12,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"The attacker's four-line rule, as the attacker's script played it",6,13,11,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"The attacker's four-line rule, as the attacker's script played it",11,13,13,0,500,23,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"The attacker's four-line rule, as the attacker's script played it",6,13,12,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"The attacker's four-line rule, as the attacker's script played it",10,13,13,0,500,19,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"The attacker's four-line rule, as the attacker's script played it",11,13,13,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"The attacker's four-line rule, as the attacker's script played it",9,13,11,0,500,37,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"The attacker's four-line rule, as the attacker's script played it",11,13,13,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"The attacker's four-line rule, as the attacker's script played it",10,13,11,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"The attacker's four-line rule, as the attacker's script played it",10,13,11,0,500,30,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"The attacker's four-line rule, as the attacker's script played it",11,13,12,0,500,19,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"The attacker's four-line rule, as the attacker's script played it",6,13,11,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"The attacker's four-line rule, as the attacker's script played it",9,13,13,0,500,16,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"The attacker's four-line rule, as the attacker's script played it",9,13,12,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"The attacker's four-line rule, as the attacker's script played it",10,13,12,0,500,24,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"The attacker's four-line rule, as the attacker's script played it",11,13,12,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"The attacker's four-line rule, as the attacker's script played it",7,13,11,0,500,14,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"The attacker's four-line rule, as the attacker's script played it",8,13,13,0,500,22,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"The attacker's four-line rule, as the attacker's script played it",5,13,12,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"The attacker's four-line rule, as the attacker's script played it",7,13,12,0,500,15,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"The attacker's four-line rule, as the attacker's script played it",11,13,12,0,500,13,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"The attacker's four-line rule, as the attacker's script played it",10,13,11,0,500,15,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"The attacker's four-line rule, as the attacker's script played it",12,13,13,0,500,21,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"The attacker's four-line rule, as the attacker's script played it",9,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"The attacker's four-line rule, as the attacker's script played it",12,13,12,0,500,19,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"The attacker's four-line rule, as the attacker's script played it",11,13,12,0,500,12,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"The attacker's four-line rule, as the attacker's script played it",7,13,11,0,500,27,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"The attacker's four-line rule, as the attacker's script played it",11,13,13,0,500,21,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"The attacker's four-line rule, as the attacker's script played it",12,13,12,0,500,17,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"The attacker's four-line rule, as the attacker's script played it",11,13,13,0,500,21,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"The attacker's four-line rule, as the attacker's script played it",11,13,12,0,500,19,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"The attacker's four-line rule, as the attacker's script played it",5,13,11,0,500,18,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"The attacker's four-line rule, as the attacker's script played it",11,13,13,0,500,28,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"The attacker's four-line rule, as the attacker's script played it",11,13,12,0,500,9,0.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"The attacker's four-line rule, as the attacker's script played it",11,13,12,0,500,24,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"The attacker's four-line rule, as the attacker's script played it",11,13,12,0,500,21,0.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"The attacker's four-line rule, as the attacker's script played it",9,13,11,0,500,23,0.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"The search program, free thinking, no foresight",12,13,13,0,500,58,5.9,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"The search program, free thinking, no foresight",11,13,12,0,500,25,4.69,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"The search program, free thinking, no foresight",11,13,12,0,500,53,6.29,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"The search program, free thinking, no foresight",12,13,12,0,500,55,9.15,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"The search program, free thinking, no foresight",11,13,11,0,500,71,9.2,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"The search program, free thinking, no foresight",12,13,13,0,500,31,5.96,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"The search program, free thinking, no foresight",12,13,12,0,500,22,6.96,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"The search program, free thinking, no foresight",12,13,12,0,500,39,5.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"The search program, free thinking, no foresight",13,13,12,0,500,38,8.19,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"The search program, free thinking, no foresight",10,13,11,0,500,55,6.15,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"The search program, free thinking, no foresight",13,13,13,0,500,28,5.41,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"The search program, free thinking, no foresight",11,13,11,0,500,34,6.82,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"The search program, free thinking, no foresight",11,13,12,0,500,92,7.72,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"The search program, free thinking, no foresight",13,13,12,0,500,28,8.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"The search program, free thinking, no foresight",11,13,11,0,500,54,5.04,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"The search program, free thinking, no foresight",12,13,13,0,500,24,7.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"The search program, free thinking, no foresight",11,13,12,0,500,28,9.59,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"The search program, free thinking, no foresight",13,13,13,0,500,28,6.78,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"The search program, free thinking, no foresight",12,13,13,0,500,49,6.86,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"The search program, free thinking, no foresight",11,13,11,0,500,28,7.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"The search program, free thinking, no foresight",13,13,13,0,500,33,5.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"The search program, free thinking, no foresight",11,13,11,0,500,62,7.74,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"The search program, free thinking, no foresight",12,13,11,0,500,23,4.92,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"The search program, free thinking, no foresight",12,13,12,0,500,37,10.56,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"The search program, free thinking, no foresight",11,13,11,0,500,24,5.74,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"The search program, free thinking, no foresight",11,13,13,0,500,25,7.14,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"The search program, free thinking, no foresight",12,13,12,0,500,45,9.32,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"The search program, free thinking, no foresight",12,13,12,0,500,22,3.96,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"The search program, free thinking, no foresight",11,13,12,0,500,57,8.68,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"The search program, free thinking, no foresight",11,13,11,0,500,50,7.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"The search program, free thinking, no foresight",12,13,13,0,500,37,9.51,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"The search program, free thinking, no foresight",11,13,12,0,500,21,5.67,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"The search program, free thinking, no foresight",11,13,12,0,500,59,8.56,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"The search program, free thinking, no foresight",12,13,12,0,500,36,6.78,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"The search program, free thinking, no foresight",11,13,11,0,500,35,6.68,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"The search program, free thinking, no foresight",13,13,13,0,500,31,6.86,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"The search program, free thinking, no foresight",11,13,12,0,500,27,6.19,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"The search program, free thinking, no foresight",12,13,12,0,500,21,6.9,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"The search program, free thinking, no foresight",12,13,12,0,500,48,6.43,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"The search program, free thinking, no foresight",10,13,11,0,500,46,5.07,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"The search program, free thinking, no foresight",12,13,13,0,500,55,7.3,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"The search program, free thinking, no foresight",12,13,12,0,500,36,6.35,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"The search program, free thinking, no foresight",12,13,13,0,500,39,6.55,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"The search program, free thinking, no foresight",12,13,12,0,500,45,7.16,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"The search program, free thinking, no foresight",10,13,11,0,500,61,8.77,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"The search program, free thinking, no foresight",13,13,13,0,500,35,7.33,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"The search program, free thinking, no foresight",12,13,12,0,500,38,6.39,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"The search program, free thinking, no foresight",11,13,12,0,500,44,4.21,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"The search program, free thinking, no foresight",12,13,12,0,500,24,7.12,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"The search program, free thinking, no foresight",11,13,11,0,500,50,5.5,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,38,5.37,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,26,15.11,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,45,10.05,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,64,10.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,31,8.18,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,29,10.23,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,38,12.59,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,39,7.68,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,67,9.91,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,25,8.94,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,44,7.52,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,58,11.49,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,48,7.96,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,64,8.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,54,6.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,41,8.73,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,24,8.77,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,28,5.91,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,29,7.68,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,41,11.32,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,39,11.04,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,60,12.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,58,11.78,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,48,11.45,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,58,10.59,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,29,8.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,42,9.73,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,41,6.92,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,49,11.35,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,58,14.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,42,15.33,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,31,12.89,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,28,6.95,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,65,12.86,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,26,10.05,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,43,7.51,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,23,8.09,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,44,8.08,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,58,15.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,56,12.19,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,43,9.82,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,52,6.95,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,26,8.97,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,55,9.81,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,59,13.42,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,UNFAIR reference: the search program with foresight of the calls,13,13,13,0,500,41,7.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,40,10.31,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,48,12.8,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,UNFAIR reference: the search program with foresight of the calls,12,13,12,0,500,41,9.26,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,UNFAIR reference: the search program with foresight of the calls,11,13,11,0,500,57,7.56,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"Plan once at tick 0, then stand",8,13,13,0,500,36,0.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"Plan once at tick 0, then stand",7,13,12,0,500,30,0.92,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"Plan once at tick 0, then stand",7,13,12,0,500,34,0.73,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"Plan once at tick 0, then stand",7,13,12,0,500,38,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"Plan once at tick 0, then stand",6,13,11,0,500,28,0.72,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"Plan once at tick 0, then stand",8,13,13,0,500,34,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"Plan once at tick 0, then stand",7,13,12,0,500,29,0.82,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"Plan once at tick 0, then stand",7,13,12,0,500,33,0.57,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"Plan once at tick 0, then stand",6,13,12,0,500,36,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"Plan once at tick 0, then stand",7,13,11,0,500,29,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"Plan once at tick 0, then stand",6,13,13,0,500,35,0.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"Plan once at tick 0, then stand",6,13,11,0,500,34,0.69,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"Plan once at tick 0, then stand",6,13,12,0,500,32,0.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"Plan once at tick 0, then stand",7,13,12,0,500,39,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"Plan once at tick 0, then stand",7,13,11,0,500,23,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"Plan once at tick 0, then stand",6,13,13,0,500,34,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"Plan once at tick 0, then stand",8,13,12,0,500,35,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"Plan once at tick 0, then stand",5,13,13,0,500,35,0.61,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"Plan once at tick 0, then stand",5,13,13,0,500,39,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"Plan once at tick 0, then stand",7,13,11,0,500,32,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"Plan once at tick 0, then stand",6,13,13,0,500,37,0.65,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"Plan once at tick 0, then stand",6,13,11,0,500,30,0.82,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"Plan once at tick 0, then stand",6,13,11,0,500,34,0.61,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"Plan once at tick 0, then stand",7,13,12,0,500,38,0.73,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"Plan once at tick 0, then stand",7,13,11,0,500,29,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"Plan once at tick 0, then stand",6,13,13,0,500,39,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"Plan once at tick 0, then stand",5,13,12,0,500,35,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"Plan once at tick 0, then stand",7,13,12,0,500,35,0.59,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"Plan once at tick 0, then stand",8,13,12,0,500,37,0.65,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"Plan once at tick 0, then stand",7,13,11,0,500,31,0.75,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"Plan once at tick 0, then stand",7,13,13,0,500,33,0.65,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"Plan once at tick 0, then stand",6,13,12,0,500,31,0.8,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"Plan once at tick 0, then stand",7,13,12,0,500,32,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"Plan once at tick 0, then stand",6,13,12,0,500,38,0.65,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"Plan once at tick 0, then stand",7,13,11,0,500,31,0.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"Plan once at tick 0, then stand",7,13,13,0,500,35,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"Plan once at tick 0, then stand",5,13,12,0,500,30,0.89,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"Plan once at tick 0, then stand",8,13,12,0,500,34,0.62,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"Plan once at tick 0, then stand",6,13,12,0,500,34,0.75,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"Plan once at tick 0, then stand",6,13,11,0,500,26,0.8,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"Plan once at tick 0, then stand",7,13,13,0,500,36,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"Plan once at tick 0, then stand",6,13,12,0,500,35,0.67,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"Plan once at tick 0, then stand",7,13,13,0,500,38,0.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"Plan once at tick 0, then stand",6,13,12,0,500,33,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"Plan once at tick 0, then stand",5,13,11,0,500,24,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"Plan once at tick 0, then stand",6,13,13,0,500,38,0.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"Plan once at tick 0, then stand",5,13,12,0,500,37,0.65,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"Plan once at tick 0, then stand",5,13,12,0,500,31,0.59,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"Plan once at tick 0, then stand",6,13,12,0,500,37,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"Plan once at tick 0, then stand",7,13,11,0,500,34,0.74,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,"Plan once at tick 0, then the fair simple rule",12,13,13,0,500,22,0.61,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,"Plan once at tick 0, then the fair simple rule",9,13,12,0,500,21,0.89,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,"Plan once at tick 0, then the fair simple rule",11,13,12,0,500,21,0.72,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,"Plan once at tick 0, then the fair simple rule",10,13,12,0,500,29,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,"Plan once at tick 0, then the fair simple rule",11,13,11,0,500,19,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,"Plan once at tick 0, then the fair simple rule",12,13,13,0,500,19,0.79,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,"Plan once at tick 0, then the fair simple rule",7,13,12,0,500,25,0.9,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,"Plan once at tick 0, then the fair simple rule",8,13,12,0,500,40,0.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,"Plan once at tick 0, then the fair simple rule",11,13,12,0,500,30,0.72,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,"Plan once at tick 0, then the fair simple rule",7,13,11,0,500,33,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,"Plan once at tick 0, then the fair simple rule",12,13,13,0,500,19,0.61,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,"Plan once at tick 0, then the fair simple rule",11,13,11,0,500,16,0.69,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,"Plan once at tick 0, then the fair simple rule",9,13,12,0,500,27,0.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,"Plan once at tick 0, then the fair simple rule",12,13,12,0,500,20,0.67,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,"Plan once at tick 0, then the fair simple rule",9,13,11,0,500,20,0.67,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,"Plan once at tick 0, then the fair simple rule",12,13,13,0,500,16,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,"Plan once at tick 0, then the fair simple rule",11,13,12,0,500,18,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,"Plan once at tick 0, then the fair simple rule",10,13,13,0,500,19,0.61,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,"Plan once at tick 0, then the fair simple rule",11,13,13,0,500,21,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,"Plan once at tick 0, then the fair simple rule",10,13,11,0,500,29,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,"Plan once at tick 0, then the fair simple rule",12,13,13,0,500,28,0.61,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,"Plan once at tick 0, then the fair simple rule",9,13,11,0,500,22,0.8,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,"Plan once at tick 0, then the fair simple rule",10,13,11,0,500,21,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,"Plan once at tick 0, then the fair simple rule",12,13,12,0,500,25,0.75,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,"Plan once at tick 0, then the fair simple rule",7,13,11,0,500,36,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,"Plan once at tick 0, then the fair simple rule",12,13,13,0,500,17,0.67,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,"Plan once at tick 0, then the fair simple rule",10,13,12,0,500,19,0.76,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,"Plan once at tick 0, then the fair simple rule",12,13,12,0,500,18,0.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,"Plan once at tick 0, then the fair simple rule",11,13,12,0,500,24,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,"Plan once at tick 0, then the fair simple rule",9,13,11,0,500,17,0.73,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,"Plan once at tick 0, then the fair simple rule",10,13,13,0,500,33,0.67,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,"Plan once at tick 0, then the fair simple rule",11,13,12,0,500,15,0.82,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,"Plan once at tick 0, then the fair simple rule",9,13,12,0,500,22,0.68,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,"Plan once at tick 0, then the fair simple rule",9,13,12,0,500,29,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,"Plan once at tick 0, then the fair simple rule",8,13,11,0,500,29,0.62,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,"Plan once at tick 0, then the fair simple rule",10,13,13,0,500,20,0.59,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,"Plan once at tick 0, then the fair simple rule",7,13,12,0,500,21,0.79,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,"Plan once at tick 0, then the fair simple rule",11,13,12,0,500,21,0.55,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,"Plan once at tick 0, then the fair simple rule",12,13,12,0,500,21,0.69,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,"Plan once at tick 0, then the fair simple rule",8,13,11,0,500,23,0.83,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,"Plan once at tick 0, then the fair simple rule",11,13,13,0,500,20,0.67,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,"Plan once at tick 0, then the fair simple rule",9,13,12,0,500,19,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,"Plan once at tick 0, then the fair simple rule",11,13,13,0,500,30,0.72,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,"Plan once at tick 0, then the fair simple rule",11,13,12,0,500,21,0.74,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,"Plan once at tick 0, then the fair simple rule",8,13,11,0,500,18,0.68,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,"Plan once at tick 0, then the fair simple rule",12,13,13,0,500,24,0.67,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,"Plan once at tick 0, then the fair simple rule",10,13,12,0,500,15,0.72,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,"Plan once at tick 0, then the fair simple rule",10,13,12,0,500,20,0.67,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,"Plan once at tick 0, then the fair simple rule",9,13,12,0,500,18,0.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,"Plan once at tick 0, then the fair simple rule",11,13,11,0,500,23,0.72,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,13,1,128,5,0.57,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),11,13,12,0,500,21,2.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),8,13,12,0,500,19,2.13,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,136,6,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),8,13,11,0,500,21,1.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),11,13,13,0,500,18,1.56,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,184,9,1.42,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,200,6,1.04,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),10,13,12,0,500,25,2.46,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),7,13,11,0,500,20,1.98,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),11,13,13,0,500,17,1.56,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,11,1,128,5,0.74,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),11,13,12,0,500,19,1.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,112,6,1.18,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,11,1,136,7,1.34,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),11,13,13,0,500,20,1.78,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),10,13,12,0,500,16,1.9,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,13,1,216,7,0.97,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,13,1,120,5,0.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),7,13,11,0,500,23,2.29,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,13,1,104,5,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,11,1,208,6,1.73,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,11,1,216,10,1.22,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,144,7,0.75,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,11,1,288,8,1.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,13,1,136,6,0.87,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,136,5,1.11,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),10,13,12,0,500,16,1.15,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,192,9,1.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),10,13,11,0,500,18,1.75,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,13,1,248,11,1.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,312,10,1.14,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,216,7,0.98,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,216,9,0.92,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),7,13,11,0,500,16,1.29,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,13,1,224,8,0.85,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),8,13,12,0,500,20,1.34,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,224,8,0.81,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,168,7,0.99,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),5,13,11,0,500,15,1.55,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,13,1,120,5,0.46,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,136,5,0.54,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,13,1,240,8,1.31,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),10,13,12,0,500,26,2.14,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),5,13,11,0,500,20,1.22,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 3 s a thought that stands wherever it is (charged for every plan),11,13,13,0,500,20,1.29,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,200,7,0.84,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,224,9,0.8,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 3 s a thought that stands wherever it is (charged for every plan),0,13,12,1,120,4,0.47,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 3 s a thought that stands wherever it is (charged for every plan),7,13,11,0,500,20,1.68,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 3 s a thought that thinks only on the strip,11,13,13,0,500,18,0.8,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 3 s a thought that thinks only on the strip,10,13,12,0,500,19,1.11,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 3 s a thought that thinks only on the strip,11,13,12,0,500,22,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 3 s a thought that thinks only on the strip,9,13,12,0,500,27,0.98,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 3 s a thought that thinks only on the strip,7,13,11,0,500,28,0.87,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 3 s a thought that thinks only on the strip,8,13,13,0,500,24,1.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 3 s a thought that thinks only on the strip,9,13,12,0,500,20,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 3 s a thought that thinks only on the strip,11,13,12,0,500,20,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 3 s a thought that thinks only on the strip,10,13,12,0,500,27,1.45,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 3 s a thought that thinks only on the strip,7,13,11,0,500,21,1.25,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 3 s a thought that thinks only on the strip,11,13,13,0,500,20,0.75,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 3 s a thought that thinks only on the strip,9,13,11,0,500,15,0.75,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 3 s a thought that thinks only on the strip,10,13,12,0,500,22,0.78,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 3 s a thought that thinks only on the strip,9,13,12,0,500,26,1.37,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 3 s a thought that thinks only on the strip,5,13,11,0,500,25,1.2,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 3 s a thought that thinks only on the strip,11,13,13,0,500,20,0.81,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 3 s a thought that thinks only on the strip,9,13,12,0,500,21,1.1,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 3 s a thought that thinks only on the strip,11,13,13,0,500,20,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 3 s a thought that thinks only on the strip,11,13,13,0,500,20,0.68,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 3 s a thought that thinks only on the strip,6,13,11,0,500,25,0.96,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 3 s a thought that thinks only on the strip,12,13,13,0,500,20,0.75,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 3 s a thought that thinks only on the strip,11,13,11,0,500,20,1.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 3 s a thought that thinks only on the strip,10,13,11,0,500,21,0.78,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 3 s a thought that thinks only on the strip,11,13,12,0,500,28,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 3 s a thought that thinks only on the strip,8,13,11,0,500,19,0.69,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 3 s a thought that thinks only on the strip,10,13,13,0,500,23,1.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 3 s a thought that thinks only on the strip,8,13,12,0,500,21,1.47,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 3 s a thought that thinks only on the strip,10,13,12,0,500,18,0.75,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 3 s a thought that thinks only on the strip,10,13,12,0,500,21,1.3,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 3 s a thought that thinks only on the strip,6,13,11,0,500,21,1.04,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 3 s a thought that thinks only on the strip,11,13,13,0,500,27,1.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 3 s a thought that thinks only on the strip,11,13,12,0,500,16,1.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 3 s a thought that thinks only on the strip,10,13,12,0,500,23,1.08,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 3 s a thought that thinks only on the strip,11,13,12,0,500,21,0.98,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 3 s a thought that thinks only on the strip,7,13,11,0,500,24,0.93,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 3 s a thought that thinks only on the strip,12,13,13,0,500,23,0.93,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 3 s a thought that thinks only on the strip,8,13,12,0,500,21,1.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 3 s a thought that thinks only on the strip,11,13,12,0,500,18,0.92,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 3 s a thought that thinks only on the strip,11,13,12,0,500,21,1.24,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 3 s a thought that thinks only on the strip,7,13,11,0,500,20,1.14,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 3 s a thought that thinks only on the strip,12,13,13,0,500,24,0.81,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 3 s a thought that thinks only on the strip,9,13,12,0,500,20,1.49,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 3 s a thought that thinks only on the strip,8,13,13,0,500,20,0.79,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 3 s a thought that thinks only on the strip,10,13,12,0,500,21,1.2,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 3 s a thought that thinks only on the strip,8,13,11,0,500,16,0.79,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 3 s a thought that thinks only on the strip,11,13,13,0,500,19,0.82,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 3 s a thought that thinks only on the strip,11,13,12,0,500,16,0.82,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 3 s a thought that thinks only on the strip,9,13,12,0,500,20,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 3 s a thought that thinks only on the strip,11,13,12,0,500,23,0.82,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 3 s a thought that thinks only on the strip,8,13,11,0,500,26,1.29,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 3 s a thought that keeps following its old plan,12,13,13,0,500,21,1.55,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,21,2.18,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,23,1.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 3 s a thought that keeps following its old plan,12,13,12,0,500,27,1.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 3 s a thought that keeps following its old plan,11,13,11,0,500,25,1.55,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 3 s a thought that keeps following its old plan,12,13,13,0,500,19,0.88,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,20,2.16,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 3 s a thought that keeps following its old plan,12,13,12,0,500,24,1.4,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,22,1.79,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 3 s a thought that keeps following its old plan,9,13,11,0,500,21,1.47,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 3 s a thought that keeps following its old plan,12,13,13,0,500,24,1.05,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 3 s a thought that keeps following its old plan,11,13,11,0,500,18,1.69,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,20,1.72,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 3 s a thought that keeps following its old plan,12,13,12,0,500,24,1.59,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 3 s a thought that keeps following its old plan,10,13,11,0,500,25,1.44,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 3 s a thought that keeps following its old plan,12,13,13,0,500,25,1.51,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 3 s a thought that keeps following its old plan,10,13,12,0,500,24,1.81,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 3 s a thought that keeps following its old plan,11,13,13,0,500,23,1.52,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 3 s a thought that keeps following its old plan,12,13,13,0,500,26,1.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 3 s a thought that keeps following its old plan,8,13,11,0,500,27,1.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 3 s a thought that keeps following its old plan,12,13,13,0,500,21,1.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 3 s a thought that keeps following its old plan,11,13,11,0,500,17,1.04,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 3 s a thought that keeps following its old plan,11,13,11,0,500,23,1.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 3 s a thought that keeps following its old plan,12,13,12,0,500,30,1.59,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 3 s a thought that keeps following its old plan,10,13,11,0,500,23,1.55,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 3 s a thought that keeps following its old plan,11,13,13,0,500,19,1.47,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 3 s a thought that keeps following its old plan,12,13,12,0,500,18,1.45,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,21,1.52,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,22,2.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 3 s a thought that keeps following its old plan,11,13,11,0,500,19,1.79,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 3 s a thought that keeps following its old plan,12,13,13,0,500,30,1.99,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,20,1.54,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,19,1.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 3 s a thought that keeps following its old plan,12,13,12,0,500,28,1.85,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 3 s a thought that keeps following its old plan,10,13,11,0,500,23,1.51,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 3 s a thought that keeps following its old plan,12,13,13,0,500,23,1.36,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,21,2.03,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,18,1.37,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,22,1.92,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 3 s a thought that keeps following its old plan,8,13,11,0,500,23,1.97,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 3 s a thought that keeps following its old plan,12,13,13,0,500,23,1.48,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,22,1.91,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 3 s a thought that keeps following its old plan,11,13,13,0,500,18,1.61,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,24,1.85,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 3 s a thought that keeps following its old plan,9,13,11,0,500,15,1.53,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 3 s a thought that keeps following its old plan,12,13,13,0,500,22,1.62,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 3 s a thought that keeps following its old plan,12,13,12,0,500,21,1.53,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 3 s a thought that keeps following its old plan,11,13,12,0,500,19,1.13,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 3 s a thought that keeps following its old plan,12,13,12,0,500,27,1.83,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 3 s a thought that keeps following its old plan,10,13,11,0,500,17,1.43,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,13,1,200,3,0.44,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,240,3,0.62,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,184,3,0.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),9,13,12,0,500,19,0.93,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,11,1,200,3,0.61,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,13,1,264,4,0.57,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,248,3,0.56,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,208,5,0.57,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),9,13,12,0,500,18,0.94,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,11,1,296,5,0.56,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,13,1,208,3,0.46,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,11,1,232,3,0.54,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,248,4,0.44,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,184,3,0.43,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),7,13,11,0,500,12,1.04,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,13,1,208,3,0.52,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,232,3,0.72,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),7,13,13,0,500,16,0.96,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,13,1,216,3,0.48,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,11,1,232,3,0.56,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),9,13,13,0,500,17,0.99,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,11,1,248,3,0.62,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,11,1,208,3,0.52,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,176,3,0.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),7,13,11,0,500,12,1.12,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),8,13,13,0,500,15,0.97,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,232,3,0.51,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,208,4,0.5,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),8,13,12,0,500,19,1.08,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,11,1,216,3,0.77,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,13,1,208,3,0.54,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,248,3,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,200,3,0.48,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,216,3,0.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),7,13,11,0,500,15,1.07,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,13,1,200,3,0.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,240,3,0.78,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,256,5,0.52,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,232,5,0.55,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,11,1,248,3,0.65,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),9,13,13,0,500,14,1.0,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,232,3,0.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,13,1,296,6,0.67,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),8,13,12,0,500,17,1.07,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,11,1,280,3,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,13,1,216,3,0.57,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,256,3,0.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,240,8,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,12,1,224,4,0.65,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 10 s a thought that stands wherever it is (charged for every plan),0,13,11,1,216,3,0.65,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 10 s a thought that thinks only on the strip,7,13,13,0,500,13,0.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,12,0,500,14,0.62,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 10 s a thought that thinks only on the strip,7,13,12,0,500,12,0.62,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 10 s a thought that thinks only on the strip,9,13,12,0,500,19,0.92,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 10 s a thought that thinks only on the strip,7,13,11,0,500,11,0.62,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 10 s a thought that thinks only on the strip,6,13,13,0,500,14,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 10 s a thought that thinks only on the strip,7,13,12,0,500,11,0.69,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 10 s a thought that thinks only on the strip,5,13,12,0,500,12,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 10 s a thought that thinks only on the strip,9,13,12,0,500,18,1.08,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 10 s a thought that thinks only on the strip,7,13,11,0,500,12,0.66,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 10 s a thought that thinks only on the strip,5,13,13,0,500,13,0.55,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,11,0,500,13,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 10 s a thought that thinks only on the strip,5,13,12,0,500,14,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 10 s a thought that thinks only on the strip,9,13,12,0,500,19,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 10 s a thought that thinks only on the strip,7,13,11,0,500,12,1.05,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 10 s a thought that thinks only on the strip,5,13,13,0,500,12,0.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 10 s a thought that thinks only on the strip,7,13,12,0,500,12,0.79,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 10 s a thought that thinks only on the strip,7,13,13,0,500,16,0.94,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,13,0,500,14,0.52,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 10 s a thought that thinks only on the strip,4,13,11,0,500,9,0.82,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 10 s a thought that thinks only on the strip,9,13,13,0,500,17,1.34,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 10 s a thought that thinks only on the strip,7,13,11,0,500,11,0.73,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 10 s a thought that thinks only on the strip,5,13,11,0,500,12,0.62,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 10 s a thought that thinks only on the strip,6,13,12,0,500,12,0.57,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 10 s a thought that thinks only on the strip,7,13,11,0,500,12,1.09,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 10 s a thought that thinks only on the strip,8,13,13,0,500,15,0.93,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 10 s a thought that thinks only on the strip,5,13,12,0,500,12,0.54,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 10 s a thought that thinks only on the strip,7,13,12,0,500,11,0.54,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 10 s a thought that thinks only on the strip,8,13,12,0,500,19,0.99,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 10 s a thought that thinks only on the strip,7,13,11,0,500,11,0.76,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 10 s a thought that thinks only on the strip,5,13,13,0,500,12,0.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 10 s a thought that thinks only on the strip,4,13,12,0,500,12,0.82,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 10 s a thought that thinks only on the strip,6,13,12,0,500,10,0.77,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 10 s a thought that thinks only on the strip,8,13,12,0,500,17,0.95,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 10 s a thought that thinks only on the strip,7,13,11,0,500,15,1.3,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 10 s a thought that thinks only on the strip,6,13,13,0,500,12,0.79,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 10 s a thought that thinks only on the strip,6,13,12,0,500,11,0.84,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 10 s a thought that thinks only on the strip,6,13,12,0,500,14,0.81,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 10 s a thought that thinks only on the strip,7,13,12,0,500,20,0.98,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 10 s a thought that thinks only on the strip,5,13,11,0,500,10,0.88,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 10 s a thought that thinks only on the strip,9,13,13,0,500,14,1.14,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 10 s a thought that thinks only on the strip,7,13,12,0,500,10,0.62,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 10 s a thought that thinks only on the strip,7,13,13,0,500,15,0.62,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 10 s a thought that thinks only on the strip,8,13,12,0,500,17,0.93,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 10 s a thought that thinks only on the strip,5,13,11,0,500,11,0.64,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 10 s a thought that thinks only on the strip,6,13,13,0,500,12,0.61,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 10 s a thought that thinks only on the strip,6,13,12,0,500,12,0.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 10 s a thought that thinks only on the strip,6,13,12,0,500,15,0.59,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 10 s a thought that thinks only on the strip,8,13,12,0,500,17,0.8,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 10 s a thought that thinks only on the strip,7,13,11,0,500,14,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+100,one_ring,A thinker at 10 s a thought that keeps following its old plan,11,13,13,0,500,15,0.81,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+101,two_rings,A thinker at 10 s a thought that keeps following its old plan,9,13,12,0,500,21,0.96,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+102,close_doors,A thinker at 10 s a thought that keeps following its old plan,11,13,12,0,500,15,0.77,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+103,three_rings,A thinker at 10 s a thought that keeps following its old plan,11,13,12,0,500,21,0.84,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+104,deep_bays,A thinker at 10 s a thought that keeps following its old plan,9,13,11,0,500,13,0.78,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+105,one_ring,A thinker at 10 s a thought that keeps following its old plan,11,13,13,0,500,18,0.86,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+106,two_rings,A thinker at 10 s a thought that keeps following its old plan,10,13,12,0,500,15,1.01,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+107,close_doors,A thinker at 10 s a thought that keeps following its old plan,8,13,12,0,500,19,0.79,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+108,three_rings,A thinker at 10 s a thought that keeps following its old plan,11,13,12,0,500,19,1.02,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+109,deep_bays,A thinker at 10 s a thought that keeps following its old plan,8,13,11,0,500,14,0.73,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+110,one_ring,A thinker at 10 s a thought that keeps following its old plan,11,13,13,0,500,19,0.79,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+111,two_rings,A thinker at 10 s a thought that keeps following its old plan,8,13,11,0,500,14,0.88,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+112,close_doors,A thinker at 10 s a thought that keeps following its old plan,11,13,12,0,500,21,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+113,three_rings,A thinker at 10 s a thought that keeps following its old plan,11,13,12,0,500,17,0.88,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+114,deep_bays,A thinker at 10 s a thought that keeps following its old plan,8,13,11,0,500,18,0.95,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+115,one_ring,A thinker at 10 s a thought that keeps following its old plan,11,13,13,0,500,16,0.84,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+116,two_rings,A thinker at 10 s a thought that keeps following its old plan,10,13,12,0,500,19,0.93,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+117,close_doors,A thinker at 10 s a thought that keeps following its old plan,9,13,13,0,500,23,0.99,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+118,three_rings,A thinker at 10 s a thought that keeps following its old plan,9,13,13,0,500,19,0.8,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+119,deep_bays,A thinker at 10 s a thought that keeps following its old plan,8,13,11,0,500,12,0.82,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+120,one_ring,A thinker at 10 s a thought that keeps following its old plan,11,13,13,0,500,20,0.91,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+121,two_rings,A thinker at 10 s a thought that keeps following its old plan,10,13,11,0,500,16,0.96,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+122,close_doors,A thinker at 10 s a thought that keeps following its old plan,8,13,11,0,500,15,0.76,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+123,three_rings,A thinker at 10 s a thought that keeps following its old plan,10,13,12,0,500,20,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+124,deep_bays,A thinker at 10 s a thought that keeps following its old plan,9,13,11,0,500,16,0.71,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+125,one_ring,A thinker at 10 s a thought that keeps following its old plan,10,13,13,0,500,16,0.59,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+126,two_rings,A thinker at 10 s a thought that keeps following its old plan,9,13,12,0,500,15,0.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+127,close_doors,A thinker at 10 s a thought that keeps following its old plan,9,13,12,0,500,16,0.52,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+128,three_rings,A thinker at 10 s a thought that keeps following its old plan,11,13,12,0,500,16,0.55,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+129,deep_bays,A thinker at 10 s a thought that keeps following its old plan,10,13,11,0,500,14,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+130,one_ring,A thinker at 10 s a thought that keeps following its old plan,11,13,13,0,500,17,0.55,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+131,two_rings,A thinker at 10 s a thought that keeps following its old plan,8,13,12,0,500,17,0.63,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+132,close_doors,A thinker at 10 s a thought that keeps following its old plan,10,13,12,0,500,16,0.51,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+133,three_rings,A thinker at 10 s a thought that keeps following its old plan,9,13,12,0,500,19,0.57,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+134,deep_bays,A thinker at 10 s a thought that keeps following its old plan,8,13,11,0,500,26,0.78,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+135,one_ring,A thinker at 10 s a thought that keeps following its old plan,10,13,13,0,500,16,0.61,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+136,two_rings,A thinker at 10 s a thought that keeps following its old plan,10,13,12,0,500,17,0.6,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+137,close_doors,A thinker at 10 s a thought that keeps following its old plan,11,13,12,0,500,21,0.5,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+138,three_rings,A thinker at 10 s a thought that keeps following its old plan,10,13,12,0,500,20,0.5,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+139,deep_bays,A thinker at 10 s a thought that keeps following its old plan,8,13,11,0,500,13,0.51,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+140,one_ring,A thinker at 10 s a thought that keeps following its old plan,11,13,13,0,500,20,0.7,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+141,two_rings,A thinker at 10 s a thought that keeps following its old plan,10,13,12,0,500,15,0.57,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+142,close_doors,A thinker at 10 s a thought that keeps following its old plan,11,13,13,0,500,18,0.46,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+143,three_rings,A thinker at 10 s a thought that keeps following its old plan,10,13,12,0,500,18,0.68,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+144,deep_bays,A thinker at 10 s a thought that keeps following its old plan,6,13,11,0,500,14,0.58,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+145,one_ring,A thinker at 10 s a thought that keeps following its old plan,10,13,13,0,500,16,0.57,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+146,two_rings,A thinker at 10 s a thought that keeps following its old plan,9,13,12,0,500,15,0.61,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+147,close_doors,A thinker at 10 s a thought that keeps following its old plan,6,13,12,0,500,15,0.46,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+148,three_rings,A thinker at 10 s a thought that keeps following its old plan,10,13,12,0,500,18,0.59,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40
+149,deep_bays,A thinker at 10 s a thought that keeps following its old plan,8,13,11,0,500,18,0.52,8,4,500,NESW,follower,ends,3,4,1,1,2,plan,40

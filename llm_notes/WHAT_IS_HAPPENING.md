@@ -1,0 +1,330 @@
+# What is happening
+
+One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
+
+Last updated: Tue Dec 8 2026, 14:17 (Eastern time).
+
+## Words used here
+
+- **Task:** one game in the dataset. Example: the fire task, where a robot carries objects out of a burning room.
+- **Helper:** a second copy of Claude that I start with a clean memory, to write something or to check my work. It costs no money beyond your normal Claude plan.
+- **The loop:** a timer I set on myself. When it rings, I wake up and do the next step of your step list without you typing anything.
+- **Grid version:** the small, fast copy of a task on a board of squares. It runs on the laptop in seconds. New tasks are tried there first.
+- **Opus:** the strong, slow AI model. Calling it costs money. **Jev:** the small, fast AI model.
+- **Della:** Princeton's computer cluster. It has been unreachable today.
+
+## Right now
+
+- **Nothing is running.** No helper, no run, nothing paid. The laptop is idle.
+- **The loop is stopped (14:17).** Everything left on the step list needs a decision that only you can make. They are listed under "Waiting for you". Say "go on" or answer any one of them and I pick up from there.
+
+## What happens next, without asking you
+
+Nothing. See "Waiting for you".
+
+## Waiting for you (only things I may not decide)
+
+None of these blocks the free work above. They can wait until after 11:00.
+
+- **May a new command cut a walk short?** Today, once the robot starts walking to an object, nothing can stop it until it arrives. Example: on the fire task the robot walks 6 seconds to the vase and a beam falls after 2 seconds; it cannot turn around. Most "react fast" ideas need this to change. Until you say, I design tasks both ways and mark which need it.
+- **Installing three helper files** (a rules file, a reviewer, a shared progress file) described in `HOW_TO_GET_THE_BEHAVIOUR.md`. Not installed.
+- **Publishing the joined copy** of your code and Liane's (the local branch `merge-check-dec07`) and telling Liane. Not pushed.
+- **"Jev in front, Opus behind":** Tom's Oct 1 idea, promised to him on Nov 23, not run. About 5 dollars. Run it, or tell Tom it is dropped.
+- **A plan-once player on fire, alarm and glass** (grid version, 50 rooms each, free but a sweep, so it needs your yes). Without it the test "thinking again beats planning once" cannot be judged on those tasks. It will come inside the one ask below.
+- **Three choices on the maze task.** I build with a switch for each, so nothing waits on you.
+  - Does the cart end the run when it touches the robot, or only block the aisle? A real follow-me cart stops and blocks. Default: both built, "ends the run" first, because that is what was tested.
+  - Is the maze sold as "needs a fast reaction"? On paper it does not: a thinker that keeps walking while it thinks loses nothing. The honest name today is "count where the cart will be, and choose where to think".
+  - Is turning the cart round on purpose reasoning, or a trick to forbid?
+- **Three choices on the falling-object task.** Each is being built as a switch, so nothing waits on you.
+  - Your doc's wording (a flask may be taken before it tips; every player then scores 0.88 to 1.00) or the changed version (it can only be caught as it tips).
+  - May the command "fetch" stand under a flask and grab by itself? If yes, nobody has to be fast. If no, the player must answer within about 0.2 to 0.5 seconds.
+  - Should two flasks tipping at once be common? Today it happens in about 5 rooms of 50.
+- **Two more 50-room runs are ready, both free and short:** the new short rule for the fast cart on the maze's measured rooms (about 5 minutes), and the new slow-planner rows on the falling object's measured rooms (about 5 minutes). They need the same yes as the people run below.
+- **The 50-room run of the people-walking task.** Free, but a sweep on the laptop. Rooms 100 to 149; 4, 6 and 8 people; people shown from the start and shown only as they come in; with and without "the robot steps aside". Every player, the search program under three seeds. The reviewer's estimate is 1.5 to 3 hours. My two estimates this morning were 10 times too long and about right, so treat this loosely.
+- **Which levels of difficulty to name.** A proposal for every task is in `G:\iw-thinking-fast\results\tasks_dec08\levels_on_paper.md`. Only the timed task already has three stored settings on both dials. The proposal for the fire-room tasks is 4, 8 and 12 items, and 1, 2 and 5 seconds a thought; both were picked because numbers for them are stored, and nothing stored shows that more items makes the planning harder. A level has to be named before any room is played at it, so I have played none.
+- **Which built tasks stay in the dataset.** The case for each of the nine that are fire with a change is laid out in `G:\iw-thinking-fast\results\tasks_dec08\case_for_taking_tasks_out.md`. Nothing is recommended and nothing is removed. In how many rooms of 100 the simple rule scores exactly as it does on plain fire: extinguisher 100, lockdown 89, burst 85, alarm 75, wind 34, flood 34, glass 13, a person to bring out 3, combo 1.
+- **The hidden room (your doc's task 12): go on with it or leave it as it is?** It is built and reviewed, not repaired, not measured. The case, both ways:
+  - For going on: it is the only idea in the doc where the robot is not told something about the room. A 50-room run with the "cannot learn from a look" rule beside the real one would say for certain whether looking informs anything. The repair and the run are free.
+  - Against: on 3 rooms the hidden part changed nothing in the simple rule's play, and it made the search program's lead smaller, not larger. Your doc says the same in its own words. As built it is the maze with noise added.
+  - A third way the review points to: use "hidden contents" as a switch on another task, not as a task.
+  - Nothing is removed either way. Until you say, I leave it built and unrepaired.
+- **Eight choices from the second review of the two measured tasks.** None blocks the builds.
+  - Maze: the cart's speed. The fastest speed was found by looking; the paper's speed gives a lead of only 0.08.
+  - Maze: ties settled at random or in a fixed order.
+  - Maze: whether a standing thinker pays once for a plan or once for every command.
+  - Maze: whether the kept-back rooms 150 to 199 are spent on one confirming run at the chosen speed.
+  - Maze: whether "pull the cart away on purpose" may go into a short rule.
+  - Falling object: whether "a robot with no grab reflex" is an honest stress test. By your own lessons a mechanic needs a reason, and a real arm closes its hand without asking its planner.
+  - Falling object: which search is THE search and which rule is THE simple rule.
+  - Both: whether either is called a task of the dataset before a short rule for the fast cart is tried and before "thinking again beats planning once" holds with thoughts charged.
+- **Any run on Della or with Opus** for the built tasks (step 8 of the step list). I will bring these as ONE ask with one total, not one at a time.
+
+## The maze task is built on the grid version (10:05), not reviewed yet
+
+- **Files:** `fastenough/design/maze_*.py`, nine code files and two test files, about 1,100 lines. New files only. On GitHub on your branch, marked "not reviewed".
+- **Tests:** 24 pass. I ran them myself.
+- **It reproduces the paper example:** the design author's simple rule scores 6 of 13 points, the best play 11 of 13, as on paper.
+- **First look, 3 rooms only, so not a result.** Cart at two thirds of the robot's speed.
+  - Random play 0.00. It is caught in all 3 rooms.
+  - A fixed simple rule that counts the cart: 0.80.
+  - The search program: 0.82. With knowledge of the coming calls (unfair, for reference): 0.85.
+  - **So no gap between the simple rule and the search program on these 3 rooms.** On paper the scripts had 0.52 against 0.76.
+  - Plan once at the start, then the simple rule: 0.54.
+  - A thinker that takes 3 seconds a thought and stands wherever it is: 0.00, caught in 3 of 3. One that thinks only on the safe strip: 0.69.
+  - A thinker that keeps walking its old plan while it thinks: 0.00, caught in 3 of 3. The paper attack had predicted it loses nothing. The builder says its version may be too literal.
+- **The review (back 10:28, file `G:\iw-thinking-fast\results\tasks_dec08
+eview_maze_build.md`):**
+  - The rules are sound. No player can see the coming calls, the seed or the tie draws.
+  - **"No gap" is the setting, not a weak search.** At this cart speed the best anyone reaches is 11 of 13 points, which is two full bags. The simple rule already gets 10 or 11. A much wider search found nothing better.
+  - **With a faster cart a gap opens.** Cart at 0.5 seconds a square (robot 0.4), same 3 rooms: search program 27 of 39 points (0.69), simple rule 18 (0.46). Three rooms, so a lead and not a result.
+  - **The keep-walking thinker was built wrongly.** It acted on an answer worked out for another place. Its 0.00 means nothing. Being fixed.
+  - Under random ties the search trusted one guess of how a tie falls and was caught for it in one room. Being fixed.
+  - Ten must-fix items in all, before any 50-room run.
+- **The repair is back (11:06) and committed.** 36 tests pass; I ran them myself. All ten items done. Not reviewed a second time.
+  - The thinker that keeps walking now plans for where it will be when its answer arrives, and checks the answer before using it. Before the repair it was caught in 3 of 3 rooms; after, in none of 12 runs.
+  - No rule and no search now gives a command that gets the robot caught if a tie falls the other way.
+  - **A warning from the repair helper:** when ties are settled at random, the search program is weak. In one room it scored 6 of 13 points where the simple rule scored 11. So I run both ways of settling ties, and the gap between search and simple rule should be read from the fixed-order runs until you decide.
+- **Two cautions from the builder:** the search is narrow and lost to a rule in one room; and the builder changed the simple rule's clock check after seeing the example room, which lifted it from 6 to 11 of 13. Both versions are kept as players.
+- **My choices for the build** are in `ASSUMPTIONS.md`, entry A132. The builder's own 29 choices are in its report and are added after the review.
+
+## The people-walking task (the doc's task 5) is built on the grid version (12:08), not reviewed yet
+
+- **What it is:** the robot fetches eight items in the maze while six pickers walk the same narrow aisles, stop at two or three shelves each for a few seconds, and leave. The robot never walks into a person. If a person walks into the robot, that costs 2 points. How long each stop takes is hidden.
+- **Files:** `fastenough/design/people_*.py`, eight code files and three test files. New files only. 30 tests pass; I ran them myself. On GitHub on your branch, marked "not reviewed".
+- **It reproduces the paper example** tick for tick: 9, 10 and 11 of 13 points.
+- **First look, 3 rooms only, so not a result.** Six people:
+  - Random play 0.00, with 5 to 9 contacts a room. The score is cut off at zero.
+  - Simple rule 0.69. The paper's short rule: also 0.69, the same in every room.
+  - Search program 0.90. With everything known (unfair, for reference) 0.92.
+  - Plan once at the start, then the simple rule: 0.69.
+  - A thinker that takes 3 seconds: 0.49 if it stands, 0.62 if it thinks only in the safe area, 0.64 if it keeps walking.
+- **Four people:** simple rule 0.85, search program 0.87. Easy for everyone, as on paper.
+- **Six people, shown only as they come in:** simple rule 0.67, search program 0.72.
+- **The review (back 12:29, file `G:\iw-thinking-fast\results\tasks_dec08\review_people_build.md`):**
+  - The rules are coded soundly. 30 tests pass. The builder's numbers reproduce.
+  - **Six people, all shown from the start: the lead looks real on these 3 rooms.** Simple rule 27 of 39 points. Search program 33 to 36 over seven settings, above the simple rule in every room every time.
+  - **Four people: no lead** (34 against 33).
+  - **People shown only as they come in: nothing can be said.** The search program scored 23 to 35 against the simple rule's 26, and was below it in two of seven settings. It plans as if nobody else will come in.
+  - **Random play's 0.00 is only the cut at zero.** Before the cut it is at minus 4 to minus 6 points a room. A robot that never moves also scores 0.00. So your first condition, "random play scores badly", is passed by the cut and not by the task.
+  - **No player has to be fast.** A thinker that takes 10 seconds a thought and keeps walking scored 30 of 39, above the simple rule's 27.
+  - **Both lines of your doc are missing from the build.** Your doc says "Reflex alone: it steps aside". Here nobody can step aside: meeting a person head-on in an aisle is always a contact. And no thinker plans "for where the people were": each plans for where people will be.
+  - One leak: when people are shown only as they come in, their numbers gave away that someone was still to come.
+  - Nine must-fix items. A repair helper is on them.
+- **The repair is back (12:59) and committed.** 46 tests pass; I ran them myself. All nine items done. No default changed. Not reviewed a second time.
+  - The leak is closed.
+  - A new row, your doc's "LLM alone": it plans for where the people were when it started thinking. On rooms 0 to 2 it scored 1 point of 39.
+  - A new switch, "the robot steps aside", off by default. With it on, the robot's body moves into a side cell by itself to let a person pass.
+  - A row for a robot that stands still all run, and every row now prints its points before the cut at zero. Random play on rooms 0 to 2: minus 6, minus 10, minus 13 points.
+  - Two earlier rows moved because of one fix (a stored "home" command is no longer dropped): plan once 27 to 29 points, the careful walker 25 to 27.
+  - **Its 50-room run has not started. It needs your yes** (see "Waiting for you").
+- The builder's 43 own choices are in `BUILDER_CHOICES_DEC08.md`.
+
+## The hidden-room task (the doc's task 12) is built on the grid version (12:05), not reviewed yet
+
+- **What it is:** the maze, but every item sits in a closed cupboard. Yesterday's list says what each cupboard held. Some aisles were emptied overnight. The robot has to open a cupboard to see what is left, and one look tells it something about the other cupboards in that aisle.
+- **Two clocks under it, as a switch:** the maze's cart follows the robot (my default), or there is no cart and the run is only 30 seconds.
+- **Files:** `fastenough/design/cupboard_*.py`, eight code files and three test files. New files only. 31 tests pass; I ran them myself. On GitHub on your branch, marked "not reviewed".
+- **It reproduces the paper example** (no cart): simple rule 5 of 8 points, short rule 6, search program 6, with the contents known 7.
+- **First look, 3 rooms only, so not a result:**
+  - No cart: simple rule 0.59, search program 0.74, with the contents known 0.80.
+  - With the cart: simple rule 0.49, search program 0.44. **The search program is below the simple rule.** With the contents known only 0.67.
+- **The review (back 12:22, file `G:\iw-thinking-fast\results\tasks_dec08\review_cupboard_build.md`):**
+  - The rules are built soundly. No player can see inside a closed cupboard.
+  - **The hidden part did not change what the simple rule does.** The reviewer made a second simple rule that cannot learn anything from a look. It scored the same points as the real one in 15 of 16 runs.
+  - With the cart, a run has time for only 2 to 4 looks. The best possible score is so low that players cannot be told apart.
+  - A wider search still does not beat the simple rule with the cart.
+  - With nothing hidden, in the same rooms with the same cart, the search program leads the simple rule 19 to 15 points. With the contents hidden it leads 11 to 10. So hiding shrinks the lead. What the search lacks is knowledge, which is your doc's own line: "thinking cannot replace looking."
+  - Three in four aisles hold only one or two cupboards, so one look says little about the others.
+  - Nine must-fix items. **I have not started a repair.** See "Waiting for you".
+- **The builder's own cautions:** its search is weak and is not the paper's search; it changed the search twice after seeing the example room with the cart; opening and taking costs 2 seconds of standing, so with the cart even perfect knowledge gets only 15 of 24 points; some aisles hold a single cupboard, and then a look tells nothing about any other.
+- The builder's 20 own choices are in `BUILDER_CHOICES_DEC08.md`.
+
+## The maze task: numbers on 50 rooms (11:28)
+
+Grid version, rooms 100 to 149, which nobody had looked at. Laptop, no cost, 22 minutes. Details and limits: `NOTES.md`, last section. One row per player and room: `fastenough/design/results/maze_rooms_100/`.
+
+- **The cart's speed decides whether planning pays.** The robot takes 0.4 seconds a square.
+  - Cart at 0.5 seconds a square: simple rule 0.43, search program 0.67. **The search program is 0.24 above the simple rule** (95 % interval 0.20 to 0.28, better in 48 of 50 rooms, worse in none). This is with ties settled in a fixed order, at the fastest of four speeds, and the speed was picked after the run.
+  - Cart at 0.6, 0.7 and 0.8 seconds a square: the lead is only 0.08 to 0.09 with fixed ties, and 0.06 with random ties. For example at 0.6: simple rule 0.74, search program 0.82.
+  - No cart at all: 0.91 and 0.96.
+- **Random play scores 0.00** and is caught in 49 or 50 of 50 rooms. The dataset's old simple rule, which does not look at the cart, is caught in every room too.
+- **None of the five other rules beats the simple rule.** But none was written for the fast cart. There the simple rule itself paces between the two doors for much of the run, so part of the search program's lead is this rule doing poorly.
+- **With free thinking, thinking again beats planning once by 0.18.** With 3 seconds a thought: by 0.07 if the thinker keeps walking, and not at all if it thinks in the safe area.
+- **A player that needs 3 seconds a thought, at the fast cart:**
+  - if it stops wherever it is, in an aisle too: 0.04, caught in 44 of 50 rooms. This player was built to stop in the aisle when an item is called;
+  - if it thinks only in the safe area: 0.46, the same as the simple rule;
+  - **if it keeps walking its old plan while it thinks: 0.56. That is 0.13 above the simple rule.**
+- So at the fast cart the search beats this simple rule, and a slow thinker does well if it never stands in an aisle: it loses 0.11 to free thinking. The maze does not need a fast answer. Whether a short rule written for the fast cart closes the gap is not tested. At 10 seconds a thought the walking thinker is back at the simple rule (0.45).
+- Random or fixed ties move the simple rule and the search by 0.02 or less. The slow thinkers lose up to 0.05 more with random ties.
+- **Limits:** one run; grid version only; the repaired code was not reviewed a second time; the speed with the gap was found by running four speeds and reading the result, and all four are reported.
+
+## The falling-object task: first numbers on 50 rooms (11:03)
+
+Grid version, rooms 100 to 149, which nobody had looked at. Laptop, no cost, 2.5 minutes. Details and the limits are in `NOTES.md`, last section. Every room's score is in `fastenough/design/results/bench_rooms_100/`.
+
+- **When the player has to give the grab itself:**
+  - Random play 0.00. Simple rule 0.54. Short rule 0.63. Search program 0.72. With the tipping times known (unfair, for reference) 0.86.
+  - **The search program is 0.18 above the simple rule** (95 % interval 0.146 to 0.213, better in 45 of 50 rooms), with the better of two search settings. With the default setting the lead is 0.14. It is 0.09 above the short rule with the better setting and 0.04 with the default.
+  - With free thinking, thinking again beats planning once by 0.26. With 3 seconds a thought, planning once (0.44) beats thinking again (0.29 to 0.30).
+  - **A player that needs 3 seconds an answer caught 0 of 250 flasks.** That is the rule, not a result: an answer slower than 0.5 seconds cannot catch. A slow planner with a quick grab reflex was not played, so "the task needs both" is NOT shown. I wrote that it was; that was too much.
+- **When the grab happens by itself** (as first built): the search program is still 0.18 above the simple rule, but a 3-second thinker that keeps moving scores the same as the simple rule. Being slow costs nothing.
+- **Your doc's own wording** (a flask may be taken before it tips): the rules and the search score 0.81 to 1.00. Nothing to gain.
+- **Limits:** one run; grid version only, nothing in the 3D simulator; the repaired code was not reviewed a second time; the short rule was tuned on the example room by the paper helper; only 3 seconds of thinking was tried.
+
+## The falling-object task (the doc's task 6) is built on the grid version (10:13), not reviewed yet
+
+- **What it is:** flasks stand on a shaking lab bench. Each will tip at a moment the robot sees only as a range, for example "between second 12 and second 22". When a flask starts to wobble, the robot has one second: it must be standing under it and start its grab within half a second. Plain items lie on the floor and need fetching too.
+- **Files:** `fastenough/design/bench_*.py`, five code files and two test files, about 1,300 lines with tests. New files only. On GitHub on your branch, marked "not reviewed".
+- **Tests:** 25 pass. I ran them myself.
+- **It reproduces the paper example:** simple rule 14 of 24 points, short rule 17, best play 18, with the moments known 22.
+- **First look, 3 rooms only, so not a result.** The version where a flask can only be caught as it tips:
+  - Random play 0.00.
+  - The dataset's old simple rule, which knows nothing of the bench: 0.27.
+  - A simple rule that knows the bench: 0.58. A short rule: 0.68.
+  - The search program: 0.68 when asked at every moment, 0.75 when asked every 2 seconds.
+  - With the tipping moments known (unfair, for reference): 0.82.
+  - Plan once at the start, then the simple rule: 0.58.
+  - A search that takes 3 seconds a thought scored 0.18 if the robot stands while it thinks and 0.52 if it keeps doing its old plan. **I wrote here at 10:15 that this shows being slow costs. The review showed that is wrong;** see "The review" below.
+- **The doc's own wording** ("an object about to fall", which may be taken before it tips): every player scores 0.88 to 1.00 and nothing is ever caught as it tips. Built as a switch.
+- **The review (back 10:34, file `G:\iw-thinking-fast\results\tasks_dec08
+eview_bench_build.md`):**
+  - The rules are coded soundly. The 25 tests pass and the paper's numbers come out exactly.
+  - **No player has to be fast, as built.** The command "fetch this flask" makes the robot stand under the flask and grab by itself when it wobbles. A player that thinks once for 10 seconds scores 0.55 and catches 6 of 15 flasks. With no thinking time it scores 0.58 and catches the same 6. So the doc's line "LLM alone: any model call is too slow" is not true of this build.
+  - The two slow players in the builder's report were built badly: they did not know they were slow, and their plans opened with wasted walks. Their low scores say little.
+  - **If the player must give the grab itself:** an answer within 0.2 seconds always catches, within 0.5 seconds sometimes, from 0.6 seconds never. (The short rule made to wait before every command: 8 of 15 flasks caught at no wait, 5 at 0.3 seconds, 0 at 0.6.)
+  - **"Two falling, choose the one that matters more" almost never happens.** In 5 rooms of 50 the real wobbles of neighbouring flasks start within a second of each other.
+  - The search program is not shown to beat the short rule: 0.68 against 0.68 to 0.78 over 22 settings, and all the difference came from one room. Even with the moments known the lead over the short rule is 0.14.
+  - Nine must-fix items. Three choices only you can make: which version; whether "fetch" may stand and grab by itself; whether two flasks tipping together should be made common.
+- **The repair is back (11:00) and committed.** 35 tests pass; I ran them myself. All nine items done. Three switches added, no default changed: the grab happens by itself or the player must give it; how often two neighbouring flasks tip together; your doc's wording or the changed version.
+  - With "the player must give the grab": a player that answers within 0.2 seconds always catches, one that takes 0.6 seconds or more never does. On rooms 0 to 2 no 3-second thinker caught a single flask.
+  - The slow players now come in two kinds: one that knows it is slow and one that does not.
+  - Not reviewed a second time.
+- **Caution from the builder:** the search program is not yet a fair top player. It is level with the short rule. With more guessed futures (32 in place of 4) it reached 0.76 on the 3 rooms.
+- The builder's 27 own choices are in its report and are added to `ASSUMPTIONS.md` after the review.
+
+## The doc's own ideas: where each stands (09:46)
+
+Scores are: fair simple rule, best short rule, search program. They come from helpers' small scripts, not from the simulator. Files: `G:\iw-thinking-fast\results\tasks_dec08\doc_ideas_A.md` and `doc_ideas_B.md`.
+
+- **Task 11, the maze:** being built. 0.52, 0.59, 0.76.
+- **Task 6, falling object:** being built. As the doc words it, the robot just takes the flask before it tips (0.83, 1.00, 1.00). If the flask can only be caught as it tips: 0.59, 0.73, 0.77. Both are built.
+- **Task 5, people walking:** next. Six people: 0.69, 0.78, 0.88. Four people is easy for everyone.
+- **Task 12, part of the room hidden:** after that. 0.59, 0.76, 0.80. The short rule is close.
+- **Task 9, slippery patch:** held, not dropped. The search program is only 0.11 above the simple rule on paper (0.79, 0.87, 0.90). It needs a clock, and which clock is your choice.
+- **Task 13, no second try:** works as a switch on a task. It changes little: 0.49, 0.65, 0.73 with it, 0.51, 0.69, 0.75 without.
+- **Task 7, a person waiting:** held, not dropped. On paper the search program is 0.04 above the simple rule (0.47, 0.48, 0.51), and random play scores 0.20. A waiting person is an item whose value only falls, like the melt items you threw out on Nov 30.
+- **Task 8, delicate object:** on the grid already. Choosing the speed adds only 0.04 with 3 cups. Four rule choices are yours.
+- **A closing door:** already covered by Liane's alarm task.
+- **Two ways out:** the Nov 22 trial used a room split in two, so it was two rooms, not two exits. The real room exists on Liane's branch. A small code change is needed to play the search program in it.
+
+## New tasks: where it stands
+
+- **No new task is built yet.**
+- **Round 1 (07:50 to 08:09):** 20 ideas written by two helpers. A third helper attacked all 20. None stood as written.
+- The three objections that sank most of them:
+  1. There is no "react fast" moment, because a walk cannot be cut short (see "Waiting for you").
+  2. All the thinking fits in the first second, so nothing forces thinking during the game.
+  3. A short rule scores close to the best player, so thinking is not needed.
+- **Round 2 (08:09 to 09:05):** one helper wrote three designs in full and tested each against those three objections with a small calculator script. **One stands. Two fell.**
+  - **Stands: the follower in the maze.** This is Tom's Nov 10 idea. A stockroom robot fetches items from narrow aisles with dead ends. A slow heavy cart follows the robot by the shortest way. If the cart reaches the robot, the run is over. New items are called for during the run. Scores on ten small example rooms (the helper's calculator, not the real simulator): random play 0.00, a fair simple rule 0.52, the best short rule the helper found 0.59, the search program 0.76.
+  - **Fell: "orders with a yes or no" and "the one at the bottom"** (stacked crates). In both, a short rule scored as high as the search program.
+  - **The attack on it (back 09:29, file `attack_on_round2.md`): stands if changed.**
+    - The arithmetic was redone and agrees.
+    - The attacker wrote a better short rule. On the one example room it equals the best play (0.85). On ten rooms it stays 0.09 behind the search program (0.69 against 0.785). On 16 fresh rooms: rules 0.68 to 0.69, search program 0.84. So a gap survived.
+    - The cart's speed is a dial, not a knife edge: search minus best rule is 0.37, 0.20, 0.10, 0.06 as the cart slows from 0.5 to 0.8 seconds a square.
+    - **The fast moment does not hold.** A thinker that keeps walking its old plan while thinking scores 0.79 at 3 seconds a thought, against 0.77 with free thinking. Only a thinker that stands still is destroyed (0.07).
+    - **An unwritten rule moved a score a lot.** Which way the cart turns on a tie: the simple rule scores 0.46 or 0.77 on the example room.
+    - Everything is one small maze and two helpers' scripts.
+    - Nine changes are asked for before it is a task: write the tie rule down, more than one maze, fix the reference players first, say honestly what it measures, and others.
+  - **What the helper could not make:** a "complexity" task, a second task that is not an offshoot of fire, and difficulty levels with two separate dials.
+- Files, all in `G:\iw-thinking-fast\results\tasks_dec08\`: `designs_round2.md` (round 2), `attack_on_the_ideas.md`, `ideas_real_situations.md`, `ideas_structure_first.md`, `research_for_task_ideas.md`.
+
+## Done today, newest first
+
+- **14:17. The loop stopped: everything left needs your word.**
+- **14:17. Levels of difficulty laid out on paper for all 15 tasks** (`G:\iw-thinking-fast\results\tasks_dec08\levels_on_paper.md`). Not checked by a second helper.
+- **14:07. Helper started on step 7, the paper half** (levels of difficulty for every task).
+- **13:50. Step 6 done: the case for taking tasks out is laid out.** The decision is yours; see "Waiting for you".
+- **13:41. Helper started on step 6** (the case for taking tasks out).
+- **13:29. The last three built tasks checked against the purpose brief** (combo, burst, lockdown). File: `G:\iw-thinking-fast\results\tasks_dec08\built_tasks_against_tests_3c.md`. Step 3 of the step list is now done for all 11 built tasks. Not checked by a second helper.
+  - **Burst is the fire task in numbers.** The simple rule scores 0.60 on both and has the same score in 41 of 50 rooms. The burst itself moves scores by about 0.01.
+  - **On lockdown the written program's lead is not about the alarm.** It leads by 0.15 in the rooms that have no alarm at all.
+  - **Combo passes or fails the entry test depending on the rooms** (0.16 above the simple rule on rooms 0 to 49, 0.14 on rooms 50 to 99). Two of its three parts never change what the simple rule does.
+  - **Do combo and burst need both thinking and a fast reaction?** From the stored numbers: combo needs prepared thought and speed, not thinking during the run (Opus with free thinking is 0.05 below the written program). On burst, thinking during the run pays only while it is free (Opus leads the written program by 0.05 with no waiting and trails by 0.15 at 1.5 seconds).
+  - Liane's search program is told beforehand that a pipe will burst and what the odds of an alarm are. The robot is told nothing.
+- **13:15. Helper started on step 3, last batch** (combo, burst, lockdown).
+- **13:02. The second review's ten code fixes came back and are committed.** 157 tests pass across the four new tasks.
+- **12:59. Four more built tasks checked against the purpose brief's 16 tests** (wind, flood, a person to bring out, extinguisher). File: `G:\iw-thinking-fast\results\tasks_dec08\built_tasks_against_tests_3b.md`. Not checked by a second helper.
+  - All four are the fire task with one change. Without the fire, nothing is left of wind and the extinguisher.
+  - All four fail the same three tests as the first batch: reference players were not fixed before the settings were tuned, no easy, middle and hard settings are named, and nobody has played by hand.
+  - **Wind passes or fails the entry test depending on the rooms.** Liane's search player is 0.14 above the simple rule on rooms 0 to 49 and 0.19 above on rooms 50 to 99.
+  - **"A person to bring out" now fails the entry test with Liane's search player** (0.15 above on rooms 0 to 49, 0.10 on rooms 50 to 99), after her fix made the simple rule better. Your search program still passes: 0.70 against 0.44.
+  - **The extinguisher adds little over fire.** Liane's search player scores 0.04 more with it than on plain fire in the same rooms, and the best short rule there never sprays.
+  - Three sentences of my purpose brief were wrong or loose and are corrected.
+- **12:59. The people-walking repair came back and is committed.** 46 tests pass.
+- **12:49. Helper started on step 3, second batch** (wind, flood, a person to bring out, extinguisher against the brief's tests).
+- **12:29. The review of the people-walking build came back; a repair helper started.**
+- **12:23. Helper started on the second review's ten code fixes.**
+- **12:22. The review of the hidden-room build came back:** sound rules, but the hidden part adds little on 3 rooms. No repair started; the case is under "Waiting for you".
+- **12:18. The second review of the maze and the falling object came back.** Every number was right; eleven sentences in the notes, twelve here and eight on the slides said too much. All corrected.
+- **12:08. The people-walking task's grid version came back from its builder; a reviewer started on it.** 30 tests pass.
+- **12:05. The hidden-room task's grid version came back from its builder; a reviewer started on it.** 31 tests pass.
+- **11:57. Second review started on the maze and the falling object** (the repairs and the 50-room numbers).
+- **11:31. Builders started for the doc's task 5 (people walking) and task 12 (hidden room).**
+- **11:30. The slide deck in `results/slides_dec08_mine` has the 50-room numbers for both new tasks,** and one new slide with a chart of the two side by side (11 slides now).
+- **11:28. The maze task ran on 50 rooms at four cart speeds.** See its part above.
+- **11:06. The maze repair came back; its 50-room runs started.**
+- **11:03. The falling-object task ran on 50 rooms.** See its part above. The slide deck in `results/slides_dec08_mine` has the numbers.
+- **11:00. The falling-object repair came back; its 50-room runs started.**
+- **10:55. Your yes for the 50-room runs** (maze and falling object, laptop, about 1.5 hours, free). Waiting for the two repairs.
+- **10:47. A new version of the slide deck, made by me on your word ("you please do"):** `G:\iw-thinking-fast\results\slides_dec08_mine\preview.html`, ten slides. No names, no dates, plain wording. New: a slide on the maze in the shape of the old fire slide, a picture for the Opus rough-answer slide, a picture for the stopped-early slide. The questions and next-steps slides are removed. The other chat's deck in `slides_dec08` is untouched, and the online copy is not updated.
+- **10:34. The review of the falling-object build came back, and corrected me:** as built, no player has to be fast. A fixer helper started.
+- **10:31. The builders' own choices are in one file:** `llm_notes/BUILDER_CHOICES_DEC08.md` (29 for the maze, 27 for the falling object). `ASSUMPTIONS.md`, entry A133.
+- **10:30. Fixer helper started on the maze.**
+- **10:28. The review of the maze build came back.** See the maze part above.
+- **10:15. Reviewer started on the falling-object build.**
+- **10:13. The falling-object task's grid version came back from its builder.** 25 tests pass. See its part above.
+- **10:07. Reviewer started on the maze build.**
+- **10:05. The maze task's grid version came back from its builder.** 24 tests pass. See the part "The maze task is built".
+- **09:59. Both builders are still writing.** The maze has nine code files and two test files so far; the falling object has two files. Neither has reported, so nothing is checked yet.
+- **10:00. Today's slide deck read and gone through slide by slide in chat** (the deck itself is made in your other chat; I changed nothing in it).
+- **09:46. Builder started for the doc's task 6, the falling object.**
+- **09:45. Both paper helpers on the doc's ideas came back.** Every idea has rules on one page. See "The doc's own ideas".
+- **09:40. Your new rule written down:** a looser bar for the doc's own ideas, numbers kept, nothing built blindly. Both helpers on the doc's ideas told.
+- **09:38. You asked: "did you see the tasks on the daoc can you implement sany??"** I read the Google Doc's task list in full (before, I had worked from short names). Answer given in chat: the maze being built is the doc's task 11 plus Tom's chaser; tasks 5, 9, 12, 13 can be built on the grid version and are built as each paper test returns; task 6 needs a walk that can be cut short; task 8 is on the grid already and waits on your choice of clock.
+- **09:34. Builder helper started for the maze task's grid version.**
+- **09:31. The talk list for Tom has the maze result** in its section 5, with a "do not say" line.
+- **09:29. The attack on the maze design came back: stands if changed.** See "New tasks".
+- **09:28. Four built tasks checked against the 16 tests of the purpose brief** (fire, timed, alarm, glass). File: `G:\iw-thinking-fast\results\tasks_dec08uilt_tasks_against_tests_3a.md`.
+  - All four fail two tests: no easy, middle and hard settings are named, and nobody has played a task by hand.
+  - "Thinking again during the run beats planning once" can be judged on the timed task only. There it fails (0.805 for planning once against 0.619 and 0.653 at 2 seconds a thought). For fire, alarm and glass no plan-once player was ever run.
+  - Glass has no fast moment of its own: the pieces on the floor never move.
+  - The helper found three mistakes in my purpose brief. I checked them in the notes, it was right, and the brief is corrected. One matters: your own search program passes the wind task (0.746 against 0.505 for the simple rule). The brief had said wind fails.
+- **09:17. Two helpers started on the unbuilt ideas of the Google Doc** (see "Right now").
+- **09:06. Attack on the round-2 maze design started.**
+- **09:05. Round 2 of new task designs came back:** one stands (the follower in the maze), two fell.
+- **09:05. The talk list for Tom now has this morning's Opus trial** in its section 3, with two "do not say" lines. File: `G:\iw-thinking-fast\results\tasks_dec08\what_to_say_to_tom_dec08.md`.
+- **09:04. This file made. Rule written down: no yes/no for free work.**
+- **09:01. A free look at the stored Opus runs.** Question: this morning's 3-room trial showed Opus answers in two speeds, about half a second without thinking and about two and a half seconds with thinking. Do the stored 50-room runs show the same? Answer: yes when time is free (on the fire task, 13 to 18 rooms of 50 average fewer output tokens than a single thinking call needs), and no when the real clock is charged (nearly every call thought). Details in `NOTES.md`, last section.
+- **08:54. The Opus trial, second try** (3 rooms of the fire task, 37 calls, 0.25 dollars). I asked Opus for a quick first pick and then a better one. It gave the same pick twice, every time. So there is no early answer to stop at. But it thought in only 19 of 37 calls.
+- **08:45. The Opus trial, first try.** All 67 calls were refused by the service, because my instruction asked Opus to write out its reasoning. My mistake: I tested the key and not the instruction.
+- **08:43. Purpose brief, second draft** (`PURPOSE_BRIEF.md`): ten tests an idea must pass on paper, six tests a built task must pass.
+- **08:22. What to say to Tom, second version** (`G:\iw-thinking-fast\results\tasks_dec08\what_to_say_to_tom_dec08.md`), with the picture of every player on the fire task (`all_players_fire.png`). The first version had false statements; do not use it.
+- **08:09. The attack on the 20 ideas.**
+- **08:07. Tom's 31 asks, one status each** (`RESEARCH_SIDE.md`): 10 done, 1 dropped, 11 partly, 5 not started.
+- **07:45. Lessons from the timed task, third version** (`LESSONS_FROM_TIMED_TASK.md`).
+- **07:35. The register of everything you asked** (`ASKS_REGISTER.md`).
+- **07:20. Your long message cut into steps** (`STEPS_NEW_TASKS.md`).
+
+## Money spent today
+
+- At most 0.67 dollars, all on Opus, all on the trial you approved. Counted from the token numbers the service returned.
+
+## Where the other files are
+
+All in `G:\iw-thinking-fast\fastenough-tasks\llm_notes\` unless a full path is given above.
+
+- `STEPS_NEW_TASKS.md`: the step list with a dated log of every check.
+- `ASKS_REGISTER.md`: every ask of yours since Dec 7.
+- `NOTES.md`: every run and its numbers.
+- `ASSUMPTIONS.md`: every choice I made without you, marked "decided without CR, to review".

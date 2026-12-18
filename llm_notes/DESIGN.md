@@ -771,3 +771,50 @@ fastenough/design/
   - Walking: `step_ticks(slow_a, slow_b)` counts ticks of `step / slow` each, the first half of the cell at the slow of the cell left, the second half at the slow of the cell entered. 4, 8, 6, 6. The test holds it to the room.
   - Door: `reach` refuses a step into a doorway cell from outside once the door's tick has come, and no longer refuses a step out of one. A robot in the doorway at that tick keeps every way open, since the door waits for the whole base.
 - `Point.step` keeps the rule "a base that touches the shut door is refused". It is what the simulator does; after the fix nothing in play reaches it.
+## Chunk 22: the timed planner with a cap on its search (Dec 7)
+
+(Chunk 21 is the join with Liane's branch, on the local branch `merge-check-dec07`.)
+
+File map, the files of this chunk marked:
+
+```
+fastenough/tasks/fire/
+  timed_planner.py   <  plan: limit, spent (10 lines)
+fastenough/design/
+  timed_grid.py         unchanged: load, play, forecast, reflex are used
+  timed_anytime.py   <  new: Capped, one, main (101 lines)
+  test_timed_anytime.py < new: 3 tests (27 lines)
+```
+
+- What the plot of Dec 7 could not show: it stood the robot still for $t$ seconds and then gave it the full plan. Two things were tied together that an anytime thinker sets apart: how long the robot waits, and how much thinking the answer got.
+- `plan(board, start, max_bag, limit, spent)`: the search is depth first with a bound, and it writes down the best plan every time it finds a better one. `limit` stops it after that many states. So the planner is an anytime thinker as it stands, in the sense of Dean and Boddy 1988: stop it at any point and it has an answer.
+- `Capped(cap)`: the planner on what is shown (`timed_grid.shown`), with the cap. No plan by the cap: the reflex's command. The search ended by itself with no plan: nothing is worth doing, as before.
+- The table is cap by charge. Charge 0 across the caps is answer quality against search. No cap across the charges is the Dec 7 curve again, which checks the new file against the old rows. A thinker of a given speed, $n$ states a second, given $c$ ticks, is the cell with cap $n c / 10$: it is told its time before it starts, which the papers call a contract.
+- Preconditions (rule 2): the cap counts states, not seconds, so a result in seconds needs a stated speed. The planner plans for the state it will be in after the wait, so it must know the wait before it thinks. A thinker stopped without warning is not played here.
+
+## Chunk 23: the posting trial, a first look at whether Opus has an early answer (Dec 8)
+
+File map, the files of this chunk marked:
+
+```
+fastenough/research/fire/
+  models.py          <  POSTING, POST, posts_from, Claude.ask_posting, Fake.ask_posting (70 lines)
+  model_agents.py    <  model_posting, and its name in AGENTS (29 lines)
+  posting_report.py  <  new: calls, spread, main (66 lines)
+  tests/test_models.py, tests/test_model_agents.py  <  4 tests (80 lines)
+```
+
+**On paper first.**
+
+- The question: when Opus is asked what to do next, how many seconds pass before it has written a usable pick, and is that first pick the same as its last?
+- What is asked: the usual text of the room and the lettered options, plus one instruction: write `PICK: <letter>` at once, reason in a few short lines, write a new `PICK:` line whenever the choice changes or is confirmed, end with `FINAL: <letter>`.
+- What is logged for each call: the second the first visible text arrived, each pick with its second, the second the call ended, whether a thinking block came first, tokens.
+- What the robot does: it acts on the last pick, and stands for the time charged, as the existing agent `model` does. Nothing is cut short in this trial. It measures; it does not yet stop the model early.
+
+**What its result rests on (rule 2), and what could break it.**
+
+- Opus's thinking cannot be switched off (`models.py`, top). At low effort it may think before writing anything, so the first pick may come late. The trial logs when a thinking block begins, so this shows.
+- A pick written before reasoning may be a guess that the model would have written anyway; agreement of first and last pick does not show the pick is good. Scoring each pick with the search program on the grid is the next step, not in this chunk.
+- Asking for picks may change the final answer, for better or worse. The stored Opus row (0.861 on 50 rooms, 0.15 s charged) is the comparison, but 3 rooms cannot show a difference.
+- Seconds are measured where the call is made, on Della, through the direct API. Network time is inside them.
+- A pick is timed at the piece of text that completed it; a letter at the very end of the text so far waits one piece, because the next piece could turn it into a word.

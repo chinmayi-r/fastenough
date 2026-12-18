@@ -131,3 +131,75 @@ def test_a_429_is_waited_out_only_as_often_as_allowed(monkeypatch):
     tries.clear()
     with pytest.raises(Exception, match="rate limited"):  # default: the first 429 stops, as before
         call_waiting_out_429(flaky, sleep=waits.append)
+
+
+class _Stream:
+    """Stands in for the SDK's stream helper: a context manager that yields canned events."""
+
+    def __init__(self, events, final):
+        self._events, self._final = events, final
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def __iter__(self):
+        return iter(self._events)
+
+    def get_final_message(self):
+        return self._final
+
+
+def _text(piece):
+    return SimpleNamespace(type="content_block_delta", delta=SimpleNamespace(type="text_delta", text=piece))
+
+
+def test_posts_are_read_from_pieces_and_timed_at_the_piece_that_completed_them():
+    from fastenough.research.fire.models import posts_from
+
+    chunks = [(0.4, "PICK"), (0.5, ": B"), (0.6, "\nitem 3 burns first.\nPI"), (1.2, "CK: C\nchecked.\nFINAL: C")]
+    assert posts_from(chunks, 3) == [(0.6, 1), (1.2, 2), (1.2, 2)]  # "B" waits one piece: it could have become a word
+    assert posts_from([(0.3, "PICK: Q\nFINAL: A")], 3) == [(0.3, 0)] and posts_from([(0.1, "I pick B")], 3) == []
+    assert posts_from([(0.2, "PICK: A"), (0.3, "pple")], 3) == []
+
+
+def test_claude_posting_streams_and_keeps_every_pick_with_its_time():
+    usage = SimpleNamespace(input_tokens=900, output_tokens=60)
+    events = [SimpleNamespace(type="content_block_start", content_block=SimpleNamespace(type="thinking")),
+              SimpleNamespace(type="content_block_start", content_block=SimpleNamespace(type="text")),
+              _text("PICK: B\n"), _text("item 1 is nearer.\nPICK: A\n"), _text("FINAL: A")]
+    client = SimpleNamespace(request=None)
+
+    def stream(**kwargs):
+        client.request = kwargs
+        return _Stream(events, SimpleNamespace(usage=usage, stop_reason="end_turn"))
+
+    client.messages = SimpleNamespace(stream=stream)
+    answer, timing = Claude(client=client).ask_posting("THE ROOM", OPTIONS, "Pick the best.")
+    assert client.request["output_config"] == {"effort": "low"} and "PICK: <letter>" in client.request["system"]
+    assert "thinking" not in client.request and client.request["model"] == "claude-opus-5-5"
+    assert answer.choice == 0 and answer.stop_reason == "end_turn" and (answer.tokens_in, answer.tokens_out) == (900, 60)
+    assert [index for _, index in timing["posts"]] == [1, 0, 0] and set(timing["first_block_s"]) == {"thinking", "text"}
+    assert timing["first_text_s"] is not None and timing["posts"][0][0] <= timing["posts"][-1][0]
+    cut = SimpleNamespace(messages=SimpleNamespace(stream=lambda **k: _Stream(events[:3], SimpleNamespace(usage=usage, stop_reason="max_tokens"))))
+    answer, timing = Claude(client=cut).ask_posting("T", OPTIONS, "I")
+    assert answer.choice is None and answer.error == "no answer: max_tokens" and [i for _, i in timing["posts"]] == [1]
+
+
+def test_a_refused_posting_call_says_why_and_the_refused_wording_is_not_the_one_sent():
+    from fastenough.research.fire.models import POSTING, POSTING_REFUSED
+
+    assert "reason" not in POSTING.lower() and "reason in a few short lines" in POSTING_REFUSED
+    usage = SimpleNamespace(input_tokens=1200, output_tokens=0)
+    final = SimpleNamespace(usage=usage, stop_reason="refusal", stop_details=SimpleNamespace(category="reasoning_extraction"))
+    sent = {}
+
+    def stream(**kwargs):
+        sent.update(kwargs)
+        return _Stream([], final)
+
+    answer, timing = Claude(client=SimpleNamespace(messages=SimpleNamespace(stream=stream))).ask_posting("T", OPTIONS, "I")
+    assert answer.choice is None and answer.error == "no answer: refusal (reasoning_extraction)" and timing["posts"] == []
+    assert sent["system"].endswith(POSTING) and POSTING_REFUSED not in sent["system"]
