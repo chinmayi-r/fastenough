@@ -1,0 +1,37 @@
+{
+  src: "Della, Dec 18 2026: code in fastenough/tasks/fire/alarm.py, interface.py, text.py, design/rooms_planner.py, research/fire/run_tasks.py; rows in research/fire/results/tasks/all_tasks_rooms_0 and _50 (random, reflex rule), board_planners_v3/alarm_* (planner, cheat planner, 3D room, made to wait), firelab_sim/*alarm* here and in ~/fastenough_wt_seven (model rows).",
+  code: [
+    ["<code>fastenough/tasks/fire/alarm.py</code>, 78 lines: a deadline drawn uniformly in ticks 100 to 300, the alarm 30 ticks before it, then the doorway shuts for good.", "yes", "own file"],
+    ["<code>fastenough/tasks/fire/env.py</code> runs the alarm in the 3D room; the planner played rooms 0 to 49 there (<code>board_planners_v3/alarm_planner_sim_rooms_0.csv</code>, 127 s in all).", "yes", "3D room"],
+    ["<code>fastenough/tasks/fire/skills.py</code>: the shared walk, get, home and drop skills read the alarm (<code>skills.alarm</code>); <code>run_tasks.py</code> adds <code>beyond_door</code> for the alarm rule.", "yes", "shared skills"],
+    ["<code>fastenough/tasks/fire/interface.py</code> shows earliest, latest, warning, on, deadline, door_open and door_cells; the menu is the shared go, get, home, drop, wait.", "yes", "alarm fields"],
+    ["<code>fastenough/tasks/fire/text.py</code> lines 107 to 115: one sentence on the alarm, an ALARM IS ON line with ticks left, a SHUT line, and a shut door drawn as a wall.", "yes", "text"],
+    ["<code>all_tasks_rooms_0/alarm_0*.csv</code>: random 0.0601, reflex rule 0.5258, reflex_alarm (the reflex rule plus one alarm rule) 0.5493 on rooms 0 to 49.", "yes", "random, reflex rule"],
+    ["<code>fastenough/design/rooms_planner.py</code>, <code>seen_now</code> with <code>--alarm early</code> (door assumed to shut at the earliest tick still possible): 0.8016 on rooms 0 to 49 (<code>board_planners_v3/alarm_careful_limit_200000.csv</code>).", "yes", "planner"],
+    ["<code>--agent planner_known</code>: 0.9679 on rooms 0 to 49 (<code>alarm_known_limit_200000.csv</code>), 0.9492 on rooms 50 to 99 (<code>alarm_known_rooms_50.csv</code>), grid version.", "yes", "cheat planner"],
+    ["<code>fastenough/design/rooms_grid.py</code> plays the alarm task on the board; it gives the 3D room's score, ticks, health and commands in 50 of 50 rooms.", "yes", "grid version"],
+    ["<code>research/fire/run_tasks.py</code> and <code>rooms_play.py</code> write one row per room per agent; <code>rooms_planners.py</code> one row per room per charge.", "yes", "runner"],
+    ["<code>research/fire/tests/test_planner_room_alarm.py</code> (new, rooms 4 and 6, command by command), <code>test_rooms_grid.py</code> (alarm room 36, the door waits for the whole base), <code>tasks/fire/tests/test_alarm_glass_rules.py</code>, <code>test_oracle.py</code>.", "yes", "tests"],
+    ["Random, reflex rule, reflex_alarm, planner and cheat planner on rooms 0 to 99; Jev paused and at real speed, Opus paused and at real speed on rooms 0 to 49 (<code>firelab_sim</code>).", "yes", "all agents"]
+  ],
+  cond: [
+    ["Random play 0.0601 on rooms 0 to 49, 0.0513 on rooms 50 to 99 (<code>all_tasks_rooms_0/alarm_0*.csv</code>, <code>all_tasks_rooms_50/alarm_0*.csv</code>).", "yes", "0.06"],
+    ["The reflex rule 0.5258 (rooms 0 to 49) and 0.5984 (rooms 50 to 99) against the cheat planner's 0.9679 and 0.9492.", "yes", "0.53"],
+    ["Lead 0.2758, 95 % interval [0.2169, 0.3331], ahead 47, behind 2 (rooms 15 and 49), tied 1 (<code>alarm_careful_limit_200000.csv</code> minus reflex rule).", "yes", "lead 0.28"],
+    ["Lead 0.2292, [0.1837, 0.2778], ahead 46, behind 0, tied 4 (<code>alarm_careful_rooms_50.csv</code> minus reflex rule). These rows were made at <code>--limit 20000</code>; rooms 66 and 96 were cut off.", "yes", "lead 0.23"],
+    ["Cheat planner 0.9679 on rooms 0 to 49, 0.9492 on rooms 50 to 99.", "yes", "0.97"],
+    ["3D room equals the grid version in 50 of 50 rooms on score, ticks, health and commands (<code>alarm_planner_sim_rooms_0.csv</code> against <code>alarm_careful_limit_200000.csv</code>).", "yes", "50 of 50"],
+    ["Made to wait (<code>alarm_waiting_fixed.csv</code>): 2 ticks 0.7860, 5 0.6994, 10 0.6030, 20 0.5461, 30 0.3680, 50 0.2435; below the reflex rule (0.5258) from 30 ticks, lead -0.1578 [-0.2308, -0.0843]; at 20 ticks the lead is 0.0204 [-0.0464, 0.0861].", "yes", "falls at 30"],
+    ["Largest plan 20086 search steps, room 29 of rooms 0 to 49 (<code>alarm_careful_limit_200000.csv</code>, column steps_max); rooms 50 to 99 were run at limit 20000 and two rooms hit it.", "yes", "20086 steps"],
+    ["The reflex rule ignores the alarm; the planner weighs the shut door against each item (<code>seen_now</code>, door at the earliest tick), and gains 0.2523 over even reflex_alarm (0.5493), the one-rule answer.", "yes", "door choice"],
+    ["Jev (small fast model) paused 0.5982, at real speed 0.5629, 50 rooms each (<code>~/fastenough_wt_seven/.../firelab_sim/jev_paused_alarm</code>, <code>jev_real_alarm</code>); Opus paused 0.7439 (<code>think_alarm_0s</code>), at real speed 0.3352 (<code>real_alarm</code>), 50 rooms each; Opus 0.6399 on rooms 0 to 14 (<code>tasks_opus_alarm</code>); Haiku 0.3158 on rooms 100 to 109 (<code>tasks_haiku_alarm</code>).", "yes", "Jev, Opus, Haiku"],
+    ["Cheat planner against the grid room, rooms 0 to 9: 87 of 87 commands end on the tick and health the plan counted; <code>test_planner_room_alarm.py</code> keeps rooms 4 (ends on 12 health) and 6 (door at tick 117).", "yes", "87 of 87"],
+    ["Nobody has played the alarm task by hand.", "no", "nobody"]
+  ],
+  cuts: [
+    ["At 20 ticks of waiting the planner (0.5461) cannot be told from the reflex rule (0.5258): lead 0.0204, interval [-0.0464, 0.0861], ahead 23, behind 21.", "part", "flat at 20"],
+    ["Opus at real speed (<code>real_alarm</code>) scores 0.3352, below the reflex rule's 0.5258; 20 of its 50 rooms end at 0 health.", "no", "strong model slow"],
+    ["The one-rule alarm answer (reflex_alarm, 0.5493) gains only 0.0235 over the plain reflex rule (0.5258): most of the planner's lead comes from the fire, not the door.", "part", "small alarm gain"],
+    ["The planner trails the reflex rule in rooms 15 (0.85 against 0.90) and 49 (0.4167 against 0.50); rooms 50 to 99 planner rows are at limit 20000, not the stored 200000.", "part", "2 rooms behind"]
+  ]
+}
