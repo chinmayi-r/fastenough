@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 05:36 (Eastern time).
+Last updated: Fri Dec 18 2026, 05:35 (Eastern time).
 
 ## Words used here
 
@@ -15,7 +15,7 @@ Last updated: Fri Dec 18 2026, 05:36 (Eastern time).
 
 ## Right now
 
-- **Dec 18 05:36: the fire steps re-read from the Nov 23 slides and the plans, on your test.** Next to them, what the person, wind and combo tasks have and lack.
+- **Dec 18 05:35: the fire steps re-read from the Nov 23 slides and the plans, on your test.** Next to them, what the person, wind and combo tasks have and lack.
   - The fire check used one fixed kind of player: your planner, which sees only what an agent sees. A setting chosen on some rooms was scored again on other rooms.
   - Person task with that rule: the careful planner's setting was chosen on rooms 0 to 24. On rooms 25 to 49 its lead is +0.22 (interval +0.13 to +0.32). Wind: +0.24 (+0.13 to +0.35).
   - Not found for the person task: thinking time charged to the planner (check 1), rooms 50 to 99 with the planner, the planner in the simulator, a person playing. Combo has no planner run of its own.
