@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 12:37 (Eastern time).
+Last updated: Fri Dec 18 2026, 13:48 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,13 @@ Last updated: Fri Dec 18 2026, 12:37 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 18 13:48: the trial merge of the collaborator's lock tasks needs two small fixes, then all 504 tests pass (laptop, in four processes).**
+  - Branch `merge-trial-lock` (local, not pushed; `release-prep` untouched), commits 7035b89, 42104b9, 9fa6128.
+  - Fix 1: your grid version of the room (`design/rooms_grid.py`) had no lock field, and the simulator's reset now asks for one. 23 tests failed on that. One line added, plus a check that refuses the lock tasks on the grid version, since none exists for them.
+  - Fix 2: `test_timed_seen.py` expected the menu's version "3"; her commits set "4".
+  - The whole suite in one process dies on Windows at test 498 of 504 when the simulator is started once more (access violation). The test it dies in passes alone. Not shown to come from the merge; not tried on `release-prep` without the merge.
+  - My earlier line "merges cleanly" was wrong for the tests. Said so to you at 13:40.
 
 - **Dec 18 12:37: Della has nothing running. All fifteen tasks are on the checklist page with its latest entries.**
   - Lines fully there, of 24 (Della's reports, not re-run by me): burst 23, extinguisher 23, timed 22, person 22, alarm 22, glass 22, combo 22, fire 21, flood 21, lockdown 21, wind 20, falling object 18, hidden room 18, maze 16, people walking 16.
