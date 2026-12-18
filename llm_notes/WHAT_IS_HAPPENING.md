@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 12:30 (Eastern time).
+Last updated: Fri Dec 18 2026, 12:37 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,12 @@ Last updated: Fri Dec 18 2026, 12:30 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 18 12:37: Della has nothing running. All fifteen tasks are on the checklist page with its latest entries.**
+  - Lines fully there, of 24 (Della's reports, not re-run by me): burst 23, extinguisher 23, timed 22, person 22, alarm 22, glass 22, combo 22, fire 21, flood 21, lockdown 21, wind 20, falling object 18, hidden room 18, maze 16, people walking 16.
+  - New at 12:35: made to wait, the planner falls below the reflex rule at 1 s a plan in the hidden room and at 2 s a command in people walking. Maze at cart 5 passes on rooms 50 to 99 too (lead 0.23); at cart 6 it stays under 0.15 on both halves. Search steps are now counted for all four grid tasks.
+  - Waits on you: the maze's cart speed; wind's 11 zero rooms; people walking's lead of 0.12; which rule is the falling object's reflex rule; the four paper drafts of a model text; the fetch of Della's branches to the laptop (one command, your password and Duo); the 3-room Jev trial on the lock tasks.
+  - Asked of Della at 12:35, free: file the model rows that sit only in a work folder there into its branch.
 
 - **Dec 18 12:30: the collaborator's two Jev questions (her Slack message of 12:19), and her new lock tasks.**
   - The lock tasks are four new tasks on her branch `seven-tasks`, pushed today (`lock`, `lock_n25`, `lock_n50`, `lock_n100`, code `tasks/fire/lock.py`): the doorway is shut until a one-digit code is entered, and the code comes from a rule in words. They are not among the 15. Jev has never played them. Her program and Opus rows for them are not on GitHub.
