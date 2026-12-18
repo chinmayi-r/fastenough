@@ -50,7 +50,7 @@ In all four the robot moves from square centre to square centre, and a command (
 **What does not fit, with numbers.**
 - At $0.2$ m a square the aisle is $0.2$ m wide and the base needs $0.55$ m. It would stand $0.175$ m inside the shelf on each side.
 - The smallest square whose aisle the base fits is $0.6$ m if a shelf fills its square, or $0.4$ m if a shelf is a wall $0.2$ m thick on the middle line of its square (free width $0.6$ m both ways).
-- Floor needed, all five drawings: at $0.6$ m from $7.2 \times 5.4$ m to $9.0 \times 5.4$ m and $7.8 \times 7.8$ m. At $0.4$ m from $4.8 \times 3.6$ m to $6.0 \times 3.6$ m and $5.2 \times 5.2$ m. The lab floor is $3.2 \times 3.0$ m. No drawing fits at either size.
+- Floor needed, all five drawings: at $0.6$ m from $7.2 \times 5.4$ m to $9.0 \times 5.4$ m and $7.8 \times 7.8$ m. At $0.4$ m with thin shelves from $4.7 \times 3.4$ m to $5.9 \times 3.4$ m and $5.1 \times 5.0$ m. The lab floor is $3.2 \times 3.0$ m. No drawing fits at either size.
 - A square of $0.6$ m takes 12 ticks at today's speed, not 4. A square of $0.4$ m takes 8.
 - The 3D room has no moving body. The cart has to be added.
 - The cart jumps a square at one tick and the base glides. "On one square" has to be judged by squares and ticks, as the grid version does, not by two boxes touching. Otherwise the 3D room and the grid version end runs at different ticks.
@@ -115,7 +115,7 @@ They share the floor, so one choice covers all three.
     - **A-slow.** The base keeps $0.5$ m/s and every duration is multiplied by 3: 12 ticks a square, pick 30 ticks, run 1,500 ticks, calls three times as far apart. The maze's room maker has this dial (`time_scale`, `maze_rooms.py:101`); people walking and the hidden room do not have it yet. The rules play the same game square for square, but the players' own waits (10, 4 and 2 ticks) and a thinker's thought do not grow (`maze_rooms.py` says so). **The stored scores would have to be measured again** on the grid version: a 50-room run, which needs CR's yes.
   - Code: about 5 chunks for the maze (room with walls and fence; moving boxes; the walk that follows the task's own shortest way; the 3-room check; registration). About 2 more for people walking, 1 to 2 more for the hidden room. A-slow adds 1 small chunk for the missing dial.
 - **Way B. Keep the drawings; a square is $0.4$ m; a shelf is a wall $0.2$ m thick.**
-  - Changes: floor up to $6.0 \times 5.2$ m, still outside the lab floor. Shelves become thin walls, so "shelves with items on them" are drawn as walls with items hung on them. Time as in A: base at $1.0$ m/s (**scores stand**), or every duration times 2 (**measured again**).
+  - Changes: floor up to $5.9 \times 3.4$ m or $5.1 \times 5.0$ m, still outside the lab floor. Shelves become thin walls, so "shelves with items on them" are drawn as walls with items hung on them. Time as in A: base at $1.0$ m/s (**scores stand**), or every duration times 2 (**measured again**).
   - Code: as A.
 - **Way C. New, smaller mazes that fit the lab floor.**
   - The lab floor holds about $8 \times 6$ squares of $0.4$ m, or $6 \times 4$ of $0.6$ m. The smallest drawing today has $11 \times 7$ squares to walk on. So these are new drawings and new rooms.
