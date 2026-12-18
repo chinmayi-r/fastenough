@@ -57,6 +57,8 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
 
 - 12:06 Glass rooms 50-99 at limit 200000: planner +0.3487 [+0.2496, +0.4360] at both limits, no room changed (15 rooms had hit the 20000 cap), the five zero rooms stay; cheat planner 0.9608 to 0.9652. All ten reruns filed in `board_planners_v3/*_rooms_50_limit_200000.csv`. Verdict over the five tasks: no lead changes by more than 0.002; wind stays at 0.12 on rooms 50-99.
 
+- 12:10 The planner in the 3D room equals the grid version in 50 of 50 rooms for all four new tasks: burst 0.9354, lockdown 0.8887, combo 0.5773, extinguisher 0.9429 (`board_planners_v3/<task>_planner_sim_rooms_0.csv` on della-planner-more). The extinguisher's made-to-wait rows are still finishing (280 of 300). The seven new checklist files (burst, lockdown, combo, bench, maze, cupboard, people_walking) sent to the laptop as text.
+
 ## Running (launched 10:12)
 - Eight subagents (copies of Claude), one per item, two writers never in the same files:
   wind, glass, alarm, people (a person to bring out), timed items: in ~/fastenough_wt_release, no commits of their own.
