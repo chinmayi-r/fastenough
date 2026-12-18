@@ -59,7 +59,15 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
 
 - 12:10 The planner in the 3D room equals the grid version in 50 of 50 rooms for all four new tasks: burst 0.9354, lockdown 0.8887, combo 0.5773, extinguisher 0.9429 (`board_planners_v3/<task>_planner_sim_rooms_0.csv` on della-planner-more). The extinguisher's made-to-wait rows are still finishing (280 of 300). The seven new checklist files (burst, lockdown, combo, bench, maze, cupboard, people_walking) sent to the laptop as text.
 
-## Running (launched 10:12)
+- 12:13 Laptop (relaying CR's "all activity allowed till all tasks at same level of fire") asked for six more free items. Started: (a) hidden room and people walking made to wait, rooms 0 to 49, reflex rule beside; (b) maze cart 5 on rooms 50 to 99 beside cart 6 (default untouched); (c) search-step counters for maze, hidden room, people walking, falling object with a no-change test, then largest plan per task; (d) paper-only drafts of the text a language model would read for the four grid tasks, `llm_notes/LM_TEXT_DRAFT_*.md`, no code. Helpers in wt_maze3d, wt_grid3d, wt_release.
+
+## Running (12:13)
+- extinguisher made to wait, 284 of 300 rows, `/scratch/gpfs/TSILVER/cr7998/dec18/planner_more/extinguisher_waiting.csv`
+- maze3d helper (waiting rows, cart 5, step counter), wt_maze3d, logs `/scratch/gpfs/TSILVER/cr7998/dec18/maze3d_more/`
+- bench3d helper (step counter), wt_grid3d, logs `/scratch/gpfs/TSILVER/cr7998/dec18/bench3d_more/`
+- drafts helper (four LM_TEXT_DRAFT files), wt_release, no runs
+
+## Running (launched 10:12, all finished by 12:10 except the extinguisher waiting rows)
 - Eight subagents (copies of Claude), one per item, two writers never in the same files:
   wind, glass, alarm, people (a person to bring out), timed items: in ~/fastenough_wt_release, no commits of their own.
   planner for extinguisher, combo, burst, lockdown: ~/fastenough_wt_planner (branch della-planner-more), commits there.
