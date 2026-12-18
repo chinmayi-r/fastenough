@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 08:43 (Eastern time).
+Last updated: Fri Dec 18 2026, 08:55 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Fri Dec 18 2026, 08:43 (Eastern time).
 
 ## Right now
 
+- **Dec 18 08:55: the 3D helper's report. No 3D room is built: each of the four grid tasks needs a choice of yours first.**
+  - Report: `G:\iw-thinking-fast\grid-tasks-3d\llm_notes\GRID_TASKS_IN_3D.md`. Branch `grid-tasks-3d`, local, five commits.
+  - The one cause: a grid square is walked in 4 ticks, which is 0.2 m at the 3D room's speed, and the robot's base is 0.51 m by 0.55 m. The mazes would need a floor of 4.7 by 3.4 m at the least; the lab floor is 3.2 by 3.0 m. The cart and the walking people are moving bodies the 3D room does not have yet.
+  - The falling object fits best: its floor fits and nothing else moves. Its one misfit is the inner walls, which the robot must walk right beside.
+  - Built: one shared piece, a floor plan that turns squares into metres and checks whether the base fits (`fastenough/tasks/grid3d/plan.py`, 19 tests pass as the helper reports; I did not rerun them).
+  - Yours to decide: what an inner wall is for the falling object; where the maze goes (a floor larger than the lab's, new small mazes, or lines on the floor); faster robot or longer times; whether a walking person may pass through the robot.
 - **Dec 18 08:43: glass, wind and flood gone over by three helpers; all on the checklist page.** Lines fully there, of 24: fire 22, alarm 20, timed 18, wind 17, flood 18, glass 15.
   - The same gaps in all three: no planner rows for rooms 50 to 99 (being run), the planner never run in the 3D room, no person has played it.
   - Thinking time: wind's waiting planner is level with the reflex rule at 1 second; flood's is below only at 5 seconds; glass has no waiting-planner rows at all. All from before the fix.
