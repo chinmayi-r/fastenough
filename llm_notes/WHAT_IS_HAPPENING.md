@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 11:51 (Eastern time).
+Last updated: Fri Dec 18 2026, 11:53 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,8 @@ Last updated: Fri Dec 18 2026, 11:51 (Eastern time).
 
 ## Right now
 
+- **Dec 18 11:53: the person task is on the checklist page, from Della's entry: 22 of 24 lines fully there, the same count as fire.** Not fully: rooms 50 to 99 were made with the old cut-off (being made again on Della since 11:52), and nobody has played it. Seven tasks are now gone over: fire 22, person 22, alarm 22, flood 21, wind 20, glass 20, timed 18.
+  - Della has also filed the full glass waiting set (its commit 8c69858, not pushed).
 - **Dec 18 11:51: Della's 10:40 report (read at 11:50; the laptop slept in between). Four tasks done there.**
   - Done and committed on Della (branch `della-release-prep`, not pushed): alarm, wind, timed items, the person task. Still running there: glass, fire's 4 rooms, the planner for four more tasks, the falling object in 3D, the maze tasks in 3D.
   - Wind: Della's rows equal the laptop's in all 50 rooms in the 3D room and all 250 waiting rows, and it found the same causes for the 11 rooms at 0.00.
