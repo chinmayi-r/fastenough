@@ -69,6 +69,11 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
 
 - 12:35 Maze tasks (five commits on della-maze-tasks-3d, head b7d48c7), all new numbers, grid version: (a) hidden room made to wait, rooms 0 to 49: planner 0.532 / 0.474 / 0.453 / 0.276 / 0.075 / 0.003 / 0.000 at 0 / 2 / 5 / 10 / 20 / 30 / 50 ticks a plan against the reflex rule's 0.301, below from 10 ticks; people walking: 0.817 / 0.811 / 0.751 / 0.735 / 0.640 / 0.514 / 0.417 against 0.694, below from 20 ticks a command (`results/maze_3d/{cupboard,people}_waiting_board_rooms_0.csv`). (b) Maze cart 5 on rooms 50 to 99: lead +0.226 [0.188, 0.265] beside cart 6's +0.098 [0.066, 0.131]; default cart 6 untouched (`maze_cart5_board_rooms_50.csv`). (c) Search-step counters in the three searches (one step = one command played forward inside plan): largest plan maze 38050 (cheat 57842), hidden room 50643 (cheat 47440), people walking 25928 (cheat 6263); rows unchanged 100 of 100 each; 42 + 117 tests passed. Checklists regenerated (conditions 4, 7, 8). Decided without CR: the wait through the design files' own thinkers in mode stand (per plan for the hidden room, per command for people walking); the step unit. Waits for CR: the cart speed; people walking cut 2 beside the new waiting rows; rooms 100 to 149.
 
+- 12:39 Filing only (laptop's request): the 90 model-row folders of `~/fastenough_wt_seven/.../firelab_sim/` that were in no branch copied unchanged into `fastenough/research/fire/results/firelab_sim/` (commit 60fd164; 117 rows files, 6198 rows; games stay out of git per A84, copied into the worktree only); the 89 folders already in a branch are identical to the collaborator's copy. List in `llm_notes/MODEL_ROWS_FILED_DEC18.md`. Decided without CR: games copied into the worktree but not committed; the small check folders (`*_reflex_check3`, `jev_keycheck_dec11`) copied too.
+
+## Running (12:39)
+Nothing. Every finished item is committed on its branch (della-release-prep, della-grid-tasks-3d, della-maze-tasks-3d, della-planner-more); nothing pushed.
+
 ## Running (12:35)
 Nothing.
 
