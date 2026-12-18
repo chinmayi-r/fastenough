@@ -30,6 +30,7 @@ Run:  python -m fastenough.research.fire.router --task burst --program <policy.p
 from __future__ import annotations
 
 import argparse
+import os
 import csv
 import json
 import sys
@@ -103,6 +104,9 @@ def news(before: dict | None, obs: dict) -> bool:
                 or obs["health"] < before["health"] or (last and not last.get("done", True)))
 
 
+GIVE_UP_THINKS = os.environ.get("FIRELAB_GIVE_UP_THINKS", "1") != "0"  # "0": the old behaviour (stop when the program does)
+
+
 def play_room(task: str, program, router, room: int, planner: FairOracle, think_ticks: int, margin: float = 0.01) -> dict:
     """One room: the program proposes, the router decides, the planner thinks (charged) when asked."""
     began = time.perf_counter()
@@ -125,9 +129,12 @@ def play_room(task: str, program, router, room: int, planner: FairOracle, think_
                 proposed = policy.decide(obs)
             except Exception:  # pylint: disable=broad-except
                 proposed = ("wait", 1)
-            if proposed is None:
+            gave_up = proposed is None
+            if gave_up and (router == "never" or not GIVE_UP_THINKS):
                 break
-            proposed = plain(proposed)
+            # Dec 18 (TASKS.md section 17): a program that gives up hands the decision to the planner, under every gate
+            # but "never" (before, the episode ended there, bag and all; sections 12-13 were played that way)
+            proposed = ("wait", 10) if gave_up else plain(proposed)
             mine = None
             if live:
                 think, mine, charged, spent = router.ask(session, obs, proposed, think_ticks)
@@ -152,6 +159,7 @@ def play_room(task: str, program, router, room: int, planner: FairOracle, think_
                     think = bool(compiled.think(obs, list(proposed) if isinstance(proposed, tuple) else proposed))
                 except Exception:  # pylint: disable=broad-except  # a router that raises does not think
                     think = False
+            think = think or gave_up
             before, decisions = obs, decisions + 1
             command = proposed if mine is None else plain(mine)
             own += mine is not None and plain(mine) != proposed

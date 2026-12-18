@@ -958,3 +958,19 @@ crossover in seconds per call should rise with it.
 
 API version 4 (`PROGRAM_API.md` section 9): `obs["lock"]`, command `("code", d)`. 266 tests pass (6 new in
 `tasks/fire/tests/test_lock.py`; `test_more_tasks.py` now expects version 4).
+
+## 17. Gates under novelty (Dec 18; `scripts/gates_novelty.sh`; running)
+
+Sections 12-13 tried gates only where the program was prepared for the task, so the planner had little to add.
+Here the same gates (never, new, oracle, always; 0.5, 1.5, 5 s per call; rooms 0-49) run over fire's program on
+glass and combo (new to it: section 15's matrix, losses 0.26 and 0.12) and, as the control, over each task's own
+program. No model.
+
+**Change to `router.py` (Dec 18):** a program that gives up (returns None) now hands the decision to the planner
+under every gate but "never"; before, the episode ended there with whatever was in the bag. Programs give up often
+on tasks new to them. `FIRELAB_GIVE_UP_THINKS=0` restores the old rule (the existing tests use it). Sections 12-13
+were played under the old rule. Section 15's planner-live runs (part B) were mid-run at the change: the 394 rooms
+finished before it (`logs/novelty_planner_done_before_give_up.txt`, time in `logs/router_give_up_deployed_at`) are
+to be played again under the new rule once part B ends.
+
+First room: fire's program on glass, room 0, gate "new" at 1.5 s: 0.813 (the program alone 0.578).

@@ -1,5 +1,6 @@
 """Tests for experiments 2, 4 and 5 (TASKS.md section 11): the router (router.py) and the critic (critic.py)."""
 
+import pytest
 from pathlib import Path
 
 from fastenough.tasks.fire.programs import audit_program, load_program
@@ -27,7 +28,14 @@ def test_a_router_file_is_audited_like_a_program(tmp_path):
     assert load_program(good, "Router", ("__init__", "think")).Router({"think_ticks": 15}).t == 15
 
 
-def test_never_is_the_program_and_thinking_costs_ticks():
+@pytest.fixture
+def old_give_up(monkeypatch):
+    """Sections 12-13's rule: the episode ends when the program gives up (these tests count thinks under it)."""
+    import fastenough.research.fire.router as rt
+    monkeypatch.setattr(rt, "GIVE_UP_THINKS", False)
+
+
+def test_never_is_the_program_and_thinking_costs_ticks(old_give_up):
     from fastenough.research.fire.oracle import FairOracle
     from fastenough.research.fire.router import play_room
     from fastenough.tasks.fire.validate import play_rooms
@@ -53,7 +61,27 @@ def load_program_from_text():
     return module
 
 
-def test_a_model_router_is_charged_and_can_call_the_planner_or_pick_its_own_command():
+def test_a_program_that_gives_up_hands_the_decision_to_the_planner_but_not_under_never():
+    import importlib.util
+    import tempfile
+    from fastenough.research.fire.oracle import FairOracle
+    from fastenough.research.fire.router import play_room
+    path = Path(tempfile.mkdtemp()) / "quits.py"
+    path.write_text("class Policy:\n    def __init__(self, rules):\n        pass\n    def decide(self, obs):\n        return None\n")
+    spec = importlib.util.spec_from_file_location("quits", path)
+    quits = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(quits)
+    planner = FairOracle("fire", ("reflex+batch",), samples=1)
+    try:
+        never = play_room("fire", quits, "never", 4, planner, 15)
+        assert never["decisions"] == 0 and never["score"] == 0.0
+        new = play_room("fire", quits, "new", 4, planner, 0)
+        assert new["thinks"] == new["decisions"] > 0 and new["score"] > 0.0
+    finally:
+        planner.env.close()
+
+
+def test_a_model_router_is_charged_and_can_call_the_planner_or_pick_its_own_command(old_give_up):
     from fastenough.research.fire.models import Fake
     from fastenough.research.fire.oracle import FairOracle
     from fastenough.research.fire.router import ModelRouter, play_room
