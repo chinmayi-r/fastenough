@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 10:17 (Eastern time).
+Last updated: Fri Dec 18 2026, 11:51 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,13 @@ Last updated: Fri Dec 18 2026, 10:17 (Eastern time).
 
 ## Right now
 
+- **Dec 18 11:51: Della's 10:40 report (read at 11:50; the laptop slept in between). Four tasks done there.**
+  - Done and committed on Della (branch `della-release-prep`, not pushed): alarm, wind, timed items, the person task. Still running there: glass, fire's 4 rooms, the planner for four more tasks, the falling object in 3D, the maze tasks in 3D.
+  - Wind: Della's rows equal the laptop's in all 50 rooms in the 3D room and all 250 waiting rows, and it found the same causes for the 11 rooms at 0.00.
+  - Alarm: 3D room equal in 50 of 50; made to wait it drops below the reflex rule from 3 seconds; plan against room 87 of 87 commands.
+  - Person: 3D room equal in 50 of 50 (0.70); made to wait it drops below the reflex rule from 3 seconds; plan against room 83 of 83; leads 0.264 (rooms 0 to 49) and 0.204 (rooms 50 to 99).
+  - Timed items: the model rows that were on Della only are filed; largest plan 58,496 search steps; planner equals the 3D room in 100 of 100 rooms.
+  - Its finding: the rooms 50 to 99 rows of all five tasks were made with the 20,000-step cut-off, not 200,000. I asked it to make them again at 200,000 beside the old ones.
 - **Dec 18 10:17: CORRECTION. Della is working. It did not need your login.** The Della chat reported at 10:17: the whole test suite passed there (488 passed, 0 failed) and nine helpers have been running since 10:12, one per item: wind, glass, alarm, the person task, timed items, a planner for extinguisher, combo, burst and lockdown, the falling object in 3D, the maze tasks in 3D, and fire's 4 odd rooms.
   - Its work is in four folders on Della on branches named `della-...`. It has not pushed anything; it keeps to your rule that you push.
   - Its progress file: `llm_notes/DELLA_PROGRESS_DEC18.md` in `~/fastenough_wt_release` on Della. Logs and rows: `/scratch/gpfs/TSILVER/cr7998/dec18/`.
