@@ -24,9 +24,15 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
 
 ## Done
 - 09:53 connectivity check answered. 09:57 fetched origin; three worktrees made.
+- 10:09 full test suite on release-prep 50d5557: 488 passed in 811 s (13.5 min), 0 failed. (The laptop counted 289 at cd45073 because it ran one folder; pytest here collected the whole tree.)
 
-## Running
-- 09:59 full test suite on release-prep (background, output in the session's task file).
+## Running (launched 10:12)
+- Eight subagents (copies of Claude), one per item, two writers never in the same files:
+  wind, glass, alarm, people (a person to bring out), timed items: in ~/fastenough_wt_release, no commits of their own.
+  planner for extinguisher, combo, burst, lockdown: ~/fastenough_wt_planner (branch della-planner-more), commits there.
+  falling object in 3D: ~/fastenough_wt_grid3d (branch della-grid-tasks-3d), commits there.
+  maze, hidden room, people walking in 3D: ~/fastenough_wt_maze3d (branch della-maze-tasks-3d), commits there.
+  Logs and rows of long runs: /scratch/gpfs/TSILVER/cr7998/dec18/<item>/. Their common brief is in the session scratchpad.
 
 ## Next
 - Test suite result; then wind and glass; alarm; person; timed; falling object 3D; maze 3D; planner for the four
