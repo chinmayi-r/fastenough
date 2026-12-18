@@ -77,14 +77,21 @@ class Chase:
         """A step started now ends by the last tick (a step that would end after it is not made)."""
         return not self.over() and self.t + self.room.robot_ticks <= self.room.run_ticks
 
-    def start_pick(self, k: int) -> bool:
-        """Begin picking item k from the robot's cell. Refused when the robot is not on its cell, the item is not
-        on the floor, the bag is full, a pick is under way, or the pick would end after the last tick."""
+    def start_pick(self, k: int, ticks: int | None = None) -> bool:
+        """Begin picking item k from the robot's cell, standing `ticks` (the room's pick_ticks if not given). Refused
+        when the robot is not on its cell, the item is not on the floor, the bag is full, a pick is under way, or the
+        pick would end after the last tick."""
+        ticks = self.room.pick_ticks if ticks is None else ticks
         if (self.picking is not None or self.over() or k not in self.on_floor() or self.room.items[k][0] != self.robot
-                or len(self.bag) >= self.room.bag or self.t + self.room.pick_ticks > self.room.run_ticks):
+                or len(self.bag) >= self.room.bag or self.t + ticks > self.room.run_ticks):
             return False
-        self.picking, self.left = k, self.room.pick_ticks
+        self.picking, self.left = k, ticks
         return True
+
+    def _picked(self, k: int) -> None:
+        """The pick of item k has run its ticks: the item is in the bag. (The hidden room's cupboards hang their own
+        rule on this: an opening shows the content and takes nothing.)"""
+        self.bag = tuple(sorted(self.bag + (k,)))
 
     def begin_command(self) -> None:
         """A new command starts afresh: `blocked` says whether the cart stopped the LAST command (maze_grid.State)."""
@@ -123,7 +130,8 @@ class Chase:
         if self.picking is not None and not self.caught:
             self.left -= 1
             if self.left == 0:
-                self.bag, self.picking = tuple(sorted(self.bag + (self.picking,))), None
+                self.picking, k = None, self.picking
+                self._picked(k)
         if self.caught:
             self.bag, self.picking, self.left = (), None, 0
 

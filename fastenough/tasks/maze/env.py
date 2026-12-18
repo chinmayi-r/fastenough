@@ -118,9 +118,14 @@ class ObjectCentricMazeLab3DEnv(ObjectCentricPrplLab3DEnv):
         self.room_number = 0 if seed is None else seed
         return super().reset(seed=seed, options=options)
 
+    def make_game(self, number: int) -> tuple:
+        """(the maze room, its rules in ticks) for room `number`. The hidden room hangs its cupboards on this."""
+        room = self.make_room(number)
+        return room, Chase(room)
+
     def _reset_objects(self) -> None:
-        self.room = self.make_room(self.room_number)
-        self.game, self.plan = Chase(self.room), plan_of(self.room.rows)
+        self.room, self.game = self.make_game(self.room_number)
+        self.plan = plan_of(self.room.rows)
         self.robot.set_base(SE2Pose(*self.plan.centre(self.room.robot), np.pi / 2))
         self._banked = 0.0
         self._show_marks()
@@ -140,10 +145,13 @@ class ObjectCentricMazeLab3DEnv(ObjectCentricPrplLab3DEnv):
         cid, game = self.physics_client_id, self.game
         x, y = self.plan.centre(game.follower) if game.follower is not None else (0.0, 0.0)
         set_pose(self._cart_id, Pose((x, y, 0.15 if game.follower is not None else UNDER)), cid)
-        on_floor = game.on_floor()
+        self._show_items()
+
+    def _show_items(self) -> None:
+        on_floor = self.game.on_floor()
         for k, body in enumerate(self._item_ids):
             x, y = self.plan.centre(self.room.items[k][0])
-            set_pose(body, Pose((x, y, 0.05 if k in on_floor else UNDER)), cid)
+            set_pose(body, Pose((x, y, 0.05 if k in on_floor else UNDER)), self.physics_client_id)
 
     def _robot_or_held_object_collision_exists(self) -> bool:
         """kinder reverts a move when this is true. Added: the base's centre on a marked shelf square or off the
