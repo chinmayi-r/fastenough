@@ -2,8 +2,11 @@
 (llm_notes/DESIGN.md, chunk 19).
 
 gate.py does this for the fire task: the fire never depends on the robot, so its future is one table, and a search
-over orders of commands reads the table. The same holds for the alarm, glass, wind, flood and people tasks, so one
-search covers them. It does not hold for the extinguisher (a spray changes the fire), which is not planned here.
+over orders of commands reads the table. The same holds for the alarm, glass, wind, flood and people tasks, and for
+the composed tasks burst, lockdown and combo, so one search covers them. Burst: the agent is told nothing of water
+until the pipe bursts, so the planner plans the fire task until a wet cell is shown, then forecasts the water from
+the wet cells as in the flood task. Lockdown: the alarm is hidden, so no door is forecast until it sounds; then its
+deadline is known (A138). It does not hold for the extinguisher (a spray changes the fire), which is not planned here.
 
   Seen              the room as tables: when each cell burns and gets wet, when the door shuts, where the pieces lie
   seen_now(skills)  what an agent is shown now, and a forecast for the rest: the planner on what is shown
@@ -386,8 +389,11 @@ def seen_now(skills, caution: float = 1.0, alarm: str = "middle") -> Seen:
     if skills.alarm is not None and fl.alarm.effect == "door" and not inner.door_closed:
         told = skills.alarm.seen(now)
         low = max(fl.alarm.earliest, now + fl.alarm.warning + 1)
-        door = told["deadline"] if told["on"] else {"middle": (low + max(fl.alarm.latest, low)) / 2, "early": low,
-                                                    "late": max(fl.alarm.latest, low)}[alarm]
+        if told["on"]:
+            door = told["deadline"]
+        elif not fl.alarm.hidden:  # the lockdown task's alarm is hidden: until it sounds the agent is told nothing of a
+            #                        door, so none is forecast (A138)
+            door = {"middle": (low + max(fl.alarm.latest, low)) / 2, "early": low, "late": max(fl.alarm.latest, low)}[alarm]
     return _seen(skills, burn, wet, door)
 
 

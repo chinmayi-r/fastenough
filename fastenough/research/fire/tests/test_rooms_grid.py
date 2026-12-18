@@ -19,17 +19,18 @@ from fastenough.tasks.fire import planner as fire_planner
 from fastenough.tasks.fire.thinkers import follow as fire_follow
 
 STORED = Path(__file__).resolve().parents[1] / "results" / "tasks" / "all_tasks_rooms_0"
+COMPOSED = STORED.parent / "composed"  # the rows of combo, burst and lockdown (played in kinder on Dec 1)
 
 
 def stored(task: str, rooms: range) -> dict:
     rows = {}
-    for path in sorted(STORED.glob(f"{task}_0*.csv")):
+    for path in sorted(STORED.glob(f"{task}_0*.csv")) + sorted(COMPOSED.glob(f"{task}_0*.csv")):
         with path.open(newline="") as f:
             rows.update({(int(r["room"]), r["agent"]): r for r in csv.DictReader(f) if int(r["room"]) in rooms})
     return rows
 
 
-@pytest.mark.parametrize("task", ["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher"])
+@pytest.mark.parametrize("task", ["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "burst", "lockdown", "combo"])
 def test_the_board_plays_the_simulators_episodes(task):
     world, rooms = rooms_grid.make(task), range(3)
     want = stored(task, rooms)

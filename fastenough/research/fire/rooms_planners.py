@@ -1,6 +1,8 @@
 """The rooms planner played one command at a time (fastenough/design/rooms_planner.py; DESIGN.md, chunk 19).
 
-For the alarm, glass, wind, flood and people tasks, and fire. At every decision the room is written as tables, the
+For the alarm, glass, wind, flood and people tasks, fire, and the composed tasks burst (a flood the robot is not told
+about until the pipe bursts), lockdown (an alarm it is not told about until it sounds, in half the rooms) and combo
+(alarm, glass and people at once). At every decision the room is written as tables, the
 best plan on them is found, and its first command is done. Then it is all done again, as the fire planner was played
 (fastenough.tasks.fire.planner) and the timed one (timed_planners.py).
 
@@ -27,7 +29,7 @@ from fastenough.design.rooms_grid import Room
 from fastenough.tasks.fire.interface import Session
 from fastenough.tasks.fire.skills import Skills
 
-TASKS = ("fire", "alarm", "glass", "wind", "flood", "people")
+TASKS = ("fire", "alarm", "glass", "wind", "flood", "people", "burst", "lockdown", "combo")
 COLUMNS = ["task", "room", "agent", "charge", "world", "score", "ticks", "health", "commands", "think_mean", "think_max",
            "steps_max", "capped", "seconds"]
 
