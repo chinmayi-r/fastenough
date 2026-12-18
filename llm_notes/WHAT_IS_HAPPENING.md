@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 09:31 (Eastern time).
+Last updated: Fri Dec 18 2026, 09:38 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,10 @@ Last updated: Fri Dec 18 2026, 09:31 (Eastern time).
 
 ## Right now
 
+- **Dec 18 09:38: three helpers started to bring wind, glass and flood up to fire.** Your words: "wind glass flood get it to the level of fire, seperate subagents pls".
+  - Each one: the planner in the 3D room on rooms 0 to 49 and compared with the grid version room by room; the planner made to wait, with the fixed planner; a new test that the plan counts as the room does; and one question of its own (wind: why 11 fresh rooms score 0.00; glass: its 0.00 rooms; flood: does the water change anything for a planner).
+  - They work in `release-prep`, make new files only, and do not commit. Laptop on mains. No setting is to be tried on rooms 50 to 99.
+  - What they cannot do: a person playing the task, the model rows that are on the cluster, and giving wind or flood a new command.
 - **Dec 18 09:31: the fix session's rooms 50 to 99, checked by me from its stored rows. Wind fails there.**
   - Lead of the planner over the reflex rule on rooms 50 to 99, grid version: flood 0.32 (0.27 to 0.37), alarm 0.23 (0.18 to 0.28), glass 0.35 (0.24 to 0.44), person 0.20 (0.145 to 0.265), **wind 0.12 (0.01 to 0.22)**.
   - Wind: the planner scores 0.00 in 11 of 50 fresh rooms (dies in 4; in 7 the run ends with its bag not banked). On rooms 0 to 49 it was 0.00 in 2.
