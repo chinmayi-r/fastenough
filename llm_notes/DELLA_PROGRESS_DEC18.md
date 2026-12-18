@@ -61,10 +61,11 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
 
 - 12:13 Laptop (relaying CR's "all activity allowed till all tasks at same level of fire") asked for six more free items. Started: (a) hidden room and people walking made to wait, rooms 0 to 49, reflex rule beside; (b) maze cart 5 on rooms 50 to 99 beside cart 6 (default untouched); (c) search-step counters for maze, hidden room, people walking, falling object with a no-change test, then largest plan per task; (d) paper-only drafts of the text a language model would read for the four grid tasks, `llm_notes/LM_TEXT_DRAFT_*.md`, no code. Helpers in wt_maze3d, wt_grid3d, wt_release.
 
+- 12:19 Falling object condition 8 (commit 7c95fde on della-grid-tasks-3d): a search-step counter, one step = one command played forward in a model room; largest plan 844 steps (search A), 1715 (search B), 7228 (cheat planner) on rooms 0 to 49; 150 of 150 rows unchanged with the counter on; 62 tests passed. New numbers. Decided without CR: the step unit; bench_plan.py's optional steps argument.
+
 ## Running (12:13)
 - extinguisher made to wait, 284 of 300 rows, `/scratch/gpfs/TSILVER/cr7998/dec18/planner_more/extinguisher_waiting.csv`
 - maze3d helper (waiting rows, cart 5, step counter), wt_maze3d, logs `/scratch/gpfs/TSILVER/cr7998/dec18/maze3d_more/`
-- bench3d helper (step counter), wt_grid3d, logs `/scratch/gpfs/TSILVER/cr7998/dec18/bench3d_more/`
 - drafts helper (four LM_TEXT_DRAFT files), wt_release, no runs
 
 ## Running (launched 10:12, all finished by 12:10 except the extinguisher waiting rows)
