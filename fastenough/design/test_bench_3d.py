@@ -1,0 +1,64 @@
+"""The falling object: the rules one tick at a time (fastenough/tasks/bench/rules.py) against the grid version
+(bench_grid.step), and the 3D room against the grid version, room by room (bench_3d.check).
+
+The first test needs no simulator. The second builds the 3D room (about 3 s) and plays rooms 0 to 2 with random play,
+the reflex rules, both planner settings and the cheat planner in both worlds (about 90 s); skip it with
+-k "not simulator".
+Run: PYTHONPATH=. python -m pytest -p no:cacheprovider -q fastenough/design/test_bench_3d.py
+"""
+
+import pytest
+
+from fastenough.design.bench_3d import AGENTS, check, digest, one
+from fastenough.design.bench_grid import State, THERE, example_room, make_room, play, step
+from fastenough.design.bench_players import short_rule
+from fastenough.tasks.bench.rooms import nearest, path
+from fastenough.tasks.bench.rules import Bench
+
+A, C, P, HOME = 0, 2, 5, ("home",)
+
+
+def by_ticks(bench: Bench, cell: tuple, command: tuple) -> tuple:
+    """The command carried out one tick at a time through rules.py, as the 3D room's session does: (cell, tick)."""
+    room, name = bench.room, command[0]
+    if name == "wait":
+        for _ in range(command[1]):
+            bench.pass_tick()
+        return cell, bench.tick
+    k = command[1] if name in ("fetch", "grab") else None
+    goals = room.strip if name == "home" else (command[1],) if name == "go" else room.stands[k]
+    for cell in path(room.floor, cell, nearest(room.floor, cell, goals)[1]):
+        for _ in range(room.step):
+            bench.pass_tick()
+    if name == "home":
+        bench.put_down(cell)
+    elif k is not None:
+        if name == "fetch" and room.items[k].kind == "flask":
+            while bench.where[k] == THERE and bench.since(k) is None and not bench.over():
+                bench.pass_tick()
+        if bench.start(k, cell):
+            while bench.job is not None and not bench.over():
+                bench.pass_tick()
+    return cell, bench.tick
+
+
+def test_the_rules_one_tick_at_a_time_equal_the_grid_version_command_by_command():
+    room = example_room()
+    line = [("fetch", P), ("go", (3, 1)), ("wait", 20), ("fetch", A), HOME, ("grab", C), ("wait", 100), HOME, ("fetch", 9), HOME]
+    bench, cell, state = Bench(room), room.start, State(0, room.start, (THERE,) * 10)
+    for command in line:
+        state = step(room, state, command)
+        cell, tick = by_ticks(bench, cell, command)
+        assert (tick, cell, tuple(bench.where)) == state, command
+    assert bench.score() == pytest.approx(6 / 24) and bench.where[A] == "saved" and bench.where[C] == "wasted"
+
+
+def test_in_the_simulator_rooms_0_to_2_give_the_same_score_ticks_and_commands_as_the_grid_version():
+    bad = check(range(3), AGENTS, verbose=False)
+    assert bad == [], [(room, agent, {k: (a[k], b[k]) for k in ("score", "ticks", "commands", "log")}) for room, agent, a, b in bad]
+
+
+def test_a_row_carries_the_commands_as_a_digest():
+    row = one(None, 0, "short_rule")
+    assert row["world"] == "board" and row["commands"] == 138 and row["ticks"] == 363 and row["score"] == 0.4
+    assert row["log"] == digest(play(make_room(0), short_rule).commands) and len(row["log"]) == 12

@@ -75,16 +75,17 @@ class Skills:
         """Drive the base to the centre of a neighbouring square, STEP a tick. False if a move is refused."""
         tx, ty = self.inner.plan.centre(cell)
         step = self.inner.config.max_action_mag
-        while not self.over:
+        while True:
             pose = self.inner.robot.base.get_pose()
             dx, dy = tx - pose.x, ty - pose.y
             if max(abs(dx), abs(dy)) < 1e-4:
-                return True
+                return True  # arrived: also on the run's last tick, when the grid version counts the walk as whole
+            if self.over:
+                return False
             self._step(float(np.clip(dx, -step, step)), float(np.clip(dy, -step, step)))
             now = self.inner.robot.base.get_pose()
             if abs(now.x - pose.x) + abs(now.y - pose.y) < 1e-9:
                 return False
-        return False
 
     def walk(self, goals) -> Result:
         """Walk the room's own shortest way to the nearest of `goals` (the one listed first on a tie)."""

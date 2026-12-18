@@ -1,0 +1,150 @@
+"""The falling object played in both worlds: one row per room, on the grid version or in the 3D room, and the check
+that the two give the same score, ticks and commands room by room (Dec 18, 2026).
+
+The players are the grid version's (bench_players.py, bench_search.py, bench_thinking.py); the 3D room takes them
+unchanged (fastenough/tasks/bench/skills.py). Agents:
+  random        random play, one play a room (stream "bench random <room> play <i>"; --random-plays for more, averaged)
+  built_simple  the old reflex (for information)      fair_simple   the paper's fair simple rule
+  short_rule    the paper's best short rule           search_a      the planner, setting A (bench_report.SEARCH_A)
+  search_b      the planner, setting B                foresight     the cheat planner (told the hidden moments)
+Which rule is THE reflex rule and which search THE planner is CR's choice and is not made (bench_report.py).
+--charge N makes the player wait N ticks before every command (bench_thinking.charged, "stand"), one row per charge.
+
+Run:  python -m fastenough.design.bench_3d --agent short_rule --first 0 --rooms 50 --out FILE.csv [--simulator]
+      python -m fastenough.design.bench_3d --check --agents random short_rule search_a --first 0 --rooms 3
+Rows: task,room,agent,charge,world,score,ticks,caught,tipped,commands,log,think_mean,think_max,seconds,sim_seconds.
+`commands` is how many; `log` is the first 12 hex digits of the sha1 of the whole command list (tick, command, tick),
+so two rows with the same log played the same commands at the same ticks. Rooms 150 to 199 are kept back (refused).
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import time
+from pathlib import Path
+
+from fastenough.design.bench_grid import make_room, play
+from fastenough.design.bench_players import built_simple, fair_simple, random_play, short_rule
+from fastenough.design.bench_report import SEARCH_A, SEARCH_B, Clocked
+from fastenough.design.bench_search import search_player
+from fastenough.design.bench_thinking import charged
+
+AGENTS = ("random", "built_simple", "fair_simple", "short_rule", "search_a", "search_b", "foresight")
+COLUMNS = ["task", "room", "agent", "charge", "world", "score", "ticks", "caught", "tipped", "commands", "log", "think_mean",
+           "think_max", "seconds", "sim_seconds"]
+KEPT_BACK = range(150, 200)
+
+
+def players(agent: str, room: int, random_plays: int = 1) -> tuple:
+    """([a new player for each play of the room], unfair). Every search player is made new for every game."""
+    if agent == "random":
+        return [random_play(f"{room} play {i}") for i in range(random_plays)], False
+    if agent == "search_a":
+        return [search_player(seed=room, **SEARCH_A)], False
+    if agent == "search_b":
+        return [search_player(seed=room, **SEARCH_B)], False
+    if agent == "foresight":
+        return [search_player(seed=room, foresight=True)], True
+    return [{"built_simple": built_simple, "fair_simple": fair_simple, "short_rule": short_rule}[agent]], False
+
+
+def digest(commands) -> str:
+    return hashlib.sha1(repr([(a, tuple(c), b) for a, c, b in commands]).encode()).hexdigest()[:12]
+
+
+def one(world, room: int, agent: str, charge: int = 0, random_plays: int = 1, **settings) -> dict:
+    """One row: the room played by the agent in `world` (None: the grid version; else (env, skills): the 3D room)."""
+    plays, unfair = players(agent, room, random_plays)
+    began, games, thought, sim = time.perf_counter(), [], [], 0.0
+    for player in plays:
+        clocked = Clocked(charged(player, charge, "stand") if charge else player)
+        if world is None:
+            games.append(play(make_room(room, **settings), clocked, unfair=unfair))
+        else:
+            from fastenough.tasks.bench.skills import play as play3d  # pylint: disable=import-outside-toplevel
+            env, skills = world
+            games.append(play3d(env, skills, room, clocked, unfair=unfair))
+            sim += skills.sim_seconds
+        thought.append(clocked.seconds / max(clocked.asked, 1))
+    g, n = games[0], len(games)
+    ticks = g.commands[-1][2] if g.commands else 0
+    return {"task": "bench", "room": room, "agent": agent, "charge": charge, "world": "board" if world is None else "simulator",
+            "score": round(sum(x.score for x in games) / n, 4), "ticks": ticks, "caught": sum(x.caught for x in games),
+            "tipped": sum(x.tipped for x in games), "commands": len(g.commands), "log": digest(g.commands) if n == 1 else "",
+            "think_mean": round(sum(thought) / n, 5), "think_max": round(max(thought), 5),
+            "seconds": round(time.perf_counter() - began, 2), "sim_seconds": round(sim, 2)}
+
+
+def world_3d(**settings) -> tuple:
+    """The 3D room and its skills, built once (about 3 s)."""
+    from fastenough.tasks.bench.env3d import BenchLab3DEnv  # pylint: disable=import-outside-toplevel
+    from fastenough.tasks.bench.skills import Skills  # pylint: disable=import-outside-toplevel
+    env = BenchLab3DEnv(realistic_bg=False, settings=settings or None)
+    env.reset(seed=0)
+    return env, Skills(env)
+
+
+SAME = ("score", "ticks", "commands", "log")
+
+
+def check(rooms, agents, charge: int = 0, verbose: bool = True, **settings) -> list:
+    """Play every room with every agent in both worlds; the rows that differ in score, ticks or commands, as
+    (room, agent, grid row, 3D row). An empty list is the standard met on these rooms."""
+    world, bad = world_3d(**settings), []
+    for agent in agents:
+        for room in rooms:
+            a, b = one(None, room, agent, charge, **settings), one(world, room, agent, charge, **settings)
+            same = all(a[k] == b[k] for k in SAME)
+            if verbose:
+                print(f"room {room:3d} {agent:13s} grid {a['score']:.4f} {a['ticks']:3d} ticks {a['commands']:3d} commands {a['log']}"
+                      f"   3D {b['score']:.4f} {b['ticks']:3d} ticks {b['commands']:3d} commands {b['log']}   "
+                      f"{'same' if same else 'DIFFERENT'}   ({b['seconds']} s)", flush=True)
+            if not same:
+                bad.append((room, agent, a, b))
+    world[0].close()
+    return bad
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--agent", default="short_rule", choices=AGENTS)
+    ap.add_argument("--agents", nargs="+", default=["random", "short_rule", "search_a"], choices=AGENTS, help="for --check")
+    ap.add_argument("--charge", type=int, nargs="+", default=[0], help="ticks the player waits before every command; several: one row each")
+    ap.add_argument("--first", type=int, default=0)
+    ap.add_argument("--rooms", type=int, default=50)
+    ap.add_argument("--random-plays", type=int, default=1)
+    ap.add_argument("--out", help="the csv to write (one row per room per charge)")
+    ap.add_argument("--simulator", action="store_true", help="play in the 3D room, not on the grid version")
+    ap.add_argument("--check", action="store_true", help="play both worlds and compare, no csv")
+    args = ap.parse_args(argv)
+    rooms = range(args.first, args.first + args.rooms)
+    if any(n in KEPT_BACK for n in rooms):
+        print("Refused: rooms 150 to 199 are kept back and must not be played until CR says so.")
+        return 2
+    if args.check:
+        bad = check(rooms, args.agents, args.charge[0])
+        print(f"{len(bad)} of {len(rooms) * len(args.agents)} rows differ between the grid version and the 3D room.")
+        return 1 if bad else 0
+    if not args.out:
+        ap.error("--out is needed without --check")
+    world = world_3d() if args.simulator else None
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=COLUMNS)
+        writer.writeheader()
+        for room in rooms:
+            for charge in args.charge:
+                row = one(world, room, args.agent, charge, args.random_plays)
+                writer.writerow(row)
+                f.flush()
+                print(row, flush=True)
+    if world is not None:
+        world[0].close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
