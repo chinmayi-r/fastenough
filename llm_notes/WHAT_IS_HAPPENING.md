@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 09:28 (Eastern time).
+Last updated: Fri Dec 18 2026, 09:31 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Fri Dec 18 2026, 09:28 (Eastern time).
 
 ## Right now
 
+- **Dec 18 09:31: the fix session's rooms 50 to 99, checked by me from its stored rows. Wind fails there.**
+  - Lead of the planner over the reflex rule on rooms 50 to 99, grid version: flood 0.32 (0.27 to 0.37), alarm 0.23 (0.18 to 0.28), glass 0.35 (0.24 to 0.44), person 0.20 (0.145 to 0.265), **wind 0.12 (0.01 to 0.22)**.
+  - Wind: the planner scores 0.00 in 11 of 50 fresh rooms (dies in 4; in 7 the run ends with its bag not banked). On rooms 0 to 49 it was 0.00 in 2.
+  - The cut-off: with the limit raised from 20,000 to 200,000 search steps no room of any of the five tasks is cut off, and the scores move by 0.00 to 0.02. Largest plan 171,477 steps.
+  - `gate.py` fixed on your word (commit cd45073 on the local branch `release-prep`; the old file is at 4d76a8e). Fire's planner scores did not move (0.82 and 0.88). The Nov 23 grid number 0.85 comes out as 0.83 from the current file.
+  - I reran four test files after its last commit: 39 passed. Its own stored log of the whole suite shows 1 failed of 289 at 09:22; that test passes now.
 - **Dec 18 09:28: CHANGE TO A CLOSED FILE, on your word "ok do the gate too". `gate.py` now counts a walk and a wait as the room does.** Local branch `release-prep`, commit cd45073, not pushed.
   - To remake the Nov 22 to 23 numbers use commit **4d76a8e**, the last `gate.py` before this change.
   - Only the two slips were changed: the start half a square beside the centre, and health by the square the robot is in at each tick.
