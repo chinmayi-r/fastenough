@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 08:30 (Eastern time).
+Last updated: Fri Dec 18 2026, 08:33 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,8 @@ Last updated: Fri Dec 18 2026, 08:30 (Eastern time).
 
 ## Right now
 
+- **Dec 18 08:33: `gate.py` opened for the two counting slips.** Your words: "ok do the gate too." Passed to the fix session: only those two rules may change there, and the commit with the last unchanged file is to be written down so the Nov 22 to 23 numbers can be remade.
+  - Alarm against fire: behind on three lines (planner on rooms 50 to 99, being run; planner never run in the 3D room; the waiting planner is only level with the reflex rule at 2 seconds). Level on one (no person has played either). Ahead on one (its planner already counts as the room does).
 - **Dec 18 08:30: the fix session's work checked; "do till fire" sent on; the alarm task gone over.**
   - The fix session's report holds up: I recomputed its ten new averages from the stored rows and reran the tests (22 passed, 1 marked as an expected difference with fire's own planner, 167 seconds).
   - Your words: "fix fire's planner in planner.py, then next task" and, on what the five tasks lack, "is this less or more than fire? if less, do till fire". Sent to the fix session: fire's planner fixed in its own file (`gate.py` stays closed); rooms 50 to 99 for flood, alarm, wind, person and glass; the 20,000-step cut-off measured with a higher limit first.
