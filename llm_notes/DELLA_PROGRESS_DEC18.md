@@ -67,7 +67,12 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
 
 - 12:21 Four paper drafts of the text a language model would read, `llm_notes/LM_TEXT_DRAFT_{falling_object,maze,hidden_room,people_walking}.md` (606 lines): opening paragraph in CR's words, room 0 at tick 0 with a drawn map and key, the lettered menu from the task's own command set, every number tied to a file and line, open questions for CR. Nothing wired into code, no model run. Decided without CR: every wording choice (listed in each file); written from each task's default settings. Not verified: the examples were typed by hand from the printed observation.
 
-## Running (12:13)
+- 12:35 Maze tasks (five commits on della-maze-tasks-3d, head b7d48c7), all new numbers, grid version: (a) hidden room made to wait, rooms 0 to 49: planner 0.532 / 0.474 / 0.453 / 0.276 / 0.075 / 0.003 / 0.000 at 0 / 2 / 5 / 10 / 20 / 30 / 50 ticks a plan against the reflex rule's 0.301, below from 10 ticks; people walking: 0.817 / 0.811 / 0.751 / 0.735 / 0.640 / 0.514 / 0.417 against 0.694, below from 20 ticks a command (`results/maze_3d/{cupboard,people}_waiting_board_rooms_0.csv`). (b) Maze cart 5 on rooms 50 to 99: lead +0.226 [0.188, 0.265] beside cart 6's +0.098 [0.066, 0.131]; default cart 6 untouched (`maze_cart5_board_rooms_50.csv`). (c) Search-step counters in the three searches (one step = one command played forward inside plan): largest plan maze 38050 (cheat 57842), hidden room 50643 (cheat 47440), people walking 25928 (cheat 6263); rows unchanged 100 of 100 each; 42 + 117 tests passed. Checklists regenerated (conditions 4, 7, 8). Decided without CR: the wait through the design files' own thinkers in mode stand (per plan for the hidden room, per command for people walking); the step unit. Waits for CR: the cart speed; people walking cut 2 beside the new waiting rows; rooms 100 to 149.
+
+## Running (12:35)
+Nothing.
+
+## Running (12:13, all finished by 12:35)
 - maze3d helper (waiting rows, cart 5, step counter), wt_maze3d, logs `/scratch/gpfs/TSILVER/cr7998/dec18/maze3d_more/`
 
 ## Running (launched 10:12, all finished by 12:10 except the extinguisher waiting rows)
