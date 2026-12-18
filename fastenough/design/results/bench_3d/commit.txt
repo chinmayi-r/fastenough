@@ -1,0 +1,1 @@
+5842b4f (code; the rows were made by fastenough/design/bench_3d.py at cf86cdc and 5842b4f)

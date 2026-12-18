@@ -1,0 +1,11 @@
+Della (della-vis1), Fri Dec 18 2026, 10:31 to 10:37 EST, worktree ~/fastenough_wt_grid3d, PYTHONPATH = its root,
+python = ~/iw-thinking-fast/pyk310/bin/python. Logs under /scratch/gpfs/TSILVER/cr7998/dec18/bench3d/.
+One row per room (columns: see fastenough/design/bench_3d.py). All default settings of bench_rooms.make_room.
+  <agent>_3d_rooms_0.csv     python -m fastenough.design.bench_3d --agent <agent> --first 0 --rooms 50 --simulator --out ...
+  <agent>_grid_rooms_0.csv   the same without --simulator (the grid version)
+  <agent>_grid_rooms_50.csv  --first 50 --rooms 50 (grid version only)
+  <agent>_waiting_grid_rooms_0.csv   --charge 2 5 10 20 30 50 (made to wait that many ticks before every command; grid)
+  random20_grid_rooms_{0,50}.csv     --agent random --random-plays 20 (mean of 20 plays a room; the log column is empty)
+agents: random built_simple fair_simple short_rule search_a search_b foresight (bench_3d.AGENTS).
+Check: python -m fastenough.design.bench_3d --compare <agent>_grid_rooms_0.csv <agent>_3d_rooms_0.csv  -> 0 rows differ, all 7.
+Lead:  python -m fastenough.design.bench_3d --lead search_b_grid_rooms_0.csv fair_simple_grid_rooms_0.csv

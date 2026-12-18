@@ -222,3 +222,64 @@ llm_notes/
 - Rows are counted from the top and y grows upward, so a drawing is not mirrored on the floor.
 - The three probes of section 9 were scratch scripts and were not kept. The two simulator tests repeat the two that matter.
 - The pick of the falling object as the first task (section 10) is a proposal. Nothing was built on it.
+
+## 14. What was built on Dec 18 (Della, later the same day): the falling object in the 3D room
+
+CR decided (Dec 18): an inner wall is a marked strip of floor the robot's centre may not enter, with no solid body;
+squares stay $0.2$ m; so rules, rooms and stored scores stay. On that, way E of section 7.2 was built on Della
+(della-vis1, worktree `~/fastenough_wt_grid3d`, branch `della-grid-tasks-3d`), in four chunks, each committed:
+
+```
+fastenough/tasks/bench/
+  rooms.py        the rooms, moved unchanged from design (design/bench_rooms.py still gives every name)
+  rules.py        the rules one tick at a time (Bench), read from the room; 7 tests, no simulator
+  env3d.py        NEW (207 lines): the 3D room. The board at ORIGIN (-1.3, 0.8) on the lab floor; the fence (the base's
+                  centre may stand on floor squares only: one rule for the edge and the marked strips); the bench, one
+                  solid box over columns 1 to 12, one square further back than the drawing, 0.3 m high; flasks that
+                  rock while they wobble; gripper close = grab or pick, open = put down; gym id fastenough/Bench3D-v0
+  skills.py       NEW (216 lines): Skills (drive one square in 4 ticks at 0.05 m a tick, stand under a flask, take, put
+                  down) and Session (observe = bench_grid.observe's dictionary; menu; do = the grid version's five
+                  commands, carried out as bench_grid.step and advance do); play() to the end
+  tests/test_env3d.py (5), tests/test_skills3d.py (5)
+fastenough/design/
+  bench_3d.py     NEW (190 lines): one row per room in either world (--simulator), the command list's digest in every row,
+                  --check (both worlds, room by room), --compare, --lead (paired 95 % interval)
+  test_bench_3d.py NEW (4 tests): rules.py equals bench_grid.step command by command; rooms 0 to 2 equal in the simulator
+                  for 7 agents (about 90 s; -k "not simulator" skips it); compare and lead
+  results/bench_3d/  27 files of rows: <agent>_{grid,3d}_rooms_0.csv (rooms 0 to 49, both worlds), <agent>_grid_rooms_50.csv
+                  (rooms 50 to 99), <agent>_waiting_grid_rooms_0.csv (made to wait 2, 5, 10, 20, 30, 50 ticks),
+                  random20_grid_rooms_{0,50}.csv (20 plays a room)
+```
+
+**The standard, met.** Random play (one play a room), the old reflex, the fair simple rule, the short rule, the planner
+in both settings (search A, search B) and the cheat planner (foresight): on rooms 0 to 2 and then on rooms 0 to 49,
+every row of the 3D room equals the grid version's in score, last tick, number of commands and the digest of the whole
+command list (350 of 350 rows, `python -m fastenough.design.bench_3d --compare`). One fix was needed on the way: the
+drive now counts an arrival on the run's last tick as a whole walk, as the grid version does (room 1, search B, before
+the fix: 0.9167 against 0.9583). A 3D run of 50 rooms took 3 to 5 minutes an agent on Della (0.0035 s a step).
+
+**Numbers (grid version = 3D room), mean score over rooms 0 to 49 / 50 to 99** (`fastenough/design/results/bench_3d/`):
+random (20 plays) 0.002 / 0.003; old reflex 0.305 / 0.309; fair simple rule 0.544 / 0.539; short rule 0.621 / 0.647;
+search A 0.658 / 0.674; search B 0.698 / 0.728; cheat planner 0.852 / 0.880. Leads with the paired 95 % interval:
+search B minus fair simple +0.153 [+0.122, +0.188] on rooms 0 to 49 and +0.189 [+0.151, +0.227] on 50 to 99; search A
+minus fair simple +0.114 [+0.075, +0.151] and +0.135 [+0.101, +0.169]; search B minus short rule +0.076 [+0.054, +0.098]
+and +0.081 [+0.045, +0.118]; search A minus short rule +0.037 [-0.004, +0.076] and +0.027 [-0.009, +0.062]. Made to
+wait before every command (grid version, rooms 0 to 49): search A 2 ticks 0.641, 5 ticks 0.516, 10 ticks 0.456, 30 ticks
+0.223; search B 0.635, 0.477, 0.401, 0.251; at 5 ticks both are below both reflex rules (0.544, 0.621).
+
+### Decided without CR, to review (Dec 18, Della)
+
+- The bench is 0.3 m high (a low bench): the folded arm reaches 0.06 m past the base's front from 0.39 m up, so a solid
+  bench of counter height with its front 0.3 m from the row-1 centres would be touched by the arm and every move beside
+  it refused. The other way (a tall bench not on kinder's collision list) was not taken.
+- The board's place on the lab floor: cell (0, 0) at (-1.3, 0.8); the bench's back edge at y = 1.1, 0.08 m from the
+  lab's cabinet doors (y >= 1.18). The strip and the marked strips are flat boxes 3 to 5 mm high, visual only.
+- The fence judges the base's centre by the square it is in (plan.cell_of), so the centre stops 0.05 m into the square
+  next to a marked strip (the first 0.05 m step is allowed, the second refused); the base's edge hangs 0.175 m over it.
+- The gym id is `fastenough/Bench3D-v0`, not under `firelab/`.
+- Random play in the 3D rows is one play a room (stream "bench random <room> play 0"), so that the two worlds can be
+  held equal row by row; the 20-play rows exist for the grid version only.
+- Rooms 0 to 49 and 50 to 99 were played, as the Della brief said, although bench_rooms.make_room's text calls rooms
+  100 to 149 the measured ones and 0 to 2 smoke only. Rooms 150 to 199 were not played (the runner refuses them).
+- The rows carry a 12-hex-digit sha1 digest of the command list, not the list itself.
+- Chunks 1 and 2 are 259 and 297 lines with their tests, over the 250 asked for.
