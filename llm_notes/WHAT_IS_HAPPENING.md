@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 06:36 (Eastern time).
+Last updated: Fri Dec 18 2026, 06:59 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Fri Dec 18 2026, 06:36 (Eastern time).
 
 ## Right now
 
+- **Dec 18 06:59: why the planner's model of its own walk is off, and why the cheat oracle reaches 60 decisions.** You asked for both. Grid version, on battery. Scripts in `paper/_work/dec18/` (`walk_trace.py`, `oracle_trace.py`).
+  - The planner's model differs from the room in three places. (1) The robot starts half a square off the centre of its square, so the first step takes 2 or 6 ticks and the model counts 4. (2) The command only says "get item 5"; the walk skill picks its own way among equally short ones, from the water it sees now. In flood room 39 it took the row that got wet and arrived 10 ticks late. (3) Fire is charged by the square being entered in the model and by where the robot is each tick in the room. Leaving a burning square costs about 2 ticks of health the model does not count. In room 48 the plan ended on 2 health and the robot died one tick after.
+  - Cheat oracle, person room 28: 7 real decisions, then the same refused command, "get item 3" with the person in the bag, 53 times at 0 ticks each. On a tie its rule is to keep going, and a refused command changes nothing, so the tie never ends. The score is the same as stopping (0.5294, equal to the stored row). Most of its replays in that room are spent there.
+  - Found beside it: with a person in the bag the menu still offers items that cannot be picked.
+  - One run of mine printed nothing for 8 minutes and was thrown away (output was held back until the end and the time limit hit first).
 - **Dec 18 06:36: why the planner told the future is below the plain planner on flood.** You asked me to look into it. Three rooms replayed on the grid version, on battery, 12 seconds (`paper/_work/dec18/flood_known_trace.py`).
   - It is higher in 36 of 50 rooms, level in 10, and scores exactly 0.00 in 4 (rooms 12, 25, 39, 48). The plain planner scores 0.00 in none.
   - In the three rooms replayed it put 3 to 7 items in one bag and planned to the last tick or the last 2 points of health. Its own walk then took 10 to 12 ticks longer, or cost 2 to 4 more health, than its model said, and the whole bag was lost.
