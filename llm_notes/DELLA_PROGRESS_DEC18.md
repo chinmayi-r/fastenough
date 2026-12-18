@@ -33,6 +33,8 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
 
 - 10:18 Alarm done and committed (84d79ae): 3D room equals the grid version in 50 of 50 (mean 0.8016); made to wait 0.786, 0.699, 0.603, 0.546, 0.368, 0.244 at 2, 5, 10, 20, 30, 50 ticks against the reflex rule's 0.526 (below from 30; level at 20); plan against room 87 of 87 commands on rooms 0 to 9, test on rooms 4 and 6; lead 0.276 [0.217, 0.333] rooms 0-49, 0.229 [0.184, 0.278] rooms 50-99; largest plan 20086 steps (room 29). Finding for CR: every task's `_careful_rooms_50.csv` was made at `--limit 20000` (commit 3ee9b20), not the 200000 of rooms 0-49; alarm rooms 66 and 96 were cut off. Not remade (a choice for CR).
 
+- 10:22 Wind: Della equals laptop. 3D room 50 of 50 equal to grid and to the laptop's `wind_careful_sim_rooms_0.csv` (0.7901); made to wait equal on all 250 shared rows, Della adds charge 30 (0.2346): 0.742, 0.654, 0.496, 0.387, 0.235, 0.105 vs reflex rule 0.505 (below from 10 ticks); plan against room 77 of 77 commands rooms 0-9; the 11 zero rooms of 50-99 agree with the laptop's causes (turn 54 70 81 84; slack 59 62 67 83 85; died crossing fire 94 95). Lead rooms 50-99 0.121 [0.017, 0.215], 39/9/2. Laptop's commits merged (d4fa322). Della's spare rows stay in /scratch/.../dec18/wind/. Side finding: `wind_careful.csv` was also made at limit 20000 but equals the 200000 rows in 50 of 50.
+
 ## Running (launched 10:12)
 - Eight subagents (copies of Claude), one per item, two writers never in the same files:
   wind, glass, alarm, people (a person to bring out), timed items: in ~/fastenough_wt_release, no commits of their own.
