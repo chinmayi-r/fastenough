@@ -55,6 +55,8 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
 - 12:02 Full test suite on della-release-prep at 9d377aa: 498 passed in 958 s, 0 failed (488 before plus the new alarm, people, timed, wind and glass plan-against-room tests; log /scratch/.../dec18/release_suite/full_suite_9d377aa.log).
 - 11:56 to 12:00 Rooms 50-99 at limit 200000, side by side with the stored limit-20000 rows (planner minus reflex rule, 95 % paired interval): alarm +0.2292 [+0.1837, +0.2778] to +0.2311 [+0.1861, +0.2786] (one room, 66, changed; 2 rooms had been cut off); flood +0.3153 [+0.2702, +0.3649] both, no room changed; wind +0.1207 [+0.0167, +0.2149] both, no room changed, 11 zeros stay; people +0.2042 [+0.1472, +0.2622] both, no room changed although 14 rooms had hit the 20000 cap. No verdict changes. Cheat planner: alarm 0.9492 to 0.9507, flood 0.9399 both, wind 0.8957 both. Glass still running. Files `board_planners_v3/<task>_{careful,known}_rooms_50_limit_200000.csv`; the 20000 rows stay. Combo 3D rows: 50 of 50 equal the grid version (0.5773), filed on della-planner-more.
 
+- 12:06 Glass rooms 50-99 at limit 200000: planner +0.3487 [+0.2496, +0.4360] at both limits, no room changed (15 rooms had hit the 20000 cap), the five zero rooms stay; cheat planner 0.9608 to 0.9652. All ten reruns filed in `board_planners_v3/*_rooms_50_limit_200000.csv`. Verdict over the five tasks: no lead changes by more than 0.002; wind stays at 0.12 on rooms 50-99.
+
 ## Running (launched 10:12)
 - Eight subagents (copies of Claude), one per item, two writers never in the same files:
   wind, glass, alarm, people (a person to bring out), timed items: in ~/fastenough_wt_release, no commits of their own.
