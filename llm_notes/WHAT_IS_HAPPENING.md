@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 09:47 (Eastern time).
+Last updated: Fri Dec 18 2026, 09:51 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Fri Dec 18 2026, 09:47 (Eastern time).
 
 ## Right now
 
+- **Dec 18 09:51: flood brought up to fire by its helper; I checked its three result files.** Flood now has 21 of 24 lines fully there.
+  - Planner in the 3D room, rooms 0 to 49: 0.88, equal to the grid version in 50 of 50 rooms.
+  - Planner made to wait, fixed planner: 0.81 at 0.5 s, 0.67 at 1 s, 0.58 at 2 s (level with the reflex rule, 0.59), 0.32 at 3 s, 0.21 at 5 s.
+  - Plan against room: 0 differences on 10 more flood rooms; a new test holds rooms 5 and 10.
+  - Does the water matter: the same planner on plain fire scores 0.94 (lead 0.34); on flood 0.88 (lead 0.29). The water costs the planner 0.065 and changes its play in 49 of 50 rooms, but it does not add to the lead.
+  - New files in `release-prep` are not committed yet (the wind and glass helpers are still working there).
 - **Dec 18 09:47: correction on Della. It needs no GitHub token to get code.** Your words: "della in git the token said it was never used. i think you always just pulled from public no?" You are right. The repository is public and can be read with no login (I checked). A token would only let Della send files back, which it never has.
   - So Della needs two things only: the release branch on GitHub (your word, it is a public repository), and the Della chat reachable.
 - **Dec 18 09:47: "Marked strips" for the three maze tasks too. A helper is building them in the 3D room.**
