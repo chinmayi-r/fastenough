@@ -26,6 +26,11 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
 - 09:53 connectivity check answered. 09:57 fetched origin; three worktrees made.
 - 10:09 full test suite on release-prep 50d5557: 488 passed in 811 s (13.5 min), 0 failed. (The laptop counted 289 at cd45073 because it ran one folder; pytest here collected the whole tree.)
 
+## Cross-check from the laptop (10:17)
+- The laptop finished wind and most of glass while the brief travelled: origin/release-prep is at d4fa322 (0722001 wind, d4fa322 glass).
+  The Della wind and glass helpers now cross-check those rows instead of filing their own; the laptop's two commits will be
+  merged into della-release-prep once the comparison is in. Glass's waiting rows (all 50 rooms) stay a Della deliverable.
+
 ## Running (launched 10:12)
 - Eight subagents (copies of Claude), one per item, two writers never in the same files:
   wind, glass, alarm, people (a person to bring out), timed items: in ~/fastenough_wt_release, no commits of their own.
