@@ -17,7 +17,7 @@ Last updated: Fri Dec 18 2026, 05:14 (Eastern time).
 
 - **Dec 18 05:14: the README is on hold, the failing test is fixed.**
   - Your words: "no readme until we can write a readme with no incomplete notes". The two drafts are kept and not used. The tracker (`paper/release_check/RELEASE_TRACKER.md`) lists what has to be true first.
-  - Your words: "what is failing? move the test". The design folder used a file from the research folder. The grid room's small runner and its test moved to the research folder. Commit 52f6917 on the local branch `release-prep`, not pushed. The layer check passes. The 11 moved tests were not played (laptop on battery).
+  - Your words: "what is failing? move the test". The design folder used a file from the research folder. The grid room's small runner and its test moved to the research folder. Commit 52f6917 on the local branch `release-prep`, not pushed. The layer check passes. The 11 moved tests were played at 05:17 on your words "Run them now": 13 passed with the layer check.
   - Both teaching pages corrected after your questions: the robot stops one square beside an item, who writes the menu, what the walk does when fire closes the way, and the base fire room's random score (0.05 on rooms 0 to 99).
 - **Dec 18 03:45: release work started, two more teaching pages made.** On your words "ok get started on git release. no lisense yet."
   - A local branch `release-prep` in the folder `G:\iw-thinking-fast\release-prep` now holds all 15 tasks (the Dec 7 joined copy plus your branch since then). Three clashes, all in note files. Not pushed. Grid-task tests: 182 pass, 1 fails (the layer check; it already failed in the Dec 7 joined copy).
