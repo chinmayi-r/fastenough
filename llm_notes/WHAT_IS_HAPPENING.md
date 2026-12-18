@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 08:55 (Eastern time).
+Last updated: Fri Dec 18 2026, 09:01 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,13 @@ Last updated: Fri Dec 18 2026, 08:55 (Eastern time).
 
 ## Right now
 
+- **Dec 18 09:01: the fire room's planner is corrected too, rooms 50 to 99 are scored, and the cut-off is measured.** On your words "fix fire's planner in planner.py, then next task" and "if less, do till fire". Local branch `release-prep`, not pushed. Laptop on mains, no model. ("Cheat planner" is your name for the planner told the future.)
+  - **Wind does not pass on rooms 50 to 99.** Planner 0.648, reflex rule 0.528, lead 0.121 (interval 0.011 to 0.222). 11 rooms at 0.00. With the old counting it is 0.664 there, so the fix is not the cause. On rooms 0 to 49 the lead was 0.285.
+  - The other four on rooms 50 to 99, lead with its interval: flood 0.315 (0.268 to 0.366); alarm 0.229 (0.182 to 0.279); person 0.204 (0.147 to 0.262); glass 0.349 (0.250 to 0.441).
+  - Fire room's planner: `gate.py` untouched. Given the real fire it now counts every command as the room plays it (86 commands, 0 differences; 58 of 85 before). Scores hardly move: rooms 0 to 49, 0.816 before and 0.817 now; rooms 50 to 99, 0.888 and 0.880. Grid version and simulator agree in 100 of 100 rooms.
+  - Cut-off: the 78 rooms with a plan cut off at 20,000 search steps were played again at 200,000. No plan is cut off any more. Means move by 0.006 at most, except the glass planner (0.901 to 0.920).
+  - Oracle fix checked on alarm rooms 1 and 2: same scores, 14 and 17 decisions in place of 60.
+  - Open, yours: what to do about wind on rooms 50 to 99.
 - **Dec 18 08:55: the 3D helper's report. No 3D room is built: each of the four grid tasks needs a choice of yours first.**
   - Report: `G:\iw-thinking-fast\grid-tasks-3d\llm_notes\GRID_TASKS_IN_3D.md`. Branch `grid-tasks-3d`, local, five commits.
   - The one cause: a grid square is walked in 4 ticks, which is 0.2 m at the 3D room's speed, and the robot's base is 0.51 m by 0.55 m. The mazes would need a floor of 4.7 by 3.4 m at the least; the lab floor is 3.2 by 3.0 m. The cart and the walking people are moving bodies the 3D room does not have yet.
