@@ -16,25 +16,23 @@ is the simulator's, measured there on Dec 1 (A124): the base is 0.55 m deep. Unt
 base's centre had left the doorway's cells, so it shut on the back half of a robot walking out and held it for the
 rest of the episode. Liane's fix (a5bc393) makes the door wait for the whole base, so on this code the rule never
 fires in play; it stays because it is what the simulator does to a base that touches the shut door.
-Room(trap=False) leaves it out. test_rooms_grid.py holds a Room to the simulator's stored rows.
+Room(trap=False) leaves it out.
 
-Run:  python -m fastenough.design.rooms_grid --task alarm --agents random reflex reflex_alarm --rooms 50 --out alarm.csv
+This file is the room only. Playing a named agent on it needs the agents, and those are in the research layer, so
+the runner and the test that holds a Room to the simulator's stored rows are there:
+fastenough/research/fire/rooms_play.py and fastenough/research/fire/tests/test_rooms_grid.py.
 """
 
 from __future__ import annotations
 
-import argparse
-import csv
-from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
 from pybullet_helpers.geometry import SE2Pose
 
-from fastenough.research.fire import run_tasks
 from fastenough.tasks.fire import gate
 from fastenough.tasks.fire.alarm import Alarm
-from fastenough.tasks.fire.env import TASKS, ObjectCentricFireLab3DEnv, level_config
+from fastenough.tasks.fire.env import ObjectCentricFireLab3DEnv, level_config
 from fastenough.tasks.fire.extinguisher import Extinguisher
 from fastenough.tasks.fire.fire import BLOCKED, FireGrid
 from fastenough.tasks.fire.flood import Flood
@@ -121,37 +119,7 @@ class Room(ObjectCentricFireLab3DEnv, Point):
         """Nothing to shut."""
 
 
-def play(task: str, room: int, agent: str, world: tuple | None = None) -> dict:
-    """One episode of a run_tasks agent on the board. Returns run_tasks.play's row."""
-    env, skills = world or make(task)
-    return run_tasks.play(env, skills, task, room, agent)
-
-
 def make(task: str, **kwargs) -> tuple:
     env = Room(task, **kwargs)
     env.reset(seed=0)
     return env, Skills(env)
-
-
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--task", default="fire", choices=[t for t in TASKS if t != "timed"])
-    ap.add_argument("--agents", nargs="+", default=["random", "reflex"])
-    ap.add_argument("--first", type=int, default=0)
-    ap.add_argument("--rooms", type=int, default=50)
-    ap.add_argument("--out", required=True)
-    args = ap.parse_args(argv)
-    world = make(args.task)
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=run_tasks.COLUMNS)
-        writer.writeheader()
-        for room in range(args.first, args.first + args.rooms):
-            for agent in args.agents:
-                writer.writerow({"setting": "board", **play(args.task, room, agent, world)})
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

@@ -10,10 +10,11 @@ from pathlib import Path
 import pytest
 
 from fastenough.design import rooms_grid, rooms_planner
+from fastenough.research.fire import rooms_play
 from fastenough.research.fire.run_tasks import VARIANT
 from fastenough.tasks.fire import planner as fire_planner
 
-STORED = Path(__file__).resolve().parents[1] / "research" / "fire" / "results" / "tasks" / "all_tasks_rooms_0"
+STORED = Path(__file__).resolve().parents[1] / "results" / "tasks" / "all_tasks_rooms_0"
 
 
 def stored(task: str, rooms: range) -> dict:
@@ -31,7 +32,7 @@ def test_the_board_plays_the_simulators_episodes(task):
     for room in rooms:
         for agent in ("random", "reflex", VARIANT[task]):
             if (room, agent) in want:
-                row, sim = rooms_grid.play(task, room, agent, world), want[room, agent]
+                row, sim = rooms_play.play(task, room, agent, world), want[room, agent]
                 assert (row["score"], row["ticks"], row["health"], row["commands"]) == (
                     float(sim["score"]), int(sim["ticks"]), float(sim["health"]), int(sim["commands"])), (task, room, agent)
 
@@ -40,10 +41,10 @@ def test_the_door_waits_for_the_whole_base():
     """Alarm room 36. Until Dec 2 the door shut on the back of the reflex as it walked out of the doorway, held it, and
     the run ended on 0.2667 (A124). With Liane's fix the door waits for the whole base and the same reflex banks
     0.8333, with the board's hold rule in or out."""
-    assert rooms_grid.play("alarm", 36, "reflex")["score"] == 0.8333
+    assert rooms_play.play("alarm", 36, "reflex")["score"] == 0.8333
     free = rooms_grid.Room("alarm", trap=False)
     free.reset(seed=0)
-    assert rooms_grid.play("alarm", 36, "reflex", (free, rooms_grid.Skills(free)))["score"] == 0.8333
+    assert rooms_play.play("alarm", 36, "reflex", (free, rooms_grid.Skills(free)))["score"] == 0.8333
 
 
 def test_a_slowed_step_takes_the_ticks_the_planner_counts():
