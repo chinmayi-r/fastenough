@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 09:38 (Eastern time).
+Last updated: Fri Dec 18 2026, 09:41 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Fri Dec 18 2026, 09:38 (Eastern time).
 
 ## Right now
 
+- **Dec 18 09:41: your decisions. Marked strip for the falling object; the timed task may stay predictable.**
+  - "A marked strip is fine" and "create those r3d rooms, then make subagents to get it up to fire level too". The 3D helper is building the falling object's 3D room now (branch `grid-tasks-3d`, local). Helpers to bring it up to fire come after the room exists.
+  - The maze, people walking and the hidden room are not started: they wait on where the maze goes.
+  - Timed task: "ig its fine to have a task thats a bit more predictable". You asked whether bake and ferment can be made more distinct. Options put to you; nothing changed.
+  - Della: three things are needed first (a new token placed by you, the release branch on GitHub on your word, the Della chat connected).
 - **Dec 18 09:38: three helpers started to bring wind, glass and flood up to fire.** Your words: "wind glass flood get it to the level of fire, seperate subagents pls".
   - Each one: the planner in the 3D room on rooms 0 to 49 and compared with the grid version room by room; the planner made to wait, with the fixed planner; a new test that the plan counts as the room does; and one question of its own (wind: why 11 fresh rooms score 0.00; glass: its 0.00 rooms; flood: does the water change anything for a planner).
   - They work in `release-prep`, make new files only, and do not commit. Laptop on mains. No setting is to be tried on rooms 50 to 99.
