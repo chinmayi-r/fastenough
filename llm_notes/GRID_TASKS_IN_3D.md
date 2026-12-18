@@ -218,7 +218,7 @@ llm_notes/
 - The folder name `fastenough/tasks/grid3d/`.
 - The base is taken as a box of $0.51 \times 0.55$ m that does not turn (the size measured in the simulator; `env.py:251` has $0.26$ and $0.275$ for the door).
 - A thin wall is drawn on the middle line of its square, joined to the next wall square. Another drawing of thin walls (on the edges between squares) would give other floor sizes.
-- "The floor a board needs" counts wall squares on the rim. With the fence as the outer wall the rim could be left out, and each maze would be $1.2$ m shorter each way at $0.6$ m. It still would not fit the lab floor.
+- "The floor a board needs" counts wall squares on the rim. With the fence as the outer wall the rim could be left out. At $0.6$ m each maze would then be $0.6$ m narrower and $1.2$ m shorter (the smallest, one_ring, $6.6 \times 4.2$ m). It still would not fit the lab floor.
 - Rows are counted from the top and y grows upward, so a drawing is not mirrored on the floor.
 - The three probes of section 9 were scratch scripts and were not kept. The two simulator tests repeat the two that matter.
 - The pick of the falling object as the first task (section 10) is a proposal. Nothing was built on it.
