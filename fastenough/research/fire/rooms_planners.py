@@ -2,7 +2,8 @@
 
 For the alarm, glass, wind, flood and people tasks, fire, and the composed tasks burst (a flood the robot is not told
 about until the pipe bursts), lockdown (an alarm it is not told about until it sounds, in half the rooms) and combo
-(alarm, glass and people at once). At every decision the room is written as tables, the
+(alarm, glass and people at once), and the extinguisher (its sprays are in the search: rooms_planner.sprayed). At every
+decision the room is written as tables, the
 best plan on them is found, and its first command is done. Then it is all done again, as the fire planner was played
 (fastenough.tasks.fire.planner) and the timed one (timed_planners.py).
 
@@ -29,7 +30,7 @@ from fastenough.design.rooms_grid import Room
 from fastenough.tasks.fire.interface import Session
 from fastenough.tasks.fire.skills import Skills
 
-TASKS = ("fire", "alarm", "glass", "wind", "flood", "people", "burst", "lockdown", "combo")
+TASKS = ("fire", "alarm", "glass", "wind", "flood", "people", "burst", "lockdown", "combo", "extinguisher")
 COLUMNS = ["task", "room", "agent", "charge", "world", "score", "ticks", "health", "commands", "think_mean", "think_max",
            "steps_max", "capped", "seconds"]
 
@@ -40,7 +41,7 @@ def run(skills: Skills, tables: tuple | None = None, charge: int = 0, caution: f
     session, log = Session(skills), []
     while not skills.over:
         began = time.perf_counter()
-        seen = rp.seen_true(skills, tables) if tables is not None else rp.seen_now(skills, caution, alarm)
+        seen = rp.seen_true(skills, rp.true_now(skills, tables), caution) if tables is not None else rp.seen_now(skills, caution, alarm)
         state = rp.state_of(skills)
         start = rp.stand(seen, state, charge) if charge else state
         _, commands, steps = rp.plan(seen, start, limit)
@@ -77,7 +78,8 @@ def follow(session: Session, seen, start, command: tuple):
         if not result.done:
             return result
     name = command[0]
-    return session.do(("pick", command[1]) if name == "get" else ("drop",) if name == "home" else ("sweep", command[1]))
+    return session.do(("pick", command[1]) if name == "get" else ("drop",) if name == "home" else ("take",) if name == "take"
+                      else ("spray", command[1]) if name == "spray" else ("sweep", command[1]))
 
 
 def play(env, skills: Skills, task: str, room: int, agent: str, charge: int = 0, spare: Room | None = None, **how) -> dict:
