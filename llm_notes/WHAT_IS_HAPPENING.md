@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 11:55 (Eastern time).
+Last updated: Fri Dec 18 2026, 12:12 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,16 @@ Last updated: Fri Dec 18 2026, 11:55 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 18 12:12: fourteen of fifteen tasks are on the checklist page; the extinguisher's rows are still running on Della.**
+  - Lines fully there, of 24 (Della's entries, read by me, not re-run): burst 23, combo 22, lockdown 21, falling object 17, hidden room 16, maze 15, people walking 14. Before today's entries: timed 22, person 22, alarm 22, glass 22, fire 21, flood 21, wind 20.
+  - Rooms 50 to 99 at limit 200,000 are done for alarm, flood, wind, person, glass: no verdict changed. Wind still fails there (lead 0.12, the 11 zero rooms stay).
+  - The planner now covers burst, lockdown, combo and the extinguisher. Leads on rooms 0 to 49 / 50 to 99: burst 0.33 / 0.31, lockdown 0.33 / 0.29, combo 0.25 / 0.26, extinguisher 0.35 / 0.30. Four choices in them were made without you (Della's A138, A139 on its branch).
+  - The four grid tasks exist in the 3D room and equal their grid versions row by row (falling object 350 of 350, the other three 250 of 250 each).
+  - Under the 0.15 mark: maze at the cart speed it was designed at (0.05 on rooms 0 to 49, 0.10 on 50 to 99; 0.24 at cart 5), people walking (0.12 on both halves), wind on rooms 50 to 99 (0.12). The falling object reaches 0.15 against one of its two simple rules only. These wait on you.
+  - Asked of Della at 12:11, all free: waiting rows for the hidden room and people walking, maze at cart 5 on rooms 50 to 99, search-step counts for the four grid tasks, and a draft on paper only of a model text and menu for those four.
+  - A doc for the collaborator is made (the checklist with no adviser wording): https://claude.ai/artifact/L9evJC2WL4hfYJWPWu22YA . The checklist page itself was reworded the same way at 12:10, because it is shared by link.
+  - Della's work is on its own branches (`della-release-prep`, `della-planner-more`, `della-grid-tasks-3d`, `della-maze-tasks-3d`), not on GitHub.
 
 - **Dec 18 11:55: Della's entries for timed items and fire are on the checklist page.**
   - Timed items 22 of 24. New problem found: its text for a language model still has two sentences about fire and "F fire" in the map key, in a room with no fire. Not changed; yours to decide, like the glass wording.
