@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 08:33 (Eastern time).
+Last updated: Fri Dec 18 2026, 08:39 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,10 @@ Last updated: Fri Dec 18 2026, 08:33 (Eastern time).
 
 ## Right now
 
+- **Dec 18 08:39: alarm's planner run in the 3D room; four helpers started on your word.**
+  - Your yes: "Yes, trial first". 3-room trial: 10 seconds. Then rooms 0 to 49 in the 3D room, laptop on mains, 1.5 minutes: planner 0.80, equal to the grid version in 50 of 50 rooms (score, ticks, health, commands). Lead 0.28 (0.22 to 0.34). Rows in `G:\iw-thinking-fast\paper\_work\dec18\alarm_sim\`, not in the repository yet. Run from a clean copy of commit ac91c3d (`G:\iw-thinking-fast\run-ac91c3d`).
+  - Your words: "3 subagents to go over 4 5 6 each pls" (glass, wind, flood on the checklist) and "also another agent to build 3d fot the 12 13 14 15 left". All four are running. The 3D one works in its own copy, `G:\iw-thinking-fast\grid-tasks-3d` (branch `grid-tasks-3d`, local). It writes a fit report first and builds only what needs no rule change; rule changes come to you.
+  - Timed task, your question why it is so predictable: on Nov 30 nine other settings were tried on the grid version (`results/tasks/timed_settings_board.txt`). Wilder clocks raised the cost of not knowing from 0.07 to 0.10. None was adopted. Bake and ferment have the same three-part curve with different lengths; the one rule that differs (ferment keeps running in the bag) does not show on the slide.
 - **Dec 18 08:33: `gate.py` opened for the two counting slips.** Your words: "ok do the gate too." Passed to the fix session: only those two rules may change there, and the commit with the last unchanged file is to be written down so the Nov 22 to 23 numbers can be remade.
   - Alarm against fire: behind on three lines (planner on rooms 50 to 99, being run; planner never run in the 3D room; the waiting planner is only level with the reflex rule at 2 seconds). Level on one (no person has played either). Ahead on one (its planner already counts as the room does).
 - **Dec 18 08:30: the fix session's work checked; "do till fire" sent on; the alarm task gone over.**
