@@ -15,6 +15,8 @@ Last updated: Fri Dec 18 2026, 09:47 (Eastern time).
 
 ## Right now
 
+- **Dec 18 09:47: correction on Della. It needs no GitHub token to get code.** Your words: "della in git the token said it was never used. i think you always just pulled from public no?" You are right. The repository is public and can be read with no login (I checked). A token would only let Della send files back, which it never has.
+  - So Della needs two things only: the release branch on GitHub (your word, it is a public repository), and the Della chat reachable.
 - **Dec 18 09:47: "Marked strips" for the three maze tasks too. A helper is building them in the 3D room.**
   - Maze first, then the hidden room, then people walking, on the local branch `maze-tasks-3d` (folder `G:\iw-thinking-fast\maze-tasks-3d`). The falling object is being built beside it on `grid-tasks-3d`. The two branches are joined later.
   - What your choice means: squares stay 0.2 m, shelves are marked strips with no body, the stored rooms and scores stand. The cart and the people are boxes the room moves; contact is judged by squares as on the grid; bodies may overlap in the picture.
