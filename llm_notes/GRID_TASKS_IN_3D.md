@@ -255,15 +255,20 @@ stored scores are exactly as they were (`fastenough/design/results/maze_rooms_10
   or with `--simulator` in the 3D room, and `--compare` holding two row files equal on score, ticks, caught (contacts for
   people walking) and every command. `cupboard_3d` and `people_3d` refuse rooms 100 to 199 (never played); `maze_3d` refuses
   150 to 199 (100 to 149 are the stored measured rooms).
-- Tests: `fastenough/tasks/maze/tests/` (5 files, 20 tests, 14 of them in the simulator) and `fastenough/design/test_maze_3d.py`,
-  `test_cupboard_3d.py`, `test_people_3d.py` (15 tests): the tick rules against the grid version command by command with every
+- Tests: `fastenough/tasks/maze/tests/` (5 files, 19 tests, 11 of them in the simulator) and `fastenough/design/test_maze_3d.py`,
+  `test_cupboard_3d.py`, `test_people_3d.py` (16 tests, 3 in the simulator): the tick rules against the grid version command by command with every
   player on rooms 0 to 2 under several settings, and the 3-room check in the simulator (`-k "not simulator"` skips it).
 
 **Numbers.** 3-room check (rooms 0 to 2, both worlds): maze 15 of 15 rows equal (random, reflex rule, planner, fast cart rule,
 cheat planner), hidden room 10 of 10, people walking 10 of 10, on score, ticks, caught and the whole command list.
-50-room check (rooms 0 to 49, both worlds, rows in `fastenough/design/results/maze_3d/`): see the files' names there and
-`llm_notes/checklist/maze.txt`, `cupboard.txt`, `people_walking.txt` for the counts. A run of 500 ticks takes about 3 s in the
-simulator on della-vis1; a 50-room run of five players about 30 minutes with the planner.
+50-room check (rooms 0 to 49, five players, both worlds, rows in `fastenough/design/results/maze_3d/`): maze at cart 6, 250 of 250
+rows equal; maze at cart 5, 250 of 250; hidden room, 250 of 250; people walking, 250 of 250 (`--compare` of each `*_board_rooms_0.csv`
+with its `*_sim_rooms_0.csv`). Means on rooms 0 to 49, grid version (the 3D room gives the same): maze cart 6 random 0.005, reflex
+rule 0.758, planner 0.812, fast cart rule 0.763, cheat planner 0.834; hidden room 0.000, 0.301, short rule 0.278, 0.532, 0.718;
+people walking 0.029, 0.694, 0.711, 0.817, 0.871. The planner's lead over the reflex rule with its 95 % interval, and rooms 50 to
+99, are in `llm_notes/checklist/maze.txt`, `cupboard.txt`, `people_walking.txt`. The simulator spent 806 s (maze), 810 s (hidden
+room) and 912 s (people walking) stepping 250 runs each: about 3 s a run of 500 ticks on della-vis1; a 50-room run of five
+players took 20 to 30 minutes with the planner.
 
 ### Decided without CR, to review
 - Folder `fastenough/tasks/maze/` holds all three tasks (the hidden room and people walking are the maze's room); file names
