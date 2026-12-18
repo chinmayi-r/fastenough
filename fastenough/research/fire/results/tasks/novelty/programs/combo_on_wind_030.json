@@ -1,0 +1,244 @@
+{
+ "program": "fastenough/research/fire/results/tasks/compiled_planner/combo_w5/policy_round1.py",
+ "rooms": {
+  "30": {
+   "reflex": 0.0,
+   "score": 0.3378,
+   "ticks": 103,
+   "health": 80.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 1,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 6e-05,
+   "slowest_decision": 7e-05,
+   "commands": [
+    "get 6",
+    "home",
+    "get 1 True glass [illegal: there is no glass in this task]",
+    "get 4",
+    "get 5",
+    "home"
+   ]
+  },
+  "31": {
+   "reflex": 0.037,
+   "score": 0.037,
+   "ticks": 54,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 3,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 6e-05,
+   "slowest_decision": 9e-05,
+   "commands": [
+    "get 5 [no route]",
+    "get 5 True glass [illegal: there is no glass in this task]",
+    "get 6 True glass [illegal: there is no glass in this task]",
+    "get 4",
+    "get 0 True glass [illegal: there is no glass in this task]",
+    "home"
+   ]
+  },
+  "32": {
+   "reflex": 0.88,
+   "score": 0.88,
+   "ticks": 362,
+   "health": 100.0,
+   "died": false,
+   "decisions": 9,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 5e-05,
+   "slowest_decision": 7e-05,
+   "commands": [
+    "get 1",
+    "get 0",
+    "get 2",
+    "get 5",
+    "get 7",
+    "get 6",
+    "home",
+    "get 4",
+    "home"
+   ]
+  },
+  "33": {
+   "reflex": 0.8065,
+   "score": 0.9032,
+   "ticks": 246,
+   "health": 100.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 6e-05,
+   "slowest_decision": 8e-05,
+   "commands": [
+    "get 6",
+    "home",
+    "get 4",
+    "get 1",
+    "get 2",
+    "get 5",
+    "home"
+   ]
+  },
+  "34": {
+   "reflex": 0.9259,
+   "score": 0.9259,
+   "ticks": 175,
+   "health": 100.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 6e-05,
+   "slowest_decision": 7e-05,
+   "commands": [
+    "get 7",
+    "get 2",
+    "get 1",
+    "get 0",
+    "get 4",
+    "get 5",
+    "home"
+   ]
+  },
+  "35": {
+   "reflex": 0.8929,
+   "score": 1.0,
+   "ticks": 260,
+   "health": 100.0,
+   "died": false,
+   "decisions": 10,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 6e-05,
+   "slowest_decision": 8e-05,
+   "commands": [
+    "get 3",
+    "home",
+    "get 0",
+    "get 5",
+    "get 6",
+    "get 2",
+    "get 4",
+    "get 1",
+    "get 7",
+    "home"
+   ]
+  },
+  "36": {
+   "reflex": 0.8333,
+   "score": 0.5667,
+   "ticks": 186,
+   "health": 100.0,
+   "died": false,
+   "decisions": 9,
+   "illegal": 1,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 6e-05,
+   "slowest_decision": 0.0001,
+   "commands": [
+    "get 1",
+    "home",
+    "get 3",
+    "get 2",
+    "home",
+    "get 4 [no route]",
+    "get 4 True glass [illegal: there is no glass in this task]",
+    "get 5",
+    "home"
+   ]
+  },
+  "37": {
+   "reflex": 0.0,
+   "score": 0.4444,
+   "ticks": 121,
+   "health": 100.0,
+   "died": false,
+   "decisions": 5,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 7e-05,
+   "slowest_decision": 8e-05,
+   "commands": [
+    "get 2",
+    "get 6",
+    "get 1",
+    "home",
+    "get 3 [no route]"
+   ]
+  },
+  "38": {
+   "reflex": 0.7086,
+   "score": 0.7619,
+   "ticks": 131,
+   "health": 100.0,
+   "died": false,
+   "decisions": 5,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 6e-05,
+   "slowest_decision": 7e-05,
+   "commands": [
+    "get 4",
+    "get 7",
+    "get 1",
+    "get 0",
+    "home"
+   ]
+  },
+  "39": {
+   "reflex": 0.3793,
+   "score": 0.3793,
+   "ticks": 127,
+   "health": 100.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 1,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 7e-05,
+   "slowest_decision": 8e-05,
+   "commands": [
+    "get 4",
+    "home",
+    "get 6 [no route]",
+    "get 6 True glass [illegal: there is no glass in this task]",
+    "get 3",
+    "get 5",
+    "home"
+   ]
+  }
+ },
+ "n": 10,
+ "mean": 0.6236,
+ "deaths": 0,
+ "illegal": 6,
+ "raised": 0,
+ "seconds_per_decision": 6e-05,
+ "slowest_decision": 0.0001,
+ "reflex_mean": 0.5464,
+ "gap_to_reflex": 0.0773,
+ "gap_interval": [
+  -0.0312,
+  0.1946
+ ],
+ "ahead_level_behind": [
+  5,
+  4,
+  1
+ ]
+}

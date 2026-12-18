@@ -1,0 +1,10 @@
+fire fastenough/research/fire/results/tasks/compiled_planner/fire_w5/policy_round1.py
+alarm fastenough/research/fire/results/tasks/compiled_planner/alarm/policy_round2.py
+glass fastenough/research/fire/results/tasks/compiled_planner/glass/policy_round2.py
+wind fastenough/research/fire/results/tasks/compiled_planner/wind/policy_round1.py
+flood fastenough/research/fire/results/tasks/compiled_planner/flood/policy_round2.py
+people fastenough/research/fire/results/tasks/compiled_planner/people/policy_round2.py
+extinguisher fastenough/research/fire/results/tasks/compiled_planner/extinguisher/policy_round1.py
+combo fastenough/research/fire/results/tasks/compiled_planner/combo_w5/policy_round1.py
+burst fastenough/research/fire/results/tasks/compiled_planner/burst/policy_round1.py
+lockdown fastenough/research/fire/results/tasks/compiled_planner/lockdown_w4/policy_round1.py

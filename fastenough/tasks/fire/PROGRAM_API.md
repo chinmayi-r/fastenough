@@ -150,3 +150,23 @@ No new key. **combo** is the alarm, the glass and the people at once: `obs["task
 until a pipe bursts at a tick you are not told (between 100 and 300). Until then `obs["task"]` is "fire",
 `obs["flood"]` is None and no item has `in_water`, exactly as in the fire task. From the burst on, `obs["flood"]`
 and `in_water` appear as in the flood task (section 7), with the leak where the pipe burst.
+
+## 9. Version 4: the lock tasks (fastenough/research/fire/TASKS.md section 16)
+
+Tasks `lock`, `lock_n25`, `lock_n50`, `lock_n100`. The fire task, but the doorway in the partition is shut from the
+start: items beyond it (rows below `obs["lock"]["partition_row"]`) cannot be reached until the door opens.
+
+- `obs["lock"]`: `locked`, `keypad` [i, j], `shown` (a number from 0 to 9 on the keypad), `rule` (a sentence),
+  `attempts_left`, `entry_ticks`, `penalty_ticks`, `digits` [0..9], `busy` (None, "code" or "lockout"), `busy_left`,
+  `fire_start` [i, j] (the cell where the fire started), `robot_start` [i, j], `partition_row`, `door_cells`,
+  `cells_away` (to the keypad, by a fire-free route; None if none). `obs["lock"]` is None in the other tasks.
+- The code is one digit: the last digit of `shown` plus the number the `rule` sentence describes, computed from the
+  room at the start (item cells and starting values, `fire_start`, `robot_start`, `partition_row`). "Beyond the
+  partition" means rows below `partition_row`; "the robot's side" means rows above it. Columns are the first
+  coordinate, rows the second.
+- Command `("code", d)`: walk next to the keypad (its cell or one next to it) and enter digit d, `entry_ticks` ticks.
+  Right: the door opens for good (done = True). Wrong: the keypad blocks for `penalty_ticks` ticks and one attempt
+  is used (done = False, reason "wrong code"). With no attempts left the door stays shut. `("code", d, True)` may
+  cross fire.
+- The rule sentences come from a fixed set of kinds. The tasks differ only in how often a test room's sentence is of
+  a kind that never appears in training rooms 100-119: never (`lock`), a quarter, half, or always (`lock_n100`).

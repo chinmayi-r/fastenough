@@ -857,3 +857,104 @@ writes 4-5). Writer cost 36 dollars.
 - So Tom's question has a two-part answer here: learning *what to do* has the higher mean and the higher risk;
   learning *when to think* is safe and small. With five writes and a check on held-out rooms, picking the best
   rewrite (+0.15 fire, +0.09 burst on new rooms) beats any router.
+
+## 14. Plan (Dec 18): a program or instructions? (for the paper; not run yet)
+
+### Why
+
+The closest published work, "The World Won't Wait" (Pan et al., arXiv 2610.20665, Oct 2026), also prepares ahead:
+a slow teacher studies games and writes **natural-language instructions** for a fast student model, which then plays
+live. Ours writes a **program** that calls no model during the episode. A reviewer will ask: is the program better than
+instructions written from the same material? This experiment answers it on our clock. If the program wins, it is the
+paper's clearest difference from Pan et al.; if instructions to a fast model win, that is a finding too.
+
+### What stays the same as the programs (so the comparison is fair)
+
+- The material: the planner's games on training rooms 100-109 (`results/tasks/planner_games/<task>`), rendered by
+  `compile.render_game`, the same 25 decisions a game.
+- The writer: Opus 5.5, same effort and token limit, 2 rounds. Round 2 sees round 1's validation scores per room, as
+  `compile.py` does.
+- Validation rooms 110-119 choose the round and the best of 5 writes; test rooms 0-49 (rooms 50-99 for the chosen
+  write only).
+- Tasks: fire, combo, burst, lockdown (the four with 5 program writes already, section 13).
+
+### What changes
+
+- **Writer prompt** (`compile.build_prompt`, new `--output instructions`): the last section asks for a playbook of at
+  most 400 words: rules a model choosing one option per call should follow, in a ```text block. No API doc or example
+  program (the reader never calls the API); the room text as the live model sees it is kept.
+- **Player** (`model_agents.model_every_command`): the playbook is appended to `ASK` ("...\n\nRules from an expert:\n"
+  + playbook). Nothing else changes: same text, same menu, same clock.
+
+### Conditions (score on rooms 0-49, paired gaps, bootstrap 95%)
+
+| player | instructions | seconds charged per call |
+|---|---|---|
+| program, best of 5 on validation (section 13) | (is the program) | 0 (about 1 ms) |
+| Opus 5.5 | none (section 13, have) | 0, 0.5, 1.5, 3, real clock |
+| Opus 5.5 | best of 5 playbooks | 0, 0.5, 1.5, 3, real clock |
+| Haiku 5.5 (the fast student) | none | 0, 0.5, real clock |
+| Haiku 5.5 | best of 5 playbooks | 0, 0.5, real clock |
+
+Opus at 0 s with a playbook is the upper bound of "instructions": if it does not beat the program even with free
+thinking, instructions cannot win once time costs. Haiku on the real clock is Pan et al.'s setting (a fast student).
+
+### Questions it answers
+
+1. Do instructions help a live model at all here (Opus/Haiku, with vs. without, same seconds)?
+2. Program vs. best instructions, at each seconds-per-call and on the real clock: where is the crossover now?
+3. Are playbooks as variable across writes as programs (sd over 5 writes)?
+
+### Cost and time (estimate)
+
+Writer: 4 tasks x 5 writes x 2 rounds, about 25 dollars. Validation: 4 x 5 x 2 rounds x 10 rooms of Opus at 0 s,
+about 50 dollars (Haiku validation is cheap). Test: Opus 4 tasks x 5 settings x 50 rooms about 150-250 dollars (the
+section 12-13 rate was about 0.13 dollars a room), Haiku under 10. In all about 250-350 dollars, 2-3 days on
+della-tridao through Terry's gateway.
+
+### Not in this plan
+
+A Pan-style teacher that plays paused games itself between rounds (TORSI). Our round 2 already rewrites from
+validation outcomes; a closer replica can come later if a reviewer asks.
+
+## 15. Plan (Dec 18): surprises or novelty? (`scripts/novelty_map.sh`; running)
+
+Hypothesis (paper, Discussion): a hidden event does not make live thinking pay, because the response to it can be
+prepared; a new problem does. Sections 12-13 support the first half (lockdown, burst, alarm: the program matches the
+planner, gates gain little). For the second half, rooms 0-49:
+
+- **A. Program matrix.** Each task's chosen program (best validation round of its best write) plays all ten tasks.
+  Novelty of task B for program A = B's own program minus A's program, on B.
+- **B. The planner live.** It chooses every command while the robot stands T = 5, 15, 50 ticks (0.5, 1.5, 5 s), all ten
+  tasks, each with its own base rules. No model.
+- **C. Opus live** on wind, flood, people, extinguisher at 0, 0.5, 1.5, 3 s a call and on the real clock (the other six
+  tasks are section 13's). About 1,000 rooms, roughly 130-200 dollars.
+
+The map: for each pair (A, B) and each seconds-per-call, does a live thinker (Opus or the planner) beat program A on
+B? The hypothesis predicts it does only where novelty is high and thinking is fast.
+
+## 16. The lock tasks (Dec 18; `tasks/fire/lock.py`, `scripts/lock_experiment.sh`; running)
+
+Made to test the second half of section 15's hypothesis with a knob instead of an accident (glass). The doorway is
+shut from the start; items beyond the partition (about half the value on average, rooms 0-99) need a one-digit
+code entered at a keypad next to the doorway. The keypad shows a number 0-9; the code is the last digit of that
+number plus what a rule in words gives (computed from the room at reset: item cells and values, the fire's start,
+the robot's start, the partition's row). Two attempts; a wrong digit blocks the keypad 40 ticks (4 s). Codes are
+spread evenly over the ten digits, so a guess opens the door in about one room in five.
+
+Twelve rule kinds: six TRAIN (counts and sums by value, the far side's total, items in columns 0-7, the fire's
+column), six NOVEL (the item nearest the fire, items within 4 steps of the robot's start, row plus column of the most
+valuable item, distinct values, near-minus-far count, sum of the columns of valuable items). The novel kinds use
+words the training rules never show. Training rooms 100-119 draw TRAIN only. Test rooms draw NOVEL with chance 0,
+0.25, 0.5, 1 (`lock`, `lock_n25`, `lock_n50`, `lock_n100`); fire and items are the same room for room.
+
+The planner replays the true room, so it knows every code: it is the teacher with a solver for the training kinds
+(its games are on training rooms only). Room 100: it enters the right code first and scores 0.733 (the reflex 0.20);
+about 3 minutes a room at K=4.
+
+Prediction: the program learned from the planner opens the door when the rule is a TRAIN kind and mostly fails on
+NOVEL ones; live Opus reads both. So the program's score falls with the novel share, Opus's does not, and the
+crossover in seconds per call should rise with it.
+
+API version 4 (`PROGRAM_API.md` section 9): `obs["lock"]`, command `("code", d)`. 266 tests pass (6 new in
+`tasks/fire/tests/test_lock.py`; `test_more_tasks.py` now expects version 4).

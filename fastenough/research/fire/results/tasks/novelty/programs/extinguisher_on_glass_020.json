@@ -1,0 +1,230 @@
+{
+ "program": "fastenough/research/fire/results/tasks/compiled_planner/extinguisher/policy_round1.py",
+ "rooms": {
+  "20": {
+   "reflex": 0.5,
+   "score": 0.5,
+   "ticks": 137,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00089,
+   "slowest_decision": 0.00186,
+   "commands": [
+    "get 4",
+    "get 0",
+    "get 7",
+    "get 6",
+    "home",
+    "get 3 True [no route]"
+   ]
+  },
+  "21": {
+   "reflex": 0.2941,
+   "score": 0.2941,
+   "ticks": 69,
+   "health": 100.0,
+   "died": false,
+   "decisions": 4,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00109,
+   "slowest_decision": 0.00265,
+   "commands": [
+    "get 1",
+    "get 7",
+    "home",
+    "get 5 True [no route]"
+   ]
+  },
+  "22": {
+   "reflex": 0.5882,
+   "score": 0.5882,
+   "ticks": 107,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.0008,
+   "slowest_decision": 0.00175,
+   "commands": [
+    "get 3",
+    "get 1",
+    "get 4",
+    "get 0",
+    "home",
+    "get 6 True [no route]"
+   ]
+  },
+  "23": {
+   "reflex": 0.0909,
+   "score": 0.0909,
+   "ticks": 47,
+   "health": 100.0,
+   "died": false,
+   "decisions": 4,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00112,
+   "slowest_decision": 0.00272,
+   "commands": [
+    "get 4",
+    "get 7",
+    "home",
+    "get 0 True [no route]"
+   ]
+  },
+  "24": {
+   "reflex": 0.4062,
+   "score": 0.4062,
+   "ticks": 73,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00083,
+   "slowest_decision": 0.00208,
+   "commands": [
+    "get 3",
+    "get 5",
+    "get 1",
+    "get 6",
+    "home",
+    "get 7 True [no route]"
+   ]
+  },
+  "25": {
+   "reflex": 0.3824,
+   "score": 0.3824,
+   "ticks": 97,
+   "health": 100.0,
+   "died": false,
+   "decisions": 5,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00089,
+   "slowest_decision": 0.0023,
+   "commands": [
+    "get 6",
+    "get 4",
+    "get 3",
+    "home",
+    "get 1 True [no route]"
+   ]
+  },
+  "26": {
+   "reflex": 0.3103,
+   "score": 0.3103,
+   "ticks": 41,
+   "health": 100.0,
+   "died": false,
+   "decisions": 4,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00114,
+   "slowest_decision": 0.00276,
+   "commands": [
+    "get 4",
+    "get 7",
+    "home",
+    "get 3 True [no route]"
+   ]
+  },
+  "27": {
+   "reflex": 0.2,
+   "score": 0.2,
+   "ticks": 81,
+   "health": 100.0,
+   "died": false,
+   "decisions": 5,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00102,
+   "slowest_decision": 0.00232,
+   "commands": [
+    "get 5",
+    "get 7",
+    "get 3",
+    "home",
+    "get 0 True [no route]"
+   ]
+  },
+  "28": {
+   "reflex": 0.6891,
+   "score": 0.3636,
+   "ticks": 172,
+   "health": 100.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00085,
+   "slowest_decision": 0.00184,
+   "commands": [
+    "get 2",
+    "get 7",
+    "get 5",
+    "home",
+    "get 4",
+    "home",
+    "get 0 True [no route]"
+   ]
+  },
+  "29": {
+   "reflex": 0.4878,
+   "score": 0.5098,
+   "ticks": 150,
+   "health": 48.0,
+   "died": false,
+   "decisions": 10,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 3,
+   "seconds_per_decision": 0.00075,
+   "slowest_decision": 0.00135,
+   "commands": [
+    "get 0",
+    "get 5",
+    "get 6",
+    "get 7",
+    "get 4 [no route]",
+    "home",
+    "get 2 [no route]",
+    "get 4 True",
+    "home [no route]",
+    "home True"
+   ]
+  }
+ },
+ "n": 10,
+ "mean": 0.3646,
+ "deaths": 0,
+ "illegal": 0,
+ "raised": 0,
+ "seconds_per_decision": 0.00094,
+ "slowest_decision": 0.00276,
+ "reflex_mean": 0.3949,
+ "gap_to_reflex": -0.0304,
+ "gap_interval": [
+  -0.0977,
+  0.0066
+ ],
+ "ahead_level_behind": [
+  1,
+  8,
+  1
+ ]
+}

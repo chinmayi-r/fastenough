@@ -41,6 +41,7 @@ class Skills:
         self.fire, self.items = self.inner.fire, self.inner.items
         self.glass, self.alarm = self.inner.glass, self.inner.alarm  # None outside the glass and alarm tasks
         self.wind, self.flood, self.extinguisher = self.inner.wind, self.inner.flood, self.inner.extinguisher  # likewise
+        self.lock = self.inner.lock  # None outside the lock tasks
         self.start()
 
     @property
@@ -334,3 +335,26 @@ class Skills:
         if not walked.done:
             return self._finish(since, False, walked.reason)
         return self._finish(since, self.spray(cell).done, "refused")
+
+    # the lock tasks
+
+    def enter(self, digit: int) -> Result:
+        """Enter one digit from here (the keypad in this cell or one next to it), and stand through the lockout if it
+        is wrong. done = the door is open afterwards."""
+        since, lk = self.ticks, self.lock
+        if lk is None or self.items.job or not lk.start(self.cell(), digit):
+            return self._finish(since, False, "refused")
+        while not self.over and lk.job:
+            self._step()
+        return self._finish(since, not lk.locked, "" if not lk.locked else "wrong code")
+
+    def code(self, digit: int, cross: bool = False, until: float = math.inf) -> Result:
+        """Walk next to the keypad, then enter `digit`."""
+        since, lk = self.ticks, self.lock
+        if lk is None or not lk.locked or lk.attempts <= 0:
+            return self._finish(since, False, "refused")
+        walked = self.walk(lk.in_reach, cross, until)
+        if not walked.done:
+            return self._finish(since, False, walked.reason)
+        entered = self.enter(digit)
+        return self._finish(since, entered.done, entered.reason or "refused")

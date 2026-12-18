@@ -208,7 +208,7 @@ def test_the_observation_text_and_menu(envs, task):
     session = Session(skills)
     obs = session.observe()
     json.dumps(obs)
-    assert obs["task"] == task and obs[task] is not None and obs["api_version"] == "3"
+    assert obs["task"] == task and obs[task] is not None and obs["api_version"] == "4"
     text = describe(obs, [str(c) for c in session.legal(obs)])
     assert task.capitalize() in text
     assert all(session.check(c) == "" for c in session.legal(obs))

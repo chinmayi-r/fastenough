@@ -30,6 +30,11 @@ def say(command, obs: dict) -> str:
         return f"wait {args[0]} ticks"
     if name == "clear":
         return f"walk next to the glass on cell ({args[0][0]}, {args[0][1]}) and sweep it{fire} ({obs['glass']['sweep_ticks']} ticks to sweep)"
+    if name == "code":
+        lk = obs["lock"]
+        walk = f"{lk['cells_away']} cells, then " if lk["cells_away"] is not None else ""
+        return (f"walk to the keypad at ({lk['keypad'][0]}, {lk['keypad'][1]}) and enter code {args[0]}{fire} ({walk}"
+                f"{lk['entry_ticks']} ticks; if wrong, {lk['penalty_ticks']} more ticks and one attempt fewer)")
     if name == "take":
         ex = obs["extinguisher"]
         return f"walk to the extinguisher at ({ex['cell'][0]}, {ex['cell'][1]}) and take it{fire} ({ex['cells_away']} cells, then {ex['take_ticks']} ticks)"
@@ -47,8 +52,11 @@ def room_map(obs: dict) -> str:
     walls, burning = {tuple(c) for c in g["walls"]}, {tuple(c) for c in g["burning"]}
     items = {tuple(i["cell"]): str(i["id"]) for i in obs["items"] if i["where"] == "floor"}
     glass = {tuple(c) for c in (obs.get("glass") or {}).get("cells", [])}
-    alarm = obs.get("alarm")
+    alarm, lock = obs.get("alarm"), obs.get("lock")
     door = {tuple(c) for c in alarm["door_cells"]} if alarm and not alarm["door_open"] else set()
+    keypad = {tuple(lock["keypad"])} if lock else set()
+    if lock and lock["locked"]:
+        door |= {tuple(c) for c in lock["door_cells"]}
     people = {tuple(i["cell"]) for i in obs["items"] if i["where"] == "floor" and i.get("kind") == "person"}
     items = {c: ("P" if c in people else v) for c, v in items.items()}
     wet = {tuple(c) for c in (obs.get("flood") or {}).get("wet", [])}
@@ -59,7 +67,7 @@ def room_map(obs: dict) -> str:
         row = ""
         for i in range(g["nx"]):
             c = (i, j)
-            row += ("R" if list(c) == obs["robot"]["cell"] else items[c] if c in items else "X" if c in ext
+            row += ("R" if list(c) == obs["robot"]["cell"] else items[c] if c in items else "X" if c in ext else "K" if c in keypad
                     else "#" if c in walls or c in door else "F" if c in burning else "g" if c in glass else "~" if c in wet
                     else "=" if j >= g["safe_rows_from"] else ".")
         rows.append(f"{j:2d} {row}")
@@ -117,6 +125,17 @@ def describe(obs: dict, options: list, history: list | None = None, note: str = 
                      f"up in {people['help_up_ticks']} ticks, only with an empty bag; then you walk {people['slow']:g} times "
                      f"slower and pick nothing else until you bank. A person in fire loses {100 * people['loss_per_tick_in_fire']:g} % "
                      f"of their value per tick." + (" A person is WITH YOU now." if people["with_robot"] else ""))
+    lock = obs.get("lock")
+    if lock:
+        state = ("The doorway is OPEN." if not lock["locked"] else
+                 f"The doorway in the partition (row {lock['partition_row']}) is SHUT. {lock['attempts_left']} attempt(s) left."
+                 + (f" The keypad is blocked for {lock['busy_left']} more ticks." if lock["busy"] == "lockout" else ""))
+        lines.append(f"Lock: {state} The keypad shows {lock['shown']}. The code is one digit: the last digit of {lock['shown']} "
+                     f"plus {lock['rule']}. Enter it at the keypad at ({lock['keypad'][0]}, {lock['keypad'][1]}) (K on the "
+                     f"map), from that cell or one next to it, in {lock['entry_ticks']} ticks; a wrong digit blocks the keypad "
+                     f"for {lock['penalty_ticks']} ticks and uses an attempt. Items beyond the partition are those in rows below "
+                     f"{lock['partition_row']}. The fire started at ({lock['fire_start'][0]}, {lock['fire_start'][1]}); "
+                     f"you started at ({lock['robot_start'][0]}, {lock['robot_start'][1]}).")
     if ex:
         where = ("You hold it" if ex["held"] else f"It lies at ({ex['cell'][0]}, {ex['cell'][1]}) (X on the map)")
         lines.append(f"Extinguisher: {where}; {ex['charges']} charge(s). A spray, aimed at a cell up to {ex['reach']} cells "
@@ -151,7 +170,7 @@ def describe(obs: dict, options: list, history: list | None = None, note: str = 
     lines += ["", f"Map (the number on the left is the row; the top row is row {obs['grid']['ny'] - 1}, columns run 0 to "
               f"{obs['grid']['nx'] - 1} left to right; # wall or furniture, F fire, = safe strip, . floor, R you, a digit is that item"
               + (", g glass" if glass else "") + (", ~ water" if flood else "") + (", P a person" if people else "")
-              + (", X the extinguisher" if ex and not ex["held"] else "") + "):",
+              + (", X the extinguisher" if ex and not ex["held"] else "") + (", K the keypad" if lock else "") + "):",
               room_map(obs)]
     if note:
         lines += ["", note]

@@ -45,6 +45,7 @@ from fastenough.tasks.fire.fire import BLOCKED, BURNING, FireGrid, FireGridConfi
 from fastenough.tasks.fire.flood import Flood, FloodRules
 from fastenough.tasks.fire.glass import Glass, GlassRules
 from fastenough.tasks.fire.items import FLOOR, SAVED, ItemRules, Items
+from fastenough.tasks.fire.lock import Facts, Lock, LockRules
 from fastenough.tasks.fire.people import PeopleRules, place_people
 from fastenough.tasks.fire.types import (
     FIRELAB_TYPE_FEATURES,
@@ -54,6 +55,7 @@ from fastenough.tasks.fire.types import (
     FireCellType,
     GlassType,
     ItemType,
+    LockType,
     PersonType,
     StatusType,
     WaterType,
@@ -66,7 +68,11 @@ from fastenough.tasks.fire.types import (
 )
 from fastenough.tasks.fire.wind import DIRECTIONS, Wind, WindRules
 
-TASKS = ("fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst", "lockdown")
+TASKS = ("fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst", "lockdown",
+         "lock", "lock_n25", "lock_n50", "lock_n100")
+# The lock tasks (TASKS.md section 16): the doorway is shut until a code is entered; the code comes from a rule in
+# words drawn per room, and the suffix is the share of test rooms whose rule is of a kind never seen in training.
+LOCKS = {"lock": 0.0, "lock_n25": 0.25, "lock_n50": 0.5, "lock_n100": 1.0}
 # The two composed tasks (Dec 1, TASKS.md section 11): "combo" has three hazards at once whose fast rules pull against
 # each other (the alarm says hurry, the people are slow to carry, the glass makes the short way cost health); "burst"
 # is the fire task until a pipe bursts at a hidden tick between 100 and 300, a hazard the robot is not told about and
@@ -104,6 +110,7 @@ class FireLabConfig:
     flood: FloodRules | None = None  # the flood task (flood.py)
     people: PeopleRules | None = None  # the people task (people.py)
     extinguisher: ExtinguisherRules | None = None  # the extinguisher task (extinguisher.py)
+    lock: LockRules | None = None  # the lock tasks (lock.py)
 
 
 # One partition across the room at y = -0.4 with a doorway from x = -0.3 to 0.5 (gate.LAYOUTS["one_wide"]).
@@ -115,7 +122,7 @@ LAYOUTS = {
     "left": (((-1.5, -1.1, -0.5, -0.3), (-0.3, 1.7, -0.5, -0.3)), (-1.1, -0.3, -0.5, -0.3)),
     "two": (((-1.5, -1.1, -0.5, -0.3), (-0.3, 0.5, -0.5, -0.3), (1.3, 1.7, -0.5, -0.3)), (-1.1, -0.3, -0.5, -0.3)),
 }
-DOOR_TASKS = ("alarm", "glass", "combo", "lockdown")  # their hazard is the one doorway: not played in the room with two
+DOOR_TASKS = ("alarm", "glass", "combo", "lockdown") + tuple(LOCKS)  # their hazard is the one doorway: not played in the room with two
 LEVEL2 = FireLabConfig(
     level=2, partitions=ONE_DOORWAY, health_loss_per_tick=2.0, items=ItemRules(), end_coverage=0.5
 )
@@ -137,6 +144,7 @@ def level_config(
         LEVEL2, items=rules, partitions=LAYOUTS[layout][0], door=LAYOUTS[layout][1], alarm=on("alarm", (lambda: LOCKDOWN) if task == "lockdown" else AlarmRules), glass=on("glass", GlassRules), wind=on("wind", WindRules),
         flood=on("flood", (lambda: BURST) if task == "burst" else FloodRules), people=on("people", PeopleRules),
         extinguisher=on("extinguisher", ExtinguisherRules),
+        lock=LockRules(novel_share=LOCKS[task]) if task in LOCKS else None,
     )
 
 
@@ -185,7 +193,7 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         on = [t for t, rules in (("alarm", None if firelab_config.alarm and firelab_config.alarm.hidden else firelab_config.alarm), ("glass", firelab_config.glass), ("wind", firelab_config.wind),
                                  ("flood", None if firelab_config.flood and firelab_config.flood.onset else firelab_config.flood),
                                  ("people", firelab_config.people),
-                                 ("extinguisher", firelab_config.extinguisher)) if rules is not None]
+                                 ("extinguisher", firelab_config.extinguisher), ("lock", firelab_config.lock)) if rules is not None]
         self.task = "+".join(on) if on else "fire"  # the task's name (two at once are allowed: "alarm+glass"); a flood
         # with an onset (the burst task) is left out of the name, because the robot is not told about it
         self.fire = FireGrid(firelab_config.grid)
@@ -210,7 +218,9 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         self.door_cells, self.door_keep_out = self._door_cells()
         self._alarm_obj = Object("alarm", AlarmType)
         self._door_id = None
-        if self.alarm is not None and self.alarm.rules.effect == "door":
+        self.lock = Lock(firelab_config.lock) if firelab_config.lock else None
+        self._lock_obj = Object("lock", LockType)
+        if (self.alarm is not None and self.alarm.rules.effect == "door") or self.lock is not None:
             x0, x1, y0, y1 = firelab_config.door
             half = ((x1 - x0) / 2, (y1 - y0) / 2, firelab_config.partition_height / 2)
             self._door_id = create_pybullet_block((0.8, 0.1, 0.1, 1.0), half, self.physics_client_id)
@@ -231,6 +241,21 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         self._ext_obj = Object("extinguisher", ExtinguisherType)
         self._ext_id = (create_pybullet_block((0.9, 0.0, 0.0, 1.0), (0.04, 0.04, 0.12), self.physics_client_id)
                         if fl.extinguisher else None)
+
+    def _place_lock(self, lit) -> None:
+        """The lock tasks: the keypad on the robot's side next to the doorway, the rule and the code; the door shut."""
+        home = self.config.robot_base_home_pose
+        start = self.fire.cell_of(home.x, home.y)
+        door_row = min(j for _, j in self.door_cells)
+        it = self.items
+        facts = Facts(items=tuple((tuple(it.cells[k]), float(it.start[k])) for k in range(it.rules.count)),
+                      robot=tuple(start), fire=tuple(lit), door_row=door_row)
+        taken = set(it.cells) | {tuple(lit), tuple(start)}
+        below = max(j for _, j in self.door_cells)  # the doorway's cells; the keypad stands two rows past them
+        spots = sorted((c for c in self.standable() if c not in taken and c[1] == below + 2 and c not in self.door_cells),
+                       key=lambda c: abs(c[0] - min(i for i, _ in self.door_cells)))
+        self.lock.place(self.room, facts, spots[0] if spots else start)
+        self.door_closed = True
 
     def _door_cells(self) -> tuple[set, set]:
         """The cells under the door, and those cells with the cells around them (where the base would touch it)."""
@@ -401,6 +426,8 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
             self.door_closed = False
             if self.alarm is not None:
                 self.alarm.place(self.room)
+            if self.lock is not None:
+                self._place_lock(lit)
             if self.glass is not None:
                 home = self.config.robot_base_home_pose
                 taken = set(self.items.cells if self.items else []) | {self.fire.cell_of(home.x, home.y)}
@@ -427,6 +454,9 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         if ex is not None and ex.job is not None:
             kind, left = ex.job, ex.left
             job_item = ex.target[0] * ny + ex.target[1] if ex.target else -1
+        lk = self.lock
+        if lk is not None and lk.job is not None:
+            kind, job_item, left = lk.job, -1, lk.left
         data[self._status] = np.array(
             [self._tick, self._health, self.fire.coverage(), self.fl.level, JOBS.index(kind), job_item, left],
             dtype=float,
@@ -453,6 +483,9 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         if ex is not None:
             x, y = self.fire.center_of(*ex.cell)
             data[self._ext_obj] = np.array([x, y, float(ex.held), ex.charges, ex.put_out], dtype=float)
+        if lk is not None:
+            x, y = self.fire.center_of(*lk.keypad)
+            data[self._lock_obj] = np.array([lk.kind, lk.code, lk.shown, x, y, float(lk.locked), lk.attempts, lk.digit], dtype=float)
         return FireLabObjectCentricState(data, FIRELAB_TYPE_FEATURES)
 
     def _set_object_states(self, obs: PrplLab3DObjectCentricState) -> None:
@@ -490,6 +523,16 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
             ex.left = int(round(obs.get(self._status, "job_left"))) if ex.job else 0
             q = int(round(obs.get(self._status, "job_item")))
             ex.target = divmod(q, self.fire.config.shape[1]) if kind == "spray" else None
+        lk = self.lock
+        if lk is not None:
+            kind_, code, shown, x, y, locked, attempts, digit = (float(v) for v in obs.data[self._lock_obj])
+            lk.kind, lk.code, lk.shown, lk.keypad = int(round(kind_)), int(round(code)), int(round(shown)), self.fire.cell_of(x, y)
+            lk.locked, lk.attempts, lk.digit = locked > 0.5, int(round(attempts)), int(round(digit))
+            lk.job = kind if kind in ("code", "lockout") else None
+            lk.left = int(round(obs.get(self._status, "job_left"))) if lk.job else 0
+            if self.alarm is None:
+                self.door_closed = lk.locked
+            self._show_door_and_glass()
         it = self.items
         if it is None:
             return
@@ -515,7 +558,8 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
     def step(self, action):
         it, gl, ex, pose = self.items, self.glass, self.extinguisher, self.robot.base.get_pose()
         before = self.fire.cell_of(pose.x, pose.y)
-        sweeping = (gl is not None and gl.job is not None) or (ex is not None and ex.job is not None)
+        sweeping = ((gl is not None and gl.job is not None) or (ex is not None and ex.job is not None)
+                    or (self.lock is not None and self.lock.job is not None))
         slow = self.slow_now()
         if slow > 1.0:
             action = np.array(action, dtype=float)
@@ -534,6 +578,9 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         if ex is not None and ex.job is not None:
             ex.tick(self.fire.state, self.fire.ignition)  # a spray that ends now puts the fire out before it spreads again
             self._show_items()
+        if self.lock is not None and self.lock.job is not None and self.lock.tick():
+            self.door_closed = False  # the right digit: the doorway opens for good
+            self._show_door_and_glass()
         factors = self.wind.factors(self._tick) if self.wind is not None else None
         ignited = self.fire.step(factors, self.flood.wet if self.flood is not None else None)
         if self.wind is not None:
@@ -576,6 +623,8 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
             info.update(wet=int(self.flood.wet.sum()), wading=self.flood.is_wet(self.fire.cell_of(pose.x, pose.y)))
         if ex is not None:
             info.update(extinguisher_held=ex.held, charges=ex.charges, put_out=ex.put_out)
+        if self.lock is not None:
+            info.update(locked=self.lock.locked, attempts_left=self.lock.attempts, lock_novel=self.lock.novel)
         end = self.fl.end_coverage
         terminated = self._health <= 0.0 or (end is not None and info["coverage"] >= end - 1e-9)
         terminated = terminated or (al is not None and al.rules.effect == "end" and al.passed(self._tick))
@@ -616,7 +665,7 @@ class FireLab3DEnv(PrplLab3DEnv):
         names = super()._get_constant_object_names(exemplar_state)
         names += sorted(o.name for o in exemplar_state if o.type in (FireCellType, ItemType))  # cells, then items
         names += sorted(o.name for o in exemplar_state if o.type in (AlarmType, GlassType))  # alarm, then glass
-        later = (WindType, WaterType, PersonType, ExtinguisherType)  # the later tasks, each in its own block
+        later = (WindType, WaterType, PersonType, ExtinguisherType, LockType)  # the later tasks, each in its own block
         for kind in later:
             names += sorted(o.name for o in exemplar_state if o.type == kind)
         return names + ["status"]
@@ -648,6 +697,9 @@ class FireLab3DEnv(PrplLab3DEnv):
             if fl.people:
                 text += (f" People: {fl.people.count} to bring out, worth {fl.people.value:g} each; helping one up takes "
                          f"{fl.people.pick_ticks} ticks and walking with them is {fl.people.slow:g} times slower.")
+            if fl.lock:
+                text += (f" Lock: the doorway is shut until a one-digit code is entered at a keypad; the code follows a rule "
+                         f"given in words; a wrong digit costs {fl.lock.penalty_ticks} ticks; {fl.lock.attempts} attempts.")
             if fl.extinguisher:
                 text += (f" Extinguisher: {fl.extinguisher.charges} sprays, each puts out the fire around a cell up to "
                          f"{fl.extinguisher.reach} cells away in {fl.extinguisher.spray_ticks} ticks.")

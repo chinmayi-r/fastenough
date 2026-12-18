@@ -1,0 +1,231 @@
+{
+ "program": "fastenough/research/fire/results/tasks/compiled_planner/extinguisher/policy_round1.py",
+ "rooms": {
+  "10": {
+   "reflex": 0.4412,
+   "score": 0.4412,
+   "ticks": 97,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00088,
+   "slowest_decision": 0.00196,
+   "commands": [
+    "get 4",
+    "get 0",
+    "get 6",
+    "get 3",
+    "home",
+    "get 5 True [no route]"
+   ]
+  },
+  "11": {
+   "reflex": 0.5,
+   "score": 0.5,
+   "ticks": 147,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00068,
+   "slowest_decision": 0.00098,
+   "commands": [
+    "get 6",
+    "get 1",
+    "get 5",
+    "get 4",
+    "home",
+    "get 2 True [no route]"
+   ]
+  },
+  "12": {
+   "reflex": 0.6214,
+   "score": 0.6429,
+   "ticks": 146,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00094,
+   "slowest_decision": 0.00214,
+   "commands": [
+    "get 6",
+    "get 3",
+    "home",
+    "get 2",
+    "home",
+    "get 5 True [no route]"
+   ]
+  },
+  "13": {
+   "reflex": 0.5625,
+   "score": 0.5625,
+   "ticks": 167,
+   "health": 100.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00084,
+   "slowest_decision": 0.00141,
+   "commands": [
+    "get 6",
+    "get 5",
+    "get 0",
+    "get 7",
+    "get 2",
+    "home",
+    "get 3 True [no route]"
+   ]
+  },
+  "14": {
+   "reflex": 0.2439,
+   "score": 0.2439,
+   "ticks": 45,
+   "health": 100.0,
+   "died": false,
+   "decisions": 4,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00111,
+   "slowest_decision": 0.0028,
+   "commands": [
+    "get 1",
+    "get 4",
+    "home",
+    "get 0 True [no route]"
+   ]
+  },
+  "15": {
+   "reflex": 0.775,
+   "score": 0.775,
+   "ticks": 107,
+   "health": 100.0,
+   "died": false,
+   "decisions": 7,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00095,
+   "slowest_decision": 0.00139,
+   "commands": [
+    "get 3",
+    "get 5",
+    "get 7",
+    "get 2",
+    "get 4",
+    "home",
+    "get 6 True [no route]"
+   ]
+  },
+  "16": {
+   "reflex": 0.2353,
+   "score": 0.2353,
+   "ticks": 149,
+   "health": 100.0,
+   "died": false,
+   "decisions": 4,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00042,
+   "slowest_decision": 0.00055,
+   "commands": [
+    "get 2",
+    "get 0",
+    "get 3",
+    "home"
+   ]
+  },
+  "17": {
+   "reflex": 0.41,
+   "score": 0.4333,
+   "ticks": 181,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 0,
+   "seconds_per_decision": 0.00059,
+   "slowest_decision": 0.0009,
+   "commands": [
+    "get 6",
+    "get 2",
+    "get 0",
+    "get 5",
+    "get 3",
+    "home"
+   ]
+  },
+  "18": {
+   "reflex": 0.4444,
+   "score": 0.4444,
+   "ticks": 139,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.00078,
+   "slowest_decision": 0.00142,
+   "commands": [
+    "get 4",
+    "get 7",
+    "get 1",
+    "get 2",
+    "home",
+    "get 0 True [no route]"
+   ]
+  },
+  "19": {
+   "reflex": 0.65,
+   "score": 0.65,
+   "ticks": 145,
+   "health": 100.0,
+   "died": false,
+   "decisions": 6,
+   "illegal": 0,
+   "raised": 0,
+   "failed": 1,
+   "seconds_per_decision": 0.0006,
+   "slowest_decision": 0.0008,
+   "commands": [
+    "get 0",
+    "get 5",
+    "get 4",
+    "get 6",
+    "home",
+    "get 1 True [no route]"
+   ]
+  }
+ },
+ "n": 10,
+ "mean": 0.4929,
+ "deaths": 0,
+ "illegal": 0,
+ "raised": 0,
+ "seconds_per_decision": 0.00078,
+ "slowest_decision": 0.0028,
+ "reflex_mean": 0.4884,
+ "gap_to_reflex": 0.0045,
+ "gap_interval": [
+  0.0,
+  0.0111
+ ],
+ "ahead_level_behind": [
+  2,
+  8,
+  0
+ ]
+}

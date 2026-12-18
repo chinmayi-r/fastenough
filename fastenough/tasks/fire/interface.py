@@ -20,6 +20,8 @@ People task: a person is an item with "kind": "person"; ("get", k) helps them up
 Extinguisher task only:
   ("take",)             walk next to the extinguisher and take it                       ("take", True): may cross fire
   ("spray", (i, j))     (take it if needed,) walk to within reach of (i, j) and spray   ("spray", (i, j), True)
+Lock tasks only:
+  ("code", d)           walk next to the keypad and enter digit d (0-9)                  ("code", d, True): may cross fire
 Wind and flood add no command: the routes wade as little as they can, and the wind is in the observation.
 A command that is not well-formed or names something that is not there is not carried out: it costs one tick,
 is recorded as illegal with the reason, and the episode goes on (as in scripts/compiled/API.md).
@@ -32,7 +34,8 @@ from fastenough.tasks.fire.fire import BLOCKED, BURNING
 from fastenough.tasks.fire.items import BAG, FLOOR, LOST, SAVED
 from fastenough.tasks.fire.skills import Result, Skills
 
-API_VERSION = "3"  # 2: the alarm and glass tasks (keys "task", "alarm", "glass"; commands clear and sweep)
+API_VERSION = "4"  # 4: the lock tasks (key "lock"; command code). Earlier programs run unchanged.
+# 2: the alarm and glass tasks (keys "task", "alarm", "glass"; commands clear and sweep)
 # 3: the wind, flood, people and extinguisher tasks (keys "wind", "flood", "people", "extinguisher", item "kind";
 #    commands take and spray). Version 1 and 2 programs run unchanged.
 WHERE = {FLOOR: "floor", BAG: "bag", SAVED: "saved", LOST: "lost"}
@@ -116,6 +119,13 @@ class Session:
                 "ids": list(range(rules.count, s.count)), "value": people.value, "loss_per_tick_in_fire": people.drain,
                 "help_up_ticks": people.pick_ticks, "slow": people.slow, "with_robot": items.with_person(),
             },
+            "lock": None if s.lock is None else {
+                **s.lock.seen(), "fire_start": None if s.inner.fire.ignition is None else list(s.inner.fire.ignition),
+                "robot_start": list(s.inner.fire.cell_of(s.inner.config.robot_base_home_pose.x, s.inner.config.robot_base_home_pose.y)),
+                "partition_row": min(j for _, j in s.inner.door_cells),
+                "door_cells": sorted(list(c) for c in s.inner.door_cells),
+                "cells_away": self._keypad_away(),
+            },
             "extinguisher": None if ex is None else {
                 "cell": list(ex.cell), "held": ex.held, "charges": ex.charges, "reach": ex.rules.reach, "radius": ex.rules.radius,
                 "take_ticks": ex.rules.take_ticks, "spray_ticks": ex.rules.spray_ticks, "put_out": ex.put_out,
@@ -124,6 +134,11 @@ class Session:
                 "regrows": ex.rules.source_burns,
             },
         }
+
+    def _keypad_away(self) -> int | None:
+        """Cells to walk until the keypad is in reach. None if no fire-free route."""
+        path = self.skills.route(self.skills.lock.in_reach)
+        return None if path is None else len(path)
 
     def _ext_away(self) -> int | None:
         """Cells to walk until the extinguisher is in reach (0 when held: no walk needed). None if no fire-free route."""
@@ -168,6 +183,15 @@ class Session:
         ex = obs.get("extinguisher")
         if ex is not None and (not ex["held"] or ex["charges"] > 0):
             menu += self._spray_menu(obs, ex)
+        lk = obs.get("lock")
+        if lk is not None and lk["locked"]:
+            # behind the shut door no route exists even through fire: offer only what can be reached
+            menu = [c for c in menu if c[0] != "get" or obs["items"][c[1]]["cells_away"] is not None
+                    or self.skills.route(self.skills.near(c[1]), cross=True) is not None]
+            if lk["attempts_left"] > 0 and not lk["busy"]:
+                menu += [("code", d) if lk["cells_away"] is not None else ("code", d, True) for d in lk["digits"]]
+            if not self.allow_fire:
+                menu = [c for c in menu if c[-1] is not True]
         return menu + [("wait", 10)]
 
     def _spray_menu(self, obs: dict, ex: dict) -> list:
@@ -201,6 +225,16 @@ class Session:
         if glass and self.skills.glass is None:
             return "there is no glass in this task"
         items = self.skills.items
+        if name == "code":
+            lk = self.skills.lock
+            if lk is None:
+                return "there is no lock in this task"
+            if not lk.locked:
+                return "the door is already open"
+            if lk.attempts <= 0:
+                return "no attempts left"
+            ok = len(args) == 1 and isinstance(args[0], int) and not isinstance(args[0], bool) and args[0] in lk.rules.digits
+            return "" if ok else "code takes one digit from 0 to 9"
         if name in ("take", "spray"):
             ex = self.skills.extinguisher
             if ex is None:
@@ -251,6 +285,8 @@ class Session:
                 result = s.clear(tuple(args[0]), cross, glass=glass)
             elif name == "sweep":
                 result = s.sweep(tuple(args[0]) if args else None)
+            elif name == "code":
+                result = s.code(args[0], cross)
             elif name == "take":
                 result = s.fetch(cross)
             elif name == "spray":

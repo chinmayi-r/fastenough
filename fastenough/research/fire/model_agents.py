@@ -48,17 +48,26 @@ def _entry(command, session: Session, result) -> tuple:
     return (command[0], item, session.skills.ticks, result)
 
 
+PLAYBOOK_HEAD = "\n\nRules from an expert who studied games of this task:\n"
+
+
+def with_playbook(playbook: str | None) -> str:
+    """The instructions of every call: ASK, and a playbook after it if one is given (TASKS.md section 14)."""
+    return ASK if not playbook else ASK + PLAYBOOK_HEAD + playbook.strip()
+
+
 def model_every_command(session: Session, model, call_time: str = "measured", declared_seconds: float = 0.3,
-                        records: list | None = None, log: list | None = None, **_) -> list:
+                        records: list | None = None, log: list | None = None, playbook: str | None = None, **_) -> list:
     """Ask, stand for the time the answer took, do what was answered; repeat. No answer: wait 10 ticks."""
     records, log = ([] if records is None else records), ([] if log is None else log)
+    ask = with_playbook(playbook)
     skills = session.skills
     while not skills.over:
         obs = session.observe()
         menu = session.legal(obs)
         options = [say(c, obs) for c in menu]
         text = describe(obs, options, session.history)
-        answer = model.ask(text, options, ASK)
+        answer = model.ask(text, options, ask)
         cost = call_cost(answer, call_time, declared_seconds)
         command = menu[answer.choice] if answer.choice is not None else ("wait", 10)
         records.append(_record(obs, text, options, answer, cost, command=list(command)))

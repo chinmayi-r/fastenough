@@ -181,7 +181,8 @@ def main() -> None:
     ap.add_argument("--fire-free-menu", action="store_true",
                     help="no agent may walk through fire, as the reflex never does: model menus and the planner's plans")
     ap.add_argument("--report-only", action="store_true")
-    ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst", "lockdown"], help="TASKS.md; every task but fire needs --no-board")
+    ap.add_argument("--playbook", default=None, help="agent model: a playbook file added to its instructions (TASKS.md section 14)")
+    ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst", "lockdown", "lock", "lock_n25", "lock_n50", "lock_n100"], help="TASKS.md; every task but fire needs --no-board")
     args = ap.parse_args()
     folder = RUNS / args.tag
     read = lambda: [r for p in sorted(folder.glob("rows_*.csv")) for r in csv.DictReader(p.open(newline=""))]
@@ -198,6 +199,10 @@ def main() -> None:
         head.update(allow_fire=options["allow_fire"], max_bag=args.max_bag, caution=args.caution)
         if uses_model:
             head.update(model=args.model, **options)
+        if args.playbook:  # the text goes to the agent; the run's head keeps only the file and its length
+            assert args.agents == ["model"], "--playbook is for the agent model only"
+            options["playbook"] = Path(args.playbook).read_text(encoding="utf-8")
+            head.update(playbook=args.playbook, playbook_words=len(options["playbook"].split()))
         print("machine:", head, flush=True)
         if args.task != "fire":
             assert args.no_board and all(a in MODEL_AGENTS or a in ("random", "reflex") for a in args.agents), \

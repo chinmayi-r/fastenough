@@ -52,7 +52,7 @@ def system_for(teacher: str) -> str:
 
 
 KEEP = ("Time:", "You:", "Bag:", "Items on the floor:", "  item ", "Safe strip", "Alarm:", "  The ALARM", "  The deadline",
-        "  The alarm", "Glass:", "Wind:", "Flood:", "People:", "Extinguisher:", "  PERSON ")  # the state lines shown per decision
+        "  The alarm", "Glass:", "Wind:", "Flood:", "People:", "Extinguisher:", "Lock:", "  PERSON ")  # the state lines shown per decision
 
 
 def render_game(path, max_decisions: int = 25) -> str:
@@ -135,23 +135,37 @@ def call_writer(prompt: str, key_file, model: str = WRITER, system: str = SYSTEM
 
 def compile_round(out_dir, round_no: int, games_text: str, key_file=None, previous_src: str | None = None,
                   validation: dict | None = None, full_text: str | None = None, model: str = WRITER, dry_run: bool = False,
-                  caller=None, task: str = "fire", teacher: str = "model", review_text: str | None = None) -> dict:
+                  caller=None, task: str = "fire", teacher: str = "model", review_text: str | None = None,
+                  output: str = "program") -> dict:
     """Write prompt_round<N>.md, then (unless dry_run) reply_round<N>.md, policy_round<N>.py and compile_round<N>.json.
 
     `caller(prompt) -> text` stands in for the model in tests.
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    prompt = build_prompt(API_DOC.read_text(encoding="utf-8"), EXAMPLE.read_text(encoding="utf-8"), games_text, previous_src, validation, full_text, task, teacher, review_text)
+    if output == "playbook":  # TASKS.md section 14: the same material, plain-English rules for a live model instead
+        from fastenough.research.fire import playbook as pb  # pylint: disable=import-outside-toplevel
+        prompt, system = pb.build_prompt(games_text, full_text or "", previous_src, validation, task), pb.SYSTEM
+    else:
+        prompt = build_prompt(API_DOC.read_text(encoding="utf-8"), EXAMPLE.read_text(encoding="utf-8"), games_text, previous_src, validation, full_text, task, teacher, review_text)
+        system = system_for(teacher)
     (out_dir / f"prompt_round{round_no}.md").write_text(prompt, encoding="utf-8")
-    record = {"round": round_no, "model": model, "prompt_chars": len(prompt), "dry_run": dry_run}
+    record = {"round": round_no, "model": model, "prompt_chars": len(prompt), "dry_run": dry_run, "output": output}
     if not dry_run:
-        text, usage, seconds = (caller(prompt), {}, 0.0) if caller is not None else call_writer(prompt, key_file, model, system_for(teacher))
+        text, usage, seconds = (caller(prompt), {}, 0.0) if caller is not None else call_writer(prompt, key_file, model, system)
         record.update(usage=usage, seconds=round(seconds, 2), accepted=False)
         if text is None:
             record["audit"] = ["no program: the reply did not end normally"]
         else:
             (out_dir / f"reply_round{round_no}.md").write_text(text, encoding="utf-8")
+            if output == "playbook":
+                book = out_dir / f"playbook_round{round_no}.txt"
+                book.write_text(pb.extract(text), encoding="utf-8", newline="\n")
+                record.update(playbook=str(book), words=len(book.read_text(encoding="utf-8").split()),
+                              audit=pb.audit(book.read_text(encoding="utf-8")))
+                record["accepted"] = not record["audit"]
+                (out_dir / f"compile_round{round_no}.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
+                return record
             policy = out_dir / f"policy_round{round_no}.py"
             policy.write_text(extract_module(text), encoding="utf-8", newline="\n")
             record.update(policy=str(policy), audit=audit_program(policy))
@@ -171,10 +185,12 @@ def main(argv=None) -> int:
     ap.add_argument("--model", default=WRITER)
     ap.add_argument("--key-file", default=None, help="path of the key file (never printed)")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst", "lockdown"])
+    ap.add_argument("--task", default="fire", choices=["fire", "alarm", "glass", "wind", "flood", "people", "extinguisher", "combo", "burst", "lockdown", "lock", "lock_n25", "lock_n50", "lock_n100"])
     ap.add_argument("--review", nargs="*", default=None, help="critic.py's review_NNN.json files of the previous program")
     ap.add_argument("--teacher", default="model", choices=["model", "planner"],
                     help="whose games: a slow model's (run_rooms.py) or the fair oracle's (oracle.py --games)")
+    ap.add_argument("--output", default="program", choices=["program", "playbook"],
+                    help="a program, or a short playbook for a live model (TASKS.md section 14); --previous is then the playbook")
     args = ap.parse_args(argv)
     from fastenough.research.fire.critic import render_reviews  # pylint: disable=import-outside-toplevel  # (critic imports KEEP from here)
     games = sorted(Path(args.games).glob("room_*_model.jsonl"))
@@ -187,7 +203,7 @@ def main(argv=None) -> int:
         previous_src=Path(args.previous).read_text(encoding="utf-8") if args.previous else None,
         validation=json.loads(Path(args.validation).read_text(encoding="utf-8")) if args.validation else None,
         full_text=first_call["text"], model=args.model, dry_run=args.dry_run, task=args.task, teacher=args.teacher,
-        review_text=render_reviews(args.review) if args.review else None)
+        review_text=render_reviews(args.review) if args.review else None, output=args.output)
     print(json.dumps(record, indent=1))
     return 0 if args.dry_run or record.get("accepted") else 1
 

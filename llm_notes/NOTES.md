@@ -1834,3 +1834,13 @@ Dec 3, on Liane's word ("Yes, start it"; money no object): `repeat_writes.sh`, f
 planner-taught program (fire, combo, burst, lockdown) and each route-or-plan program/router; 36 dollars of writer
 calls, no errors (lockdown: 2 rounds hit the 40,000-token limit, the other round was used). Results in TASKS.md
 section 13, "Repeat writes". Also Opus on the real clock on lockdown and the route-or-plan programs on rooms 50-99.
+Dec 18, for the ICML 2027 paper (Liane: "money is not a problem"): three experiments started on della-tridao.
+(1) A program or instructions? (TASKS.md section 14, `playbook.py`, `compile.py --output playbook`,
+`run_rooms.py --playbook`, `scripts/program_or_playbook.sh`): from the same planner games Opus writes a 400-word
+playbook for a live model instead of a program; Opus and Haiku play with and without it. (2) Surprises or novelty?
+(section 15, `scripts/novelty_map.sh`): every chosen program on every task (done: only glass and combo are new to
+programs that never saw glass), the planner live at 0.5/1.5/5 s, Opus live on the four tasks it had not played.
+(3) The lock tasks (section 16, `tasks/fire/lock.py`, API version 4, `scripts/lock_experiment.sh`): a door opened
+by a code from a rule in words; the share of rule kinds never seen in training is the knob. 266 tests pass.
+Experiment 1 recomputed against the program write chosen on validation rooms: Opus live is behind on all six
+tasks at 1.5 s and by 0.25-0.47 on the real clock.

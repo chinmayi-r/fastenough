@@ -20,7 +20,8 @@ WindType = Type("Wind")  # the wind task only (wind.py)
 WaterType = Type("WaterCell")  # the flood task only (flood.py): one per grid cell
 PersonType = Type("Person")  # the people task only (people.py)
 ExtinguisherType = Type("Extinguisher")  # the extinguisher task only (extinguisher.py)
-JOBS = (None, "pick", "drop", "sweep", "take", "spray")  # the status feature "job" is an index into this
+LockType = Type("Lock")  # the lock tasks only (lock.py)
+JOBS = (None, "pick", "drop", "sweep", "take", "spray", "code", "lockout")  # the status feature "job" is an index into this
 
 FIRELAB_TYPE_FEATURES: dict[Type, list[str]] = dict(Kinematic3DEnvTypeFeatures)
 # x, y: the cell centre in metres; state: fastenough.tasks.fire.fire NORMAL / BURNING / BURNT / BLOCKED as a float.
@@ -45,6 +46,9 @@ FIRELAB_TYPE_FEATURES[WaterType] = ["x", "y", "wet"]
 FIRELAB_TYPE_FEATURES[PersonType] = ["x", "y", "value", "start", "where"]
 # x, y: where it lay at reset; held: 1 once the robot has it; charges: sprays left; put_out: cells put out so far.
 FIRELAB_TYPE_FEATURES[ExtinguisherType] = ["x", "y", "held", "charges", "put_out"]
+# kind: the rule (index into lock.KINDS); code: the digit (full state only); shown: the keypad's number; keypad_x, keypad_y: its cell centre;
+# locked: 1 until the right digit is entered; attempts: digits left to try; digit: the one being entered (-1: none).
+FIRELAB_TYPE_FEATURES[LockType] = ["kind", "code", "shown", "keypad_x", "keypad_y", "locked", "attempts", "digit"]
 
 
 def cell_name(i: int, j: int) -> str:
