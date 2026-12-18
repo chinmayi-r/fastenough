@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 06:23 (Eastern time).
+Last updated: Fri Dec 18 2026, 06:26 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Fri Dec 18 2026, 06:23 (Eastern time).
 
 ## Right now
 
+- **Dec 18 06:26: the planner told the future against the cheat oracle, measured on what each is for.** You asked which one fits its purpose better. Stored rows, rooms 0 to 49, person, wind, alarm, flood.
+  - Purpose 1, a ceiling ("is the room solvable"): the cheat oracle is below the plain planner in 33, 31, 21 and 38 of 50 rooms. The planner told the future is below it in 1, 2, 0 and 4.
+  - Purpose 2, the cost of not knowing: planner pair 0.10, 0.11, 0.17, minus 0.02. Oracle pair 0.05, 0.09, 0.06, 0.00.
+  - Neither is the best possible play. On flood the planner told the future (0.865) is below the plain planner (0.881). Not looked into yet.
+  - What the cheat oracle has: it is never below the reflex rule in any of the 200 rooms, and it runs on every task with no new code. It costs 2 to 25 minutes a room against 1 to 5 seconds.
+  - The README on GitHub stays for now, on your word.
 - **Dec 18 06:23: "cheat oracle" and "fair oracle"; the README is ditched.**
   - Your words: "call them the cheat oracle and wanna oracle fair". The cheat oracle is told the future, the fair oracle is not.
   - Your planner's version that is told the future (`planner_known`) cheats the same way but is a different program. Person task: 0.80 against the cheat oracle's 0.64.
