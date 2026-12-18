@@ -267,6 +267,15 @@ and +0.081 [+0.045, +0.118]; search A minus short rule +0.037 [-0.004, +0.076] a
 wait before every command (grid version, rooms 0 to 49): search A 2 ticks 0.641, 5 ticks 0.516, 10 ticks 0.456, 30 ticks
 0.223; search B 0.635, 0.477, 0.401, 0.251; at 5 ticks both are below both reflex rules (0.544, 0.621).
 
+**Search steps (Dec 18, later still; condition 8).** `bench_search.Steps` counts one step for every command played
+forward in a model room (every call of `bench_grid.step` or `advance` made while planning; `best_plan` takes the same
+counter through an optional `steps` argument), and `bench_3d.py` writes `steps_max` (the largest plan of the room) and
+`steps_total` in every row. Rooms 0 to 49, grid version, defaults (`results/bench_3d/<agent>_steps_grid_rooms_0.csv`):
+largest plan 844 steps (search A, room 25), 1715 (search B, room 1), 7228 (cheat planner, room 22); steps per room on
+average 16142, 10511, 5890; time per question 11.2, 4.6, 4.9 ms (this run; the morning's rows gave 38, 17, 17 ms with
+other jobs running). The counter changed nothing: all 150 rows equal the stored rows (`--compare`, 0 differ), and the
+new test in `test_bench_3d.py` holds rooms 0 to 2 to the stored rows and the counts equal on two runs.
+
 ### Decided without CR, to review (Dec 18, Della)
 
 - The bench is 0.3 m high (a low bench): the folded arm reaches 0.06 m past the base's front from 0.39 m up, so a solid
@@ -283,3 +292,6 @@ wait before every command (grid version, rooms 0 to 49): search A 2 ticks 0.641,
   100 to 149 the measured ones and 0 to 2 smoke only. Rooms 150 to 199 were not played (the runner refuses them).
 - The rows carry a 12-hex-digit sha1 digest of the command list, not the list itself.
 - Chunks 1 and 2 are 259 and 297 lines with their tests, over the 250 asked for.
+- The search step's unit: a command played forward in a model room, not a state expanded (the planner expands no tree;
+  the cheat planner's `best_plan` does, but both call the rules once per command, and that is where the time goes).
+  To reach `best_plan`, `bench_plan.py` got an optional `steps` argument (default None: nothing changes).

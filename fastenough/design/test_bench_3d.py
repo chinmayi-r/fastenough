@@ -3,13 +3,17 @@
 
 The first test needs no simulator. The second builds the 3D room (about 3 s) and plays rooms 0 to 2 with random play,
 the reflex rules, both planner settings and the cheat planner in both worlds (about 90 s); skip it with
--k "not simulator".
+-k "not simulator". The last test holds the search-step counter (bench_search.Steps) to the stored rows: rooms 0 to 2
+of both planner settings and the cheat planner give the stored score, ticks, commands and digest with the counter on,
+and the count is positive and the same on two runs (about 30 s, grid version only).
 Run: PYTHONPATH=. python -m pytest -p no:cacheprovider -q fastenough/design/test_bench_3d.py
 """
 
 import pytest
 
-from fastenough.design.bench_3d import AGENTS, check, digest, one
+from pathlib import Path
+
+from fastenough.design.bench_3d import AGENTS, check, digest, one, rows_of
 from fastenough.design.bench_grid import State, THERE, example_room, make_room, play, step
 from fastenough.design.bench_players import short_rule
 from fastenough.tasks.bench.rooms import nearest, path
@@ -81,3 +85,17 @@ def test_compare_and_lead_read_rows_back(tmp_path):
     c = write("c.csv", [one(None, r, "short_rule") for r in range(3)])
     assert compare(a, b) == [] and compare(a, c) == [(0, 0), (1, 0), (2, 0)]  # rooms 0 to 2: 0.60/0.40, 0.375/0.875, equal, equal
     assert lead(c, a).startswith("3 rooms: planner 0.683, reflex rule 0.583, lead +0.100 [")
+
+
+def test_the_step_counter_changes_no_decision_and_counts_the_same_twice():
+    stored = Path(__file__).parent / "results" / "bench_3d"
+    for agent in ("search_a", "search_b", "foresight"):
+        kept = rows_of(stored / f"{agent}_grid_rooms_0.csv")
+        for room in range(3):
+            first, second = one(None, room, agent), one(None, room, agent)
+            for key in ("score", "ticks", "commands", "log"):
+                assert first[key] == kept[(room, 0)][key], (agent, room, key, first[key], kept[(room, 0)][key])
+            assert 0 < first["steps_max"] <= first["steps_total"], (agent, room, first["steps_max"], first["steps_total"])
+            assert (first["steps_max"], first["steps_total"]) == (second["steps_max"], second["steps_total"]), (agent, room)
+    rule = one(None, 0, "short_rule")
+    assert (rule["steps_max"], rule["steps_total"]) == (0, 0)

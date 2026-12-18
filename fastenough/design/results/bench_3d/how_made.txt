@@ -9,3 +9,9 @@ One row per room (columns: see fastenough/design/bench_3d.py). All default setti
 agents: random built_simple fair_simple short_rule search_a search_b foresight (bench_3d.AGENTS).
 Check: python -m fastenough.design.bench_3d --compare <agent>_grid_rooms_0.csv <agent>_3d_rooms_0.csv  -> 0 rows differ, all 7.
 Lead:  python -m fastenough.design.bench_3d --lead search_b_grid_rooms_0.csv fair_simple_grid_rooms_0.csv
+Later, 12:15 to 12:17 EST, logs under /scratch/gpfs/TSILVER/cr7998/dec18/bench3d_more/:
+  <agent>_steps_grid_rooms_0.csv   the same as <agent>_grid_rooms_0.csv (grid version, rooms 0 to 49, defaults) for search_a,
+                                   search_b, foresight, with the search-step counter on (bench_search.Steps): two more columns,
+                                   steps_max (the largest plan of the room) and steps_total (every plan of the room). One step =
+                                   one command played forward in a model room. --compare against <agent>_grid_rooms_0.csv: 0 rows
+                                   differ, all 3. The time columns are this run's (less was running on Della than in the morning).

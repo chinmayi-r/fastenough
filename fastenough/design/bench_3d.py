@@ -14,9 +14,12 @@ Run:  python -m fastenough.design.bench_3d --agent short_rule --first 0 --rooms 
       python -m fastenough.design.bench_3d --check --agents random short_rule search_a --first 0 --rooms 3
       python -m fastenough.design.bench_3d --compare GRID.csv SIM.csv       (rows already written, room by room)
       python -m fastenough.design.bench_3d --lead PLANNER.csv REFLEX.csv    (mean lead, paired 95 % interval)
-Rows: task,room,agent,charge,world,score,ticks,caught,tipped,commands,log,think_mean,think_max,seconds,sim_seconds.
-`commands` is how many; `log` is the first 12 hex digits of the sha1 of the whole command list (tick, command, tick),
-so two rows with the same log played the same commands at the same ticks. Rooms 150 to 199 are kept back (refused).
+Rows: task,room,agent,charge,world,score,ticks,caught,tipped,commands,log,think_mean,think_max,seconds,sim_seconds,
+steps_max,steps_total. `commands` is how many; `log` is the first 12 hex digits of the sha1 of the whole command list
+(tick, command, tick), so two rows with the same log played the same commands at the same ticks. `steps_max` is the
+most search steps one plan took in the room and `steps_total` the steps of all its plans (bench_search.Steps: one step
+= one command played forward in a model room); 0 for a rule, which searches nothing. Rooms 150 to 199 are kept back
+(refused).
 """
 
 from __future__ import annotations
@@ -35,7 +38,7 @@ from fastenough.design.bench_thinking import charged
 
 AGENTS = ("random", "built_simple", "fair_simple", "short_rule", "search_a", "search_b", "foresight")
 COLUMNS = ["task", "room", "agent", "charge", "world", "score", "ticks", "caught", "tipped", "commands", "log", "think_mean",
-           "think_max", "seconds", "sim_seconds"]
+           "think_max", "seconds", "sim_seconds", "steps_max", "steps_total"]
 KEPT_BACK = range(150, 200)
 
 
@@ -72,11 +75,13 @@ def one(world, room: int, agent: str, charge: int = 0, random_plays: int = 1, **
         thought.append(clocked.seconds / max(clocked.asked, 1))
     g, n = games[0], len(games)
     ticks = g.commands[-1][2] if g.commands else 0
+    counters = [p.steps for p in plays if hasattr(p, "steps")]  # the search players' step counters (bench_search.Steps)
     return {"task": "bench", "room": room, "agent": agent, "charge": charge, "world": "board" if world is None else "simulator",
             "score": round(sum(x.score for x in games) / n, 4), "ticks": ticks, "caught": sum(x.caught for x in games),
             "tipped": sum(x.tipped for x in games), "commands": len(g.commands), "log": digest(g.commands) if n == 1 else "",
             "think_mean": round(sum(thought) / n, 5), "think_max": round(max(thought), 5),
-            "seconds": round(time.perf_counter() - began, 2), "sim_seconds": round(sim, 2)}
+            "seconds": round(time.perf_counter() - began, 2), "sim_seconds": round(sim, 2),
+            "steps_max": max([c.largest for c in counters] or [0]), "steps_total": sum(c.total for c in counters)}
 
 
 def world_3d(**settings) -> tuple:
@@ -114,7 +119,7 @@ def rows_of(file) -> dict:
     with Path(file).open(newline="") as f:
         out = {}
         for r in csv.DictReader(f):
-            whole = ("room", "charge", "ticks", "caught", "tipped", "commands")
+            whole = ("room", "charge", "ticks", "caught", "tipped", "commands", "steps_max", "steps_total")
             r.update({k: (int(r[k]) if k in whole else float(r[k])) for k in r if k not in ("task", "agent", "world", "log")})
             out[(r["room"], r["charge"])] = r
     return out
