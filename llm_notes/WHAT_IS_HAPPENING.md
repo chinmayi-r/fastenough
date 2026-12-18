@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 05:14 (Eastern time).
+Last updated: Fri Dec 18 2026, 05:29 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Fri Dec 18 2026, 05:14 (Eastern time).
 
 ## Right now
 
+- **Dec 18 05:29: "does the person task fail?" depends on the player it is measured against.** You asked why the gap is small and why "oracle" was never explained.
+  - Person task, rooms 0 to 49, lead over the reflex rule (0.44): your careful planner +0.26, Opus with the room paused +0.21, your collaborator's `fair_oracle_4` +0.147. Wind is the same picture (+0.24, +0.21, +0.138). Combo is weak against all (+0.160 and +0.14, Opus +0.13).
+  - The adviser draft used the better planner per task (all eleven pass). The teaching page used the collaborator's only (three look like fails). I had not put the two side by side for you. The page now does, and explains "oracle".
+  - Where the small lead comes from: nearly all of it is the 13 rooms in 50 where the reflex rule picks up the person, finds no fire-free way home, and stops at 0.00. In the other 37 rooms the collaborator's player leads by only 0.05.
+  - On rooms 0 to 9 your careful planner banks the person in 1 room of 10 and still scores 0.65 against the reflex rule's 0.37.
+  - Open, yours to decide: which player the check uses.
 - **Dec 18 05:14: the README is on hold, the failing test is fixed.**
   - Your words: "no readme until we can write a readme with no incomplete notes". The two drafts are kept and not used. The tracker (`paper/release_check/RELEASE_TRACKER.md`) lists what has to be true first.
   - Your words: "what is failing? move the test". The design folder used a file from the research folder. The grid room's small runner and its test moved to the research folder. Commit 52f6917 on the local branch `release-prep`, not pushed. The layer check passes. The 11 moved tests were played at 05:17 on your words "Run them now": 13 passed with the layer check.
