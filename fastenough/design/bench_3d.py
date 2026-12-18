@@ -12,6 +12,8 @@ Which rule is THE reflex rule and which search THE planner is CR's choice and is
 
 Run:  python -m fastenough.design.bench_3d --agent short_rule --first 0 --rooms 50 --out FILE.csv [--simulator]
       python -m fastenough.design.bench_3d --check --agents random short_rule search_a --first 0 --rooms 3
+      python -m fastenough.design.bench_3d --compare GRID.csv SIM.csv       (rows already written, room by room)
+      python -m fastenough.design.bench_3d --lead PLANNER.csv REFLEX.csv    (mean lead, paired 95 % interval)
 Rows: task,room,agent,charge,world,score,ticks,caught,tipped,commands,log,think_mean,think_max,seconds,sim_seconds.
 `commands` is how many; `log` is the first 12 hex digits of the sha1 of the whole command list (tick, command, tick),
 so two rows with the same log played the same commands at the same ticks. Rooms 150 to 199 are kept back (refused).
@@ -107,6 +109,36 @@ def check(rooms, agents, charge: int = 0, verbose: bool = True, **settings) -> l
     return bad
 
 
+def rows_of(file) -> dict:
+    """The rows of a csv by (room, charge), numbers as numbers."""
+    with Path(file).open(newline="") as f:
+        out = {}
+        for r in csv.DictReader(f):
+            whole = ("room", "charge", "ticks", "caught", "tipped", "commands")
+            r.update({k: (int(r[k]) if k in whole else float(r[k])) for k in r if k not in ("task", "agent", "world", "log")})
+            out[(r["room"], r["charge"])] = r
+    return out
+
+
+def compare(grid_file, sim_file) -> list:
+    """The (room, charge) keys at which two files of rows differ in score, ticks or commands; rooms in one file only count."""
+    a, b = rows_of(grid_file), rows_of(sim_file)
+    return sorted(k for k in set(a) | set(b) if k not in a or k not in b or any(a[k][c] != b[k][c] for c in SAME))
+
+
+def lead(planner_file, reflex_file, charge: int = 0) -> str:
+    """Planner minus reflex rule, room by room: mean, paired 95 % interval (gate.paired_interval), ahead/behind/tied."""
+    import numpy as np  # pylint: disable=import-outside-toplevel
+    from fastenough.tasks.fire.gate import paired_interval  # pylint: disable=import-outside-toplevel
+    a, b = rows_of(planner_file), rows_of(reflex_file)
+    rooms = sorted(r for r, c in a if c == charge and (r, 0) in b)
+    diff = np.array([a[(r, charge)]["score"] - b[(r, 0)]["score"] for r in rooms])
+    lo, hi = paired_interval(diff)
+    return (f"{len(rooms)} rooms: planner {np.mean([a[(r, charge)]['score'] for r in rooms]):.3f}, reflex rule "
+            f"{np.mean([b[(r, 0)]['score'] for r in rooms]):.3f}, lead {diff.mean():+.3f} [{lo:+.3f}, {hi:+.3f}], "
+            f"ahead {int((diff > 0).sum())} behind {int((diff < 0).sum())} tied {int((diff == 0).sum())}")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--agent", default="short_rule", choices=AGENTS)
@@ -118,7 +150,16 @@ def main(argv=None) -> int:
     ap.add_argument("--out", help="the csv to write (one row per room per charge)")
     ap.add_argument("--simulator", action="store_true", help="play in the 3D room, not on the grid version")
     ap.add_argument("--check", action="store_true", help="play both worlds and compare, no csv")
+    ap.add_argument("--compare", nargs=2, metavar="CSV", help="two files of rows: the rooms that differ")
+    ap.add_argument("--lead", nargs=2, metavar="CSV", help="planner rows, reflex rule rows: the lead with its interval")
     args = ap.parse_args(argv)
+    if args.compare:
+        bad = compare(*args.compare)
+        print(f"{len(bad)} rows differ" + (f": {bad}" if bad else ""))
+        return 1 if bad else 0
+    if args.lead:
+        print(lead(*args.lead, charge=args.charge[0]))
+        return 0
     rooms = range(args.first, args.first + args.rooms)
     if any(n in KEPT_BACK for n in rooms):
         print("Refused: rooms 150 to 199 are kept back and must not be played until CR says so.")
