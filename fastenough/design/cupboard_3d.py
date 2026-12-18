@@ -28,7 +28,7 @@ from pathlib import Path
 from fastenough.design.cupboard_grid import play, unfair_truth
 from fastenough.design.cupboard_players import fair_simple, random_play, short_rule
 from fastenough.design.cupboard_rooms import make_room
-from fastenough.design.cupboard_search import FILLINGS, WIDTH, plan, search_player
+from fastenough.design.cupboard_search import FILLINGS, STEPS, WIDTH, plan, search_player
 from fastenough.design.cupboard_thinking import charged
 from fastenough.design.maze_3d import COLUMNS, compare, read
 from fastenough.design.maze_rooms import NAMES
@@ -97,6 +97,7 @@ def one_run(number: int, name: str, how: dict, width: int = WIDTH, skills=None, 
     """One row: `name` plays room `number` on the grid version, or in the 3D room when `skills` is given.
     wait: the planner stands this many ticks before every plan (0: not made to wait)."""
     room, began, commands = room_of(number, how), time.perf_counter(), []
+    STEPS.reset()
     if skills is None:
         player, log = player_of(name, room, number, width, wait), []
         end = play(room, player, log)
@@ -115,7 +116,7 @@ def one_run(number: int, name: str, how: dict, width: int = WIDTH, skills=None, 
     total = sum(value for k, (_, value, _) in room.cupboards.items() if room.full[k])
     return {"task": "cupboard", "room": number, "layout": NAMES[number % len(NAMES)], "player": name,
             "world": "board" if skills is None else "simulator", "score": round(points / total, 4), "points": points,
-            "total": total, "caught": int(caught), "ticks": t, "commands": len(commands), "wait": wait,
+            "total": total, "caught": int(caught), "ticks": t, "commands": len(commands), "wait": wait, **STEPS.row(),
             "seconds": round(time.perf_counter() - began, 2), "sim_seconds": round(sim, 2),
             "command_list": " ".join(f"{kind}:{arg}".replace(" ", "") for kind, arg in commands)}
 

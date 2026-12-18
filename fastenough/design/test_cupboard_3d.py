@@ -81,3 +81,24 @@ def test_the_planner_made_to_wait_stands_before_every_plan_and_only_the_planner_
     assert cupboard_3d.one_run(0, "reflex", how)["wait"] == 0
     with pytest.raises(ValueError):
         cupboard_3d.one_run(0, "reflex", how, wait=5)
+
+
+def test_the_search_step_counter_changes_no_decision_and_counts_the_same_twice():
+    """cupboard_search.STEPS (Dec 18): the planner's and the cheat planner's rows on rooms 0 to 2 are the stored ones
+    (results/maze_3d/cupboard_board_rooms_0.csv) on score, ticks, caught and every command with the counter on; the
+    counts are positive and the same on two runs; a player that does not search counts 0."""
+    from pathlib import Path  # pylint: disable=import-outside-toplevel
+
+    from fastenough.design import cupboard_3d  # pylint: disable=import-outside-toplevel
+
+    how = cupboard_3d.settings_of(cupboard_3d.parser().parse_args([]))
+    stored = [row for row in cupboard_3d.read(Path(cupboard_3d.__file__).parent / "results/maze_3d/cupboard_board_rooms_0.csv")
+              if int(row["room"]) < 3 and row["player"] in ("planner", "cheat")]
+    first = [cupboard_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat")]
+    second = [cupboard_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat")]
+    equal, differ = cupboard_3d.compare(stored, first)
+    assert not differ and equal == 6, differ
+    for a, b in zip(first, second):
+        assert a["steps_total"] >= a["steps_max"] > 0 and a["plans"] > 0, a
+        assert (a["plans"], a["steps_max"], a["steps_total"]) == (b["plans"], b["steps_max"], b["steps_total"])
+    assert cupboard_3d.one_run(0, "reflex", how)["steps_total"] == 0

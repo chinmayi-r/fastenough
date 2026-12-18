@@ -22,6 +22,15 @@ room 2 at follower speed 6 the search walked about for 13 seconds with two items
 Counting (the second review of Dec 8, "must fix" 6). The players made here carry `counts`, a dict from new_counts,
 for maze_report's csv. Counting changes no command: thoughts (times `plan` was run), plans_dropped (a stored plan
 whose next command failed the check of next_safe), fall_back_commands (commands that did not come from a plan).
+
+Search steps (Dec 18, the checklist's condition 8, "the size is known"). `STEPS` counts the work of `plan`: one step is
+one command played forward in one imagined copy of the rules inside `plan`, that is one call of maze_grid.do there (a
+line of play grown by one command). Not counted: the states ranked and dropped without being played on, the checks of
+maze_ties.holds, and anything outside `plan` (next_safe, fall_back). That count is chosen because the rules' `do` is
+where the search spends its time, and it is the same count in cupboard_search.py and people_search.py (every copy and
+every guessed future counts), so the three tasks can be set side by side. The runners (maze_3d.py and the others)
+reset STEPS before a run and write steps_max (the largest single plan), steps_total and plans into the row. Counting
+changes no decision: test_maze_3d.py holds the rows on rooms 0 to 2 to the stored ones with the counter on.
 """
 
 from __future__ import annotations
@@ -35,7 +44,37 @@ from fastenough.design.maze_ties import holds, way_home
 WIDTH = 40  # lines of play kept at every tick
 
 
+class Steps:
+    """A counter of search steps for one run, read by the runners: see "Search steps" at the top of this file.
+    total: steps of every plan of the run; largest: steps of the largest single plan; plans: plans made (a plan that
+    found nothing to try counts as a plan of 0 steps). It changes no decision."""
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.total, self.largest, self.plans, self.this = 0, 0, 0, 0
+
+    def done(self):
+        """One plan has ended: close its count."""
+        self.plans, self.total, self.largest, self.this = self.plans + 1, self.total + self.this, max(self.largest, self.this), 0
+
+    def row(self) -> dict:
+        return {"plans": self.plans, "steps_max": self.largest, "steps_total": self.total}
+
+
+STEPS = Steps()
+
+
 def plan(obs, width=WIDTH, calls=None):
+    """`_plan`, with its search steps counted into STEPS (one plan, however it ended)."""
+    try:
+        return _plan(obs, width, calls)
+    finally:
+        STEPS.done()
+
+
+def _plan(obs, width=WIDTH, calls=None):
     """The best line of play found from what is seen: a list of commands, empty if nothing can be gained.
     Lines of play are grouped by the tick they have reached, and tick by tick the best `width` of a group are
     played on by every command: fetch each item on the floor, go to each junction or door that can be reached
@@ -66,6 +105,7 @@ def plan(obs, width=WIDTH, calls=None):
                 if line is None and room.tie == "random" and not holds(root, command):
                     continue  # the first command of a line: the guess of the ties is not trusted for it
                 after = do(s, command, check=False)
+                STEPS.this += 1  # one step: one command played forward in the copy of the rules
                 longer = (line, command)
                 if (worth(after.home), -after.t) > best[:2]:
                     best = (worth(after.home), -after.t, longer)

@@ -49,6 +49,13 @@ were set for speed on the laptop, not for strength, and were tried at no other v
     LAYER = 20          ticks in a layer
     BAG_WEIGHT = 0.9, TICK_WEIGHT = 0.002   the paper helper's (calc_docB/e12.py, `prio`: 0.9, and 0.004 for a
                         tick of 0.2 s). Not tried at another value.
+
+Search steps (Dec 18, the checklist's condition 8): `STEPS` (a maze_search.Steps) counts one step for every command
+played forward in one copy of the rules inside `plan`, that is every call of cupboard_grid.do in `_step` (a visit
+is two commands, open and take, so two steps; a step played in FILLINGS copies is FILLINGS steps). Not counted: the
+`problem` checks, the ranking, `holds`, and anything outside `plan`. The same count as the maze's and people
+walking's, so the three can be set side by side. The runner cupboard_3d.py resets it before a run and writes
+steps_max, steps_total and plans. Counting changes no decision (test_cupboard_3d.py).
 """
 
 from __future__ import annotations
@@ -57,8 +64,10 @@ from fastenough.design.cupboard_belief import guess_fillings
 from fastenough.design.cupboard_cart import fall_back, holds, stand_for
 from fastenough.design.cupboard_grid import closed, do, imagine, inside, legal, over, problem
 from fastenough.design.cupboard_players import fair_simple
+from fastenough.design.maze_search import Steps
 
 FILLINGS, WIDTH, LAYER = 8, 20, 20
+STEPS = Steps()
 BAG_WEIGHT, TICK_WEIGHT = 0.9, 0.002
 
 
@@ -80,11 +89,18 @@ def _step(s, step):
     """One copy's state after a step of a line. A step that may not be given in this copy is left out there."""
     kind, k = step
     if kind != "visit":
-        return s if problem(s, step) else do(s, step, False)
+        if problem(s, step):
+            return s
+        STEPS.this += 1  # one step: one command played forward in one copy of the rules
+        return do(s, step, False)
     if problem(s, ("open", k)):
         return s
+    STEPS.this += 1
     s = do(s, ("open", k), False)
-    return s if problem(s, ("take", k)) else do(s, ("take", k), False)
+    if problem(s, ("take", k)):
+        return s
+    STEPS.this += 1
+    return do(s, ("take", k), False)
 
 
 def _steps(s, copies, cart):
@@ -110,6 +126,14 @@ def _too_late(s, k):
 
 
 def plan(obs, width=WIDTH, fillings=FILLINGS, truth=None):
+    """`_plan`, with its search steps counted into STEPS (one plan, however it ended)."""
+    try:
+        return _plan(obs, width, fillings, truth)
+    finally:
+        STEPS.done()
+
+
+def _plan(obs, width=WIDTH, fillings=FILLINGS, truth=None):
     """The best line of play found from what is seen, as a list of commands; empty if nothing can be gained.
     A visit is written as two commands, ("open", k) then ("take", k); whoever follows the line leaves the take
     out when the cupboard turned out empty or the bag is full (`next_safe` does).

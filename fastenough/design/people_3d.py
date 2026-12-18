@@ -31,7 +31,7 @@ from fastenough.design.maze_rooms import NAMES
 from fastenough.design.people_grid import points
 from fastenough.design.people_players import fair_simple, random_play, short_rule
 from fastenough.design.people_rooms import make_room
-from fastenough.design.people_search import FUTURES, WIDTH, Search, search_player
+from fastenough.design.people_search import FUTURES, STEPS, WIDTH, Search, search_player
 from fastenough.design.people_thinking import charged
 from fastenough.design.people_view import play, unfair_people
 
@@ -99,6 +99,7 @@ def one_run(number: int, name: str, how: dict, width: int = WIDTH, skills=None, 
     """One row: `name` plays room `number` on the grid version, or in the 3D room when `skills` is given.
     wait: the planner stands this many ticks before every plan (0: not made to wait)."""
     room, began, commands = room_of(number, how), time.perf_counter(), []
+    STEPS.reset()
     if skills is None:
         player, log = player_of(name, room, number, width, wait), []
         end = play(room, player, log)
@@ -117,7 +118,7 @@ def one_run(number: int, name: str, how: dict, width: int = WIDTH, skills=None, 
     return {"task": "people_walking", "room": number, "layout": NAMES[number % len(NAMES)], "player": name,
             "world": "board" if skills is None else "simulator", "score": round(score / total, 4), "points": score,
             "total": total, "caught": contacts, "ticks": t, "commands": len(commands), "wait": wait,  # "caught" holds the contacts here
-            "seconds": round(time.perf_counter() - began, 2), "sim_seconds": round(sim, 2),
+            **STEPS.row(), "seconds": round(time.perf_counter() - began, 2), "sim_seconds": round(sim, 2),
             "command_list": " ".join(f"{kind}:{arg}".replace(" ", "") for kind, arg in commands)}
 
 

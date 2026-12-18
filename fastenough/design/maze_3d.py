@@ -26,11 +26,14 @@ from fastenough.design.maze_grid import play
 from fastenough.design.maze_players import fair_simple, random_play
 from fastenough.design.maze_report import foresight, searching
 from fastenough.design.maze_rooms import LAYOUTS, NAMES, make_room
-from fastenough.design.maze_search import WIDTH
+from fastenough.design.maze_search import STEPS, WIDTH
 
 KEPT_BACK = range(150, 200)
 COLUMNS = ["task", "room", "layout", "player", "world", "score", "points", "total", "caught", "ticks", "commands", "wait",
-           "seconds", "sim_seconds", "command_list"]  # wait: ticks the planner stands before every plan (0: not made to wait)
+           "plans", "steps_max", "steps_total", "seconds", "sim_seconds", "command_list"]
+# wait: ticks the planner stands before every plan (0: not made to wait). plans, steps_max, steps_total: the plans the
+# search made in the run, the search steps of its largest single plan and of all its plans (maze_search.Steps; 0 for a
+# player that does not search).
 HELD = ("score", "ticks", "caught", "commands", "command_list")  # the columns the two worlds must agree on
 PLAYERS = {
     "random": lambda room, number, width: random_play(number),
@@ -65,6 +68,7 @@ def open_simulator(how: dict):
 def one_run(number: int, name: str, how: dict, width: int = WIDTH, skills=None) -> dict:
     """One row: `name` plays room `number` on the grid version, or in the 3D room when `skills` is given."""
     room, began, commands = room_of(number, how), time.perf_counter(), []
+    STEPS.reset()
     if skills is None:
         player, log = PLAYERS[name](room, number, width), []
         end = play(room, player, log)
@@ -82,7 +86,7 @@ def one_run(number: int, name: str, how: dict, width: int = WIDTH, skills=None) 
     points, total = sum(room.items[k][1] for k in home), sum(item[1] for item in room.items.values())
     return {"task": "maze", "room": number, "layout": NAMES[number % len(NAMES)], "player": name,
             "world": "board" if skills is None else "simulator", "score": round(points / total, 4), "points": points,
-            "total": total, "caught": int(caught), "ticks": t, "commands": len(commands), "wait": 0,
+            "total": total, "caught": int(caught), "ticks": t, "commands": len(commands), "wait": 0, **STEPS.row(),
             "seconds": round(time.perf_counter() - began, 2), "sim_seconds": round(sim, 2),
             "command_list": " ".join(f"{kind}:{arg}".replace(" ", "") for kind, arg in commands)}
 

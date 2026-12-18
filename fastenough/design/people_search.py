@@ -31,6 +31,13 @@ counted on when it was made, or still leave more points on average than what peo
 If not, the whole plan is dropped. The second half was added on Dec 8, 2026 after the review: counting futures
 alone dropped a "home" with a bag worth 4 to stand in an aisle until the run ended (room 2). check="count" is
 the old check, kept as a named setting.
+
+Search steps (Dec 18, the checklist's condition 8): `STEPS` (a maze_search.Steps) counts one step for every command
+played forward in one guessed future inside `Search.plan`, that is every call of people_grid.do there (the commands
+in `after`, a pause of standing, and the command tried, each in every future: a command tried in FUTURES futures is
+FUTURES steps). Not counted: the ranking, and anything outside `plan` (met, worth_more, next_checked). The same
+count as the maze's and the hidden room's. The runner people_3d.py resets it before a run and writes steps_max,
+steps_total and plans. Counting changes no decision (test_people_3d.py).
 """
 
 from __future__ import annotations
@@ -40,9 +47,17 @@ import random
 from fastenough.design.people_grid import do, on_floor, over, points
 from fastenough.design.people_view import imagine, legal
 from fastenough.design.people_players import WAIT, fair_simple, idle
+from fastenough.design.maze_search import Steps
 
 FUTURES, WIDTH, DEPTH = 4, 40, 40
+STEPS = Steps()
 CHECKS = ("worth", "count")  # how a stored command is checked (next_checked); "worth" is the default
+
+
+def played(s, command):
+    """`do(s, command, check=False)`, counted as one search step (see "Search steps" at the top of this file)."""
+    STEPS.this += 1
+    return do(s, command, check=False)
 
 
 class Search:
@@ -72,13 +87,20 @@ class Search:
         return sum(do(s, command, check=False).contacts > s.contacts for s in self.pictures(obs))
 
     def plan(self, obs, after=(), pause=0):
+        """`_plan`, with its search steps counted into STEPS (one plan, however it ended)."""
+        try:
+            return self._plan(obs, after, pause)
+        finally:
+            STEPS.done()
+
+    def _plan(self, obs, after=(), pause=0):
         """The best line of play found from what is seen: a list of (command, in how many futures it met a person
         when planned). Empty if nothing can be gained. Best: the most points on average, then the earliest tick.
         after: commands the robot will do before the plan begins; the plan is made for where it will be then.
         pause: ticks the player will stand in thought before every command after the plan's first."""
         roots = self.pictures(obs)
         for command in after:
-            roots = [do(s, command, check=False) for s in roots]
+            roots = [played(s, command) for s in roots]
         room, maze = roots[0].room, roots[0].room.maze
         worth = lambda numbers: sum(room.items[k][1] for k in numbers)
         mean = lambda numbers: sum(numbers) / len(roots)
@@ -98,8 +120,8 @@ class Search:
                 if lead.robot not in maze.on_strip and last[1] != "go":
                     commands += [("go", corner) for corner in room.corners if corner != lead.robot]
                 for command in commands:
-                    ready = [do(s, ("wait", pause), check=False) for s in states] if pause and line else states
-                    ends = [do(s, command, check=False) for s in ready]
+                    ready = [played(s, ("wait", pause)) for s in states] if pause and line else states
+                    ends = [played(s, command) for s in ready]
                     met = sum(b.contacts > a.contacts for a, b in zip(states, ends))
                     longer, value, first = (line, (command, met)), mean(points(s) for s in ends), ends[0]
                     if (value, -first.t) > best[:2]:

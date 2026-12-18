@@ -77,3 +77,30 @@ def test_simulator_the_3d_room_plays_rooms_0_to_2_as_the_grid_version_does():
     equal, differ = maze_3d.compare(board, sim)
     assert not differ and equal == 10, differ
     assert all(row["ticks"] == 500 or row["caught"] for row in sim) and {row["world"] for row in sim} == {"simulator"}
+
+
+def test_the_search_step_counter_changes_no_decision_and_counts_the_same_twice():
+    """maze_search.STEPS (Dec 18): the planner's and the cheat planner's rows on rooms 0 to 2 are the stored ones
+    (results/maze_3d/maze_cart6_board_rooms_0.csv) on score, ticks, caught and every command with the counter on; the
+    counts are positive and the same on two runs; a player that does not search counts 0."""
+    from fastenough.design import maze_3d  # pylint: disable=import-outside-toplevel
+    from pathlib import Path  # pylint: disable=import-outside-toplevel
+
+    how = maze_3d.settings_of(_defaults())
+    stored = [row for row in maze_3d.read(Path(maze_3d.__file__).parent / "results/maze_3d/maze_cart6_board_rooms_0.csv")
+              if int(row["room"]) < 3 and row["player"] in ("planner", "cheat")]
+    first = [maze_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat")]
+    second = [maze_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat")]
+    equal, differ = maze_3d.compare(stored, first)
+    assert not differ and equal == 6, differ
+    for a, b in zip(first, second):
+        assert a["steps_total"] >= a["steps_max"] > 0 and a["plans"] > 0, a
+        assert (a["plans"], a["steps_max"], a["steps_total"]) == (b["plans"], b["steps_max"], b["steps_total"])
+    assert maze_3d.one_run(0, "reflex", how)["steps_total"] == 0
+
+
+def _defaults():
+    """maze_3d's default settings, as its command line gives them (it has no parser() of its own)."""
+    import argparse  # pylint: disable=import-outside-toplevel
+
+    return argparse.Namespace(follower_ticks=6, tie="random", first_mover="follower", contact="ends", called=4, bag=3, no_follower=False)
