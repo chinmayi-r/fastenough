@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 08:19 (Eastern time).
+Last updated: Fri Dec 18 2026, 08:30 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,10 @@ Last updated: Fri Dec 18 2026, 08:19 (Eastern time).
 
 ## Right now
 
+- **Dec 18 08:30: the fix session's work checked; "do till fire" sent on; the alarm task gone over.**
+  - The fix session's report holds up: I recomputed its ten new averages from the stored rows and reran the tests (22 passed, 1 marked as an expected difference with fire's own planner, 167 seconds).
+  - Your words: "fix fire's planner in planner.py, then next task" and, on what the five tasks lack, "is this less or more than fire? if less, do till fire". Sent to the fix session: fire's planner fixed in its own file (`gate.py` stays closed); rooms 50 to 99 for flood, alarm, wind, person and glass; the 20,000-step cut-off measured with a higher limit first.
+  - Alarm on the checklist page: 19 of 24 lines fully there. Not fully: no planner rows for rooms 50 to 99 (being run); the planner was never run in the 3D room; a planner made to wait 2 seconds is level with the reflex rule and only drops below at 5 seconds (old rows); no person has played it.
 - **Dec 18 08:19: all five planner tasks are re-scored with the corrected planner.** On your "yes. cant you use della?" (Della could not be used: its token has expired and the branch is local). Laptop, on mains, 38 minutes, no model. Rows in `board_planners_v3` on the local branch `release-prep`.
   - Planner (told no future), rooms 0 to 49, before and now: flood 0.881 and 0.876; alarm 0.800 and 0.802; wind 0.746 and 0.790; person 0.700 and 0.703; glass 0.901 on 50 rooms (only 22 rooms were scored before).
   - Its lead over the reflex rule, with the interval: flood 0.288 (0.242 to 0.338); alarm 0.276 (0.217 to 0.337); wind 0.285 (0.208 to 0.359); person 0.264 (0.193 to 0.335); glass 0.442 (0.367 to 0.513). All five intervals lie above 0.15.
