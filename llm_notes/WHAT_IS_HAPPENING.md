@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 06:12 (Eastern time).
+Last updated: Fri Dec 18 2026, 06:18 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,10 @@ Last updated: Fri Dec 18 2026, 06:12 (Eastern time).
 
 ## Right now
 
+- **Dec 18 06:18: the words are fixed, and the not-passing page now judges by the planner.** Your words: "planner is just no future. you say collaborators players. let call them oracels."
+  - Planner: a search program told no future. The check uses it. Oracle: your collaborator's two players, the oracle (told the future) and the fair oracle (not told).
+  - Still without a name: your own planner's version that is told the future. I write "the planner told the future".
+  - The page's picture now draws the lead from the planner, with the fair oracle as a second mark. Person and wind pass on rooms 0 to 49 (0.26 and 0.24). Combo has no planner run, so no verdict. This change is in red at the top of the page.
 - **Dec 18 06:12: how big a task is, and the machine question.** You asked whether the plan-time check was done for every task and whether it means anything off your laptop.
   - Only the fire room had its size (8 items) chosen by timing a plan. The other fire-room tasks took 8 over. Their planner's times are stored but were never used to choose anything.
   - Seconds change with the machine (8 items: 1.8 s on the laptop, 1.03 s on the cluster). The number of search steps does not. On Nov 23 you froze one cost, 0.000175 s per search step (A83, A85).
