@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 09:01 (Eastern time).
+Last updated: Fri Dec 18 2026, 09:28 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,13 @@ Last updated: Fri Dec 18 2026, 09:01 (Eastern time).
 
 ## Right now
 
+- **Dec 18 09:28: CHANGE TO A CLOSED FILE, on your word "ok do the gate too". `gate.py` now counts a walk and a wait as the room does.** Local branch `release-prep`, commit cd45073, not pushed.
+  - To remake the Nov 22 to 23 numbers use commit **4d76a8e**, the last `gate.py` before this change.
+  - Only the two slips were changed: the start half a square beside the centre, and health by the square the robot is in at each tick.
+  - The fix I had put in `planner.py` alone is folded back onto the gate file. The fire room's scores are the same 100 rows either way.
+  - The rule check's own world now agrees with the simulator much more: reflex rule in 50 of 50 rooms (43 before), planner in 46 of 50 (32 before).
+  - Stored numbers that no longer come out of the current file: the Nov 23 slide's grid numbers 0.04, 0.60, 0.85 (now 0.04, 0.60, 0.83), the "two checks" curve, the 96 rule sets, the column "rule" in simulator rows, and the search step counts (586 is now 576).
+  - Four tests held exact numbers of the old counting; each is changed with a comment that says so.
 - **Dec 18 09:01: the fire room's planner is corrected too, rooms 50 to 99 are scored, and the cut-off is measured.** On your words "fix fire's planner in planner.py, then next task" and "if less, do till fire". Local branch `release-prep`, not pushed. Laptop on mains, no model. ("Cheat planner" is your name for the planner told the future.)
   - **Wind does not pass on rooms 50 to 99.** Planner 0.648, reflex rule 0.528, lead 0.121 (interval 0.011 to 0.222). 11 rooms at 0.00. With the old counting it is 0.664 there, so the fix is not the cause. On rooms 0 to 49 the lead was 0.285.
   - The other four on rooms 50 to 99, lead with its interval: flood 0.315 (0.268 to 0.366); alarm 0.229 (0.182 to 0.279); person 0.204 (0.147 to 0.262); glass 0.349 (0.250 to 0.441).
