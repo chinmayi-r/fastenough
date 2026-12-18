@@ -58,3 +58,22 @@ def test_the_rooms_moved_to_tasks_are_the_rooms_the_grid_version_had():
         assert type(theirs).__module__ == "fastenough.design.maze_grid" and type(mine).__module__ == "fastenough.tasks.maze.rooms"
         assert {f: getattr(mine, f) for f in mine.__dataclass_fields__} == {f: getattr(theirs, f) for f in theirs.__dataclass_fields__}
     assert rooms.example_room().items == maze_rooms.example_room().items
+
+
+def test_simulator_the_3d_room_plays_rooms_0_to_2_as_the_grid_version_does():
+    """The 3-room check: every player on both worlds, rows held equal on score, ticks, caught and every command.
+    Starts the simulator (about 1 minute, most of it the two search players). Skip with -k "not simulator"."""
+    from fastenough.design import maze_3d  # pylint: disable=import-outside-toplevel
+
+    how = {"follower_ticks": 6, "called": 4, "bag": 3, "follower": True, "settings": {"tie": "random", "first": "follower", "contact": "ends"}}
+    env, skills = maze_3d.open_simulator(how)
+    try:
+        board = [maze_3d.one_run(n, name, how) for n in range(3) for name in ("random", "reflex", "fast_cart")]
+        sim = [maze_3d.one_run(n, name, how, skills=skills) for n in range(3) for name in ("random", "reflex", "fast_cart")]
+        board.append(maze_3d.one_run(0, "planner", how))
+        sim.append(maze_3d.one_run(0, "planner", how, skills=skills))
+    finally:
+        env.close()
+    equal, differ = maze_3d.compare(board, sim)
+    assert not differ and equal == 10, differ
+    assert all(row["ticks"] == 500 or row["caught"] for row in sim) and {row["world"] for row in sim} == {"simulator"}
