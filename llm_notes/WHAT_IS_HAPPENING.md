@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 08:39 (Eastern time).
+Last updated: Fri Dec 18 2026, 08:43 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Fri Dec 18 2026, 08:39 (Eastern time).
 
 ## Right now
 
+- **Dec 18 08:43: glass, wind and flood gone over by three helpers; all on the checklist page.** Lines fully there, of 24: fire 22, alarm 20, timed 18, wind 17, flood 18, glass 15.
+  - The same gaps in all three: no planner rows for rooms 50 to 99 (being run), the planner never run in the 3D room, no person has played it.
+  - Thinking time: wind's waiting planner is level with the reflex rule at 1 second; flood's is below only at 5 seconds; glass has no waiting-planner rows at all. All from before the fix.
+  - New choice for a smarter agent: glass yes (sweep or step). Wind and flood add no command.
+  - Cuts against: wind's turn comes after the run in 25 of 50 rooms; flood's water barely moves the reflex rule (0.59 against 0.60 on plain fire); on glass one extra line in the simple rule gets 0.12 of the gap back.
+  - The helpers' numbers are theirs. I had checked only the planner, cheat planner and lead for each.
 - **Dec 18 08:39: alarm's planner run in the 3D room; four helpers started on your word.**
   - Your yes: "Yes, trial first". 3-room trial: 10 seconds. Then rooms 0 to 49 in the 3D room, laptop on mains, 1.5 minutes: planner 0.80, equal to the grid version in 50 of 50 rooms (score, ticks, health, commands). Lead 0.28 (0.22 to 0.34). Rows in `G:\iw-thinking-fast\paper\_work\dec18\alarm_sim\`, not in the repository yet. Run from a clean copy of commit ac91c3d (`G:\iw-thinking-fast\run-ac91c3d`).
   - Your words: "3 subagents to go over 4 5 6 each pls" (glass, wind, flood on the checklist) and "also another agent to build 3d fot the 12 13 14 15 left". All four are running. The 3D one works in its own copy, `G:\iw-thinking-fast\grid-tasks-3d` (branch `grid-tasks-3d`, local). It writes a fit report first and builds only what needs no rule change; rule changes come to you.
