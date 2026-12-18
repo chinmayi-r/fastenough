@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 09:41 (Eastern time).
+Last updated: Fri Dec 18 2026, 09:47 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,10 @@ Last updated: Fri Dec 18 2026, 09:41 (Eastern time).
 
 ## Right now
 
+- **Dec 18 09:47: "Marked strips" for the three maze tasks too. A helper is building them in the 3D room.**
+  - Maze first, then the hidden room, then people walking, on the local branch `maze-tasks-3d` (folder `G:\iw-thinking-fast\maze-tasks-3d`). The falling object is being built beside it on `grid-tasks-3d`. The two branches are joined later.
+  - What your choice means: squares stay 0.2 m, shelves are marked strips with no body, the stored rooms and scores stand. The cart and the people are boxes the room moves; contact is judged by squares as on the grid; bodies may overlap in the picture.
+  - Running now, five helpers: wind, glass, flood (up to fire), the falling object in 3D, the maze tasks in 3D.
 - **Dec 18 09:41: your decisions. Marked strip for the falling object; the timed task may stay predictable.**
   - "A marked strip is fine" and "create those r3d rooms, then make subagents to get it up to fire level too". The 3D helper is building the falling object's 3D room now (branch `grid-tasks-3d`, local). Helpers to bring it up to fire come after the room exists.
   - The maze, people walking and the hidden room are not started: they wait on where the maze goes.
