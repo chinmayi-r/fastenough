@@ -52,15 +52,18 @@ class Oracle:
         self.env = FireLab3DEnv(level=2, task=task, realistic_bg=False)
         self.skills = Skills(self.env)
         self.task, self.bases, self.episodes = task, bases, 0
+        self.idle = False  # the last command replayed took no tick: the room refused it at once and nothing changed
 
     def replay(self, room: int, prefix: list) -> Session:
         self.env.reset(seed=room)
         self.skills.start()
-        session = Session(self.skills)
+        session, self.idle = Session(self.skills), False
         for command in prefix:
             if self.skills.over:
                 break
+            before = self.skills.ticks
             session.do(command)
+            self.idle = self.skills.ticks == before
         self.episodes += 1
         return session
 
@@ -89,6 +92,9 @@ class Oracle:
             best = None
             for command in menu:  # the menu lists items by value first, so ties go to the reflex's own choice
                 score, b = self.value(room, prefix + [command])
+                if self.idle:
+                    continue  # refused at once (an item with a person in the bag): no tick, nothing changed. Added Dec 18:
+                    #           it tied with stopping, ties go on, and the same refused command was chosen up to the limit
                 if best is None or score > best[0]:
                     best = (score, command, b)
             if best is None or best[0] < stop_score:
@@ -149,7 +155,9 @@ class FairOracle(Oracle):
             return self.skills.score()
         self.redraw(room, len(prefix), sample)
         if command is not None:
+            before = self.skills.ticks
             session.do(command)
+            self.idle = self.skills.ticks == before
         if not self.skills.over:
             run_agent(self.skills, base, room)
         return self.skills.score()
@@ -175,6 +183,8 @@ class FairOracle(Oracle):
             best = None
             for command in menu:
                 score, b = self.expect(room, prefix, command)
+                if self.idle:
+                    continue  # as in Oracle.play: a command the room refuses at once is not a choice
                 if best is None or score > best[0]:
                     best = (score, command, b)
             if best is None or best[0] < stop_score:

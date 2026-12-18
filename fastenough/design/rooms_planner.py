@@ -23,6 +23,7 @@ from __future__ import annotations
 import functools
 import heapq
 import math
+import struct
 from dataclasses import dataclass
 from typing import NamedTuple
 
@@ -54,6 +55,7 @@ class Seen:
     t_end: int
     nbrs: dict = None  # cell -> the open cells next to it
     goals: dict = None  # (command name, its target) -> the cells it can be done from
+    grid: object = None  # the room's FireGrid: a cell's centre
 
     def __post_init__(self) -> None:
         self.nbrs = {c: [n for n in ((c[0] + a, c[1] + b) for a, b in NEIGHBOURS) if n in self.open] for c in self.open}
@@ -70,6 +72,8 @@ class State(NamedTuple):
     taken: frozenset = frozenset()
     person: bool = False  # a person is with the robot
     swept: frozenset = frozenset()
+    xy: tuple = None  # the exact point the base is at (None: the centre of pos). A billionth of a metre decides which
+    #                   cell the base is in on the tick it crosses from one cell to the next, so the plan keeps it
 
 
 def value(w: Seen, k: int, t: int) -> float:
@@ -91,8 +95,77 @@ def over(w: Seen, s: State) -> bool:
 
 def stand(w: Seen, s: State, n: int) -> State:
     """n ticks in the cell the robot is on; health is paid for the ticks in which the cell burns (gate.spend)."""
-    in_fire = min(n, max(0, s.t + n - max(w.burn.get(s.pos, INF), s.t)))
+    in_fire = fire_ticks(w.burn.get(s.pos, INF), s.t, n)
     return s._replace(t=s.t + n, hp=s.hp - w.fl.health_loss_per_tick * in_fire)
+
+
+def fire_ticks(burn: float, t: int, n: int) -> int:
+    """Of the n ticks that begin at t, t + 1, ...: how many cost health in a cell that catches fire at tick `burn`.
+    The room moves the base, lets the fire spread, and only then takes health (env.step). So a tick that begins at
+    tick T costs health if the cell burns at T + 1. Until Dec 18 this counted from T, one tick too few."""
+    return int(min(n, max(0, t + n - max(burn - 1, t))))
+
+
+def _f32(v: float) -> float:
+    """v as the 32-bit number it becomes in the action that Skills._step sends."""
+    return struct.unpack("f", struct.pack("f", v))[0]
+
+
+_WAYS: dict = {}  # (the point a drive begins at, its target, the slow in the first cell and in the second) -> _run
+
+
+def _run(w: Seen, x: float, y: float, target: tuple, by_of) -> tuple:
+    """One drive from the point (x, y) to the centre of `target`, tick by tick with the room's own arithmetic:
+    (the cell the base is in after each tick, x, y at the end). by_of(cell, k): how many times slower the base is on
+    tick k, standing in `cell` when the tick begins."""
+    c, step = w.fl.grid, w.fl.max_base_step
+    x0, y0, size = c.x_min, c.y_min, c.cell_size
+    (tx, ty), cells = w.grid.center_of(*target), []
+    while len(cells) < 400:
+        dx, dy = tx - x, ty - y
+        if max(abs(dx), abs(dy)) < 1e-4:  # Skills._drive: arrived
+            break
+        by = by_of((math.floor((x - x0) / size), math.floor((y - y0) / size)), len(cells))
+        mx, my = _f32(min(max(dx * by, -step), step)), _f32(min(max(dy * by, -step), step))  # Skills._step: 32-bit
+        if by > 1.0:
+            mx, my = mx / by, my / by  # env.step: a slowed move is divided by the slow
+        x, y = x + mx, y + my
+        cells.append((math.floor((x - x0) / size), math.floor((y - y0) / size)))
+    return tuple(cells), x, y
+
+
+def drive(w: Seen, x: float, y: float, t: int, hp: float, target: tuple, person: float) -> tuple:
+    """A drive from the point (x, y) to the centre of `target`, as the room does it: (x, y, t, hp) at the end.
+    It repeats Skills._drive (ask for what is left, times the slow, at most one step), Skills._step (the action is
+    32-bit) and env.step (a slowed move is divided by the slow; the base moves, the fire spreads, and then health is
+    taken in the cell the base is in). test_rooms_grid.py holds it to the room.
+
+    Until Dec 18 a step was 4, 6 or 8 ticks whatever the point it began at, and its health was charged to the cell
+    being entered. So a start beside the centre, and the ticks spent leaving a burning cell, were counted wrongly."""
+    fl, burn, wet = w.fl, w.burn, w.wet
+    c = fl.grid
+    a = (math.floor((x - c.x_min) / c.cell_size), math.floor((y - c.y_min) / c.cell_size))
+    slow = fl.flood.slow if fl.flood is not None else 1.0
+    wet_a, wet_b = (wet.get(a, INF), wet.get(target, INF)) if wet else (INF, INF)
+    cx, cy = w.grid.center_of(*a)
+    if wet and (t < wet_a <= t + 20 or t < wet_b <= t + 20 or abs(x - cx) > 1e-6 or abs(y - cy) > 1e-6):
+        # water arrives on the way, or the drive may cut through a third cell: nothing kept, counted as it comes
+        cells, x, y = _run(w, x, y, target, lambda here, k: person * (slow if wet.get(here, INF) <= t + k else 1.0))
+    else:
+        by_a, by_b = person * (slow if wet_a <= t else 1.0), person * (slow if wet_b <= t else 1.0)
+        key = (x, y, target, by_a, by_b)
+        if key not in _WAYS:
+            _WAYS[key] = _run(w, x, y, target, lambda here, k: by_a if here == a else by_b)
+        cells, x, y = _WAYS[key]
+    loss = fl.health_loss_per_tick
+    for k, cell in enumerate(cells):
+        if burn.get(cell, INF) <= t + k + 1:  # the fire has spread before health is taken
+            hp -= loss
+    return x, y, t + len(cells), hp
+
+
+def point(w: Seen, s: State) -> tuple:
+    return s.xy if s.xy is not None else w.grid.center_of(*s.pos)
 
 
 @functools.lru_cache(maxsize=None)
@@ -123,7 +196,10 @@ def reach(w: Seen, s: State, cross: bool, glass: bool) -> tuple:
     slow, wet, burn = (fl.flood.slow if fl.flood is not None else 1.0), w.wet, w.burn
     pieces, nbrs, door, shut = w.glass - s.swept, w.nbrs, w.door, w.door_cells
     best, prev = {s.pos: (0, s.t)}, {s.pos: None}
-    if not wet and not pieces:  # every step costs the same, so breadth first gives the same table
+    first, (x, y), (cx, cy) = None, point(w, s), w.grid.center_of(*s.pos)
+    if abs(x - cx) > 1e-6 or abs(y - cy) > 1e-6:  # beside the centre (at reset): the first step is not a whole cell
+        first = {n: drive(w, x, y, s.t, INF, n, with_person)[2] - s.t for n in nbrs.get(s.pos, ())}
+    if not wet and not pieces and first is None:  # every step costs the same, so breadth first gives the same table
         layer, t = [s.pos], s.t
         while layer:
             t, nxt = t + per, []
@@ -142,7 +218,10 @@ def reach(w: Seen, s: State, cross: bool, glass: bool) -> tuple:
             continue
         wade = with_person * (slow if wet and wet.get(c, INF) <= t else 1.0)
         for n in nbrs.get(c, ()):
-            at = t + step_ticks(wade, with_person * (slow if wet and wet.get(n, INF) <= t else 1.0), fl.grid.cell_size, fl.max_base_step)
+            if first is not None and c == s.pos:
+                at = t + first[n]
+            else:
+                at = t + step_ticks(wade, with_person * (slow if wet and wet.get(n, INF) <= t else 1.0), fl.grid.cell_size, fl.max_base_step)
             if (not cross and burn.get(n, INF) <= at) or (at >= door and n in shut and c not in shut):
                 continue
             if n in pieces:
@@ -169,16 +248,30 @@ def walk(w: Seen, s: State, ways: tuple, goal: frozenset) -> State | None:
     while c != s.pos:
         path.append(c)
         c = prev[c]
-    t, hp, loss = s.t, s.hp, w.fl.health_loss_per_tick
-    for cell in reversed(path):  # stand() cell by cell, in place: the ticks spent in each cell while it burns
-        at = int(round(best[cell][1]))
-        hp -= loss * min(at - t, max(0, at - max(burn[cell], t)))
+    (x, y), t, hp = point(w, s), s.t, s.hp
+    person = w.fl.people.slow if s.person else 1.0
+    for cell in reversed(path):
+        x, y, t, hp = drive(w, x, y, t, hp, cell, person)
         if cell in pieces:
             hp -= w.fl.glass.damage
-        t = at
         if hp <= 0 or t >= w.t_end:
             return None
-    return s._replace(pos=end, t=t, hp=hp)
+    return s._replace(pos=end, t=t, hp=hp, xy=(x, y))
+
+
+def path_of(w: Seen, s: State, command: tuple) -> list | None:
+    """The cells the plan walks through for `command` from state s, in order (empty: it is done from here).
+    None: no way. A runner sends these one at a time, so the room walks the way the plan counted."""
+    how = (any(x is True for x in command[1:]), "glass" in command[1:]) if command[0] != "clear" else (False, False)
+    best, prev = reach(w, s, *how)
+    ends = [c for c in goal_of(w, command) if c in best]
+    if not ends:
+        return None
+    c, path = min(ends, key=lambda c: (best[c], c)), []
+    while c != s.pos:
+        path.append(c)
+        c = prev[c]
+    return path[::-1]
 
 
 def around(w: Seen, cell: tuple, reach: int) -> frozenset:
@@ -311,9 +404,11 @@ def end_tick(fl, burn: dict) -> int:
 
 def state_of(skills) -> State:
     items = skills.items
+    pose = skills.inner.robot.base.get_pose()
     return State(skills.cell(), skills.ticks, skills.info.get("health", skills.inner.fl.health), items.total(BAG),
                  items.where.count(BAG), items.total(SAVED),
-                 frozenset(k for k, place in enumerate(items.where) if place != FLOOR), items.with_person())
+                 frozenset(k for k, place in enumerate(items.where) if place != FLOOR), items.with_person(),
+                 xy=(float(pose.x), float(pose.y)))
 
 
 def _seen(skills, burn: dict, wet: dict, door: float) -> Seen:
@@ -322,7 +417,8 @@ def _seen(skills, burn: dict, wet: dict, door: float) -> Seen:
     return Seen(fl, skills.ticks, opened, frozenset(c for c in opened if skills.safe(c)),
                 frozenset() if inner.door_closed else frozenset(inner.door_keep_out), door, burn, wet,
                 frozenset(skills.glass.cells) if skills.glass is not None else frozenset(), list(items.cells),
-                list(items.start), list(items.value), [items.is_person(k) for k in range(len(items.cells))], end_tick(fl, burn))
+                list(items.start), list(items.value), [items.is_person(k) for k in range(len(items.cells))], end_tick(fl, burn),
+                grid=skills.fire)
 
 
 def seen_now(skills, caution: float = 1.0, alarm: str = "middle") -> Seen:

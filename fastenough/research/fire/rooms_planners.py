@@ -40,7 +40,8 @@ def run(skills: Skills, tables: tuple | None = None, charge: int = 0, caution: f
         began = time.perf_counter()
         seen = rp.seen_true(skills, tables) if tables is not None else rp.seen_now(skills, caution, alarm)
         state = rp.state_of(skills)
-        _, commands, steps = rp.plan(seen, rp.stand(seen, state, charge) if charge else state, limit)
+        start = rp.stand(seen, state, charge) if charge else state
+        _, commands, steps = rp.plan(seen, start, limit)
         thought = time.perf_counter() - began
         if charge:
             skills.wait(charge)  # the robot stands while the plan is made
@@ -50,13 +51,31 @@ def run(skills: Skills, tables: tuple | None = None, charge: int = 0, caution: f
             break  # nothing on the tables is worth going for
         command = commands[0] if commands else ("home", True)  # a load and no plan that banks it: try anyway
         before = skills.ticks
-        result = session.do(command)
+        result = follow(session, seen, start, command) if commands else session.do(command)
         log.append((command, None, skills.ticks, result, thought, steps))
         if not commands and not result.done:
             break
         if skills.ticks == before:
             skills.wait(1)  # a command that changed nothing still costs a tick
     return log
+
+
+def follow(session: Session, seen, start, command: tuple):
+    """One command of a plan, walked the plan's own way: one cell at a time with the command "go", then the pick, the
+    drop or the sweep. Until Dec 18 the command itself was sent ("get item 5"), and the walk skill chose its own way
+    among equally short ones from the water and fire it saw at that moment. The plan had counted another way, and in a
+    flood room that could cost 10 ticks. Stops at the first step the room does not carry out; the planner then plans
+    again."""
+    path = rp.path_of(seen, start, command)
+    if path is None:
+        return session.do(command)
+    flags = tuple(x for x in command[1:] if x is True or x == "glass")  # `is`: item 1 == True
+    for cell in path:
+        result = session.do(("go", cell) + flags)
+        if not result.done:
+            return result
+    name = command[0]
+    return session.do(("pick", command[1]) if name == "get" else ("drop",) if name == "home" else ("sweep", command[1]))
 
 
 def play(env, skills: Skills, task: str, room: int, agent: str, charge: int = 0, spare: Room | None = None, **how) -> dict:
