@@ -63,8 +63,9 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
 
 - 12:19 Falling object condition 8 (commit 7c95fde on della-grid-tasks-3d): a search-step counter, one step = one command played forward in a model room; largest plan 844 steps (search A), 1715 (search B), 7228 (cheat planner) on rooms 0 to 49; 150 of 150 rows unchanged with the counter on; 62 tests passed. New numbers. Decided without CR: the step unit; bench_plan.py's optional steps argument.
 
+- 12:19 Extinguisher made to wait, all 300 rows filed (commit 206f645 on della-planner-more): lead over the reflex rule +0.3263 / +0.2490 / +0.1936 / +0.0720 / -0.1436 / -0.3077 at 2 / 5 / 10 / 20 / 30 / 50 ticks, below the reflex rule from 30 ticks; log has no error line. The extinguisher checklist regenerated and sent. New numbers: the 30 and 50 tick rows (the rest were in the partial set).
+
 ## Running (12:13)
-- extinguisher made to wait, 284 of 300 rows, `/scratch/gpfs/TSILVER/cr7998/dec18/planner_more/extinguisher_waiting.csv`
 - maze3d helper (waiting rows, cart 5, step counter), wt_maze3d, logs `/scratch/gpfs/TSILVER/cr7998/dec18/maze3d_more/`
 - drafts helper (four LM_TEXT_DRAFT files), wt_release, no runs
 
