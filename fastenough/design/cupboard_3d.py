@@ -8,6 +8,11 @@ Run from the repo root with the project's Python (the simulator only on della-vi
 The players (--players, all by default): random (cupboard_players.random_play(room number)), reflex (THE reflex rule,
 cupboard_players.fair_simple), short (the paper's best short rule), planner (cupboard_search.search_player, told
 nothing), cheat (the same told what every cupboard holds).
+--wait N [N ...] (Dec 18): the planner MADE TO WAIT, one row per room per N beside the other players' rows: the robot
+stands N ticks (the command ("wait", N) through the grid rules, as the fire room's --charge does) before every plan,
+cupboard_thinking.charged(plan, N, "stand", per="plan"): a plan is made at the start, after every opening, and when the
+line is used up or its next command fails its check; the planner is shown the room as it is when the thought ends.
+N = 0 is the plain planner (search_player). The reflex rule and the other players are not made to wait.
 ROOMS 100 TO 149 ARE THE MEASURED ROOMS OF THIS TASK AND HAVE NEVER BEEN PLAYED; 150 to 199 are kept back. Both are
 refused here without --allow-kept-back, which needs CR's word.
 """
@@ -17,12 +22,14 @@ from __future__ import annotations
 import argparse
 import csv
 import time
+from functools import partial
 from pathlib import Path
 
 from fastenough.design.cupboard_grid import play, unfair_truth
 from fastenough.design.cupboard_players import fair_simple, random_play, short_rule
 from fastenough.design.cupboard_rooms import make_room
-from fastenough.design.cupboard_search import FILLINGS, WIDTH, search_player
+from fastenough.design.cupboard_search import FILLINGS, WIDTH, plan, search_player
+from fastenough.design.cupboard_thinking import charged
 from fastenough.design.maze_3d import COLUMNS, compare, read
 from fastenough.design.maze_rooms import NAMES
 
@@ -49,6 +56,8 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--contact", default="ends", choices=("ends", "blocks"))
     ap.add_argument("--bag", type=int, default=3)
     ap.add_argument("--width", type=int, default=WIDTH)
+    ap.add_argument("--wait", type=int, nargs="+", default=[], metavar="N",
+                    help="the planner made to wait: it stands N ticks before every plan; several: one row per room per N")
     ap.add_argument("--out", metavar="FILE.csv")
     ap.add_argument("--compare", nargs=2, metavar=("BOARD.csv", "SIM.csv"), help="hold two row files to each other and stop")
     ap.add_argument("--allow-kept-back", action="store_true", help="only after CR has said rooms 100 to 199 may be played")
@@ -73,17 +82,29 @@ def open_simulator(how: dict):
     return env, CupboardSkills(env)
 
 
-def one_run(number: int, name: str, how: dict, width: int = WIDTH, skills=None) -> dict:
-    """One row: `name` plays room `number` on the grid version, or in the 3D room when `skills` is given."""
+def made_to_wait(wait: int, width: int = WIDTH):
+    """The planner made to wait `wait` ticks before every plan (cupboard_thinking.charged, mode "stand", per "plan")."""
+    return charged(partial(plan, width=width, fillings=FILLINGS), wait, "stand", "plan")
+
+
+def player_of(name: str, room, number: int, width: int, wait: int = 0):
+    if wait and name != "planner":
+        raise ValueError("only the planner is made to wait")
+    return made_to_wait(wait, width) if wait else PLAYERS[name](room, number, width)
+
+
+def one_run(number: int, name: str, how: dict, width: int = WIDTH, skills=None, wait: int = 0) -> dict:
+    """One row: `name` plays room `number` on the grid version, or in the 3D room when `skills` is given.
+    wait: the planner stands this many ticks before every plan (0: not made to wait)."""
     room, began, commands = room_of(number, how), time.perf_counter(), []
     if skills is None:
-        player, log = PLAYERS[name](room, number, width), []
+        player, log = player_of(name, room, number, width, wait), []
         end = play(room, player, log)
         commands, t, caught, home, sim = [command for _, command, _ in log], end.t, end.caught, end.home, 0.0
     else:
         skills.env.reset(seed=number)
         skills.start()
-        player = PLAYERS[name](skills.game.cupboard, number, width)
+        player = player_of(name, skills.game.cupboard, number, width, wait)
         while not skills.over:
             command = player(skills.observe())
             skills.do(command)
@@ -94,7 +115,7 @@ def one_run(number: int, name: str, how: dict, width: int = WIDTH, skills=None) 
     total = sum(value for k, (_, value, _) in room.cupboards.items() if room.full[k])
     return {"task": "cupboard", "room": number, "layout": NAMES[number % len(NAMES)], "player": name,
             "world": "board" if skills is None else "simulator", "score": round(points / total, 4), "points": points,
-            "total": total, "caught": int(caught), "ticks": t, "commands": len(commands),
+            "total": total, "caught": int(caught), "ticks": t, "commands": len(commands), "wait": wait,
             "seconds": round(time.perf_counter() - began, 2), "sim_seconds": round(sim, 2),
             "command_list": " ".join(f"{kind}:{arg}".replace(" ", "") for kind, arg in commands)}
 
@@ -122,17 +143,21 @@ def main(argv=None) -> int:
     if writer:
         writer.writeheader()
     print(f"The hidden room, {'3D room' if args.simulator else 'grid version'}. Rooms {numbers[0]} to {numbers[-1]}, clock {args.clock}, "
-          f"cart {args.follower_ticks} ticks a square, ties {args.tie}, players {', '.join(args.players)}.", flush=True)
+          f"cart {args.follower_ticks} ticks a square, ties {args.tie}, players {', '.join(args.players)}."
+          + (f" The planner made to wait {', '.join(map(str, args.wait))} ticks before every plan." if args.wait else ""), flush=True)
+    written = 0
     for number in numbers:
         for name in args.players:
-            row = one_run(number, name, how, args.width, skills)
-            print(row, flush=True)
-            if writer:
-                writer.writerow(row)
-                handle.flush()
+            for wait in (args.wait if name == "planner" and args.wait else [0]):
+                row = one_run(number, name, how, args.width, skills, wait)
+                print(row, flush=True)
+                written += 1
+                if writer:
+                    writer.writerow(row)
+                    handle.flush()
     if handle:
         handle.close()
-        print(f"Wrote {len(numbers) * len(args.players)} rows to {out}.")
+        print(f"Wrote {written} rows to {out}.")
     if env is not None:
         env.close()
     return 0

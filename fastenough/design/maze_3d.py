@@ -29,8 +29,8 @@ from fastenough.design.maze_rooms import LAYOUTS, NAMES, make_room
 from fastenough.design.maze_search import WIDTH
 
 KEPT_BACK = range(150, 200)
-COLUMNS = ["task", "room", "layout", "player", "world", "score", "points", "total", "caught", "ticks", "commands", "seconds",
-           "sim_seconds", "command_list"]
+COLUMNS = ["task", "room", "layout", "player", "world", "score", "points", "total", "caught", "ticks", "commands", "wait",
+           "seconds", "sim_seconds", "command_list"]  # wait: ticks the planner stands before every plan (0: not made to wait)
 HELD = ("score", "ticks", "caught", "commands", "command_list")  # the columns the two worlds must agree on
 PLAYERS = {
     "random": lambda room, number, width: random_play(number),
@@ -82,7 +82,7 @@ def one_run(number: int, name: str, how: dict, width: int = WIDTH, skills=None) 
     points, total = sum(room.items[k][1] for k in home), sum(item[1] for item in room.items.values())
     return {"task": "maze", "room": number, "layout": NAMES[number % len(NAMES)], "player": name,
             "world": "board" if skills is None else "simulator", "score": round(points / total, 4), "points": points,
-            "total": total, "caught": int(caught), "ticks": t, "commands": len(commands),
+            "total": total, "caught": int(caught), "ticks": t, "commands": len(commands), "wait": 0,
             "seconds": round(time.perf_counter() - began, 2), "sim_seconds": round(sim, 2),
             "command_list": " ".join(f"{kind}:{arg}".replace(" ", "") for kind, arg in commands)}
 

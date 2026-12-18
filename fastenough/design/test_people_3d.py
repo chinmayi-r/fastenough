@@ -79,3 +79,19 @@ def test_simulator_the_3d_room_plays_rooms_0_to_2_as_the_grid_version_does():
     equal, differ = people_3d.compare(board, sim)
     assert not differ and equal == 10, differ
     assert all(row["ticks"] == 500 for row in sim)
+
+
+def test_the_planner_made_to_wait_stands_before_every_command_and_only_the_planner_is_made_to_wait():
+    """--wait N: the robot gives ("wait", N) through the grid rules before every plan, and this planner plans before
+    every command (people_thinking.charged, mode "stand", per "command"), so the commands alternate wait, command, wait,
+    command; the row carries the wait; the reflex rule cannot be made to wait."""
+    from fastenough.design import people_3d  # pylint: disable=import-outside-toplevel
+
+    how = people_3d.settings_of(people_3d.parser().parse_args([]))
+    row = people_3d.one_run(0, "planner", how, wait=5)
+    commands = row["command_list"].split()
+    assert row["wait"] == 5 and row["ticks"] == 500 and len(commands) >= 4
+    assert all(c == "wait:5" for c in commands[::2]) and all(c != "wait:5" for c in commands[1::2]), commands
+    assert people_3d.one_run(0, "reflex", how)["wait"] == 0
+    with pytest.raises(ValueError):
+        people_3d.one_run(0, "reflex", how, wait=5)

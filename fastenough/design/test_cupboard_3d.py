@@ -67,3 +67,17 @@ def test_simulator_the_3d_room_plays_rooms_0_to_2_as_the_grid_version_does():
         env.close()
     equal, differ = cupboard_3d.compare(board, sim)
     assert not differ and equal == 10, differ
+
+
+def test_the_planner_made_to_wait_stands_before_every_plan_and_only_the_planner_is_made_to_wait():
+    """--wait N: the robot gives ("wait", N) through the grid rules before every plan (cupboard_thinking.charged, mode
+    "stand", per "plan"); the row carries the wait; the plain planner's row has wait 0; the reflex rule cannot be made to wait."""
+    from fastenough.design import cupboard_3d  # pylint: disable=import-outside-toplevel
+
+    how = cupboard_3d.settings_of(cupboard_3d.parser().parse_args([]))
+    row = cupboard_3d.one_run(0, "planner", how, wait=5)
+    commands = row["command_list"].split()
+    assert row["wait"] == 5 and commands[0] == "wait:5" and commands.count("wait:5") >= 2, commands
+    assert cupboard_3d.one_run(0, "reflex", how)["wait"] == 0
+    with pytest.raises(ValueError):
+        cupboard_3d.one_run(0, "reflex", how, wait=5)
