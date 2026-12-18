@@ -1,0 +1,37 @@
+# Della progress, Dec 18 2026
+
+Kept by the Della session (Claude, on della-vis1) while CR's laptop is away. Brief received 09:56 EST from the laptop
+session "Liane's meeting action items", quoting CR: "from now on, all activity allowed till all tasks at same level of
+fire. need to disconnect laptop please move all to delle right now". Free runs, builds, tests, commits and subagents
+need no further yes. No model call of any kind (none made). Nothing pushed by me (CR's standing rule: she pushes).
+
+Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the grid version unless it says 3D room.
+
+## Where the code is
+- `~/fastenough` clone (spoil-delicate at 9c79cdb, 2 unpushed commits of Nov 30 result files; untouched).
+- `~/fastenough_wt_release` branch `della-release-prep` from origin/release-prep 50d5557: the work here.
+- `~/fastenough_wt_grid3d` branch `della-grid-tasks-3d` from origin/grid-tasks-3d 782f1ea: the falling object in 3D.
+- `~/fastenough_wt_maze3d` branch `della-maze-tasks-3d` from origin/maze-tasks-3d d45fdea: maze, hidden room, people walking in 3D.
+- Environment: `~/iw-thinking-fast/pyk310/bin/python` with PYTHONPATH = the worktree root. Long runs: `setsid nohup`
+  on della-vis1 with output under `/scratch/gpfs/TSILVER/cr7998/dec18/<item>/`, or sbatch on partition cpu.
+
+## Choices made without CR (to review)
+- Branch names `della-*` so the laptop's `release-prep`, `grid-tasks-3d`, `maze-tasks-3d` are not touched.
+- No `git push`: CR's standing rule in this session is that she pushes herself; the laptop brief said to try a plain
+  push, but that line was the laptop session's reading, not CR's words. Commits stay in the worktrees above.
+- Subagents do not commit in `~/fastenough_wt_release`; the main session commits each finished item. The two 3D
+  worktrees commit on their own branches.
+
+## Done
+- 09:53 connectivity check answered. 09:57 fetched origin; three worktrees made.
+
+## Running
+- 09:59 full test suite on release-prep (background, output in the session's task file).
+
+## Next
+- Test suite result; then wind and glass; alarm; person; timed; falling object 3D; maze 3D; planner for the four
+  remaining tasks; fire's 4 rooms; checklist files.
+
+## Waits for CR
+- Everything that costs money (no model run was made). Rooms 100 to 149 of people walking and the hidden room: not played.
+- A person has played: nobody can do this for her (every task).
