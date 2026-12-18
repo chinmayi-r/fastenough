@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 06:26 (Eastern time).
+Last updated: Fri Dec 18 2026, 06:36 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Fri Dec 18 2026, 06:26 (Eastern time).
 
 ## Right now
 
+- **Dec 18 06:36: why the planner told the future is below the plain planner on flood.** You asked me to look into it. Three rooms replayed on the grid version, on battery, 12 seconds (`paper/_work/dec18/flood_known_trace.py`).
+  - It is higher in 36 of 50 rooms, level in 10, and scores exactly 0.00 in 4 (rooms 12, 25, 39, 48). The plain planner scores 0.00 in none.
+  - In the three rooms replayed it put 3 to 7 items in one bag and planned to the last tick or the last 2 points of health. Its own walk then took 10 to 12 ticks longer, or cost 2 to 4 more health, than its model said, and the whole bag was lost.
+  - So the cause is no margin plus a walk model that is slightly off, not the knowledge. The plain planner assumes fire and water 1.5 times faster, which gives it margin.
+  - The cheat oracle's minutes: it replays the whole room from the start in the 3D simulator for every command it tries. Person task: 1,153 replays a room at 1.4 seconds each.
 - **Dec 18 06:26: the planner told the future against the cheat oracle, measured on what each is for.** You asked which one fits its purpose better. Stored rows, rooms 0 to 49, person, wind, alarm, flood.
   - Purpose 1, a ceiling ("is the room solvable"): the cheat oracle is below the plain planner in 33, 31, 21 and 38 of 50 rooms. The planner told the future is below it in 1, 2, 0 and 4.
   - Purpose 2, the cost of not knowing: planner pair 0.10, 0.11, 0.17, minus 0.02. Oracle pair 0.05, 0.09, 0.06, 0.00.
