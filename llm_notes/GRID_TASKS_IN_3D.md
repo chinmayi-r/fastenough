@@ -149,7 +149,7 @@ For all four ways the cart and the people are boxes that the room moves, with th
 - **Moving boxes.** A box the room moves along a list of squares and ticks, not on kinder's collision list, with contact judged by squares. The cart and the people need it under ways A to D. The falling object does not.
 - **The walk.** Driving the base along the task's own shortest way (`maze_map.py:70`, `bench_rooms.py:102`), since the fire room's walk breaks ties in another order (`skills.py:25`).
 - **Drawing** items that appear, cupboards that open, a flask that shakes.
-- Not built by this helper beyond the first: the others are needed only once a way is chosen, and the brief allows one shared piece.
+- Not built by this helper beyond the first: the others are needed only once a way is chosen, and the brief allows one shared piece. Section 13 says what was built.
 
 A text and a lettered menu do not fall out of the fire room's `interface.py`: none of the four tasks has one on the grid version either.
 
@@ -180,3 +180,45 @@ The falling object. It is the only one whose floor fits the lab floor at today's
 - That a small maze passing `maze_rooms.check` exists for way C.
 - The line "the stored scores stand" under ways A-fast, B with the faster base, D and E follows from the rules being unchanged in squares and ticks. It is not a measurement: the 3-room check of a built 3D room is what would show it.
 - The wall counts of the falling object come from four rooms.
+
+## 13. Built after this report (Dec 18): the floor plan, and nothing else
+
+Every task needs a decision of CR's first, so no 3D room was built. One shared piece was built, because every way in section 7 needs it and it holds no rule.
+
+```
+fastenough/
+  tasks/
+    grid3d/                          NEW folder
+      __init__.py                    NEW (1 line)
+      plan.py                        NEW (115 lines)
+        BASE_HALF                    half the base, as measured: 0.255 m and 0.275 m
+        Plan                         the squares to stand on, the wall squares, the square's size, the wall's thickness
+          .centre  .cell_of          square to metres and back
+          .boxes                     the walls as boxes, one for each line of wall squares
+          .extent  .size  .inside    the floor the board covers, and whether it lies inside given bounds
+          .clearance  .fits          the least room between the base and a wall, standing and stepping
+          .ticks_a_square            ticks for one square at a given speed
+        from_drawing                 a plan from a drawing (the maze's letters by default)
+        from_floor                   a plan from a set of floor squares (the falling object)
+      tests/
+        test_floor_plan.py           NEW (105 lines, 8 tests, 2 of them in the simulator)
+  design/
+    test_floor_plan_fits.py          NEW (48 lines, 9 tests): the numbers of sections 3 and 6, from the tasks' drawings
+llm_notes/
+  GRID_TASKS_IN_3D.md                NEW: this file
+```
+
+- **Why it is safe.** The square's size and the wall's thickness are arguments with no default, so the file takes no side in any question of section 11. No existing file was changed. It does not import the grid versions, so the rule "tasks know nothing of design" holds (`fastenough/test_layers.py` passes).
+- **What the two simulator tests show.** The same turning aisle is put on the lab floor three times through the fire room's own `partitions` setting. Kinder's collision check agrees with the plan on every square: the base stands at $0.6$ m with shelves that fill their squares and at $0.4$ m with shelves $0.2$ m thick, and touches a wall at $0.2$ m. At $0.6$ m the base drives round the corner in 12 ticks a square, as the plan counts.
+- **Test command and result** (from the working copy's root, `PYTHONPATH` set to it): `venv_kinder\Scripts\python.exe -m pytest -p no:cacheprovider -q fastenough/tasks/grid3d/tests/test_floor_plan.py fastenough/design/test_floor_plan_fits.py fastenough/test_layers.py` gave 19 passed in about 8 s.
+- **No 3-room check was run.** There is no 3D room of any of the four tasks to check against its grid version yet.
+
+### Decided without CR, to review
+
+- The folder name `fastenough/tasks/grid3d/`.
+- The base is taken as a box of $0.51 \times 0.55$ m that does not turn (the size measured in the simulator; `env.py:251` has $0.26$ and $0.275$ for the door).
+- A thin wall is drawn on the middle line of its square, joined to the next wall square. Another drawing of thin walls (on the edges between squares) would give other floor sizes.
+- "The floor a board needs" counts wall squares on the rim. With the fence as the outer wall the rim could be left out, and each maze would be $1.2$ m shorter each way at $0.6$ m. It still would not fit the lab floor.
+- Rows are counted from the top and y grows upward, so a drawing is not mirrored on the floor.
+- The three probes of section 9 were scratch scripts and were not kept. The two simulator tests repeat the two that matter.
+- The pick of the falling object as the first task (section 10) is a proposal. Nothing was built on it.
