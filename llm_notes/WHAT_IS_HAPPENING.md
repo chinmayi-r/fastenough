@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 12:12 (Eastern time).
+Last updated: Fri Dec 18 2026, 12:34 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,13 @@ Last updated: Fri Dec 18 2026, 12:12 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 18 12:34: the collaborator's two Jev questions (her Slack message of 12:19), and her new lock tasks.**
+  - The lock tasks are four new tasks on her branch `seven-tasks`, pushed today (`lock`, `lock_n25`, `lock_n50`, `lock_n100`, code `tasks/fire/lock.py`): the doorway is shut until a one-digit code is entered, and the code comes from a rule in words. They are not among the 15. Jev has never played them. Her program and Opus rows for them are not on GitHub.
+  - Trial merge: her two commits merged into a throwaway local branch `merge-trial-lock` (folder `G:\iw-thinking-fast\merge-trial-lock`, commit 7035b89, not pushed). Five files clashed; each clash was her lock line beside your timed line, both kept. `release-prep` itself is untouched. The whole test suite is running on it.
+  - Question 1 answered from stored rows, no model call (`paper/_work/dec18/jev_vs_program.py`): Jev at real speed minus her written program, rooms 0 to 49, paired, 95 % interval. Fire -0.14, alarm -0.08, glass -0.15, wind -0.07, flood -0.22, person -0.20, extinguisher -0.03. The interval is below zero in six of seven; the extinguisher's reaches +0.02.
+  - Question 2 (Jev on the lock tasks) is a paid run and waits on you: 3 rooms of each first, about 1 cent; all 200 rooms about 0.10 to 1.10 dollars by the stored token counts of other tasks.
+  - Della 12:21: four paper drafts of a model text for the grid tasks are written (`llm_notes/LM_TEXT_DRAFT_*.md` on `della-release-prep`), each with open questions for you. Nothing wired in.
 
 - **Dec 18 12:12: fourteen of fifteen tasks are on the checklist page; the extinguisher's rows are still running on Della.**
   - Lines fully there, of 24 (Della's entries, read by me, not re-run): burst 23, combo 22, lockdown 21, falling object 17, hidden room 16, maze 15, people walking 14. Before today's entries: timed 22, person 22, alarm 22, glass 22, fire 21, flood 21, wind 20.
