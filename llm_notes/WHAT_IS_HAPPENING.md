@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 05:29 (Eastern time).
+Last updated: Fri Dec 18 2026, 05:36 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Fri Dec 18 2026, 05:29 (Eastern time).
 
 ## Right now
 
+- **Dec 18 05:36: the fire steps re-read from the Nov 23 slides and the plans, on your test.** Next to them, what the person, wind and combo tasks have and lack.
+  - The fire check used one fixed kind of player: your planner, which sees only what an agent sees. A setting chosen on some rooms was scored again on other rooms.
+  - Person task with that rule: the careful planner's setting was chosen on rooms 0 to 24. On rooms 25 to 49 its lead is +0.22 (interval +0.13 to +0.32). Wind: +0.24 (+0.13 to +0.35).
+  - Not found for the person task: thinking time charged to the planner (check 1), rooms 50 to 99 with the planner, the planner in the simulator, a person playing. Combo has no planner run of its own.
+  - The fire page and the letter page never mention the oracle or any of your collaborator's players. Not fixed yet.
 - **Dec 18 05:29: "does the person task fail?" depends on the player it is measured against.** You asked why the gap is small and why "oracle" was never explained.
   - Person task, rooms 0 to 49, lead over the reflex rule (0.44): your careful planner +0.26, Opus with the room paused +0.21, your collaborator's `fair_oracle_4` +0.147. Wind is the same picture (+0.24, +0.21, +0.138). Combo is weak against all (+0.160 and +0.14, Opus +0.13).
   - The adviser draft used the better planner per task (all eleven pass). The teaching page used the collaborator's only (three look like fails). I had not put the two side by side for you. The page now does, and explains "oracle".
