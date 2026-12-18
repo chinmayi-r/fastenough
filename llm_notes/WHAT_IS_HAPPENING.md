@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 06:59 (Eastern time).
+Last updated: Fri Dec 18 2026, 07:35 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,19 @@ Last updated: Fri Dec 18 2026, 06:59 (Eastern time).
 
 ## Right now
 
+- **Dec 18 07:35: your decisions. Completeness first, packaging last; all 15 tasks one by one against one checklist.**
+  - Parked to the very end: package list, clean-copy check, taking out names. Your words: "you are listing last step cleanups ... im not actually releasing."
+  - The checklist page is made: "Task checklist: all 15 tasks, one by one" (`what-next/task_checklist/index.html`). It has the file map, the 12 code pieces a task should have, and the 12 conditions, filled in for fire. Fire's gaps: no planner told the future in the 3D room, its planner not checked against the room, no person has played it.
+  - The four grid-only tasks are to be built in the 3D room (your yes).
+  - The menu stays as it is (your no). The text already tells the model "pick nothing else until you bank".
+  - Re-scoring alarm, wind, person and glass after the planner fix: your yes, passed to the fix session. Laptop, grid version, on mains. The cluster cannot take it now.
+- **Dec 18 07:34: CHANGE TO AN AGREED YARDSTICK. The planner's model is corrected, and the oracle's loop is fixed. Local branch `release-prep` only, not pushed.** Your words: "fix. same for oracle ... fix only the true mistakes."
+  - The planner (told no future) is the player your third condition is checked with. Every stored planner number was made with the old model. Only flood is re-scored so far.
+  - What changed in the planner: the off-centre start, its own route sent one square at a time, and health counted by the square the robot is in. The planner told the future now counts every command exactly as the room plays it: 134 commands in 16 rooms, 0 differences.
+  - Flood, rooms 0 to 49: planner told the future 0.865 before, 0.937 now, and no room at 0.00 (4 before). Planner 0.881 before, 0.876 now; its lead over the reflex rule is 0.288.
+  - Oracle (your collaborator's file, changed on your word, she has not been asked): a command the room refuses at once is no longer a choice. Person room 28: same score, 9 decisions in place of 60.
+  - You were right that continuing on a tie is a choice and not a mistake. It was left as it is.
+  - Open, yours: re-score person, wind, alarm and glass with the corrected planner; correct the fire task's own planner too (it is on the closed file `gate.py`); fix the menu, which still offers items that cannot be picked with a person in the bag.
 - **Dec 18 06:59: why the planner's model of its own walk is off, and why the cheat oracle reaches 60 decisions.** You asked for both. Grid version, on battery. Scripts in `paper/_work/dec18/` (`walk_trace.py`, `oracle_trace.py`).
   - The planner's model differs from the room in three places. (1) The robot starts half a square off the centre of its square, so the first step takes 2 or 6 ticks and the model counts 4. (2) The command only says "get item 5"; the walk skill picks its own way among equally short ones, from the water it sees now. In flood room 39 it took the row that got wet and arrived 10 ticks late. (3) Fire is charged by the square being entered in the model and by where the robot is each tick in the room. Leaving a burning square costs about 2 ticks of health the model does not count. In room 48 the plan ended on 2 health and the robot died one tick after.
   - Cheat oracle, person room 28: 7 real decisions, then the same refused command, "get item 3" with the person in the bag, 53 times at 0 ticks each. On a tie its rule is to keep going, and a refused command changes nothing, so the tie never ends. The score is the same as stopping (0.5294, equal to the stored row). Most of its replays in that room are spent there.
