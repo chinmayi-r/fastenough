@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 06:18 (Eastern time).
+Last updated: Fri Dec 18 2026, 06:23 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,10 @@ Last updated: Fri Dec 18 2026, 06:18 (Eastern time).
 
 ## Right now
 
+- **Dec 18 06:23: "cheat oracle" and "fair oracle"; the README is ditched.**
+  - Your words: "call them the cheat oracle and wanna oracle fair". The cheat oracle is told the future, the fair oracle is not.
+  - Your planner's version that is told the future (`planner_known`) cheats the same way but is a different program. Person task: 0.80 against the cheat oracle's 0.64.
+  - Your words: "there is no readme ... just ditch it". The two drafts are deleted. `README.md` is removed on the local branch `release-prep` (e1572bf, not pushed). The READMEs on `spoil-delicate` and `main` on GitHub are not touched.
 - **Dec 18 06:18: the words are fixed, and the not-passing page now judges by the planner.** Your words: "planner is just no future. you say collaborators players. let call them oracels."
   - Planner: a search program told no future. The check uses it. Oracle: your collaborator's two players, the oracle (told the future) and the fair oracle (not told).
   - Still without a name: your own planner's version that is told the future. I write "the planner told the future".
