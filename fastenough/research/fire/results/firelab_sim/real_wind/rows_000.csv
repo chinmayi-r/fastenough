@@ -1,0 +1,7 @@
+room,agent,clock,sim,rule,sim_ticks,rule_ticks,health,commands,thoughts,charged_ticks,measured_s,declared_s,steps,estimate_error,think_s,think_ticks,tokens_in,tokens_out,cost_usd,parted_at,sim_line,rule_line
+0,model,measured,0.0,,151,,20.0,2,3,88,8.6673,0.9,0,0.0,8.6915,87,3764,625,0.027556,,,
+0,reflex,off,0.3438,,112,,90.0,9,0,0,0,0,0,,0.028,1,0,0,0.0,,,
+1,model,measured,0.381,,170,,0.0,3,4,181,18.0004,1.2,0,0.0,18.0217,181,4967,1651,0.052888,,,
+1,reflex,off,0.1905,,69,,100.0,4,0,0,0,0,0,,0.0141,1,0,0,0.0,,,
+2,model,measured,0.0,,255,,0.0,3,4,201,19.9189,1.2,0,0.0,19.9566,200,5126,1733,0.055164,,,
+2,reflex,off,0.7083,,337,,100.0,10,0,0,0,0,0,,0.0829,1,0,0,0.0,,,

@@ -1,0 +1,4 @@
+room,agent,clock,sim,rule,sim_ticks,rule_ticks,health,commands,thoughts,charged_ticks,measured_s,declared_s,steps,estimate_error,think_s,think_ticks,tokens_in,tokens_out,cost_usd,parted_at,sim_line,rule_line
+0,rrara1,measured-free,0.625,,270,,92.0,10,10,11,0.9226,3.0,0,0.0,1.0205,11,14247,618,0.000598,,,
+1,rrara1,measured-free,0.619,,194,,100.0,15,15,18,1.3019,4.5,0,0.0,1.3777,14,21278,955,0.000894,,,
+2,rrara1,measured-free,0.7083,,347,,100.0,12,12,13,0.9785,3.6,0,0.0,1.1,12,16288,666,0.000684,,,
