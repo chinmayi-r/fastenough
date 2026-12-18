@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 10:04 (Eastern time).
+Last updated: Fri Dec 18 2026, 10:07 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,10 @@ Last updated: Fri Dec 18 2026, 10:04 (Eastern time).
 
 ## Right now
 
+- **Dec 18 10:07: THE DELLA CHAT NEEDS YOU. Its link dropped ("SSH authentication failed") right after it took the brief, and it shows "needs the user's input".** Open the chat "Della: cache fix, rule array, clocked sweeps" and log in again. Until then nothing new starts on Della.
+  - Wind is finished on the laptop and pushed (commit 0722001 on `release-prep`): planner in the 3D room equal in 50 of 50 rooms; made to wait it is level with the reflex rule at 1 s and clearly below from 2 s; plan against room 0 differences on 6 rooms, test on rooms 3 and 5. Wind now has 20 of 24 lines.
+  - Why wind fails on the fresh rooms: in all 11 rooms at 0.00 the planner made one trip with one drop at the very end. A wind turn (4 rooms), a drop timed 2 to 13 ticks before the end (5 rooms) or dying while crossing fire on purpose (2 rooms) lost the whole bag. Options are written down in the helper's report; none chosen.
+  - I could not tell the Della chat that wind is done (the message was not delivered). It will redo wind unless it is told.
 - **Dec 18 10:04: THE WORK HAS MOVED TO DELLA.** Your words: "from now on, all activity allowed till all tasks at same level of fire. need to disconnect laptop please move all to delle right now".
   - Three branches are on your GitHub now: `release-prep`, `grid-tasks-3d`, `maze-tasks-3d`.
   - The Della chat ("Della: cache fix, rule array, clocked sweeps") answered from della-vis1 and has the whole brief. It writes its progress to `llm_notes/DELLA_PROGRESS_DEC18.md` in its copy on Della.
