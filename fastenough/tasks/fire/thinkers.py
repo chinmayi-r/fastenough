@@ -12,12 +12,14 @@ Each thought is costed by a Clock (fastenough/tasks/fire/clock.py) and recorded 
 
 from __future__ import annotations
 
+import copy
 import time
 
 from fastenough.tasks.fire import gate
 from fastenough.tasks.fire.agents import reflex
 from fastenough.tasks.fire.clock import Clock
-from fastenough.tasks.fire.planner import plan
+from fastenough.tasks.fire.planner import act, path_of, plan
+from fastenough.tasks.fire.skills import Result
 
 
 def seen(world: gate.World, state: gate.State) -> dict:
@@ -32,6 +34,27 @@ def seen(world: gate.World, state: gate.State) -> dict:
     }
 
 
+def follow(body, world: gate.World, counted: gate.State, action: tuple) -> Result:
+    """One action of a plan, walked the plan's own way: cell by cell, then the pick or the drop. `counted` is the
+    plan's own count of the state; it is moved on to after this action, for the next one's way.
+
+    Until Dec 18 2026 the action itself was handed over (body.get, body.home) and the walk skill chose its own way,
+    which the plan had not counted. Now the room walks the cells the plan counted, so on a board that knows the fire
+    the plan's tick and health are the room's (research/fire/tests/test_rooms_grid.py)."""
+    kind, k, cross = action
+    path = path_of(world, counted, action)
+    act(world, counted, action)
+    if path is None:
+        return body.get(k, cross) if kind == "get" else body.home(cross)
+    since = body.ticks
+    for cell in path:
+        walked = body.walk(lambda c, cell=cell: c == cell, cross)
+        if not walked.done:
+            return Result(body.ticks - since, False, walked.reason)
+    done = (body.pick(k) if kind == "get" else body.drop()).done
+    return Result(body.ticks - since, done, "ok" if done else "episode over" if body.over else "refused")
+
+
 def thinker(body, clock: Clock, commit: bool = False, moving: bool = False, log: list | None = None,
             thoughts: list | None = None, allow_fire: bool = True, max_bag: int | None = None, caution: float = 1.0) -> list:
     """Run one episode. Commands go to `log` as in fastenough.tasks.fire.agents; one dict per thought goes to `thoughts`."""
@@ -43,7 +66,10 @@ def thinker(body, clock: Clock, commit: bool = False, moving: bool = False, log:
         before, began = body.ticks, time.perf_counter()
         believed, state = body.believe(caution)
         record = {"seen": seen(believed, state), "estimate": clock.estimate(len(gate.live(believed, state)))}
+        was = state.pos
         predict(believed, state, before + record["estimate"])  # where the robot should be when the thought ends
+        if state.pos != was:
+            state.xy = None  # the reflex is expected to have moved it: counted from that cell's centre
         value, actions, steps = plan(believed, state, cross_fire=allow_fire, max_bag=max_bag)
         record.update(clock.cost(time.perf_counter() - began, steps), plan=[list(a) for a in actions], plan_value=value)
         thoughts.append(record)
@@ -54,10 +80,14 @@ def thinker(body, clock: Clock, commit: bool = False, moving: bool = False, log:
             reflex(body, log, until=until)
         if not body.over:
             body.wait(max(0, until - body.ticks))
+        of_room, counted = getattr(believed, "room", None) is not None, copy.copy(state)
         for kind, k, cross in (actions or (("home", None, allow_fire),))[: None if commit else 1]:
             if body.over:
                 break
-            result = body.get(k, cross) if kind == "get" else body.home(cross)
+            if of_room:
+                result = follow(body, believed, counted, (kind, k, cross))
+            else:  # the rule check's own board: its skills are gate.py's
+                result = body.get(k, cross) if kind == "get" else body.home(cross)
             log.append((kind, k, body.ticks, result))
             if not result.done:
                 break  # blocked, or the item is gone: back to thinking

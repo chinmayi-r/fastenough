@@ -93,4 +93,11 @@ def test_the_simulators_board_is_the_rule_checks_forecast(robot, room):
         assert {c: lit for c, lit in ws.burn.items() if lit > now} == {c: lit for c, lit in wb.burn.items() if lit > now}
         for t in (now, now + 40, now + 200):  # item values now and later
             assert [gate.value(ws, k, t) for k in range(6)] == pytest.approx([gate.value(wb, k, t) for k in range(6)])
-        assert plan(ws, ss) == plan(wb, sb) and not math.isinf(ws.t_end)
+        # Changed Dec 18 2026. Until then this line was `plan(ws, ss) == plan(wb, sb)`: the two boards gave the same
+        # plan, and there was one way of counting a walk (gate.act). The simulator's board now says it is a room's
+        # (ws.room), and plan() then counts a walk as the room plays it (planner.act), which gate.act does not: an
+        # off-centre start, health by the cell the base is in. So the line now holds what it always meant, that the
+        # two boards are the same board: counted the rule check's way, they give the same plan. The room's way of
+        # counting is held to the room itself in research/fire/tests/test_rooms_grid.py.
+        assert plan(ws, ss, as_room=False) == plan(wb, sb) and not math.isinf(ws.t_end)
+        assert ws.room is not None and getattr(wb, "room", None) is None

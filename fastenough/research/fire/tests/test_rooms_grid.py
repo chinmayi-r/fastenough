@@ -14,7 +14,9 @@ from fastenough.research.fire import rooms_play
 from fastenough.research.fire.rooms_planners import follow
 from fastenough.tasks.fire.interface import Session
 from fastenough.research.fire.run_tasks import VARIANT
+from fastenough.tasks.fire import gate
 from fastenough.tasks.fire import planner as fire_planner
+from fastenough.tasks.fire.thinkers import follow as fire_follow
 
 STORED = Path(__file__).resolve().parents[1] / "results" / "tasks" / "all_tasks_rooms_0"
 
@@ -68,10 +70,6 @@ def test_a_slowed_step_takes_the_ticks_the_planner_counts():
         assert skills.ticks - since == rooms_planner.step_ticks(slow if wet_from else 1.0, slow if wet_to else 1.0), (wet_from, wet_to)
 
 
-@pytest.mark.xfail(strict=True, reason="Since Dec 18 rooms_planner counts a drive as the room does (the start beside the "
-                   "centre, health by the cell the base is in). The fire task's own planner (planner.py on gate.py, which "
-                   "is closed) still counts 4 ticks a step from the start, so the two no longer agree: room 0, 31.92 "
-                   "here against 31.96 there. Open for CR: correct the fire planner too, or keep it as it was measured.")
 def test_on_the_fire_task_the_search_finds_what_the_fire_planner_finds():
     env, skills = rooms_grid.make("fire")
     for room in (0, 2):
@@ -117,3 +115,30 @@ def test_told_the_future_the_plan_counts_every_command_as_the_room_plays_it(task
         assert (counted.t, counted.hp) == (skills.ticks, skills.info.get("health", 100.0)), (task, room, commands[0])
         commands_done += 1
     assert commands_done >= 5 and skills.score() > 0.8
+
+
+@pytest.mark.parametrize("room", [0, 4, 9])
+def test_given_the_real_fire_the_fire_planner_counts_every_command_as_the_room_plays_it(room):
+    """The fire task's own planner (tasks/fire/planner.py), its board given the real fire: the tick and the health it
+    counts for its first action are the room's after it. Before Dec 18, with gate.act's counting, 58 of 85 commands
+    agreed on rooms 0 to 9 (the first of every room was 2 ticks off, 17 were 2 to 8 health off)."""
+    import copy
+    env, skills = rooms_grid.make("fire")
+    spare = rooms_grid.Room("fire")
+    env.reset(seed=room)
+    skills.start()
+    spare.reset(seed=room)
+    burn, done = rooms_planner.true_tables(spare)[0], 0
+    while not skills.over:
+        believed, state = skills.believe()
+        world = gate.build(believed.task, dict(burn), believed.cells, believed.values, believed.start)
+        world.room = believed.room
+        _, actions, _ = fire_planner.plan(world, state)
+        if not actions:
+            break
+        counted = copy.copy(state)
+        assert fire_planner.act(world, counted, actions[0])
+        assert fire_follow(skills, world, copy.copy(state), actions[0]).done, (room, actions[0])
+        assert (counted.t, counted.hp) == (skills.ticks, skills.info.get("health", 100.0)), (room, actions[0])
+        done += 1
+    assert done >= 5 and skills.score() > 0.85

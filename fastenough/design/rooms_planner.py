@@ -23,12 +23,13 @@ from __future__ import annotations
 import functools
 import heapq
 import math
-import struct
 from dataclasses import dataclass
 from typing import NamedTuple
 
 import numpy as np
 
+from fastenough.tasks.fire import driving
+from fastenough.tasks.fire.driving import fire_ticks
 from fastenough.tasks.fire.fire import BLOCKED, BURNING
 from fastenough.tasks.fire.gate import FRONT_TICKS
 from fastenough.tasks.fire.items import BAG, FLOOR, SAVED
@@ -99,69 +100,13 @@ def stand(w: Seen, s: State, n: int) -> State:
     return s._replace(t=s.t + n, hp=s.hp - w.fl.health_loss_per_tick * in_fire)
 
 
-def fire_ticks(burn: float, t: int, n: int) -> int:
-    """Of the n ticks that begin at t, t + 1, ...: how many cost health in a cell that catches fire at tick `burn`.
-    The room moves the base, lets the fire spread, and only then takes health (env.step). So a tick that begins at
-    tick T costs health if the cell burns at T + 1. Until Dec 18 this counted from T, one tick too few."""
-    return int(min(n, max(0, t + n - max(burn - 1, t))))
-
-
-def _f32(v: float) -> float:
-    """v as the 32-bit number it becomes in the action that Skills._step sends."""
-    return struct.unpack("f", struct.pack("f", v))[0]
-
-
-_WAYS: dict = {}  # (the point a drive begins at, its target, the slow in the first cell and in the second) -> _run
-
-
-def _run(w: Seen, x: float, y: float, target: tuple, by_of) -> tuple:
-    """One drive from the point (x, y) to the centre of `target`, tick by tick with the room's own arithmetic:
-    (the cell the base is in after each tick, x, y at the end). by_of(cell, k): how many times slower the base is on
-    tick k, standing in `cell` when the tick begins."""
-    c, step = w.fl.grid, w.fl.max_base_step
-    x0, y0, size = c.x_min, c.y_min, c.cell_size
-    (tx, ty), cells = w.grid.center_of(*target), []
-    while len(cells) < 400:
-        dx, dy = tx - x, ty - y
-        if max(abs(dx), abs(dy)) < 1e-4:  # Skills._drive: arrived
-            break
-        by = by_of((math.floor((x - x0) / size), math.floor((y - y0) / size)), len(cells))
-        mx, my = _f32(min(max(dx * by, -step), step)), _f32(min(max(dy * by, -step), step))  # Skills._step: 32-bit
-        if by > 1.0:
-            mx, my = mx / by, my / by  # env.step: a slowed move is divided by the slow
-        x, y = x + mx, y + my
-        cells.append((math.floor((x - x0) / size), math.floor((y - y0) / size)))
-    return tuple(cells), x, y
-
-
 def drive(w: Seen, x: float, y: float, t: int, hp: float, target: tuple, person: float) -> tuple:
-    """A drive from the point (x, y) to the centre of `target`, as the room does it: (x, y, t, hp) at the end.
-    It repeats Skills._drive (ask for what is left, times the slow, at most one step), Skills._step (the action is
-    32-bit) and env.step (a slowed move is divided by the slow; the base moves, the fire spreads, and then health is
-    taken in the cell the base is in). test_rooms_grid.py holds it to the room.
-
-    Until Dec 18 a step was 4, 6 or 8 ticks whatever the point it began at, and its health was charged to the cell
-    being entered. So a start beside the centre, and the ticks spent leaving a burning cell, were counted wrongly."""
-    fl, burn, wet = w.fl, w.burn, w.wet
-    c = fl.grid
-    a = (math.floor((x - c.x_min) / c.cell_size), math.floor((y - c.y_min) / c.cell_size))
-    slow = fl.flood.slow if fl.flood is not None else 1.0
-    wet_a, wet_b = (wet.get(a, INF), wet.get(target, INF)) if wet else (INF, INF)
-    cx, cy = w.grid.center_of(*a)
-    if wet and (t < wet_a <= t + 20 or t < wet_b <= t + 20 or abs(x - cx) > 1e-6 or abs(y - cy) > 1e-6):
-        # water arrives on the way, or the drive may cut through a third cell: nothing kept, counted as it comes
-        cells, x, y = _run(w, x, y, target, lambda here, k: person * (slow if wet.get(here, INF) <= t + k else 1.0))
-    else:
-        by_a, by_b = person * (slow if wet_a <= t else 1.0), person * (slow if wet_b <= t else 1.0)
-        key = (x, y, target, by_a, by_b)
-        if key not in _WAYS:
-            _WAYS[key] = _run(w, x, y, target, lambda here, k: by_a if here == a else by_b)
-        cells, x, y = _WAYS[key]
-    loss = fl.health_loss_per_tick
-    for k, cell in enumerate(cells):
-        if burn.get(cell, INF) <= t + k + 1:  # the fire has spread before health is taken
-            hp -= loss
-    return x, y, t + len(cells), hp
+    """A drive from the point (x, y) to the centre of `target`, as the room does it: (x, y, t, hp) at the end
+    (tasks/fire/driving.py, where the counting is explained). Until Dec 18 a step was 4, 6 or 8 ticks whatever the point
+    it began at, and its health was charged to the cell being entered."""
+    fl = w.fl
+    return driving.drive(w.grid, fl.max_base_step, fl.health_loss_per_tick, w.burn, x, y, t, hp, target, person, w.wet,
+                         fl.flood.slow if fl.flood is not None else 1.0)
 
 
 def point(w: Seen, s: State) -> tuple:
