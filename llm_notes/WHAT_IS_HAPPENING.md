@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 8 2026, 14:17 (Eastern time).
+Last updated: Fri Dec 18 2026, 03:45 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,25 @@ Last updated: Tue Dec 8 2026, 14:17 (Eastern time).
 
 ## Right now
 
+- **Dec 18 03:45: release work started, two more teaching pages made.** On your words "ok get started on git release. no lisense yet."
+  - A local branch `release-prep` in the folder `G:\iw-thinking-fast\release-prep` now holds all 15 tasks (the Dec 7 joined copy plus your branch since then). Three clashes, all in note files. Not pushed. Grid-task tests: 182 pass, 1 fails (the layer check; it already failed in the Dec 7 joined copy).
+  - Tracker with tick boxes: `G:\iw-thinking-fast\paper\release_check\RELEASE_TRACKER.md`. Drafts of a README for all 15 tasks and of a dependency list go in `paper\release_check\drafts\` (a helper's work, not checked line by line).
+  - Page "From the model's letter to the robot's moves": https://claude.ai/artifact/XHUXfDkwuTyvskEyFwC9i1
+  - Page "The tasks that do not pass yet, from scratch": https://claude.ai/artifact/JRgXXVF2BmRKkwUnwFgjhY
+  - Research on long menus and model size: `G:\iw-thinking-fast\what-next\lecture_not_passing\data\research_menu_size.md`.
+  - No model was called, nothing ran on Della, nothing was pushed.
+
+- **Dec 17, 21:56. Two teaching pages made (you asked for them).** (1) Your dataset, fire and glass, with real room 7 replayed: https://claude.ai/artifact/8ezfv321bCAu1pDgQ3phGR (files in `what-next/lecture_dataset`). (2) The other benchmark's code, with a getting-started part: https://claude.ai/artifact/BgJkux2MKVhs5JMoY41DZG (files in `what-next/lecture_realtimegym`). The paper your draft is modelled on has no public code, so page 2 uses the Real-Time Reasoning Gym, read on GitHub, not downloaded or run. Nothing was run on Della, no model was called, nothing was committed or pushed. Details in `paper/PAPER_LOG.md`.
+
+- **Dec 17, 21:18. Back on the paper and the GitHub release.** The adviser draft is one file, `paper/adviser_draft/main.tex` (abstract to conclusion, limitations, ethics, acknowledgments, AI statement; no notes left in it). Today, with no model runs: the three-conditions table and figure now use rooms 0 to 49 on the current code for all eleven 3D tasks, from stored rows in the joined copy. Flood and person pass the 0.15 line there (0.29 and 0.26). The Della chat is offline. The full list of what is left for the paper and for the GitHub is in my Dec 17 message and in `paper/PAPER_LOG.md`.
+
+- Dec 10 22:50: CR is pasting the adviser draft into Overleaf herself. Zip at paper/FastEnough_adviser_draft_overleaf.zip (abstract v5, introduction v3 with her edits, related work, two stub sections with the result figures, refs.bib). Notes: comments for information, \crnote orange for gaps, \crchoice purple for choices. Della holds all runs until CR writes in its own chat.
+- Dec 10 22:09: adviser draft has abstract (fourth version) and introduction (second version, one reader round) in paper/adviser_draft/sections; refs.bib made. Not compiled. Next section on CR's word: related work.
+- Dec 10 21:37: Della answered. Real-Time Reasoning Gym, first look: Freeway Easy fails the entry check (rule ties the exact search), Freeway Medium/Hard and all Snake levels pass. Rows on Della under /scratch/gpfs/TSILVER/cr7998/dec10_rtgym/work/. Abstract version after four no-context reader rounds is waiting for CR's word; file unchanged.
+- Dec 10 21:40: entry check on other benchmarks (CR asked). HAZARD fails on fire; flood and wind unchecked. ROAR read from its paper: passes on all four levels (rule bot 0.31, best model 0.87, world waits). Real-Time Reasoning Gym is running in the Della chat since 21:25, report due 22:30, no model calls. See A138 and paper/research/BENCHMARK_COMPARISON.md (last section). Abstract: CR rejected the HAZARD sentence with numbers ("this is not the place you intruduce random numbers"); a reframed one is waiting for her word.
+
+- **Dec 10, 12:38. The work since Dec 9 is on the paper, not on tasks.** Two documents: the paper you submit, which you write; and a draft for your adviser, which Claude writes in LaTeX, one section at a time with you. It is in `G:\iw-thinking-fast\paper\adviser_draft`. Only the abstract exists (third version). Log: `G:\iw-thinking-fast\paper\PAPER_LOG.md`.
+- **Dec 10, 12:50. Running on Della:** the small fast model and the fixed rule on combo, burst and lockdown, rooms 0 to 49, started 12:41 on your yes ("Yes, run them. why not on dellq connedted?"). About 0.35 dollars. A 3-room trial ran on the laptop first (0.021 dollars).
 - **Nothing is running.** No helper, no run, nothing paid. The laptop is idle.
 - **The loop is stopped (14:17).** Everything left on the step list needs a decision that only you can make. They are listed under "Waiting for you". Say "go on" or answer any one of them and I pick up from there.
 
