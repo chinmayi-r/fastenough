@@ -25,7 +25,9 @@ def test_parted_finds_the_first_command_that_differs():
 
 def test_play_gives_a_full_row_and_a_saved_game_for_each_kind_of_agent(tmp_path, capsys):
     head = reference(SIX)
-    assert head["reference_steps"] == 257 and head["reference_s"] > 0  # room 0 at 6 items: the same count everywhere
+    # Changed Dec 18 2026: 257 until then. gate.py now counts a walk as the room plays it, and the reference plan
+    # (room 0 at 6 items) opens 252 states. Result files written before that day carry 257 in their head.
+    assert head["reference_steps"] == 252 and head["reference_s"] > 0  # room 0 at 6 items: the same count everywhere
     env = FireLab3DEnv(level=2, num_items=6, realistic_bg=False)
     try:
         skills = Skills(env)
@@ -44,7 +46,7 @@ def test_play_gives_a_full_row_and_a_saved_game_for_each_kind_of_agent(tmp_path,
     assert [g["type"] for g in game][0] == "episode" and game[-1] == {"type": "end", "score": commit["sim"], "ticks": commit["sim_ticks"], "health": commit["health"]}
     thought = next(g for g in game if g["type"] == "thought")
     assert {"seen", "plan", "estimate", "measured_s", "steps", "declared_s", "ticks_measured", "ticks_declared", "charged"} <= set(thought)
-    assert game[0]["reference_steps"] == 257 and any(g["type"] == "command" for g in game)
+    assert game[0]["reference_steps"] == 252 and any(g["type"] == "command" for g in game)
     report([{k: str(v) for k, v in row.items()} for row in rows])
     printed = capsys.readouterr().out
     assert "reflex (off): 1 rooms" in printed and "commit (declared): 1 rooms" in printed and "search steps" in printed

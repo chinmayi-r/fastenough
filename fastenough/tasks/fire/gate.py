@@ -10,6 +10,14 @@ rest, and can be charged ticks for every decision (the clock).
 
 Runners: firelab/gate_grid.py (rule-set grid), firelab/gate_clock.py (layouts, 100 seeds, the clock).
 Simplifications against the kinder env: A66, A68, A69.
+
+Changed Dec 18 2026 (CR: "ok do the gate too"), and only in how a walk and a wait are counted (driving.py):
+  - the base begins at the room's home point, half a cell beside START's centre, so its first step takes 2 or 6
+    ticks and not 4 (HOME_XY, State.xy, point);
+  - health is taken tick by tick in the cell the base is really in, after the fire has spread (walk, spend).
+Until then every step was STEP_TICKS and its health was charged to the cell being entered. The file as it stood
+from Nov 25 (the last change before this one, a move of folders) is at commit 4d76a8e; every number of Nov 22 and 23
+was made with that counting and is remade from that commit, not from this file.
 """
 
 from __future__ import annotations
@@ -22,6 +30,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from fastenough.tasks.fire import driving
 from fastenough.tasks.fire.fire import BLOCKED, BURNING, FireGrid, FireGridConfig
 
 NX, NY = FireGridConfig().shape
@@ -29,6 +38,9 @@ STEP_TICKS = 4  # one 0.2 m cell at 0.05 m per tick (A57)
 DROP_TICKS = 5  # A60
 SAFE_ROW = 11  # cells with j >= 11 have centre y >= 0.8: the safe strip y > 0.6 (D6)
 START = (9, 7)  # the cell under the robot home pose (0.3, 0.0)
+HOME_XY = (0.3, 0.0)  # that pose: on the line between cells 8 and 9, half a cell west of START's centre (test_planner.py)
+BASE_STEP = 0.05  # metres the base moves in a tick (env.FireLabConfig.max_base_step)
+GRID = FireGrid(FireGridConfig())  # for a cell's centre and the cell of a point only; no fire runs on it
 FURNITURE = ((-1.1, 1.7, 1.3, 1.5), (-1.1, -0.1, 1.1, 1.3))  # the 19 cells chunk 2 measured (A58 addendum)
 # Partition layouts, as boxes (x0, x1, y0, y1) for FireGrid.block_box. Every layout has a wall across
 # the room at y = -0.4 (grid row 5); the "two" layouts add a wall splitting the back half in two.
@@ -91,6 +103,15 @@ class State:
     carrying: int = 0  # number of items in hand or in the bag
     saved: float = 0.0
     taken: frozenset = frozenset()
+    xy: tuple | None = None  # the exact point of the base, kept from walk to walk (driving.py). None: see point()
+
+
+def point(s: State) -> tuple:
+    """Where the base is. A state that has not walked yet stands where the room puts the base at reset if it is on
+    START (the home point, beside the cell's centre), and on its cell's centre otherwise."""
+    if s.xy is not None:
+        return s.xy
+    return HOME_XY if s.pos == START else GRID.center_of(*s.pos)
 
 
 @functools.lru_cache(maxsize=None)
@@ -152,7 +173,7 @@ def score(w: World, s: State) -> float:
 
 def spend(w: World, s: State, n: int) -> None:
     """Stay n ticks in the current cell; pay health for the ticks in which it burns."""
-    in_fire = min(n, max(0, s.t + n - max(w.burn[s.pos], s.t)))
+    in_fire = driving.fire_ticks(w.burn[s.pos], s.t, n)  # a tick costs health if the cell burns when the tick ends
     s.hp -= w.task.hp_loss * in_fire
     s.t += n
 
@@ -201,8 +222,9 @@ def walk(w: World, s: State, goal, cross: bool, foresight: bool, until: float = 
         if path is None:
             return False
         for c in path if foresight else path[:1]:
-            s.pos = c
-            spend(w, s, STEP_TICKS)
+            x, y = point(s)  # one drive, counted tick by tick as the room does it (driving.py); was spend(STEP_TICKS)
+            x, y, s.t, s.hp = driving.drive(GRID, BASE_STEP, w.task.hp_loss, w.burn, x, y, s.t, s.hp, c)
+            s.pos, s.xy = c, (x, y)
             if over(w, s):
                 return False
     return True

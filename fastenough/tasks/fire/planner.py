@@ -9,13 +9,8 @@ Two pieces (PLAN.md section 6, chunk 6a):
                        and banked value. The future fire is the rule check's forecast (gate.forecast: the front
                        advances one cell per 30 ticks at p = 0.015).
 
-Since Dec 18 2026 a board made from a room also says so (world.room), and on such a board the plan counts a walk as
-the room plays it (act below, on driving.py), not as gate.act counts it:
-  - the base starts half a cell beside its cell's centre, so the first step takes 2 or 6 ticks, not 4;
-  - health is taken tick by tick in the cell the base is in, after the fire has spread, so leaving a burning cell
-    costs health and a cell that catches fire as the tick ends does too.
-gate.py is closed and unchanged: on the rule check's own board (agents.GateSkills) the plan still counts with
-gate.act, which is exact there, and test_planner.py still holds the search to gate.plan on that board.
+Since Dec 18 2026 gate.py counts a walk as the room plays it (the start beside the centre, health tick by tick in
+the cell the base is in; driving.py), so the plan does too, and board_from hands over the exact point of the base.
 """
 
 from __future__ import annotations
@@ -23,15 +18,9 @@ from __future__ import annotations
 import copy
 import math
 
-from fastenough.tasks.fire import driving, gate
+from fastenough.tasks.fire import gate
 from fastenough.tasks.fire.fire import BLOCKED, BURNING
 from fastenough.tasks.fire.items import BAG, FLOOR, SAVED
-
-
-def stand(w: gate.World, s: gate.State, n: int) -> None:
-    """gate.spend as the room does it: a tick costs health if the cell burns when the tick ends (driving.fire_ticks)."""
-    s.hp -= w.task.hp_loss * driving.fire_ticks(w.burn.get(s.pos, math.inf), s.t, n)
-    s.t += n
 
 
 def path_of(w: gate.World, s: gate.State, action: tuple) -> list | None:
@@ -42,41 +31,12 @@ def path_of(w: gate.World, s: gate.State, action: tuple) -> list | None:
 
 
 def act(w: gate.World, s: gate.State, action: tuple) -> bool:
-    """gate.act with foresight, counted as the room plays it. For a board made from a room (w.room is set).
-    s.xy is the exact point the base is at (board_from sets it; None: the centre of s.pos)."""
-    kind, k, _ = action
-    path = path_of(w, s, action)
-    if path is None:
-        return False
-    grid, step = w.room
-    x, y = getattr(s, "xy", None) or grid.center_of(*s.pos)
-    for cell in path:
-        x, y, s.t, s.hp = driving.drive(grid, step, w.task.hp_loss, w.burn, x, y, s.t, s.hp, cell)
-        s.pos = cell
-        if gate.over(w, s):
-            return False
-    s.xy = (x, y)
-    if kind == "get":  # gate.pick
-        if (s.carrying and not w.task.bag) or k in s.taken:
-            return False
-        stand(w, s, w.task.pick_ticks)
-        s.taken, s.carrying, s.held = s.taken | {k}, s.carrying + 1, s.held + gate.value(w, k, s.t)
-    else:  # gate.drop
-        if not s.carrying:
-            return False
-        stand(w, s, gate.DROP_TICKS)
-        if not gate.over(w, s):
-            s.saved += s.held
-        s.held, s.carrying = 0.0, 0
-    return not gate.over(w, s)
+    """One action as the plan counts it: gate.act with foresight."""
+    return gate.act(w, s, action, True)
 
 
-def plan(w: gate.World, start: gate.State, foresight: bool = True, cross_fire: bool = True, max_bag: int | None = None,
-         as_room: bool | None = None) -> tuple:
+def plan(w: gate.World, start: gate.State, foresight: bool = True, cross_fire: bool = True, max_bag: int | None = None) -> tuple:
     """Exhaustive search from `start` in world w. Returns (most value banked, the actions in order, search steps).
-
-    as_room: count each action as the room plays it (act above) or as the rule check does (gate.act). None: as the
-             room if the board was made from one (board_from), else as the rule check.
 
     cross_fire=False: no action of the plan may walk through fire, which is what the reflex is held to (A94).
     max_bag: the most items the plan may carry before it must bank. None = any number (the rule check's planner).
@@ -84,7 +44,6 @@ def plan(w: gate.World, start: gate.State, foresight: bool = True, cross_fire: b
              sequence is then one of the plans searched, so on the forecast the plan is never worth less than it.
     """
     best, first, fronts, steps = start.saved, (), {}, 0
-    as_room = (getattr(w, "room", None) is not None and foresight) if as_room is None else as_room
 
     def search(s: gate.State, done: tuple) -> None:
         nonlocal best, first, steps
@@ -104,8 +63,7 @@ def plan(w: gate.World, start: gate.State, foresight: bool = True, cross_fire: b
             seen = set()
             for cross in ((False, True) if cross_fire else (False,)):
                 s2 = copy.copy(s)
-                done_it = act(w, s2, (kind, k, cross)) if as_room else gate.act(w, s2, (kind, k, cross), foresight)
-                if done_it and (s2.t, s2.hp) not in seen:
+                if gate.act(w, s2, (kind, k, cross), foresight) and (s2.t, s2.hp) not in seen:
                     seen.add((s2.t, s2.hp))
                     search(s2, done + ((kind, k, cross),))
 
@@ -140,6 +98,4 @@ def board_from(skills, caution: float = 1.0) -> tuple:
     )
     pose = skills.inner.robot.base.get_pose()
     state.xy = (float(pose.x), float(pose.y))  # the exact point: at reset it is half a cell beside the cell's centre
-    world = gate.forecast(seen, now)
-    world.room = (fire, fl.max_base_step)  # this board is a room's: the plan counts a walk as the room plays it
-    return world, state
+    return gate.forecast(seen, now), state

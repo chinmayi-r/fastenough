@@ -49,8 +49,11 @@ def test_item_value_drains_per_tick_or_is_lost_at_once():
 
 def test_spend_charges_health_only_for_ticks_in_fire():
     w, s = _corridor(Task(hp_loss=2.0), {(1, 0): 2}), State((1, 0))
-    spend(w, s, 4)  # ticks 0..3; the cell burns from tick 2, so two of them hurt
-    assert s.t == 4 and s.hp == 100.0 - 2 * 2.0
+    # Changed Dec 18 2026. Until then: "ticks 0..3; the cell burns from tick 2, so two of them hurt", 100 - 2 * 2.
+    # The room takes health after the fire has spread (env.step), so the tick that begins at 1 already ends in a
+    # burning cell: ticks 1, 2 and 3 hurt. gate.spend now counts as the room does (driving.fire_ticks).
+    spend(w, s, 4)
+    assert s.t == 4 and s.hp == 100.0 - 3 * 2.0
 
 
 def test_route_goes_through_fire_only_when_told_to_and_foresight_sees_arrival_time():

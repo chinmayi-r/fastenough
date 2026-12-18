@@ -45,9 +45,10 @@ def test_with_a_still_fire_the_reflex_does_the_same_in_both_worlds(robot, room, 
     in_sim = reflex(skills)
     assert len(in_sim) == len(on_board) > 8
     for (name, k, tick, result), (name2, k2, tick2, result2) in zip(in_sim[:-1], on_board[:-1]):
-        # the same command on the same item with the same outcome; the simulator is 2 ticks ahead throughout,
-        # because its first step from home is half a cell (A74 c)
-        assert (name, k, result.done, tick) == (name2, k2, result2.done, tick2 - 2)
+        # the same command on the same item with the same outcome, at the same tick. Changed Dec 18 2026: until then
+        # this line read `tick2 - 2`, "the simulator is 2 ticks ahead throughout, because its first step from home is
+        # half a cell (A74 c)". The rule check now starts from the home point too (gate.HOME_XY), so the 2 ticks are gone.
+        assert (name, k, result.done, tick) == (name2, k2, result2.done, tick2)
     assert skills.score() == pytest.approx(board.score()) == pytest.approx(score, abs=1e-3)
     assert not in_sim[-1][3].done and in_sim[-1][3].reason == "episode over" and skills.ticks == 500
 

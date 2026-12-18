@@ -80,13 +80,13 @@ def thinker(body, clock: Clock, commit: bool = False, moving: bool = False, log:
             reflex(body, log, until=until)
         if not body.over:
             body.wait(max(0, until - body.ticks))
-        of_room, counted = getattr(believed, "room", None) is not None, copy.copy(state)
+        of_room, counted = hasattr(body, "inner"), copy.copy(state)  # a room's skills, not the rule check's own
         for kind, k, cross in (actions or (("home", None, allow_fire),))[: None if commit else 1]:
             if body.over:
                 break
             if of_room:
                 result = follow(body, believed, counted, (kind, k, cross))
-            else:  # the rule check's own board: its skills are gate.py's
+            else:  # the rule check's own board: gate.thinker hands the action over, and this is its port
                 result = body.get(k, cross) if kind == "get" else body.home(cross)
             log.append((kind, k, body.ticks, result))
             if not result.done:

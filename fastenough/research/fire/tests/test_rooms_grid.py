@@ -120,7 +120,7 @@ def test_told_the_future_the_plan_counts_every_command_as_the_room_plays_it(task
 @pytest.mark.parametrize("room", [0, 4, 9])
 def test_given_the_real_fire_the_fire_planner_counts_every_command_as_the_room_plays_it(room):
     """The fire task's own planner (tasks/fire/planner.py), its board given the real fire: the tick and the health it
-    counts for its first action are the room's after it. Before Dec 18, with gate.act's counting, 58 of 85 commands
+    counts for its first action are the room's after it. Before Dec 18, with gate.py's old counting, 58 of 85 commands
     agreed on rooms 0 to 9 (the first of every room was 2 ticks off, 17 were 2 to 8 health off)."""
     import copy
     env, skills = rooms_grid.make("fire")
@@ -132,7 +132,6 @@ def test_given_the_real_fire_the_fire_planner_counts_every_command_as_the_room_p
     while not skills.over:
         believed, state = skills.believe()
         world = gate.build(believed.task, dict(burn), believed.cells, believed.values, believed.start)
-        world.room = believed.room
         _, actions, _ = fire_planner.plan(world, state)
         if not actions:
             break

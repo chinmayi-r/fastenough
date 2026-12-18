@@ -73,7 +73,10 @@ def test_a_cautious_forecast_has_the_fire_arriving_sooner(robot):
 def test_the_copy_also_holds_at_eight_items():
     world, state = GateSkills(gate.make_world(gate.Task(items=8, **RULES), 0)).believe()
     value, actions, steps = plan(world, state)
-    assert (value, actions) == gate.plan(world, state) and steps == 586  # room 0; the same on any machine
+    # Changed Dec 18 2026: 586 steps until then. With a walk counted as the room plays it (the start half a cell beside
+    # the centre, health tick by tick) the same search opens 576 states in room 0. Still the same on any machine. The
+    # frozen cost of a search step (clock.SECONDS_PER_STEP, A83) was measured on the old counts and is not changed.
+    assert (value, actions) == gate.plan(world, state) and steps == 576
 
 
 @pytest.mark.parametrize("room", range(3))
@@ -93,11 +96,16 @@ def test_the_simulators_board_is_the_rule_checks_forecast(robot, room):
         assert {c: lit for c, lit in ws.burn.items() if lit > now} == {c: lit for c, lit in wb.burn.items() if lit > now}
         for t in (now, now + 40, now + 200):  # item values now and later
             assert [gate.value(ws, k, t) for k in range(6)] == pytest.approx([gate.value(wb, k, t) for k in range(6)])
-        # Changed Dec 18 2026. Until then this line was `plan(ws, ss) == plan(wb, sb)`: the two boards gave the same
-        # plan, and there was one way of counting a walk (gate.act). The simulator's board now says it is a room's
-        # (ws.room), and plan() then counts a walk as the room plays it (planner.act), which gate.act does not: an
-        # off-centre start, health by the cell the base is in. So the line now holds what it always meant, that the
-        # two boards are the same board: counted the rule check's way, they give the same plan. The room's way of
-        # counting is held to the room itself in research/fire/tests/test_rooms_grid.py.
-        assert plan(ws, ss, as_room=False) == plan(wb, sb) and not math.isinf(ws.t_end)
-        assert ws.room is not None and getattr(wb, "room", None) is None
+        assert plan(ws, ss) == plan(wb, sb) and not math.isinf(ws.t_end)
+        assert ss.xy == pytest.approx(gate.point(sb))  # the room's base stands where the rule check says it does
+
+
+def test_the_rule_check_starts_where_the_room_puts_the_base_and_steps_as_far(robot):
+    """gate.HOME_XY and gate.BASE_STEP are written out in gate.py, which knows nothing of the simulator: held here."""
+    env, skills = robot
+    env.reset(seed=0)
+    skills.start()
+    pose = skills.inner.robot.base.get_pose()
+    assert (pose.x, pose.y) == pytest.approx(gate.HOME_XY) and skills.cell() == gate.START
+    assert skills.inner.fl.max_base_step == gate.BASE_STEP and gate.point(gate.State(gate.START)) == gate.HOME_XY
+    assert gate.GRID.center_of(*gate.START) == pytest.approx(skills.fire.center_of(*gate.START))
