@@ -6,12 +6,13 @@ over orders of commands reads the table. The same holds for the alarm, glass, wi
 the composed tasks burst, lockdown and combo, so one search covers them. Burst: the agent is told nothing of water
 until the pipe bursts, so the planner plans the fire task until a wet cell is shown, then forecasts the water from
 the wet cells as in the flood task. Lockdown: the alarm is hidden, so no door is forecast until it sounds; then its
-deadline is known (A138, llm_notes/ASSUMPTIONS_planner_more.md). It does not hold for the extinguisher: a spray changes the fire. So the search carries the
-sprays made so far in its state, and reads the fire off the table those sprays leave (A139, same file): a spray at tick t puts
-out the burning cells of the 5 x 5 square around its target (never the fire's first cell); outside the square the
-table is as it was; inside, each cell catches again from a burning neighbour one front step later, and from there the
-front crosses the square at its pace. What an item lost before the spray stays lost. The episode's end tick is left as
-without the spray (the room ends it later, if anything). Commands ("take",) and ("spray", cell).
+deadline is known (A138, llm_notes/ASSUMPTIONS_planner_more.md). It does not hold for the extinguisher: a spray
+changes the fire. So the search carries the sprays made so far in its state, and reads the fire off the table those
+sprays leave (A139, same file): a spray at tick t puts out the burning cells of the 5 x 5 square around its target
+(never the fire's first cell); outside the square the table is as it was; inside, each cell catches again from a
+burning neighbour one front step later, and from there the front crosses the square at its pace. What an item lost
+before the spray stays lost. The episode's end tick is left as without the spray (the room ends it later, if
+anything). Commands ("take",) and ("spray", cell).
 
   Seen              the room as tables: when each cell burns and gets wet, when the door shuts, where the pieces lie
   seen_now(skills)  what an agent is shown now, and a forecast for the rest: the planner on what is shown
@@ -313,7 +314,8 @@ def act(w: Seen, s: State, command: tuple, ways: dict | None = None) -> State | 
     if name == "get":
         k = command[1]
         s = stand(w, s, fl.people.pick_ticks if w.person[k] else fl.items.pick_ticks)
-        s = s._replace(taken=s.taken | {k}, carrying=s.carrying + 1, held=s.held + value(w, k, s.t, table_of(w, s)), person=w.person[k])
+        s = s._replace(taken=s.taken | {k}, carrying=s.carrying + 1, held=s.held + value(w, k, s.t, table_of(w, s)),
+                       person=w.person[k])
     elif name == "home":
         s = stand(w, s, fl.items.drop_ticks)
         s = s._replace(saved=s.saved + (0.0 if over(w, s) else s.held), held=0.0, carrying=0, person=False)
@@ -360,7 +362,7 @@ def options(w: Seen, s: State, ways: dict) -> list:
     if w.ext is not None and todo:
         if not s.ext and w.ext.rules.charges > 0:
             out += [("take",) + flag for flag in flags]
-        elif s.ext and s.charges > 0:  # spray where the three most valuable items lie (act drops a spray that puts out nothing)
+        elif s.ext and s.charges > 0:  # spray where the three most valuable items lie; act drops one that puts out nothing
             out += [("spray", w.cells[k]) + flag for k in todo[:3] for flag in flags]
     if w.glass - s.swept:
         goals = [goal_of(w, ("get", k)) for k in todo[:2]] + ([w.safe] if s.carrying else [])
@@ -431,7 +433,8 @@ def state_of(skills) -> State:
     return State(skills.cell(), skills.ticks, skills.info.get("health", skills.inner.fl.health), items.total(BAG),
                  items.where.count(BAG), items.total(SAVED),
                  frozenset(k for k, place in enumerate(items.where) if place != FLOOR), items.with_person(),
-                 xy=(float(pose.x), float(pose.y)), ext=ex is not None and ex.held, charges=ex.charges if ex is not None else 0)
+                 xy=(float(pose.x), float(pose.y)), ext=ex is not None and ex.held,
+                 charges=ex.charges if ex is not None else 0)
 
 
 def front_ticks(skills, caution: float) -> tuple:
