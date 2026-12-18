@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 07:46 (Eastern time).
+Last updated: Fri Dec 18 2026, 08:19 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Fri Dec 18 2026, 07:46 (Eastern time).
 
 ## Right now
 
+- **Dec 18 08:19: all five planner tasks are re-scored with the corrected planner.** On your "yes. cant you use della?" (Della could not be used: its token has expired and the branch is local). Laptop, on mains, 38 minutes, no model. Rows in `board_planners_v3` on the local branch `release-prep`.
+  - Planner (told no future), rooms 0 to 49, before and now: flood 0.881 and 0.876; alarm 0.800 and 0.802; wind 0.746 and 0.790; person 0.700 and 0.703; glass 0.901 on 50 rooms (only 22 rooms were scored before).
+  - Its lead over the reflex rule, with the interval: flood 0.288 (0.242 to 0.338); alarm 0.276 (0.217 to 0.337); wind 0.285 (0.208 to 0.359); person 0.264 (0.193 to 0.335); glass 0.442 (0.367 to 0.513). All five intervals lie above 0.15.
+  - Planner told the future: flood 0.937, alarm 0.966, wind 0.890, person 0.813, glass 0.973. In all 250 rooms it is never below the planner and never below the reflex rule.
+  - Still true: plans are cut off at 20,000 search steps in many person rooms (16 for the planner, 28 told the future) and glass rooms (12 and 9).
+  - The menu stays as it is, on your word.
 - **Dec 18 07:46: "cheat planner"; fire's own planner checked against the room; the timed task gone over.**
   - Your words: "call the planner with future cheat planner from now on k? planner with future only grid is good enough. check the 11 thing. then next task".
   - Fire's own planner, given the real fire, rooms 0 to 9 on the grid version (`paper/_work/dec18/fire_planner_vs_room.py`): 58 of 85 commands end where the plan counted. The first command of every room is 2 ticks off. In 17 commands the health is off by 2 to 8. No room was lost in these ten. Its model is in `gate.py`, which is closed, so nothing was changed.
