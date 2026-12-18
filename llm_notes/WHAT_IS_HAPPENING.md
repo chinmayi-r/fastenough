@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 07:35 (Eastern time).
+Last updated: Fri Dec 18 2026, 07:46 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,10 @@ Last updated: Fri Dec 18 2026, 07:35 (Eastern time).
 
 ## Right now
 
+- **Dec 18 07:46: "cheat planner"; fire's own planner checked against the room; the timed task gone over.**
+  - Your words: "call the planner with future cheat planner from now on k? planner with future only grid is good enough. check the 11 thing. then next task".
+  - Fire's own planner, given the real fire, rooms 0 to 9 on the grid version (`paper/_work/dec18/fire_planner_vs_room.py`): 58 of 85 commands end where the plan counted. The first command of every room is 2 ticks off. In 17 commands the health is off by 2 to 8. No room was lost in these ten. Its model is in `gate.py`, which is closed, so nothing was changed.
+  - Timed items on the checklist page: 18 of 24 lines fully there. Not fully: the strong model's rows are on the cluster only; a waiting planner only drops below the reflex rule from 3 seconds, and planning once is almost free; the size of a full plan is not written down; the small fast model is level with "always take the first option"; the planner was not checked command by command; no person has played it.
 - **Dec 18 07:35: your decisions. Completeness first, packaging last; all 15 tasks one by one against one checklist.**
   - Parked to the very end: package list, clean-copy check, taking out names. Your words: "you are listing last step cleanups ... im not actually releasing."
   - The checklist page is made: "Task checklist: all 15 tasks, one by one" (`what-next/task_checklist/index.html`). It has the file map, the 12 code pieces a task should have, and the 12 conditions, filled in for fire. Fire's gaps: no planner told the future in the 3D room, its planner not checked against the room, no person has played it.
