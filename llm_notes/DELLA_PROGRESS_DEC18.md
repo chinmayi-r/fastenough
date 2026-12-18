@@ -65,9 +65,10 @@ Every time here is della-vis1's `date` (EST). Numbers are Della numbers; the gri
 
 - 12:19 Extinguisher made to wait, all 300 rows filed (commit 206f645 on della-planner-more): lead over the reflex rule +0.3263 / +0.2490 / +0.1936 / +0.0720 / -0.1436 / -0.3077 at 2 / 5 / 10 / 20 / 30 / 50 ticks, below the reflex rule from 30 ticks; log has no error line. The extinguisher checklist regenerated and sent. New numbers: the 30 and 50 tick rows (the rest were in the partial set).
 
+- 12:21 Four paper drafts of the text a language model would read, `llm_notes/LM_TEXT_DRAFT_{falling_object,maze,hidden_room,people_walking}.md` (606 lines): opening paragraph in CR's words, room 0 at tick 0 with a drawn map and key, the lettered menu from the task's own command set, every number tied to a file and line, open questions for CR. Nothing wired into code, no model run. Decided without CR: every wording choice (listed in each file); written from each task's default settings. Not verified: the examples were typed by hand from the printed observation.
+
 ## Running (12:13)
 - maze3d helper (waiting rows, cart 5, step counter), wt_maze3d, logs `/scratch/gpfs/TSILVER/cr7998/dec18/maze3d_more/`
-- drafts helper (four LM_TEXT_DRAFT files), wt_release, no runs
 
 ## Running (launched 10:12, all finished by 12:10 except the extinguisher waiting rows)
 - Eight subagents (copies of Claude), one per item, two writers never in the same files:
