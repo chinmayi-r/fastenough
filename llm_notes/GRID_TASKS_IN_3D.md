@@ -222,3 +222,70 @@ llm_notes/
 - Rows are counted from the top and y grows upward, so a drawing is not mirrored on the floor.
 - The three probes of section 9 were scratch scripts and were not kept. The two simulator tests repeat the two that matter.
 - The pick of the falling object as the first task (section 10) is a proposal. Nothing was built on it.
+
+## 14. Built on Dec 18 on Della: the maze, the hidden room and people walking in the 3D room
+
+Branch `della-maze-tasks-3d` (worktree `~/fastenough_wt_maze3d`, from `maze-tasks-3d` d45fdea), nine commits, all tests run
+on della-vis1 with `~/iw-thinking-fast/pyk310/bin/python`. CR's fixed decisions were followed: an inner wall or shelf is a
+marked strip of floor the base's centre may not enter and no solid body; squares stay $0.2$ m; the rules, the rooms and the
+stored scores are exactly as they were (`fastenough/design/results/maze_rooms_100/` is untouched; every `*_grid.py` is untouched).
+
+**What was built, file by file (`fastenough/tasks/maze/`, a new package; the fire room's `env.py`, `skills.py` were the pattern).**
+- `map.py`, `follower.py`, `rooms.py`, `cupboard_rooms.py`, `people_walk.py`, `people_rooms.py`: moved from `fastenough/design/`
+  (git mv, the code unchanged) because the layer `tasks` may not import `design` (`fastenough/test_layers.py`). Each design file
+  is now a shim that gives every old name, and `make_room`/`example_room` there still hand back the grid version's own `Room`.
+  The three room files carry a copy of the grid version's `Room` dataclass (same fields, same checks).
+- `rules.py` (179 lines): the maze's rules one tick at a time, `Chase`: the cart's step every `follower_ticks` (first or after
+  the robot as the setting says), arrival on a square, contact (ends or blocks), banking on the strip, the pick's countdown,
+  the items' calls. `run_command(game, command, step)` plays a grid command tick by tick through a callback.
+- `env.py` (240 lines): `MazeLab3DEnv`, the fire room's lab with the drawing laid at $0.2$ m a square from origin $(-1.4, 1.0)$,
+  marked strips as flat grey and green boxes (no collision), the cart and the eight items as boxes moved square to square,
+  a move refused when the base's centre would leave the walkable squares (shelves and the fence), a step of 4 ticks a square
+  (`max_base_step` $0.05$ m), the magic pick (close the gripper on the item's square, 10 ticks), `reset(seed=n)` builds room n.
+- `skills.py` (147 lines): `Skills` with go, fetch, wait exactly as the grid's `maze_grid.do`, `observe()` the grid version's
+  dictionary key for key, so every design player (random, reflex rule, planner, fast cart rule, cheat planner) plays the 3D
+  room unchanged; `Session` with menu, check, do (an illegal command costs one tick).
+- `cupboard.py` (232 lines): the hidden room, `Hidden(Chase)`: open shows in `open_ticks`, take takes in `pick_ticks`, cupboards
+  as brown boxes in the shelf square beside the bay's end, lowered when opened, the item shown if inside; skills and session
+  with `cupboard_grid.observe` key for key and `cupboard_players.options` as the menu.
+- `people.py` (276 lines): people walking, `Walkers`: the people's timelines from `people_walk.Crowd`, the robot's built-in wait
+  (2 ticks when the next square is or will be taken), contacts by squares (`crowd.stepped_into`), no cart; six orange person
+  boxes moved square to square; skills with `people_view.observe` key for key. `step_aside=True` is refused.
+- Runners `fastenough/design/maze_3d.py`, `cupboard_3d.py`, `people_3d.py`: one row per room and player on the grid version
+  or with `--simulator` in the 3D room, and `--compare` holding two row files equal on score, ticks, caught (contacts for
+  people walking) and every command. `cupboard_3d` and `people_3d` refuse rooms 100 to 199 (never played); `maze_3d` refuses
+  150 to 199 (100 to 149 are the stored measured rooms).
+- Tests: `fastenough/tasks/maze/tests/` (5 files, 20 tests, 14 of them in the simulator) and `fastenough/design/test_maze_3d.py`,
+  `test_cupboard_3d.py`, `test_people_3d.py` (15 tests): the tick rules against the grid version command by command with every
+  player on rooms 0 to 2 under several settings, and the 3-room check in the simulator (`-k "not simulator"` skips it).
+
+**Numbers.** 3-room check (rooms 0 to 2, both worlds): maze 15 of 15 rows equal (random, reflex rule, planner, fast cart rule,
+cheat planner), hidden room 10 of 10, people walking 10 of 10, on score, ticks, caught and the whole command list.
+50-room check (rooms 0 to 49, both worlds, rows in `fastenough/design/results/maze_3d/`): see the files' names there and
+`llm_notes/checklist/maze.txt`, `cupboard.txt`, `people_walking.txt` for the counts. A run of 500 ticks takes about 3 s in the
+simulator on della-vis1; a 50-room run of five players about 30 minutes with the planner.
+
+### Decided without CR, to review
+- Folder `fastenough/tasks/maze/` holds all three tasks (the hidden room and people walking are the maze's room); file names
+  `cupboard*.py` (display name "hidden room") and `people.py`, `people_3d.py` (people walking, not the fire room's people).
+- The grid version's `Room` dataclasses are copied into `tasks` (three copies, fields and checks the same); the design files
+  are shims. `CLOCKS` and `CHANCES` of the hidden room are also in the tasks copy.
+- Origin $(-1.4, 1.0)$: drawing row 0 at $y = 1.0$, so the walked rows 1 to 11 lie on $y = 0.8$ to $-1.2$, inside the floor the
+  probe found standable; the cabinets at $y \ge 1.18$ are never entered. Rows are counted from the top, y grows upward.
+- The cart and the people are boxes set to a square's centre at the tick the rules say (they jump); contact is judged by
+  squares and ticks as the grid version does; bodies may overlap (a person "squeezes past" through the robot's box).
+- Marked strips are flat boxes with no collision shape; the fence is the lab's floor edge; only the lab itself is solid.
+- The base is set back to the square it left when a step is blocked (contact="blocks"); the gripper close is the pick.
+- `reset(seed=None)` builds room 0. In the Session an illegal command costs one tick (the brief's "one tick" rule).
+- A cupboard is drawn in the shelf square the bay runs into (opposite the way out), or else the first shelf square beside its
+  cell north first (`cupboard.shelf_beside`).
+- The hidden room's and people walking's runners also wrote grid-version rows for rooms 50 to 99 (default settings, no setting
+  tried) so the checklist's condition 4 has a number; the maze too. `maze_3d` was also run at cart 5 (the stored result's setting).
+- No text for a language model was written for any of the three tasks (none exists on the grid version either).
+
+### Not verified
+- Nothing was played on rooms 100 to 149 of the hidden room or people walking. The commands that would, once CR says so:
+  `python -m fastenough.design.cupboard_3d --first 100 --rooms 50 --allow-kept-back --out ...` and the same with
+  `people_3d`, each also with `--simulator`.
+- The 3D room was run with `realistic_bg=False` only; nothing was looked at with a camera.
+- The rows for rooms 0 to 99 of the hidden room and people walking were made today and nobody has reviewed them.
