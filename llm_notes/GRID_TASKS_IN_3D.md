@@ -1,0 +1,182 @@
+# The four grid-only tasks in the 3D room: fit report
+
+Written Dec 18, 2026 by a helper (a copy of Claude), in the working copy `G:\iw-thinking-fast\grid-tasks-3d` (branch `grid-tasks-3d`, local, not pushed). Unchecked by CR.
+
+**Who asked and why.** CR, Dec 18: "also another agent to build 3d fot the 12 13 14 15 left", and earlier: "the point of this dataset is 3d no? can be applied to robot not grid right?" Tasks 12 to 15 on her list are the maze, the falling object, people walking and the hidden room. They exist only as grid versions. This file says what stands between each of them and the 3D room. It was written before any code, as the brief ordered.
+
+**The short answer.** None of the four fits the 3D room as it is. The cause is one number: a grid square is walked in 4 ticks, which in the 3D room is $0.2$ m, and the robot's base is $0.51$ m by $0.55$ m. Every task has at least one place where the robot must stand or pass with a wall less than one square away. So each task needs a decision by CR before its 3D room can be built. The falling object needs the smallest one. Nothing was decided here.
+
+## Words
+
+- **3D room:** the lab's simulator ("kinder", with pybullet behind it), in which the eleven built tasks run. Code: `fastenough/tasks/fire/env.py`.
+- **Grid version:** a task played on a board of squares with no simulator. The four tasks here are grid versions only. Code: `fastenough/design/`.
+- **Tick:** a tenth of a second. One step of the 3D room is one tick (`env.py:88`).
+- **Square (or cell):** one place on the board. A cell is (column, row), rows counted from the top in the four tasks.
+- **Base:** the robot's body on wheels. It slides without turning. A pick is "magic": the robot stands near the item for some ticks and has it (`PLAN.md` D7).
+- **Strip:** the safe area where items count.
+- **Reflex rule:** the simple fixed rule. **Planner:** a search told no future. **Cheat planner:** a search told the future.
+- **Stored scores:** the 50-room results of the grid versions in `fastenough/design/results/`. They exist for the maze and the falling object only. People walking and the hidden room have been played on rooms 0 to 2 only.
+- **The standard:** for the eleven built tasks the grid version and the 3D room give the same score and the same tick count in every stored room. A 3D version of a new task has to meet that, room by room.
+
+## 1. The 3D room, as measured today
+
+Read from code, and probed in the simulator on Dec 18 (section 9 says how).
+
+- **Floor.** $3.2$ m by $3.0$ m, from $x=-1.5$ to $1.7$ and $y=-1.5$ to $1.5$, cut into $16 \times 15$ cells of $0.2$ m (`fire.py:31-35`). These are the real lab's floor bounds (`fire.py:31`, from prpl-tidybot's config).
+- **Furniture.** The lab's cabinets and counter stand along the far side, from $y \approx 1.2$ up. More furniture stands beyond the floor at $x \geq 1.88$. Toward $-x$ and $-y$ the simulator has nothing: no wall, no body (probe: every part of the lab that comes within $0.4$ m of the floor lies at $y \geq 1.18$ or at $x \geq 1.62$). So the room has no outer walls. The fire room adds a "fence": a move that takes the base's centre off the floor grid is refused (`env.py:354-358`).
+- **Base.** Measured: $0.51$ m along $x$, $0.55$ m along $y$, $0.37$ m high. It does not turn.
+- **How wide an aisle it needs.** Measured with two walls and kinder's own collision check: an aisle running along $x$ needs $0.55$ m of free width or more ($0.54$ collides). An aisle running along $y$ needs $0.51$ m or more ($0.50$ collides). In a $0.60$ m aisle the base drove $0.8$ m in 16 ticks with no move refused.
+- **Where the base may stand today.** Only on a cell with no wall or furniture cell among the 8 around it (`env.py:276-287`). That leaves $0.025$ m between the base and a wall. 161 of the 240 cells pass.
+- **Speed.** At most $0.05$ m a tick, so $0.5$ m/s and 4 ticks for a $0.2$ m cell (`env.py:90`, `env.py:185`). Probed: a move of $0.15$ m asked in one tick moved $0.05$ m. The number is one setting of the room (`max_base_step`). Kinder's own limit without that setting is $0.4$ m a step (`kindergarden/src/kinder/envs/kinematic3d/base_env.py:82`).
+- **What the simulator does.** It is kinematic: each step it moves the base (and the arm) and takes the move back if the base then touches a body on its list (`base_env.py:521-585`, `:796-816`). Nothing else moves by itself. There is no moving-obstacle class anywhere in kinder (searched the package). In the eleven tasks everything that changes (fire, water, the door, items) is kept as cells and ticks by a rule file, and the room only draws it. Items, people to bring out and glass are boxes the base passes through (`env.py:100`, `env.py:349-352`).
+- **A run.** 500 ticks (`env.py:89`). One step takes about $0.012$ s on the laptop, so a run takes about 6 s.
+
+## 2. What the four tasks share
+
+All four count time the same way: the robot walks one square in 4 ticks, a pick takes 10 ticks, a run is 500 ticks, the bag holds 3 (`maze_grid.py:59-63`, `people_grid.py` Room fields, `cupboard_grid.py` Room fields, `bench_rooms.py:53-62`). **No file says what a square is in metres.** The paper designs say only "0.4 seconds a cell". 4 ticks at the 3D room's speed is $0.2$ m, the fire room's cell. So "a square is $0.2$ m" is what the numbers imply, and nobody wrote it down.
+
+In all four the robot moves from square centre to square centre, and a command (fetch, go, wait) runs to its end. In the 3D room the same walk is the base driven one cell at a time, as `skills.py:130` (`_drive`) does today.
+
+## 3. The maze (task files `maze_*.py`)
+
+**What the grid task assumes.**
+- Floor: five drawings. Columns by rows: one_ring $12 \times 9$, two_rings $13 \times 13$, close_doors $13 \times 9$, three_rings $15 \times 9$, deep_bays $14 \times 11$ (`maze_rooms.py:21-73`). Room number modulo 5 picks one.
+- Aisles are exactly one square wide. The room maker refuses a drawing with a wider one (`maze_rooms.py:92`, `maze_map.py:119`). Shelves are whole squares.
+- Robot: 4 ticks a square. Pick: 10 ticks standing on the item's own square. Items count the moment the robot steps onto a strip square (`maze_grid.py:171`).
+- What else moves: one cart. It takes one step toward the robot every 6 ticks by default, 5 in the stored result with the largest lead (`maze_grid.py:60`, `maze_follower.py:62-76`). It jumps from square to square: it has no in-between. Four of the eight items appear during the run.
+- What ends the run: the cart and the robot on one square, or tick 500 (`maze_grid.py:98`). The bag is then lost (`maze_grid.py:178`).
+- Score: value on the strip over the value of all items, 13 (`maze_grid.py:220`).
+
+**What does not fit, with numbers.**
+- At $0.2$ m a square the aisle is $0.2$ m wide and the base needs $0.55$ m. It would stand $0.175$ m inside the shelf on each side.
+- The smallest square whose aisle the base fits is $0.6$ m if a shelf fills its square, or $0.4$ m if a shelf is a wall $0.2$ m thick on the middle line of its square (free width $0.6$ m both ways).
+- Floor needed, all five drawings: at $0.6$ m from $7.2 \times 5.4$ m to $9.0 \times 5.4$ m and $7.8 \times 7.8$ m. At $0.4$ m from $4.8 \times 3.6$ m to $6.0 \times 3.6$ m and $5.2 \times 5.2$ m. The lab floor is $3.2 \times 3.0$ m. No drawing fits at either size.
+- A square of $0.6$ m takes 12 ticks at today's speed, not 4. A square of $0.4$ m takes 8.
+- The 3D room has no moving body. The cart has to be added.
+- The cart jumps a square at one tick and the base glides. "On one square" has to be judged by squares and ticks, as the grid version does, not by two boxes touching. Otherwise the 3D room and the grid version end runs at different ticks.
+
+## 4. People walking (task files `people_*.py`)
+
+**What the grid task assumes.**
+- The maze's five floors, its eight items and the robot's start, room for room (`people_rooms.py:96`). No cart. All items are there from the start.
+- Six people by default. Each walks a shortest way to 2 or 3 stops, stands 20 to 60 ticks at each, and leaves. One square in 6 ticks. All of it is fixed before the run and nothing depends on the robot (`people_walk.py:3-6`, `:52-65`).
+- A person stands on a square and is then on the next: no in-between (`people_walk.py:9`). Two people may share a square (`people_walk.py:13`).
+- The robot does not start a step into a square where a person is or will be. It stands 2 ticks and tries again (`people_grid.py:43`, `:183`).
+- A contact: a person steps into the robot's square. "The person squeezes past", 2 points are taken off and the run goes on (`people_grid.py:49`). Nobody steps aside (`people_grid.py:39`).
+- Ends at tick 500 only. Score: value on the strip less 2 a contact, not below 0, over 13 (`people_grid.py:205-212`).
+
+**What does not fit.**
+- Everything in section 3 about the square and the floor.
+- Six moving bodies in place of one.
+- A person "squeezes past" the robot in an aisle one square wide. With a $0.55$ m base in a $0.6$ m aisle no solid body can pass. In the 3D room the person's box would slide through the robot's. The rule can be kept as it is (the contact is counted by squares), but what is seen is two bodies passing through each other. The same holds for two people on one square.
+- The switch `step_aside` (off today) needs a side square, which a one-square aisle does not have. The file itself says the simulator cannot do it and that it is CR's choice (`people_aside.py:5`).
+
+## 5. The hidden room (task files `cupboard_*.py`)
+
+**What the grid task assumes.**
+- The maze's floors, start squares and cart, room for room. Every command is played by the maze's own code (`cupboard_grid.py:30-31`, `:137`). Cart at 5 ticks a square by default (`cupboard_grid.py:67`), or no cart and 300 ticks.
+- Eight closed cupboards on the eight item squares. The robot stands on the cupboard's own square, opens it in 10 ticks, and takes what is inside in 10 more (`cupboard_grid.py:26`).
+- Score: value on the strip over the value really in the room (`cupboard_grid.py:231`).
+
+**What does not fit.** Exactly what does not fit for the maze. The cupboards themselves need nothing new: a box that shows its content once opened is drawn like an item. The cupboard would be drawn in the shelf beside the bay's end, with the robot on the bay's end square as the rule says.
+
+## 6. The falling object (task files `bench_*.py`)
+
+**What the grid task assumes.**
+- Floor: a $14 \times 8$ drawing. The robot walks on columns 0 to 12 and rows 1 to 6: $13 \times 6$ squares. Row 0 is the bench. Column 0 is the strip (`bench_rooms.py:189`, `:196`).
+- One or two inner walls, each 2 to 4 squares long and one square thick, along a row (`bench_rooms.py:192-195`).
+- Five flasks on the bench. Each starts to wobble at a hidden tick, wobbles 10 ticks and is gone. The robot grabs from the floor square under the flask, in 5 ticks (`bench_grid.py:3-5`, `bench_rooms.py:56-58`). Five plain items on the floor, picked in 10 ticks from their own square.
+- Nothing else moves. The run ends at tick 500. Items count only by the command "home" (`bench_grid.py:39`). Score: value on the strip over all value.
+
+**What fits.**
+- The floor: $13 \times 6$ squares of $0.2$ m is $2.6 \times 1.2$ m. It lies inside the lab floor.
+- Speed and times: 4 ticks a square is today's speed. Pick 10 ticks is today's pick.
+- No moving body is needed. A flask is a box that shakes and is then taken away.
+- The outer walls can be the fence the fire room already uses.
+- Standing "under" a flask: the base's centre on a row 1 square needs the bench's front $0.3$ m away. So the bench's body has to stand one square further back than the drawing shows. The flask is then about $0.4$ m from the base's centre, inside the $0.5$ m of the magic pick. Nothing in the rules changes.
+
+**What does not fit: the inner walls, and only they.**
+- The robot walks on the squares right beside an inner wall and round its ends. Its centre is then $0.2$ m from the wall square's middle line. The base reaches $0.275$ m. Even a wall as thin as paper would be hit.
+- In the four rooms seen (the example, rooms 0 to 2) 10 to 18 of the 74 to 76 floor squares touch a wall square, and 1 or 2 of the 5 plain items lie on such a square.
+- Smaller point: the lab's own counter has about $1.8$ m of open top (9 squares). The drawing's bench is 12 squares. So either the bench is a body made for the task on the open floor, or the rooms are made narrower.
+
+## 7. Ways to make them fit
+
+Chunks are pieces of at most 250 new lines with tests. The counts are rough.
+
+### 7.1 The three maze-based tasks (maze, people walking, hidden room)
+
+They share the floor, so one choice covers all three.
+
+- **Way A. Keep the drawings; a square is $0.6$ m; shelves fill their squares.**
+  - Changes: the floor grows to as much as $9.0 \times 7.8$ m and is no longer the lab's floor. It would lie in the empty part of the simulator beside the lab ($-x$, $-y$). The aisle is $0.6$ m with $0.025$ m to spare, the same spare room the fire room has today.
+  - Then one of two, for time:
+    - **A-fast.** The base moves $0.15$ m a tick ($1.5$ m/s, three times today's). Every rule stays as written in squares and ticks. **The stored grid scores stand**, and the 3D room has to equal them room by room. The cart at 5 ticks a square moves $1.2$ m/s. A person at 6 ticks walks $1.0$ m/s.
+    - **A-slow.** The base keeps $0.5$ m/s and every duration is multiplied by 3: 12 ticks a square, pick 30 ticks, run 1,500 ticks, calls three times as far apart. The maze's room maker has this dial (`time_scale`, `maze_rooms.py:101`); people walking and the hidden room do not have it yet. The rules play the same game square for square, but the players' own waits (10, 4 and 2 ticks) and a thinker's thought do not grow (`maze_rooms.py` says so). **The stored scores would have to be measured again** on the grid version: a 50-room run, which needs CR's yes.
+  - Code: about 5 chunks for the maze (room with walls and fence; moving boxes; the walk that follows the task's own shortest way; the 3-room check; registration). About 2 more for people walking, 1 to 2 more for the hidden room. A-slow adds 1 small chunk for the missing dial.
+- **Way B. Keep the drawings; a square is $0.4$ m; a shelf is a wall $0.2$ m thick.**
+  - Changes: floor up to $6.0 \times 5.2$ m, still outside the lab floor. Shelves become thin walls, so "shelves with items on them" are drawn as walls with items hung on them. Time as in A: base at $1.0$ m/s (**scores stand**), or every duration times 2 (**measured again**).
+  - Code: as A.
+- **Way C. New, smaller mazes that fit the lab floor.**
+  - The lab floor holds about $8 \times 6$ squares of $0.4$ m, or $6 \times 4$ of $0.6$ m. The smallest drawing today has $11 \times 7$ squares to walk on. So these are new drawings and new rooms.
+  - Changes: the task itself. **No stored score stands.** By the fire order the new rooms go through the grid version first: random play, the reflex rule, the planner, the three conditions. Then the 3D room.
+  - Code: 1 chunk for drawings and their checks, the grid runs (need CR's yes), then the chunks of A.
+  - Not checked: whether a drawing with a ring, two doors, bays and eight shelf places exists at that size.
+- **Way D. Keep everything at $0.2$ m; shelves are lines on the floor, not bodies.**
+  - Changes: no rule. **All stored scores stand.** But nothing is narrow: the base hangs $0.175$ m over the "shelves", the cart's box and the base overlap when they are one square apart, and the 3D room shows a board game drawn on a lab floor. It answers "does it run in the simulator" and not "can it be applied to a robot".
+  - Code: about 4 chunks for the maze (no wall bodies).
+
+For all four ways the cart and the people are boxes that the room moves, with their positions kept in squares and ticks by the task's own rule file, the way fire is. That part needs no decision (section 8).
+
+### 7.2 The falling object
+
+- **Way E. An inner wall is a marked strip of floor the robot's centre may not enter; it has no body.**
+  - Changes: no rule. The rooms, the walks and every tick stay. **The stored scores stand.** What changes is what the thing is: a line (a cable cover, a wet patch), not a wall, and the base hangs over it by up to $0.175$ m.
+  - Code: about 3 chunks (room with bench, fence and flasks; the walk and the grab; the 3-room check and registration). No moving body.
+- **Way F. An inner wall is a real wall, and the robot keeps one square away from it, as in the fire room.**
+  - Changes: the squares beside a wall can no longer be walked (10 to 18 of about 75 in the rooms seen), walks get longer, and a plain item on such a square must be picked from one square away or be moved. **The stored scores do not stand.** The grid version gets a switch and is measured again (needs CR's yes).
+  - Code: 1 chunk on the grid version, then as E.
+- **Way G. Rooms with no inner walls.**
+  - Changes: the rooms. The walls are what makes two walks to the same place differ; without them the floor is an open rectangle. **The stored scores do not stand.**
+  - Code: 1 small chunk on the grid version, then as E.
+- **Way H. A square is $0.4$ m and a wall is $0.2$ m thick.**
+  - Changes: the floor becomes $5.2 \times 2.4$ m, wider than the lab floor, or the rooms are made 8 squares wide (new rooms). The base moves at $1.0$ m/s or every duration doubles. Scores stand only with the faster base on the wide floor.
+  - Code: as E.
+
+## 8. What needs no decision and could be built now
+
+- **A floor plan.** One small piece that takes a drawing and a square size and gives each square's centre in metres, the wall boxes, the floor it covers, and whether the measured base fits (the numbers of sections 3 and 6). Every way above needs it, for all four tasks, and it holds no rule of any task.
+- **Moving boxes.** A box the room moves along a list of squares and ticks, not on kinder's collision list, with contact judged by squares. The cart and the people need it under ways A to D. The falling object does not.
+- **The walk.** Driving the base along the task's own shortest way (`maze_map.py:70`, `bench_rooms.py:102`), since the fire room's walk breaks ties in another order (`skills.py:25`).
+- **Drawing** items that appear, cupboards that open, a flask that shakes.
+- Not built by this helper beyond the first: the others are needed only once a way is chosen, and the brief allows one shared piece.
+
+A text and a lettered menu do not fall out of the fire room's `interface.py`: none of the four tasks has one on the grid version either.
+
+## 9. How the numbers were got
+
+- Code read in this working copy at commit ac91c3d. Kinder read at its commit 86c55a4.
+- Three short probes in the simulator, laptop on mains, each under 2 minutes, not kept in the repository: the base's size and the lab's parts near the floor; two walls at free widths from $0.20$ to $0.60$ m with kinder's collision check; one drive along a $0.60$ m aisle and one move of $0.15$ m asked in a tick.
+- The floor sizes and the wall counts of the bench rooms were counted from `maze_rooms.LAYOUTS` and from `bench_rooms.example_room()` and `make_room(0..2)`. No room was played. No room of people walking or the hidden room was made.
+
+## 10. Which task first
+
+The falling object. It is the only one whose floor fits the lab floor at today's square, speed and times, and it needs no moving body. It has one thing that does not fit (the inner walls) where each maze-based task has three (the square, the floor, the moving bodies).
+
+## 11. Decisions that are CR's
+
+1. **Falling object: what is an inner wall in the 3D room?** A marked strip with no body (way E: nothing changes, scores stand, but it is not a wall). A real wall with one square kept free round it (way F: rooms change, measure again). No inner walls (way G: rooms change). Bigger squares (way H: bigger floor or new rooms, and a faster base or longer times).
+2. **Falling object: which bench?** A bench made for the task on the open floor (12 squares long, rooms as stored), or the lab's own counter (about 9 squares, so new rooms).
+3. **The three maze-based tasks: where is the maze?** On a floor larger than the lab's with the drawings kept (way A at $0.6$ m, way B at $0.4$ m with thin shelves). On the lab floor with new small mazes (way C: the task is new and starts again on the grid). Or as lines on the lab floor (way D: scores stand, nothing is narrow).
+4. **If way A or B: faster base or longer times?** A base at $1.5$ or $1.0$ m/s with every rule and stored score kept. Or today's $0.5$ m/s with every duration times 3 or 2, and the grid version measured again.
+5. **People walking: may a person pass through the robot's body?** The rule says the person "squeezes past" and 2 points are lost. In an aisle the width of the base that can only be drawn as one body through another. Keep it, or change the rule (the robot steps aside, or the person stops and blocks). Both changes are rule changes on the grid version first.
+6. **The settings each task is still waiting on** (the cart's speed, ties, the cart ends or blocks, the flask's grab) stay switches. The 3D room would follow the room's settings, whatever they are.
+
+## 12. Not verified
+
+- The real base's top speed. Only today's setting ($0.5$ m/s) and kinder's limit ($0.4$ m a step) were read.
+- What is beside the real lab's floor toward $-x$ and $-y$. The simulator has nothing there.
+- How slow a step gets with 30 to 60 wall bodies on kinder's collision list.
+- That a small maze passing `maze_rooms.check` exists for way C.
+- The line "the stored scores stand" under ways A-fast, B with the faster base, D and E follows from the rules being unchanged in squares and ticks. It is not a measurement: the 3-room check of a built 3D room is what would show it.
+- The wall counts of the falling object come from four rooms.
