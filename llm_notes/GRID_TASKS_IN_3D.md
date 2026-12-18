@@ -270,6 +270,34 @@ people walking 0.029, 0.694, 0.711, 0.817, 0.871. The planner's lead over the re
 room) and 912 s (people walking) stepping 250 runs each: about 3 s a run of 500 ticks on della-vis1; a 50-room run of five
 players took 20 to 30 minutes with the planner.
 
+**Added the same afternoon (Della, `maze3d_more`; rows in `fastenough/design/results/maze_3d/`, logs under
+`/scratch/gpfs/TSILVER/cr7998/dec18/maze3d_more/`).**
+- The planner made to wait (checklist condition 7) for the hidden room and people walking, rooms 0 to 49, grid version, the
+  reflex rule beside it: `cupboard_waiting_board_rooms_0.csv`, `people_waiting_board_rooms_0.csv` (400 rows each: the reflex
+  rule and the planner at waits 0, 2, 5, 10, 20, 30, 50 ticks). `cupboard_3d --wait N` and `people_3d --wait N` use the thinkers
+  the design files already had, mode "stand": the robot gives `("wait", N)` through the grid rules before every plan. For the
+  hidden room (`cupboard_thinking.charged`, per plan) a plan is made at the start, after every opening and when the line is used
+  up or fails its check, and the planner sees the room as it is when the thought ends; for people walking
+  (`people_thinking.charged`, per command, sees start) the planner plans before every command, from what it sees when the
+  thought begins, for the moment it ends, counting N ticks before every later command too. At wait 0 both give the stored
+  planner's commands in every room (100 of 100 rows equal). Hidden room, planner against the reflex rule's 0.301: 0.532 at 0,
+  0.474 at 2, 0.453 at 5, 0.276 at 10 (lead -0.024 [-0.105, 0.055]), 0.075 at 20 (caught in 40 of 50), 0.003 at 30, 0.000
+  at 50: below the reflex rule from 10 ticks. People walking, against 0.694: 0.817 at 0, 0.811 at 2, 0.751 at 5, 0.735 at 10,
+  0.640 at 20 (lead -0.054 [-0.094, -0.014]), 0.514 at 30, 0.417 at 50: below from 20 ticks.
+- The maze at cart 5 on rooms 50 to 99, grid version, the five players: `maze_cart5_board_rooms_50.csv`. Planner minus reflex
+  rule +0.226 [0.188, 0.265], ahead 47, behind 0, tied 3 (reflex rule 0.418, planner 0.645, fast cart rule 0.552, cheat
+  planner 0.677); at cart 6 on the same rooms +0.098 [0.066, 0.131]; rooms 0 to 49: +0.240 at cart 5, +0.054 at cart 6.
+  The default cart speed (6) was not changed anywhere.
+- Search steps (condition 8): `maze_search.STEPS`, `cupboard_search.STEPS`, `people_search.STEPS` (a `maze_search.Steps`):
+  one step is one command played forward in one imagined copy of the rules inside `plan` (one call of the grid version's `do`
+  there; every guessed filling or future counts). The runners reset it per run and write `plans`, `steps_max` (the largest
+  single plan) and `steps_total`; a `wait` column was added too. Counting changes no decision: the tests in
+  `test_maze_3d.py`, `test_cupboard_3d.py`, `test_people_3d.py` hold the planner's and the cheat planner's rows on rooms 0 to 2
+  to the stored ones and the counts equal on two runs, and the 50-room files `maze_steps_rooms_0.csv`,
+  `cupboard_steps_rooms_0.csv`, `people_steps_rooms_0.csv` equal the stored rows 100 of 100 each. Largest plan: maze planner
+  38050 steps (cheat planner 57842), hidden room 50643 (47440), people walking 25928 (6263); steps a room: 349949, 138945,
+  106015 for the planner; seconds a plan 0.065, 0.058, 0.091 on della-vis1. WIDTH, FILLINGS, FUTURES, DEPTH, LAYER unchanged.
+
 ### Decided without CR, to review
 - Folder `fastenough/tasks/maze/` holds all three tasks (the hidden room and people walking are the maze's room); file names
   `cupboard*.py` (display name "hidden room") and `people.py`, `people_3d.py` (people walking, not the fire room's people).
@@ -287,6 +315,12 @@ players took 20 to 30 minutes with the planner.
 - The hidden room's and people walking's runners also wrote grid-version rows for rooms 50 to 99 (default settings, no setting
   tried) so the checklist's condition 4 has a number; the maze too. `maze_3d` was also run at cart 5 (the stored result's setting).
 - No text for a language model was written for any of the three tasks (none exists on the grid version either).
+- (Afternoon, `maze3d_more`.) "Made to wait" is the design files' own thinkers in mode "stand" (above), not a new wrapper: for
+  the hidden room one wait per plan (per="plan", the file's default), for people walking one wait per command (per="command",
+  the file's default, since that planner plans at every command). A search step is a command played in one imagined copy of
+  the rules inside `plan`; the columns `wait`, `plans`, `steps_max`, `steps_total` were added to the runners' rows (the stored
+  files from the morning keep their old header). Code 12 of the hidden room's and people walking's checklists lost the words
+  "none for a planner made to wait".
 
 ### Not verified
 - Nothing was played on rooms 100 to 149 of the hidden room or people walking. The commands that would, once CR says so:
