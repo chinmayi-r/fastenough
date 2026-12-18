@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 11:53 (Eastern time).
+Last updated: Fri Dec 18 2026, 11:55 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,10 @@ Last updated: Fri Dec 18 2026, 11:53 (Eastern time).
 
 ## Right now
 
+- **Dec 18 11:55: Della's entries for timed items and fire are on the checklist page.**
+  - Timed items 22 of 24. New problem found: its text for a language model still has two sentences about fire and "F fire" in the map key, in a room with no fire. Not changed; yours to decide, like the glass wording.
+  - Fire 21 of 24 after the fix. Planner against room: 86 of 86 commands (58 of 85 before). The Dec 1 grid version equals the 3D room in 100 of 100 rooms for the planner. The 4 odd rooms are explained: the old grid in `gate.py` walks around new fire by itself, the room stops and asks again. Cheat planner 0.99 with the fixed counting. Made to wait: level with the reflex rule at 1 s, clearly below at 2 s (0.39). Two row sets are on Della's work folder, not filed yet.
+  - Fire's planner still uses its Nov 23 setting (average fire speed). The 1.5 setting scored 0.94 on Nov 23.
 - **Dec 18 11:53: the person task is on the checklist page, from Della's entry: 22 of 24 lines fully there, the same count as fire.** Not fully: rooms 50 to 99 were made with the old cut-off (being made again on Della since 11:52), and nobody has played it. Seven tasks are now gone over: fire 22, person 22, alarm 22, flood 21, wind 20, glass 20, timed 18.
   - Della has also filed the full glass waiting set (its commit 8c69858, not pushed).
 - **Dec 18 11:51: Della's 10:40 report (read at 11:50; the laptop slept in between). Four tasks done there.**
