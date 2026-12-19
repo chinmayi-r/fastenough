@@ -1,7 +1,7 @@
 """Tests of the maze room's skills and session (fastenough/tasks/maze/skills.py). The fixture starts the simulator
 once (about 15 s); skip with -k "not skills".
 
-Run: python -m pytest -p no:cacheprovider -q fastenough/tasks/maze/tests/test_skills.py   (PYTHONPATH = repo root)
+Run: python -m pytest -p no:cacheprovider -q fastenough/tasks/maze/tests/test_maze_skills.py   (PYTHONPATH = repo root)
 """
 
 import pytest

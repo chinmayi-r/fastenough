@@ -1,7 +1,7 @@
 """Tests of the maze in the 3D room (fastenough/tasks/maze/env.py). Every test starts the simulator once (about 15 s)
 through the fixture; skip them all with -k "not env".
 
-Run: python -m pytest -p no:cacheprovider -q fastenough/tasks/maze/tests/test_env.py   (PYTHONPATH = repo root)
+Run: python -m pytest -p no:cacheprovider -q fastenough/tasks/maze/tests/test_maze_env.py   (PYTHONPATH = repo root)
 """
 
 import numpy as np

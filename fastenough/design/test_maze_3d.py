@@ -1,6 +1,6 @@
 """The maze's rules one tick at a time (fastenough/tasks/maze/rules.py) held to the grid version (maze_grid.py),
 command by command, with the players of the grid version. No simulator here: the 3D room itself is held to the grid
-version by fastenough/tasks/maze/tests/test_env.py and by the 3-room check of maze_3d.py.
+version by fastenough/tasks/maze/tests/test_maze_env.py and by the 3-room check of maze_3d.py.
 
 Run: python -m pytest -p no:cacheprovider -q fastenough/design/test_maze_3d.py   (PYTHONPATH = repo root)
 """
