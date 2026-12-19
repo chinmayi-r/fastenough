@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 13:48 (Eastern time).
+Last updated: Fri Dec 18 2026, 21:38 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,12 @@ Last updated: Fri Dec 18 2026, 13:48 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 18 21:38: Della's four branches are on GitHub and the laptop, checked, and joined on one branch.**
+  - You put a token on Della at 21:30 and said: "use this only when necessary. like when releasing the files now. so you have temp approval to send over the files needed". Della pushed its four `della-` branches once (21:33) and is back to "CR pushes".
+  - Checked on the laptop from the pushed rows, nothing played (`paper/_work/dec18/check_della_planner_more.py`, `check_della_grid_tasks.py`): the planner means, leads, made-to-wait rows and grid-equals-3D counts in Della's entries all match, for burst, lockdown, combo, extinguisher, falling object, maze, hidden room and people walking.
+  - Joined: branch `joined-dec18` (folder `G:\iw-thinking-fast\joined-dec18`, pushed, head 000cbe4) holds all four. One notes file clashed (both sides kept). Two maze test files were renamed (`test_maze_env.py`, `test_maze_skills.py`) because the fire tests have the same file names and the whole suite could not be collected. 589 tests collect. Della was asked at 21:37 to run the whole suite on it; no result yet. `release-prep` is not moved yet.
+  - Jev at real speed minus the collaborator's written program, rooms 0 to 49, now for ten tasks: burst -0.16 (-0.20 to -0.12), lockdown -0.13 (-0.19 to -0.06), combo -0.06 (-0.12 to -0.01), added to the seven of 12:30. Jev loses in all ten; the interval is below zero in nine; the extinguisher is a tie. In these three the reflex rule's score is the same in both sets of rows, so the rooms are the same.
 
 - **Dec 18 13:48: the trial merge of the collaborator's lock tasks needs two small fixes, then all 504 tests pass (laptop, in four processes).**
   - Branch `merge-trial-lock` (local, not pushed; `release-prep` untouched), commits 7035b89, 42104b9, 9fa6128.
