@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 21:38 (Eastern time).
+Last updated: Fri Dec 18 2026, 21:59 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,12 @@ Last updated: Fri Dec 18 2026, 21:38 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 18 21:59: one branch holds all 15 tasks: `release-prep` on GitHub, head 000cbe4. The whole test suite passes on it on Della (589 passed, 19 minutes, one process).**
+  - It is the join of Della's four branches (`joined-dec18`), moved forward without a merge commit. The four `della-` branches and `joined-dec18` stay on GitHub as they are.
+  - Checklist page, lines fully there of 24: alarm 23, person 23, burst 23, extinguisher 23, timed 22, glass 22, flood 22, combo 22, fire 21, wind 21, lockdown 21, falling object 18, hidden room 18, maze 16, people walking 16. Four lines moved to met today because their rows are now in the repository (alarm's 3D rows, wind's and flood's model rows, the person task's rooms 50 to 99 at the higher limit: lead 0.20, interval 0.146 to 0.265).
+  - Still outside the repository: fire's cheat planner and made-to-wait rows with the Dec 18 counting (a file on Della's scratch). Della was asked to commit them, without pushing.
+  - The collaborator's lock tasks are NOT in `release-prep`. The trial merge with them is the separate local branch `merge-trial-lock`, made before the join.
 
 - **Dec 18 21:38: Della's four branches are on GitHub and the laptop, checked, and joined on one branch.**
   - You put a token on Della at 21:30 and said: "use this only when necessary. like when releasing the files now. so you have temp approval to send over the files needed". Della pushed its four `della-` branches once (21:33) and is back to "CR pushes".
