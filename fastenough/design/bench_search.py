@@ -9,6 +9,7 @@ guess of the hidden wobble starts (bench_grid.room_from), and plays that forward
                         (it lives in bench_plan.py)
   carry(room, s, old, due)   where a robot that goes on with its old list will be when a thought is done
   search_player(...)    looks one command ahead over several guessed futures; its settings are listed there
+  Steps                 the search-step counter every SearchPlayer keeps (player.steps); see its docstring
 
 Neither search is proven to find the best play: one looks a single command ahead, the other keeps only the `width`
 most promising lines after each command. Under pair_overlap (bench_rooms.make_room) the guessed futures still draw
@@ -26,6 +27,29 @@ from fastenough.design.bench_plan import best_plan
 from fastenough.design.bench_players import SHORT_WAIT, own_grab, short_rule
 
 LONG = 20  # ticks: inside a search a standing rule looks again this often (or when a wobble starts)
+
+
+class Steps:
+    """A count of search steps (Dec 18, 2026). ONE STEP = ONE COMMAND PLAYED FORWARD IN A MODEL ROOM, that is one
+    call of the grid version's rules (bench_grid.step or advance) made while planning: for the planner, each option
+    tried in each guessed future and then each command the short rule plays on in that future (roll), and with
+    think > 0 the standing and the carrying too; for the cheat planner, each command best_plan plays on a kept line,
+    the probes in bench_plan.taking included. Why this unit and not states expanded: the planner expands no tree, it
+    plays futures forward, while best_plan expands lines; the one thing both do is to call the rules for one command,
+    and that call is where nearly all of the time goes. Observing, the short rule's own answer and legality checks
+    are not counted. The counter reads nothing back into any decision.
+      now      steps of the plan under way        total    steps of every plan of the run so far
+      largest  the most steps one plan took       plans    how many plans were closed (close)"""
+
+    def __init__(self) -> None:
+        self.now, self.total, self.largest, self.plans = 0, 0, 0, 0
+
+    def step(self, n: int = 1) -> None:
+        self.now += n
+
+    def close(self) -> None:
+        """One plan is done: fold its steps into the run's."""
+        self.total, self.largest, self.plans, self.now = self.total + self.now, max(self.largest, self.now), self.plans + 1, 0
 
 
 def guess(obs: dict, rng: random.Random | None = None, shares=None) -> list:
@@ -56,45 +80,51 @@ def usable(obs: dict, command) -> bool:
     return legal(obs, command) and (command != ("home",) or bool(obs["in_bag"]))
 
 
-def roll(room, state, rule=short_rule, think: int = 0) -> int:
+def roll(room, state, rule=short_rule, think: int = 0, steps: Steps | None = None) -> int:
     """Play on from `state` with a rule, in a room whose moments are a guess: the value on the strip at the end.
     think 0 (today): the rule answers at once. A wait it gives is made to last until the next wobble starts, at most
     LONG ticks. So inside a search the rule looks again when something shows or every LONG ticks, not every tick.
     That keeps a search short; it is a simplification of the rule, and it can only make the search player worse.
     think > 0: every answer comes `think` ticks after its question and the robot stands meanwhile, as
-    bench_thinking.Stand charges it; an answer that can no longer be given is dropped. No wait is made longer."""
+    bench_thinking.Stand charges it; an answer that can no longer be given is dropped. No wait is made longer.
+    `steps` (a Steps) counts every command played forward."""
+    steps = steps or Steps()
     while state.tick < room.end:
         command = rule(observe(room, state))
         if command is None:
             break
         if think:
-            state = advance(room, state, ("wait", think))
+            state, _ = advance(room, state, ("wait", think)), steps.step()
             if not legal(observe(room, state), command):
                 continue
         elif command[0] == "wait":
             ahead = [m - state.tick for m, w in zip(room.hidden, state.where) if m is not None and w == THERE and m > state.tick]
             command = ("wait", min([LONG] + ahead))
-        state = advance(room, state, command)
+        state, _ = advance(room, state, command), steps.step()
     return saved(room, state)
 
 
-def carry(room, state, old, due: int):
+def carry(room, state, old, due: int, steps: Steps | None = None):
     """The state at the first question at or after tick `due` of a robot that goes on with the list `old`, in a
     guessed room, as bench_thinking.KeepGoing plays it: a command it cannot use is skipped, and with nothing left
-    of the list it stands until `due`."""
-    old = list(old)
+    of the list it stands until `due`. `steps` counts every command played forward."""
+    old, steps = list(old), steps or Steps()
     while state.tick < min(due, room.end):
         obs, command = observe(room, state), None
         while old and command is None:
             command = old.pop(0)
             command = command if usable(obs, command) else None
-        state = advance(room, state, command or ("wait", due - state.tick))
+        state, _ = advance(room, state, command or ("wait", due - state.tick)), steps.step()
     return state
 
 
-def do(room, state, command):
-    """The state after a command given from a list: done if it can be used there, else skipped."""
-    return advance(room, state, command) if usable(observe(room, state), command) else state
+def do(room, state, command, steps: Steps | None = None):
+    """The state after a command given from a list: done if it can be used there, else skipped (no step counted)."""
+    if not usable(observe(room, state), command):
+        return state
+    if steps is not None:
+        steps.step()
+    return advance(room, state, command)
 
 
 class SearchPlayer:
@@ -104,11 +134,13 @@ class SearchPlayer:
         self.futures, self.foresight, self.seed, self.rethink, self.width = futures, foresight, seed, rethink, width
         self.fixed, self.think = fixed, think
         self.stood, self.plan, self.searches, self.shares = None, [], 0, None
+        self.steps = Steps()  # search steps of the run (see Steps); one plan = one search, or one best_plan
 
     def __call__(self, obs: dict):
         if self.foresight:
             if not self.plan or self.plan[0][0] != obs["tick"]:  # no plan yet, or not where the plan expected to be
-                self.plan = list(best_plan(*room_from(obs, obs["hidden"]), self.width, timed=True)[1])
+                self.plan = list(best_plan(*room_from(obs, obs["hidden"]), self.width, timed=True, steps=self.steps)[1])
+                self.steps.close()
             return self.plan.pop(0)[1] if self.plan else None
         seen = (obs["robot"], tuple((i["where"], i["since"]) for i in obs["items"]))
         if self.stood and self.stood[0] == seen and obs["tick"] < self.stood[1] + self.rethink:
@@ -144,19 +176,26 @@ class SearchPlayer:
         With `old` the short rule's "go" or short wait is not offered: a list must not open with one."""
         models, rule, aware = self.models(obs), short_rule(obs), bool(self.think) or old is not None
         if old is not None:
-            models = [(room, carry(room, state, old, obs["tick"] + self.think)) for room, state in models]
+            models = [(room, carry(room, state, old, obs["tick"] + self.think, self.steps)) for room, state in models]
         elif self.think:
             models = [(room, advance(room, state, ("wait", self.think))) for room, state in models]
+            self.steps.step(len(models))
         first = None if old is not None and rule is not None and rule[0] in ("go", "wait") else rule
         free, lists = len(obs["in_bag"]) < obs["bag"], old is not None  # a list is used later: the bag may differ then
         options = [own_grab(obs, ("fetch", i["id"])) for i in obs["items"] if (free or lists) and i["where"] == THERE]
         options = ([first] if first else []) + [c for c in options + ([("home",)] if obs["in_bag"] or lists else []) if c != first]
         best, top, self.searches = first, (None if rule else self.futures * obs["saved"]), self.searches + 1
         for command in options:  # the short rule's own command first: another must be strictly better to replace it
-            after = do if aware else advance
-            total = sum(roll(room, after(room, state, command), think=self.think) for room, state in models)
+            total = 0
+            for room, state in models:
+                if aware:
+                    state = do(room, state, command, self.steps)
+                else:
+                    state, _ = advance(room, state, command), self.steps.step()
+                total += roll(room, state, think=self.think, steps=self.steps)
             if top is None or total > top + 1e-9:
                 best, top = command, total
+        self.steps.close()
         return best
 
     def line(self, obs: dict, old=()) -> list:
@@ -165,16 +204,20 @@ class SearchPlayer:
         is left of its range. think > 0: both are worked out from where the list `old` will have put the robot when
         the thought is done (carry), and the line does not open with a "go" or a short wait."""
         if self.foresight:
-            return [c for _, c in best_plan(*room_from(obs, obs["hidden"]), self.width, timed=True)[1]]
+            line = [c for _, c in best_plan(*room_from(obs, obs["hidden"]), self.width, timed=True, steps=self.steps)[1]]
+            self.steps.close()
+            return line
         first = self.search(obs, list(old) if self.think else None)
         if first is None:
             return []
         room, state = room_from(obs, guess(obs))
         if self.think:
-            state = do(room, carry(room, state, old, obs["tick"] + self.think), first)
+            state = do(room, carry(room, state, old, obs["tick"] + self.think, self.steps), first, self.steps)
         else:
-            state = advance(room, state, first)
-        return [first] + [c for _, c in best_plan(room, state, self.width)[1]]
+            state, _ = advance(room, state, first), self.steps.step()
+        line = [first] + [c for _, c in best_plan(room, state, self.width, steps=self.steps)[1]]
+        self.steps.close()  # the line after the search counts as a second plan
+        return line
 
 
 def search_player(futures: int = 4, foresight: bool = False, seed=0, rethink: int = 1, width: int = 200,

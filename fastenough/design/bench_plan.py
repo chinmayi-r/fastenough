@@ -18,7 +18,7 @@ import dataclasses
 from fastenough.design.bench_grid import BAG, FLASK, RUINED, THERE, saved, step
 
 
-def taking(room, state, k: int, timed: bool) -> list:
+def taking(room, state, k: int, timed: bool, steps=None) -> list:
     """The commands by which a list takes item k from `state`. With auto_grab on, or a plain item: one fetch.
     With auto_grab off a flask needs the player's own grab. Version 1: a grab on arrival. Version 2: the grab must be
     given during the wobble, so a list can do it only if the moment is known (timed, for foresight): walk under it,
@@ -30,6 +30,8 @@ def taking(room, state, k: int, timed: bool) -> list:
     if not timed:
         return []
     under = step(room, state, ("fetch", k))
+    if steps is not None:
+        steps.step()
     walk, wait = [("fetch", k)] if under != state else [], room.hidden[k] - under.tick
     return walk + ([("wait", wait)] if wait > 0 else []) + [("grab", k)]
 
@@ -52,13 +54,15 @@ def blind_room(room, state):
     return dataclasses.replace(room, items=tuple(items), hidden=tuple(hidden))
 
 
-def best_plan(room, state, width: int = 200, timed: bool = False) -> tuple:
+def best_plan(room, state, width: int = 200, timed: bool = False, steps=None) -> tuple:
     """(value on the strip, [(the tick it starts, command)]) of the best line found in a room whose moments are all
     given: the true ones for foresight, guessed ones otherwise. Lines are made of ("fetch", k) and ("home",) only
     (with auto_grab off: see `taking`; timed=True only when the moments are the true ones); a fetch that would not
     get its item is not tried. After each command only the `width` most promising lines are kept (value saved, plus
     0.9 of the value in the bag, less half the room's value per run for the time used).
-    It plans as if no walk were ever cut (cut_walk): a cut walk only means being asked again on the way."""
+    It plans as if no walk were ever cut (cut_walk): a cut walk only means being asked again on the way.
+    `steps` (bench_search.Steps or anything with step()) counts every command played forward (every call of step
+    here and in taking); it changes nothing else."""
     room = dataclasses.replace(room, cut_walk=False)
     rate, value = 0.5 * room.total / room.end, [it.value for it in room.items]
     start = saved(room, state)
@@ -67,12 +71,14 @@ def best_plan(room, state, width: int = 200, timed: bool = False) -> tuple:
         found = {}
         for s, line in front:
             carried = sum(w in (BAG, RUINED) for w in s.where)
-            options = [taking(room, s, k, timed) for k, w in enumerate(s.where) if w == THERE] if carried < room.bag else []
+            options = [taking(room, s, k, timed, steps) for k, w in enumerate(s.where) if w == THERE] if carried < room.bag else []
             for commands in options + ([[("home",)]] if carried else []):
                 after, done = s, []
                 for command in commands:
                     done.append((after.tick, command))
                     after = step(room, after, command)
+                    if steps is not None:
+                        steps.step()
                 if after.where == s.where:  # the item was not got, or the run ended on the way
                     continue
                 key = (after.cell, after.where)
