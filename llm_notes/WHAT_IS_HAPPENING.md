@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Mon Dec 21 2026, 12:20 (Eastern time).
+Last updated: Mon Dec 21 2026, 15:45 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,14 @@ Last updated: Mon Dec 21 2026, 12:20 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 21 15:45: the planner against the written program, room by room, from stored rows (nothing played, no model called).** You asked whether anyone gives a language model preparation time to write classical programs for real time, and whether the benchmark has to be raised to show the value of preparation.
+  - Script and output: `paper/_work/dec18/planner_vs_program.py`, `planner_vs_program.txt` (in `G:\iw-thinking-fast`, outside this repo).
+  - Rooms 0 to 49, planner not made to wait, minus the program the collaborator's writer produced: fire +0.01 [-0.09, +0.10]; alarm +0.19; glass +0.17; wind +0.13; flood +0.09; people +0.12; extinguisher +0.22; combo +0.12; burst +0.10; lockdown +0.12. Nine of ten intervals are above zero.
+  - The program decides in 0.0001 to 0.02 s. The planner thinks 0.09 to 5 s a command on average and up to 99 s.
+  - Planner made to wait (the `charge` column of the waiting rows, my reading: ticks waited for each command): at 2 it is still ahead of the program on the nine tasks; at 5 ahead on alarm, people and extinguisher and level on the rest; at 10 level or behind except extinguisher; at 20 and more behind.
+  - Not checked: that the reflex scores match between the two row sets on tasks other than fire (fire: 50 of 50); which rooms the program was chosen on; seconds have not been turned into ticks.
+  - Papers found outside the 20 in the notes: Merler et al. with Tom Silver (arXiv 2609.30233, coding agents write frozen programs on KinDER, 20 dollars a program, world waits); Thought of Search and Correa et al. (a model writes search parts or a heuristic, world waits); Sleep-time Compute (fixed questions); subgoal databases and constant-time motion planning (hand-built preparation). None found where a model's preparation budget is varied for a world that moves.
 
 - **Dec 21 12:20: today's free work toward fire's level is done on Della. Nothing is running. It is on Della's branch `della-after-join` (25 commits on `release-prep` 000cbe4, head e51477b), not pushed: a push needs your words.**
   - Della's whole test suite: 657 passed (589 on Dec 18). Della's numbers, not re-run here.
