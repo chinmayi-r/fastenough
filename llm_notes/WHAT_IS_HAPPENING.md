@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Mon Dec 21 2026, 16:01 (Eastern time).
+Last updated: Mon Dec 21 2026, 17:26 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,11 @@ Last updated: Mon Dec 21 2026, 16:01 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 21 17:26: two fresh helpers answered "what should the project be about" from the paper notes alone. Neither listed preparation as a candidate.** You asked whether my own answer (preparation) was independent of your proposal. It was not: I cannot forget the conversation.
+  - Full text of both: `G:\iw-thinking-fast\what-next\fresh_readers_dec21.md`.
+  - Both ranked first a state-dependent choice of whether, or for how long, to call a slow language model while something that is not a language model acts. Both said to measure first whether any such choice gains over the best fixed policy.
+  - Limit: both were shown `CLAUDE.md` (Tom's brief, which names a preparation budget and a learned gate) and the memory index. Both said they did not use them.
 
 - **Dec 21 16:01: read today's meeting with the collaborator (Granola, 11:30) and checked four things it raised, from files only.**
   - What preparation has been spent on each written program: one or two calls to Opus, 50 to 280 seconds of writing each, checked on 10 practice rooms (`compiled_planner/<task>/compile_round*.json`, `validation_round*.json`). Fire has five tries at that budget (folders `fire`, `fire_w2` to `fire_w5`): 0.70, 0.80, 0.72, 0.76, 0.82 on rooms 0 to 49.
