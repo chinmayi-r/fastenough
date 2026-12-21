@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Mon Dec 21 2026, 11:21 (Eastern time).
+Last updated: Mon Dec 21 2026, 12:22 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,14 @@ Last updated: Mon Dec 21 2026, 11:21 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 21 12:22: today's free work toward fire's level is done on Della. Nothing is running. It is on Della's branch `della-after-join` (25 commits on `release-prep` 000cbe4, head 4bb5977), not pushed: a push needs your words.**
+  - Della's whole test suite: 657 passed (589 on Dec 18). Della's numbers, not re-run here.
+  - Met once pushed: the same room number gives the same run, 150 of 150 plays on all 15 tasks; fire's three lines (its Dec 18 rows are filed); lockdown's tests (10 new); the planner counts ticks as the room does on maze (581 of 581 commands), hidden room (720 of 720) and people walking (133 of 133).
+  - The four grid tasks now have a text and lettered menu for a language model (`tasks/bench/text.py`, `tasks/maze/text_maze.py`, `text_cupboard.py`, `text_people.py`), built from the observation only, the same string on the grid version and in the 3D room. No model has read them. Room 0 of each is saved for you to read: `G:\iw-thinking-fast\what-next\model_texts_dec21\`. Wording rules I set without you (to review): tell only what the observation holds, no arithmetic for the model, the default settings, every rule that decides a catch or a contact, the task's own menu with sure-loss options dropped.
+  - A helper read the 11 fire-room tasks' model text on the laptop: nothing hidden is given away on any of them; the text matches the task on fire, flood and burst, partly on seven, and not on timed items (it talks about fire in a room with none). These are on the checklist page. No text was changed.
+  - Still not met after all this: model runs on the four grid tasks (about 30 to 40 dollars for Opus, cents for Jev); the text fixes (model rows would have to be made again); the maze's cart speed, wind on rooms 50 to 99, people walking's lead, the falling object's reflex rule; a person playing each task.
+  - Also today, from stored rows (`paper/_work/dec18/`): picking the best of reflex rule, written program, Jev and Opus per room, in hindsight, adds 0.00 to 0.06 over always using the program on ten tasks.
 
 - **Dec 21 11:21: you asked: "in that checklist, can you get all tasks to same level as fire? and do the non lock task on lians list".**
   - **Changed, flagged:** the checklist has 28 lines, not 24. Four lines from the collaborator's Dec 18 review were added (a program written before the run; the text gives away nothing hidden; the same room number gives the same run; the text matches the task). The page says so in red at the top. Counts out of 28: alarm 24, person 24, burst 24, extinguisher 24, glass 23, flood 23, combo 23, fire 22, timed 22, wind 22, lockdown 22, falling object 18, hidden room 18, maze 16, people walking 16. The three new conditions show "not checked yet" until the checks come back.
