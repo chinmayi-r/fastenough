@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Fri Dec 18 2026, 21:59 (Eastern time).
+Last updated: Mon Dec 21 2026, 11:26 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,12 @@ Last updated: Fri Dec 18 2026, 21:59 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 21 11:26: you asked: "in that checklist, can you get all tasks to same level as fire? and do the non lock task on lians list".**
+  - **Changed, flagged:** the checklist has 28 lines, not 24. Four lines from the collaborator's Dec 18 review were added (a program written before the run; the text gives away nothing hidden; the same room number gives the same run; the text matches the task). The page says so in red at the top. Counts out of 28: alarm 24, person 24, burst 24, extinguisher 24, glass 23, flood 23, combo 23, fire 22, timed 22, wind 22, lockdown 22, falling object 18, hidden room 18, maze 16, people walking 16. The three new conditions show "not checked yet" until the checks come back.
+  - Started, free: Della (reachable at 11:19, branch `della-after-join`) writes the missing tests (lockdown's hidden alarm; planner against room for maze, hidden room, people walking) and plays every task's rooms 0 to 4 twice to check that a room number gives the same run. Two helpers on the laptop read the fire-room tasks' model text for leaks and mismatches, and attack the four paper drafts of a model text for the grid tasks. The laptop is on battery, so nothing is played here.
+  - Her other non-lock item, Jev against the written program room by room, was done on Dec 18 for ten tasks (table in `what-next/HANDOFF_DEC21.md`).
+  - Waits on you, because each changes a rule or costs money: the maze's cart speed (5 passes, the designed 6 does not); wind's planner on rooms 50 to 99 (lead 0.12); people walking (lead 0.12); which simple rule is the falling object's reflex rule; the wording questions in the four text drafts (46 in all); fixing the timed and glass texts (model rows would have to be made again); model runs on the four grid tasks (about 30 to 40 dollars for Opus by the stored cost per room, cents for Jev); one more push from Della.
 
 - **Dec 18 21:59: one branch holds all 15 tasks: `release-prep` on GitHub, head 000cbe4. The whole test suite passes on it on Della (589 passed, 19 minutes, one process).**
   - It is the join of Della's four branches (`joined-dec18`), moved forward without a merge commit. The four `della-` branches and `joined-dec18` stay on GitHub as they are.
