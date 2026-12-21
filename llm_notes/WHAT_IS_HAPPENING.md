@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Mon Dec 21 2026, 12:22 (Eastern time).
+Last updated: Mon Dec 21 2026, 12:20 (Eastern time).
 
 ## Words used here
 
@@ -15,7 +15,7 @@ Last updated: Mon Dec 21 2026, 12:22 (Eastern time).
 
 ## Right now
 
-- **Dec 21 12:22: today's free work toward fire's level is done on Della. Nothing is running. It is on Della's branch `della-after-join` (25 commits on `release-prep` 000cbe4, head 4bb5977), not pushed: a push needs your words.**
+- **Dec 21 12:20: today's free work toward fire's level is done on Della. Nothing is running. It is on Della's branch `della-after-join` (25 commits on `release-prep` 000cbe4, head e51477b), not pushed: a push needs your words.**
   - Della's whole test suite: 657 passed (589 on Dec 18). Della's numbers, not re-run here.
   - Met once pushed: the same room number gives the same run, 150 of 150 plays on all 15 tasks; fire's three lines (its Dec 18 rows are filed); lockdown's tests (10 new); the planner counts ticks as the room does on maze (581 of 581 commands), hidden room (720 of 720) and people walking (133 of 133).
   - The four grid tasks now have a text and lettered menu for a language model (`tasks/bench/text.py`, `tasks/maze/text_maze.py`, `text_cupboard.py`, `text_people.py`), built from the observation only, the same string on the grid version and in the 3D room. No model has read them. Room 0 of each is saved for you to read: `G:\iw-thinking-fast\what-next\model_texts_dec21\`. Wording rules I set without you (to review): tell only what the observation holds, no arithmetic for the model, the default settings, every rule that decides a catch or a contact, the task's own menu with sure-loss options dropped.
