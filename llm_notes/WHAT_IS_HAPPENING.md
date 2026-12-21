@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Mon Dec 21 2026, 15:38 (Eastern time).
+Last updated: Mon Dec 21 2026, 16:01 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,12 @@ Last updated: Mon Dec 21 2026, 15:38 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 21 16:01: read today's meeting with the collaborator (Granola, 11:30) and checked four things it raised, from files only.**
+  - What preparation has been spent on each written program: one or two calls to Opus, 50 to 280 seconds of writing each, checked on 10 practice rooms (`compiled_planner/<task>/compile_round*.json`, `validation_round*.json`). Fire has five tries at that budget (folders `fire`, `fire_w2` to `fire_w5`): 0.70, 0.80, 0.72, 0.76, 0.82 on rooms 0 to 49.
+  - Fire's chosen program is not a simple rule: it predicts when each cell burns, searches orders of items with up to three trips home, and replans at every decision. It ties the planner (0.824 against 0.831). Flood, combo and lockdown hold no search.
+  - Clock rule: 10 ticks a second (`tasks/fire/clock.py`), and the waiting rows are the "fixed" mode, a set number of ticks for each thought. The planner's own average thinking per command in ticks: alarm 1, wind 2, flood 2, lockdown 5, people 6, burst 10, glass 21 or more, combo 32, extinguisher 51.
+  - The collaborator asked for no new experiments this week: drafting and framing first. Sync with her Sunday Dec 27, 10:30 Eastern.
 
 - **Dec 21 15:38: the planner against the written program, room by room, from stored rows (nothing played, no model called).** You asked whether anyone gives a language model preparation time to write classical programs for real time, and whether the benchmark has to be raised to show the value of preparation.
   - Script and output: `paper/_work/dec18/planner_vs_program.py`, `planner_vs_program.txt` (in `G:\iw-thinking-fast`, outside this repo).
