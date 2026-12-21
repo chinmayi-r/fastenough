@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Mon Dec 21 2026, 11:26 (Eastern time).
+Last updated: Mon Dec 21 2026, 11:21 (Eastern time).
 
 ## Words used here
 
@@ -15,7 +15,7 @@ Last updated: Mon Dec 21 2026, 11:26 (Eastern time).
 
 ## Right now
 
-- **Dec 21 11:26: you asked: "in that checklist, can you get all tasks to same level as fire? and do the non lock task on lians list".**
+- **Dec 21 11:21: you asked: "in that checklist, can you get all tasks to same level as fire? and do the non lock task on lians list".**
   - **Changed, flagged:** the checklist has 28 lines, not 24. Four lines from the collaborator's Dec 18 review were added (a program written before the run; the text gives away nothing hidden; the same room number gives the same run; the text matches the task). The page says so in red at the top. Counts out of 28: alarm 24, person 24, burst 24, extinguisher 24, glass 23, flood 23, combo 23, fire 22, timed 22, wind 22, lockdown 22, falling object 18, hidden room 18, maze 16, people walking 16. The three new conditions show "not checked yet" until the checks come back.
   - Started, free: Della (reachable at 11:19, branch `della-after-join`) writes the missing tests (lockdown's hidden alarm; planner against room for maze, hidden room, people walking) and plays every task's rooms 0 to 4 twice to check that a room number gives the same run. Two helpers on the laptop read the fire-room tasks' model text for leaks and mismatches, and attack the four paper drafts of a model text for the grid tasks. The laptop is on battery, so nothing is played here.
   - Her other non-lock item, Jev against the written program room by room, was done on Dec 18 for ten tasks (table in `what-next/HANDOFF_DEC21.md`).
