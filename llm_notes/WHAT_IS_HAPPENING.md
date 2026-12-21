@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Mon Dec 21 2026, 15:45 (Eastern time).
+Last updated: Mon Dec 21 2026, 15:38 (Eastern time).
 
 ## Words used here
 
@@ -15,7 +15,7 @@ Last updated: Mon Dec 21 2026, 15:45 (Eastern time).
 
 ## Right now
 
-- **Dec 21 15:45: the planner against the written program, room by room, from stored rows (nothing played, no model called).** You asked whether anyone gives a language model preparation time to write classical programs for real time, and whether the benchmark has to be raised to show the value of preparation.
+- **Dec 21 15:38: the planner against the written program, room by room, from stored rows (nothing played, no model called).** You asked whether anyone gives a language model preparation time to write classical programs for real time, and whether the benchmark has to be raised to show the value of preparation.
   - Script and output: `paper/_work/dec18/planner_vs_program.py`, `planner_vs_program.txt` (in `G:\iw-thinking-fast`, outside this repo).
   - Rooms 0 to 49, planner not made to wait, minus the program the collaborator's writer produced: fire +0.01 [-0.09, +0.10]; alarm +0.19; glass +0.17; wind +0.13; flood +0.09; people +0.12; extinguisher +0.22; combo +0.12; burst +0.10; lockdown +0.12. Nine of ten intervals are above zero.
   - The program decides in 0.0001 to 0.02 s. The planner thinks 0.09 to 5 s a command on average and up to 99 s.
