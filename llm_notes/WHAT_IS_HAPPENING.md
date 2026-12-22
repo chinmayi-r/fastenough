@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Mon Dec 21 2026, 17:26 (Eastern time).
+Last updated: Tue Dec 22 2026, 03:16 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,18 @@ Last updated: Mon Dec 21 2026, 17:26 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 22 03:16: a private copy of the notes is on GitHub, so you can read and talk about the project from another device.** You asked: "can we upload the princeton obsidian, as well as all slides, scripts, the html, the atrtifacts all to a github or smth? i want to continue this convo on another deviec", then "not our code repo another repo maybe?".
+  - Repository: `chinmayi-r/iw-thinking-fast-notes`, private (checked after the push). 1,312 files, about 72 MB. First commit e5d5ac1.
+  - What is in it: a copy of the Obsidian vault, `what-next`, `paper`, every slides folder, the saved HTML pages, `scripts`, the papers in `refs`, the notes at the top of the project folder, this file, Claude's memory rules, and the saved file of the laptop chat. A `HANDOFF.md` says where the conversation stood, and `ARTIFACTS.md` lists the links to the pages and decks on claude.ai.
+  - The local folder is `G:\iw-thinking-fast\cloud-copy`. `refresh.sh` in it rebuilds the copies and checks for keys; it does not commit or push.
+  - Checked before the push: neither key file's content is in any copied file (the check prints file names only); no file is over 50 MB.
+  - Left out, decided without you (A148): the vault's plugins folder, and the collaborator's own files in `refs\liane`.
+  - The vault on the laptop was read only. It was not changed and has no GitHub link of its own.
+  - The laptop chat is unchanged. "Continue in cloud" was not used, because it ends the chat here.
+  - Earlier in the same hour: the 15 tasks need three things to run in a cloud session (the code on GitHub, a Linux setup, no key for runs without a model). Not tried; you said code work stays in the laptop chat.
+
+- **Dec 22, about 02:50: answered "does never having heard of datasets with preparation mean there is a hidden problem".** Benchmarks with a preparation phase exist under other names (Atari 100k, Procgen, the planning competition's learning track, RE-Bench, Merler and others from Tom's lab). Not found: a language model as the preparer, a world that moves during the run, and the amount of preparation changed between runs, all three together. The time of this entry is an estimate; it was written at 03:16.
 
 - **Dec 21 17:26: two fresh helpers answered "what should the project be about" from the paper notes alone. Neither listed preparation as a candidate.** You asked whether my own answer (preparation) was independent of your proposal. It was not: I cannot forget the conversation.
   - Full text of both: `G:\iw-thinking-fast\what-next\fresh_readers_dec21.md`.
