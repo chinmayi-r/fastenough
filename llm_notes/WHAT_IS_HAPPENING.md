@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 22 2026, 03:16 (Eastern time).
+Last updated: Thu Dec 24 2026, 16:55 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,14 @@ Last updated: Tue Dec 22 2026, 03:16 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 24 16:55: what is due before the next meetings, and whether the code can be given to Tom as it is.** You asked: "look at most recent liane meeting. whats needs to be done by next time?" and "can i release the code i have now? as first iter of db, like is it organisee anough to do that?".
+  - Next meetings, from your calendar: Sun Dec 27, 10:30 Eastern, you and Liane (invite not answered). Mon Dec 28, 12:00 Eastern, "30 min with Tom", set as in person in EQuad B426. Tue Dec 29, 11:00 Eastern, you, Liane and Tom.
+  - Due before Sunday, from the Dec 21 meeting (Liane's words in the transcript): read her template draft; then add results and the agreed framing to the Overleaf draft, your changes in red; "don't add any experiments yet"; talk on Slack during the week. At the Sunday sync the two of you decide next experiments and make "some small slides" for Tom.
+  - Liane's Slack message after the meeting (Dec 21) adds two things, "no rush": for each task, how far the simple obvious program is from the best possible score; and a list of possible reasons the programs come out simple (the tasks, the way the model is asked to prepare, the score, commands that are too coarse), to check one by one.
+  - Checked today, free, laptop on mains: the GitHub version of `release-prep` (000cbe4) copied to an empty folder plays fire rooms 0 to 2 (random, reflex rule) and alarm rooms 0 to 2 (reflex rule) with the existing environment. The 6 fire rows are identical to the stored rows in `results/tasks/all_tasks_rooms_0/fire_000.csv`. The layer test passes (2 passed).
+  - What a person who opens the link meets today: the default branch `main` has the old README ("There is one task so far"); the 15 tasks are on the branch `release-prep`, which has no README; `pyproject.toml` lists no packages and the setup script is written for Della (it holds a NetID); 10 runner files and no single command; the agent names in the tools are the old ones (`planner_shown`, `planner_known`); no licence; Della's 25 newer commits are not on GitHub.
+  - Not done: an install from nothing on another machine (needs downloads, so your yes).
 
 - **Dec 22 03:16: a private copy of the notes is on GitHub, so you can read and talk about the project from another device.** You asked: "can we upload the princeton obsidian, as well as all slides, scripts, the html, the atrtifacts all to a github or smth? i want to continue this convo on another deviec", then "not our code repo another repo maybe?".
   - Repository: `chinmayi-r/iw-thinking-fast-notes`, private (checked after the push). 1,312 files, about 72 MB. First commit e5d5ac1.
