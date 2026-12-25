@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Thu Dec 24 2026, 21:57 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Thu Dec 24 2026, 23:15 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,10 @@ Last updated: Thu Dec 24 2026, 21:57 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 24 23:15: the tests passed on mains, and the names change is on GitHub.**
+  - `release-prep` on GitHub is now `c3acc66` (one name for each player), on top of `c74eee8` (no person named in the code).
+  - 487 tests passed on the laptop, on mains, with no model called: the layers (2), the grid parts of the runners of maze, hidden room, people walking and the falling object (22), the four test files that compare printed lines (38), the rest of the design tests (140), `test_timed_agents.py`, `test_rooms_grid.py` and `test_compile.py` (30), and the fire-room tests (255). About 24 minutes in all.
+  - Not run: the 4 tests that play the 3D room of the four tasks with their own floor, and the tests under `fastenough/tasks/maze/tests` and `fastenough/tasks/bench/tests` (that room does not start on Windows); the other test files under `fastenough/research/fire/tests`.
 - **Dec 24 21:57: one name for each player in every command, on the laptop only; the written program's distance from the best score is on the checklist page for ten tasks.**
   - CR (Dec 24): "is oracle useful too? add to the list. and make the names ... cheat planner and planner. make these kinds of this consistant with terminology too".
   - Commit `c3acc66` on `release-prep`, **not pushed**: a new file `fastenough/names.py`; the runners of maze, people walking and hidden room take `cheat_planner` (was `cheat`); the falling object takes `planner_a`, `planner_b`, `cheat_planner` (were `search_a`, `search_b`, `foresight`); `run_tasks` (timed task) and `rooms_planners` take `planner` and `cheat_planner` (were `planner_shown`, `planner_known`). Earlier names typed on a command line are still accepted. The label was changed in 1950 stored rows of the four tasks and 14 stored files of the falling object were renamed; no number changed. The README lists the two oracles.
