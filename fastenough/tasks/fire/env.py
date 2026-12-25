@@ -245,7 +245,7 @@ class ObjectCentricFireLab3DEnv(ObjectCentricPrplLab3DEnv):
         near = {(i + a, j + b) for i, j in under for a in (-1, 0, 1) for b in (-1, 0, 1)}
         return under, near
 
-    # Half the base's width (x) and depth (y), measured by Chinmayi (A124: it touches the shut door at 0.275 m), and a
+    # Half the base's width (x) and depth (y), measured (A124: it touches the shut door at 0.275 m), and a
     # margin. Before Dec 2 the door waited only for the base's centre to leave the cells around the doorway, so it
     # could shut on the back half of a robot walking out, which then could not move again.
     BASE_HALF = (0.26, 0.275)

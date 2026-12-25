@@ -13,18 +13,18 @@ Routers:
             more than `margin` (an upper bound; finding that out is itself the planner's work, so it is not charged)
   model:<id>  a language model is the router (Dec 2): before each command it is asked "do the program's command now,
             or stop and ask the planner?"; its own answer is charged too (the robot stands while it answers)
-  self:<id>   one model decides for itself (Liane's question): it is shown the whole menu plus "stop and ask the
+  self:<id>   one model decides for itself: it is shown the whole menu plus "stop and ask the
             planner", with the program's proposal as a hint, and either picks a command or calls the planner
   <file>    a compiled router: a Python file with `class Router` (`__init__(rules)`, `think(obs, proposed) -> bool`),
             written by Opus from the critic's reviews of the program (write_router below; same rules as a program)
 
-Tom's question (Dec 1) is whether routing is easier to learn than planning: the compiled router and the compiled
+The question of Dec 1 is whether routing is easier to learn than planning: the compiled router and the compiled
 program are written by the same writer from the same training rooms.
 
 Run:  python -m fastenough.research.fire.router --task burst --program <policy.py> --router new --think-ticks 50 \\
           --first 0 --rooms 1 --samples 4 --bases reflex+batch --out <file.csv>
       python -m fastenough.research.fire.router --write --task burst --program <policy.py> --review <review_*.json> \\
-          --out <folder>       (through Terry's gateway; writes router.py there)
+          --out <folder>       (through the lab's model gateway; writes router.py there)
 """
 
 from __future__ import annotations

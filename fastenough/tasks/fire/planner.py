@@ -2,7 +2,7 @@
 
 Two pieces (PLAN.md section 6, chunk 6a):
   plan(world, state)   a copy of gate.plan that also counts its search steps (one step = one state expanded).
-                       gate.py itself is not touched (CR, Nov 23, decision 1); test_planner.py holds the copy
+                       gate.py itself is not touched (Nov 23, decision 1); test_planner.py holds the copy
                        to the original.
   board_from(skills)   the rule check's board (gate.World, gate.State) built from the simulator's present state:
                        which cells burn now, each item's value now and at reset, the robot's cell, health, bag

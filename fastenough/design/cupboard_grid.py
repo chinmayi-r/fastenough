@@ -1,4 +1,4 @@
-"""The grid version of "part of the room is hidden" (idea 12 of CR's idea doc): the rules. Pure Python, no
+"""The grid version of "part of the room is hidden" (idea 12 of the idea doc): the rules. Pure Python, no
 simulator, no AI model. The paper design is results/tasks_dec08/doc_ideas_B.md, section "Idea 12", part 6.
 
 Yesterday's stock list says what each cupboard held. Overnight another shift worked some zones and took things
@@ -14,7 +14,7 @@ Commands, each a pair. A command runs to its end and is never interrupted; the p
     ("wait", n)     stand for n ticks
 
 THE SETTINGS. Every convention the paper left unwritten is a named setting of a Room. The defaults:
-    clock="cart"        Which clock lies under the idea. CR's choice; both are built so both can be measured.
+    clock="cart"        Which clock lies under the idea. The owner's choice; both are built so both can be measured.
                         "cart": the maze task's follower is in the room, contact ends the run, 500 ticks.
                         "short_run": no cart, 300 ticks (the paper helper's version; only the end is a clock).
     follower_ticks=5    The cart's ticks for one cell (clock="cart"). The maze task's default is 6.

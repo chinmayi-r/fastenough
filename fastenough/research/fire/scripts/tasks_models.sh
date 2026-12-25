@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Model agents on the alarm and glass tasks (fastenough/research/fire/TASKS.md), through Terry's gateway. Run on della-tridao from the copy:
+# Model agents on the alarm and glass tasks (fastenough/research/fire/TASKS.md), through the lab's model gateway. Run on della-tridao from the copy:
 #   bash fastenough/research/fire/scripts/tasks_models.sh 2>&1 | tee logs/tasks_models.log
 # The key is read from ~/.anthropic_gateway_key only inside the commands that call the model; it is never printed.
 # A 429 is waited out (FIRELAB_RATE_RETRIES); a connection/certificate error stops a process (GatewayStop).
@@ -12,14 +12,14 @@ mkdir -p logs fastenough/research/fire/results/tasks/compiled
 quiet() { grep -v "inertial\|b3Warning\|_link$\|pybullet build"; }
 
 # Nov 25: 8 processes at once got a 429 from the gateway, so now one chain per task (two at once), each step after the
-# last, and a 429 is waited out (60 s, 120 s, ... up to 600 s, at most FIRELAB_RATE_RETRIES times; Liane asked for this).
-# Order per task: Liane's method first (Haiku plays 100-109, Opus writes, validate on 110-119, the best plays 0-49),
+# last, and a 429 is waited out (60 s, 120 s, ... up to 600 s, at most FIRELAB_RATE_RETRIES times; this was asked for).
+# Order per task: the written-program method first (Haiku plays 100-109, Opus writes, validate on 110-119, the best plays 0-49),
 # then Opus before every command on rooms 0-14 (one Opus room cost 0.32 dollars through the gateway).
 export FIRELAB_RATE_RETRIES=${FIRELAB_RATE_RETRIES:-20}
 for t in $TASKS; do
   (
     OUT=fastenough/research/fire/results/tasks/compiled/$t; TRAIN=tasks_haiku_${t}
-    echo "== $t [B] Liane's method"
+    echo "== $t [B] the written-program method"
     KT_ANTHROPIC_KEY="$(cat ~/.anthropic_gateway_key)" FIRELAB_BUDGET_USD=0.10 $PY -m fastenough.research.fire.run_rooms --task $t --tag $TRAIN \
       --first 100 --rooms 10 --agents model --model claude-haiku-5-5 --call-time measured --no-board 2>&1 | quiet | tail -3
     prev=""; val=""; spent=0

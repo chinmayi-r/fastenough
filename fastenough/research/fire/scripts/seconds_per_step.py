@@ -1,8 +1,8 @@
-"""Seconds per search step on Della, from CR's timing of Nov 23 (della-r3c3n13, Xeon Gold 6242 at 2.80 GHz).
+"""Seconds per search step on Della, from the timing of Nov 23 (della-r3c3n13, Xeon Gold 6242 at 2.80 GHz).
 
-CR's results/slides_nov23/time_planner.py printed the seconds of the first plan in rooms 0-9 (6 and 8 items) and
+The script results/slides_nov23/time_planner.py printed the seconds of the first plan in rooms 0-9 (6 and 8 items) and
 rooms 0-2 (10 items). The number of search steps of each of those plans does not depend on the machine, so it is
-recounted here and divided into her seconds. About a minute on the laptop (the 10-item plans are the slow part).
+recounted here and divided into those seconds. About a minute on the laptop (the 10-item plans are the slow part).
 Run: venv_kinder\\Scripts\\python.exe fastenough\\research\\fire\\scripts\\seconds_per_step.py   (PYTHONPATH = repo root)
 """
 import statistics
@@ -10,7 +10,7 @@ import statistics
 from fastenough.tasks.fire import gate
 from fastenough.tasks.fire.planner import plan
 
-DELLA_SECONDS = {  # pasted by CR, job 18197402
+DELLA_SECONDS = {  # pasted from job 18197402
     6: [0.021, 0.105, 0.013, 0.012, 0.012, 0.250, 0.275, 0.017, 0.025, 0.034],
     8: [0.088, 1.034, 0.448, 0.134, 3.751, 2.070, 3.971, 0.028, 0.839, 1.951],
     10: [26.185, 9.490, 6.675],

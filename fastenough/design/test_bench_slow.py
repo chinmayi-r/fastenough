@@ -33,7 +33,7 @@ def test_the_report_gives_both_gaps_of_both_searches_and_refuses_the_kept_back_r
     rows = [("fair simple rule", 0.5, 0, 0, [0.4, 0.6], 0.0), ("short rule", 0.6, 0, 0, [0.6, 0.6], 0.0),
             ("search A", 0.65, 0, 0, [0.6, 0.7], 0.0), ("search B", 0.7, 0, 0, [0.8, 0.5], 0.0)]
     lines = bench_report.gaps(rows)
-    assert "CR's choice and is not made" in lines[0] and len(lines) == 5
+    assert "a choice not yet made" in lines[0] and len(lines) == 5
     assert lines[1] == "  search A minus the fair simple rule: +0.150 (better in 2, worse in 0 of 2 rooms)"
     assert lines[2] == "  search A minus the short rule: +0.050 (better in 1, worse in 0 of 2 rooms)"
     assert lines[3] == "  search B minus the fair simple rule: +0.200 (better in 1, worse in 1 of 2 rooms)"
@@ -42,7 +42,7 @@ def test_the_report_gives_both_gaps_of_both_searches_and_refuses_the_kept_back_r
                                                "  search B minus the short rule: not played in this run"]
     assert bench_report.main(["--rooms", "1", "--think", "3", "--only", "short rule, "]) == 0
     out = capsys.readouterr().out  # one charged row: its counts are printed, and the header and the gaps are still there
-    assert "IS CR'S CHOICE AND IS NOT MADE" in out and "Gaps in mean score" in out and out.count("not played in this run") == 4
+    assert "IS A CHOICE NOT YET MADE" in out and "Gaps in mean score" in out and out.count("not played in this run") == 4
     assert "short rule, 3 ticks a thought, stands (charged for every command; never tries a blind grab)" in out
     assert "   thoughts " in out and "   answers dropped " in out
 

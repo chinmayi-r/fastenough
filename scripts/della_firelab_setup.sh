@@ -2,8 +2,8 @@
 # One-time setup of the kinder simulator and firelab on Della. CPU only, no display, no GPU.
 # Written on the laptop; NOT yet run to the end on Della (A80, A86). Run on a login node (it needs the internet),
 # from the clone of this repository (~/iw-thinking-fast on Della is the HAZARD work folder and is not a repository; A86).
-# Nov 25: names follow the move into the fastenough repository. Not run on Della since the move; the Della folder is for CR to confirm.
-#   ssh -m hmac-sha2-512 cr7998@della.princeton.edu
+# Nov 25: names follow the move into the fastenough repository. Not run on Della since the move; the Della folder is to be confirmed.
+#   ssh -m hmac-sha2-512 <netid>@della.princeton.edu
 #   cd <the clone of this repository> && git pull && bash scripts/della_firelab_setup.sh 2>&1 | tee logs/della_firelab_setup.log
 # The script finds the repository from its own location, so no folder name is written into it. Inside the clone it
 # makes a Python 3.10 environment (pyk310) and a clone of kindergarden, both ignored by git, installs the versions
@@ -18,7 +18,7 @@ echo "== host $(hostname), $(lscpu | grep 'Model name' | sed 's/Model name: *//'
 
 echo "== [1/4] python 3.10 environment pyk310"
 export PS1="${PS1:-}"; module load anaconda3/2025.6   # PS1: 'module load' aborts under 'set -u' without it (Nov 8)
-# Reuse an environment that already exists (CR's first run, Nov 23, made one in ~/iw-thinking-fast; /home is short
+# Reuse an environment that already exists (the first run, Nov 23, made one in ~/iw-thinking-fast; /home is short
 # of space), else make one inside the clone. FIRELAB_ENV=/path/to/env overrides both.
 ENV="${FIRELAB_ENV:-}"
 for candidate in "$ROOT/pyk310" "$HOME/iw-thinking-fast/pyk310"; do

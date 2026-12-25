@@ -2,7 +2,7 @@
 Read by people_report.py, which plays them and prints the lines.
 
 Which rows are which, so that nobody reads a row for another:
-    - CR's doc, idea 5, names two players. "LLM alone: its plan is for where the people were when it started
+    - The task doc, idea 5, names two players. "LLM alone: its plan is for where the people were when it started
       thinking": the row that begins "The doc's 'LLM alone'" (people_thinking, mode "stale"). "Reflex alone: it
       steps aside": no player; it is the room setting step_aside (people_aside.py, --step-aside), under which
       the built simple rule is the nearest thing: its body steps aside and it plans no way round anybody.

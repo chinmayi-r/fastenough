@@ -7,8 +7,8 @@ Follower speeds 5, 6, 7 and 8 ticks a cell can be asked for. --out writes one ro
 
 Which rooms (maze_rooms.make_room): 0 to 2 have been seen and are for trials like this one. 100 to 149 are the
 measured rooms. 150 to 199 are kept back: this file refuses them unless --allow-kept-back is passed, which needs
-CR's word. The laptop is for tests and trials of at most 3 rooms. More rooms is a sweep: this file refuses it
-unless --allow-sweep is passed, and a sweep needs CR's yes first (what, where, how long).
+the owner's word. The laptop is for tests and trials of at most 3 rooms. More rooms is a sweep: this file refuses it
+unless --allow-sweep is passed, and a sweep needs the owner's yes first (what, where, how long).
 No simulator and no AI model is used. One run of a room takes well under a second for a rule and a few seconds
 for a player that searches.
 
@@ -43,7 +43,7 @@ from fastenough.design.maze_thinking import PER, charged
 
 MOST_ROOMS = 3
 KEPT_BACK = range(150, 200)
-REMINDER = ("Reminder: more than 3 rooms is a sweep. A sweep needs CR's yes before it is started: "
+REMINDER = ("Reminder: more than 3 rooms is a sweep. A sweep needs the owner's yes before it is started: "
             "say what will run, where, and for how long.")
 FORESIGHT = "UNFAIR reference: the search program with foresight of the calls"
 FROM_ROOM = ["follower_ticks", "robot_ticks", "run_ticks", "tie", "first", "contact", "bag"]  # as the room has them
@@ -199,8 +199,8 @@ def main(argv=None) -> int:
                     help="safety margin in cells of the three fair rules (2 is THE simple rule's)")
     ap.add_argument("--per", default="plan", choices=PER, help="what a thinker that stands anywhere is charged for")
     ap.add_argument("--out", metavar="FILE.csv", help="write one row for each player and room to this file")
-    ap.add_argument("--allow-sweep", action="store_true", help="only after CR has said yes to the sweep")
-    ap.add_argument("--allow-kept-back", action="store_true", help="only after CR has said the kept-back rooms may be played")
+    ap.add_argument("--allow-sweep", action="store_true", help="only after the owner has said yes to the sweep")
+    ap.add_argument("--allow-kept-back", action="store_true", help="only after the owner has said the kept-back rooms may be played")
     args = ap.parse_args(argv)
     numbers = range(args.first_room, args.first_room + args.rooms)
     if args.rooms > MOST_ROOMS and not args.allow_sweep:
@@ -208,7 +208,7 @@ def main(argv=None) -> int:
         print(REMINDER)
         return 2
     if any(n in KEPT_BACK for n in numbers) and not args.allow_kept_back:
-        print("Refused: rooms 150 to 199 are kept back and must not be played until CR says so.")
+        print("Refused: rooms 150 to 199 are kept back and must not be played until the owner says so.")
         return 2
     if args.rooms > MOST_ROOMS:
         print(REMINDER)

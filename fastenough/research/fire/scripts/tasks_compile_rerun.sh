@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Liane's method on the alarm and glass tasks, second try (fastenough/research/fire/TASKS.md section 5). The first try stopped at max_tokens in all
+# The written-program method on the alarm and glass tasks, second try (fastenough/research/fire/TASKS.md section 5). The first try stopped at max_tokens in all
 # four rounds, so the writer now gets 40 000 output tokens (FIRELAB_WRITER_MAX_TOKENS). It reuses the Haiku games from the
 # first try (fastenough/research/fire/results/firelab_sim/tasks_haiku_<task>/games) and writes to fastenough/research/fire/results/tasks/compiled_v2/<task>.
 # Round 2 runs only if round 1 cost under LIMIT dollars. A 429 is waited out (FIRELAB_RATE_RETRIES); a connection or

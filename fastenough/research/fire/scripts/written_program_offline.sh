@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Liane's method on the fire task, offline, first version (A99). Written on the laptop; NOT yet run on Della.
-# Nov 25: names follow the move into the fastenough repository. Not run on Della since the move; the Della folder is for CR to confirm.
+# The written-program method on the fire task, offline, first version (A99). Written on the laptop; NOT yet run on Della.
+# Nov 25: names follow the move into the fastenough repository. Not run on Della since the move; the Della folder is to be confirmed.
 # Run on della-vis1 (the model calls need the internet), from inside the git clone:
-#   cd <the clone of this repository> && bash fastenough/research/fire/scripts/liane_offline.sh ~/iw-thinking-fast/.secrets/anthropic_key.txt 2>&1 | tee logs/liane_offline.log
+#   cd <the clone of this repository> && bash fastenough/research/fire/scripts/written_program_offline.sh <path to your key file> 2>&1 | tee logs/written_program_offline.log
 # The key is given as a file path only; this script never reads or prints it.
 # Steps: (1) Haiku plays training rooms 100-109, asked before every command, fire routes on the menu;
 #        (2-5) three rounds: Opus writes a program, it is audited, it plays validation rooms 110-119 alone;

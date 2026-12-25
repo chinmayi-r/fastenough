@@ -29,7 +29,7 @@ What a thought is charged for, in mode "stand" (the other two modes always think
     commands a run (the review), so per="command" charges more thoughts than the design counted, and per="plan"
     fewer: 2 to 5 a run in rooms 0 to 2 (the fixer's count, strip_only and keep_walking; a thinker that stands in
     the aisles was caught after 2 or 3 thoughts either way). The default was chosen by the coordinator on Dec 8,
-    2026, for CR to confirm.
+    2026, to be confirmed.
 
 Every command taken from a stored plan or answer is checked before it is given (maze_search.next_safe): it must be
 legal and must hold in the player's own copy of the rules (maze_ties.holds: not caught, whichever way the ties

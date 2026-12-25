@@ -10,7 +10,7 @@ ticks in a rules.Chase, which the room drives and draws:
     squares, fastenough/tasks/maze/rooms.py) then lies on the lab floor and its walked squares on cells the base may
     stand on (rows 1 to 11 of a drawing are y = 0.8 down to -1.2; the lab's cabinets start at y = 1.18).
   - A shelf (#) is a MARKED STRIP of floor: a flat grey mark, no solid body. The base's centre may not enter it; a
-    move that would is reverted, as a move off the board is (the fire room's fence). CR, Dec 18, 2026: "A marked
+    move that would is reverted, as a move off the board is (the fire room's fence). Decided Dec 18, 2026: "A marked
     strip is fine". The base is wider than an aisle, so in the picture it hangs over the marks.
   - The cart is a box the room moves from square centre to square centre at the ticks the rules say (one square per
     follower_ticks); contact is judged by squares, as on the grid version, not by bodies touching.

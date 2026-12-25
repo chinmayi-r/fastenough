@@ -1,8 +1,9 @@
 """The timed task's settings, tried on the grid version: one row per setting, the same rooms and the same agents.
 
-Liane's tasks have a table of every setting tried (research/fire/TASKS.md sections 4 and 6); the fire task's rules were
-searched the same way (design/gate_grid.py). This is that table for the timed task. Nothing in the task changes: the
-settings here are tried on the board only, and choosing one is CR's call.
+The alarm, glass, wind, flood, people and extinguisher tasks have a table of every setting tried (research/fire/TASKS.md
+sections 4 and 6); the fire task's rules were searched the same way (design/gate_grid.py). This is that table for the
+timed task. Nothing in the task changes: the settings here are tried on the board only, and choosing one is the
+owner's call.
 
 A setting may change: sigma (how far a clock runs from its nominal speed; z and shift are calculated again for it by
 clock_math.calibrate), the lengths of a kind's phases, and the mix of kinds. Every clock keeps its own random draws

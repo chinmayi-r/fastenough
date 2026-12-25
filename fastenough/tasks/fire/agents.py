@@ -20,7 +20,7 @@ from fastenough.tasks.fire.skills import Result
 
 
 def reflex(body, log: list | None = None, until: float = math.inf) -> list:
-    """The official reflex (CR, Nov 22): most valuable item first, bank after every pick, never enter fire.
+    """The official reflex (Nov 22): most valuable item first, bank after every pick, never enter fire.
 
     A copy of gate.run_reflex with the "bank after every pick" exit rule. `until` is a deadline tick: the reflex
     stops once the clock reaches it, after finishing a pick or drop it has begun (used while a plan is being made).

@@ -14,7 +14,7 @@ cupboard_thinking.charged(plan, N, "stand", per="plan"): a plan is made at the s
 line is used up or its next command fails its check; the planner is shown the room as it is when the thought ends.
 N = 0 is the plain planner (search_player). The reflex rule and the other players are not made to wait.
 ROOMS 100 TO 149 ARE THE MEASURED ROOMS OF THIS TASK AND HAVE NEVER BEEN PLAYED; 150 to 199 are kept back. Both are
-refused here without --allow-kept-back, which needs CR's word.
+refused here without --allow-kept-back, which needs the owner's word.
 """
 
 from __future__ import annotations
@@ -60,7 +60,7 @@ def parser() -> argparse.ArgumentParser:
                     help="the planner made to wait: it stands N ticks before every plan; several: one row per room per N")
     ap.add_argument("--out", metavar="FILE.csv")
     ap.add_argument("--compare", nargs=2, metavar=("BOARD.csv", "SIM.csv"), help="hold two row files to each other and stop")
-    ap.add_argument("--allow-kept-back", action="store_true", help="only after CR has said rooms 100 to 199 may be played")
+    ap.add_argument("--allow-kept-back", action="store_true", help="only after the owner has said rooms 100 to 199 may be played")
     return ap
 
 
@@ -131,7 +131,7 @@ def main(argv=None) -> int:
         return 0 if not differ else 1
     numbers = range(args.first, args.first + args.rooms)
     if any(n in KEPT_BACK for n in numbers) and not args.allow_kept_back:
-        print("Refused: rooms 100 to 149 are the measured rooms and have never been played; 150 to 199 are kept back. CR's word is needed.")
+        print("Refused: rooms 100 to 149 are the measured rooms and have never been played; 150 to 199 are kept back. The owner's word is needed.")
         return 2
     how, skills, env = settings_of(args), None, None
     if args.simulator:

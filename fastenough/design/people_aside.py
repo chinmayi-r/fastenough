@@ -1,8 +1,8 @@
 """The side step of "people walking through the room": the setting `step_aside` of a Room (people_grid.py).
 
-CR's doc, idea 5: "Reflex alone: it steps aside, but it cannot plan a route around where people are going."
+The task doc, idea 5: "Reflex alone: it steps aside, but it cannot plan a route around where people are going."
 step_aside=False (the default) is the task as it was built and reviewed: nobody steps aside. WHETHER THE TASK USES
-step_aside=True IS CR'S CHOICE. THE 3D SIMULATOR CANNOT DO THIS TODAY: it has no moving people and no reflex of
+step_aside=True IS THE OWNER'S CHOICE. THE 3D SIMULATOR CANNOT DO THIS TODAY: it has no moving people and no reflex of
 the body. Added on Dec 8, 2026, after the review found the doc's line missing from the build.
 
 The rule with step_aside=True. Like the built-in wait it is the room's, the same for every player; no player

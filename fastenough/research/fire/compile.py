@@ -1,4 +1,4 @@
-"""The writing step of Liane's method on the fire task (A99; a port of scripts/compiled/compile.py).
+"""The writing step of the written-program method on the fire task (A99; a port of scripts/compiled/compile.py).
 
 Given the program API (fastenough/tasks/fire/PROGRAM_API.md), the worked example (fastenough/tasks/fire/examples/reflex_program.py), the saved
 games of a slow model (run_rooms.py, agent `model`) and, from round 2 on, the previous round's program with its score

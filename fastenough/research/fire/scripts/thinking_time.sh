@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# TASKS.md section 11, experiment 1: thinking time against score (Tom's question, Dec 1). Opus decides before every
+# TASKS.md section 11, experiment 1: thinking time against score (the question of Dec 1). Opus decides before every
 # command, and each decision is charged a fixed time whatever it really took (--call-time declared): 0, 1.5, 5, 15 and
 # 30 seconds, i.e. 0 to 300 ticks of standing still. Each time is played anew, because a slower robot meets other
-# states. Rooms 0-19 of fire, alarm and glass; one process per task and time (15 at once), through Terry's gateway.
-# One Opus room cost about 0.32 dollars on Nov 25, so about 100 dollars in all. Dec 2, on Liane's word, no spending cap (CAP defaults to a million).
+# states. Rooms 0-19 of fire, alarm and glass; one process per task and time (15 at once), through the lab's model gateway.
+# One Opus room cost about 0.32 dollars on Nov 25, so about 100 dollars in all. Dec 2: no spending cap (CAP defaults to a million).
 # A 429 is waited out; a connection or certificate error stops a process. KT_API_BASE must be exported; the key is read
 # only inside the command that calls the model and never printed.
-# Dec 1, on Liane's word ("don't be afraid of the price"), widened: FIRST/ROOMS/TASKS/TIMES pick another block
+# Dec 1 (word given: "don't be afraid of the price"), widened: FIRST/ROOMS/TASKS/TIMES pick another block
 # (rooms 20-49 of the same; times 0.5, 3, 10 s; the composed tasks), each launch its own log.
 #   bash fastenough/research/fire/scripts/thinking_time.sh <python> > logs/thinking_time.log 2>&1
 set -uo pipefail

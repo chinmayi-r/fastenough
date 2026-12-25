@@ -1,6 +1,6 @@
 """Three ways to spend thinking time, on the chosen layout: who still beats the reflex at which cost?
 
-Layout (CR, Nov 23): one partition with one 0.8 m doorway, robot width counted, items picked from a
+Layout (Nov 23): one partition with one 0.8 m doorway, robot width counted, items picked from a
 neighbouring cell. Agents, all planning from the fire as it is now (fastenough.tasks.fire.gate.thinker):
   always  think before every action, standing still        (the always-deliberate baseline)
   commit  think once, follow the plan, think again only when blocked   (agent A)

@@ -1,4 +1,4 @@
-"""The falling object (CR's task doc, idea 6): its rooms, its rules one tick at a time, and its 3D room.
+"""The falling object (the task doc, idea 6): its rooms, its rules one tick at a time, and its 3D room.
 
     rooms.py   what a room is made of and rooms from a number. Moved here unchanged from fastenough/design/bench_rooms.py
                on Dec 18, 2026, because the 3D room must make its rooms itself and tasks may not import design.

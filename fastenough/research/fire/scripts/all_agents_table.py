@@ -56,7 +56,7 @@ def main() -> None:
         line(label, np.array([float(rows[k]["sim"]) for k in rooms]), base, standing, sum(float(rows[k]["health"]) <= 0 for k in rooms))
     if PROGRAM.exists():
         program = json.loads(PROGRAM.read_text(encoding="utf-8"))["rooms"]
-        line("Liane's method: the kept program (round 2)", np.array([program[str(k)]["score"] for k in rooms]), base, "0", sum(program[str(k)]["died"] for k in rooms))
+        line("Written-program method: the kept program (round 2)", np.array([program[str(k)]["score"] for k in rooms]), base, "0", sum(program[str(k)]["died"] for k in rooms))
 
 
 if __name__ == "__main__":

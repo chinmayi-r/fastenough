@@ -1,7 +1,7 @@
 """The grid version of the fire room's tasks (rooms_grid.py) and their planner (rooms_planner.py).
 
-No test here starts the simulator: the grid version is held to the simulator's stored rows (Liane's
-results/tasks/all_tasks_rooms_0, played in kinder), and the planner to the fire task's own planner.
+No test here starts the simulator: the grid version is held to the simulator's stored rows
+(results/tasks/all_tasks_rooms_0, played in kinder), and the planner to the fire task's own planner.
 """
 
 import csv
@@ -44,7 +44,7 @@ def test_the_board_plays_the_simulators_episodes(task):
 
 def test_the_door_waits_for_the_whole_base():
     """Alarm room 36. Until Dec 2 the door shut on the back of the reflex as it walked out of the doorway, held it, and
-    the run ended on 0.2667 (A124). With Liane's fix the door waits for the whole base and the same reflex banks
+    the run ended on 0.2667 (A124). With the fix the door waits for the whole base and the same reflex banks
     0.8333, with the board's hold rule in or out."""
     assert rooms_play.play("alarm", 36, "reflex")["score"] == 0.8333
     free = rooms_grid.Room("alarm", trap=False)

@@ -1,4 +1,4 @@
-"""People walking through the room (CR's task 14) in the 3D room: the maze's floors and items (env.py), no cart, and
+"""People walking through the room (task 14) in the 3D room: the maze's floors and items (env.py), no cart, and
 six people who walk fixed routes. Not the fire room's "people" task (a person to bring out).
 
 The rules are the grid version's (fastenough/design/people_grid.py), written here one tick at a time (`Walkers`),

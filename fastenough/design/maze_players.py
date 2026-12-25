@@ -1,8 +1,8 @@
 """Players of the follower in the maze that never search. The rules are in maze_grid.py.
 
-THE SIMPLE RULE for CR's three conditions (random must do badly; the simple rule must do clearly worse than a
+THE SIMPLE RULE for the three conditions (random must do badly; the simple rule must do clearly worse than a
 player with unlimited time; the simple rule must not be near the top) is `fair_simple`. Named by the review of
-Dec 8, 2026, for CR to confirm. What it counts, in plain words:
+Dec 8, 2026, to be confirmed. What it counts, in plain words:
     For every item on the floor, most valuable first, it plays one fetch in its copy of the rules and asks:
     is the item then in my bag before the last tick; can I walk on from there to some junction or door and arrive
     with the follower still 2 cells away (or be on the strip); and can I be home by the last tick, by one walk to a
@@ -14,7 +14,7 @@ It never looks past one fetch and it counts no call to come. Every count is made
 `imagine(obs)`, a copy of the rules built from the observation alone. That is a search one command deep (the
 attack's finding 2 says so): about 40 played commands for one item, which no person could do without counting.
 
-<<< A CONDITION CHOSEN BY THE BUILDER, NOT BY CR >>> The clock check of fair_simple is home="one_stop" (see
+<<< A CONDITION CHOSEN BY THE BUILDER, NOT BY THE OWNER >>> The clock check of fair_simple is home="one_stop" (see
 safe_now). The builder chose it after seeing the design's example room, where the stricter check, home="direct",
 scored 6 of 13 and "one_stop" scored 11 of 13 under the author's conventions. No generated room had been played
 then. The choice makes the simple rule stronger, so a gap above it is harder to show. `fair_simple_direct_home`
@@ -185,7 +185,7 @@ def fair_simple(obs):
 
 
 def fair_simple_direct_home(obs):
-    """fair_simple with the attacker's stricter clock check, home="direct". Kept beside it for CR to compare: after
+    """fair_simple with the attacker's stricter clock check, home="direct". Kept beside it for comparison: after
     most fetches the follower stands on the direct way home, so this rule refuses fetches that have a way round."""
     return _fair(obs, home="direct")
 

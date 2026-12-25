@@ -1,4 +1,4 @@
-"""Dec 2: the jobs to play again after the walking fix (A125, found by Chinmayi: a step in water or with a person took
+"""Dec 2: the jobs to play again after the walking fix (A125: a step in water or with a person took
 about 15 ticks while an agent was told 8; skills._drive now asks for `slow` times what is left). Every stored result of
 the tasks with slow walking (flood, people, burst, combo) is played again with the same agents, rooms and programs; no
 program is rewritten. A file written after the marker (the moment the fix reached della) is new already and is skipped.

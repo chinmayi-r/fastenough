@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TASKS.md section 13, repeat writes (Dec 3, on Liane's word): every result so far rests on ONE writer call, and three
+# TASKS.md section 13, repeat writes (Dec 3): every result so far rests on ONE writer call, and three
 # writes from the same reviews came out up to 0.18 apart. Two sets of repeats, all at once:
 #   (a) route or plan: writes 4 and 5 of the rewritten program and of the router (fire, burst), so 5 of each;
 #   (b) the program taught by the planner's games: writes 2-5 on fire, combo, burst and lockdown (compiled_planner/<task>_w<n>),

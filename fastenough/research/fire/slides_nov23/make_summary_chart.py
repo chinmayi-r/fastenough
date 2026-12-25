@@ -18,7 +18,7 @@ INK, MUTED, BLUE, PAGE, GRID = "#1A1D21", "#5B6470", "#1D4ED8", "#FBFBFA", "#D9D
 ROWS = [  # name, mean score, is the reflex
     ("Opus before every command,\ncharged 0.15 s per call", 0.861, False),
     ("Planner,\nthinking time not charged", 0.816, False),
-    ("Liane's method:\nprogram written before the run", 0.685, False),
+    ("The written-program method:\nprogram written before the run", 0.685, False),
     ("Jev before every command", 0.681, False),
     ("RRARA version 1 with Opus", 0.628, False),
     ("Reflex", 0.598, True),

@@ -235,7 +235,7 @@ def search_player(futures: int = 4, foresight: bool = False, seed=0, rethink: in
                       More: it knows that each of its answers takes `think` ticks (see search and line)
     The defaults are the builder's and are kept so that old numbers reproduce. They are NOT a recommendation: the
     review found 4 new futures at every question the weakest setting it tried. WHICH SETTING IS "THE SEARCH" IS
-    CR'S CHOICE AND IS NOT MADE. Until it is, bench_report prints the default ("search A") and "8 fixed futures,
+    A CHOICE NOT YET MADE. Until it is, bench_report prints the default ("search A") and "8 fixed futures,
     every 2 s" ("search B") in every report, with both gaps of each, to the fair simple rule and to the short rule.
 
     foresight True (UNFAIR, an upper reference only): it reads obs["hidden"], which bench_grid.play shows only when

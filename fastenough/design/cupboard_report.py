@@ -9,7 +9,7 @@ Run from the repo root, with the project's Python (never bare `python`):
 Which rooms (cupboard_rooms.make_room): 0 to 2 have been seen and are for trials like this one. 100 to 149 are the
 measured rooms. 150 to 199 are kept back: this file refuses them, and has no switch to allow them. The laptop is
 for tests and trials of at most 3 rooms. More rooms is a sweep: this file refuses it unless --allow-sweep is
-passed, and a sweep needs CR's yes first (what, where, how long).
+passed, and a sweep needs the owner's yes first (what, where, how long).
 No simulator and no AI model is used. One run takes well under a second for a rule and a few seconds for a
 player that searches. The builder's laptop, rooms 0 to 2, all ten players: 41 s with the cart, 7 s without.
 """
@@ -30,7 +30,7 @@ from fastenough.design.maze_rooms import LAYOUTS, NAMES
 
 MOST_ROOMS = 3
 KEPT_BACK = range(150, 200)
-REMINDER = ("Reminder: more than 3 rooms is a sweep. A sweep needs CR's yes before it is started: "
+REMINDER = ("Reminder: more than 3 rooms is a sweep. A sweep needs the owner's yes before it is started: "
             "say what will run, where, and for how long.")
 FORESIGHT = "UNFAIR reference: the search program told what every cupboard holds"
 FROM_ROOM = ["clock", "follower_ticks", "robot_ticks", "open_ticks", "pick_ticks", "run_ticks", "tie", "first",
@@ -42,7 +42,7 @@ COLUMNS = (["room", "layout", "player", "points", "total", "best_with_foresight"
 def refusal(numbers, allow_sweep=False):
     """Why these room numbers may not be played, as a line to print; None if they may."""
     if any(number in KEPT_BACK for number in numbers):
-        return "Refused: rooms 150 to 199 are kept back and must not be played until CR says so."
+        return "Refused: rooms 150 to 199 are kept back and must not be played until the owner says so."
     if len(numbers) > MOST_ROOMS and not allow_sweep:
         return (f"Refused: {len(numbers)} rooms asked for, and this file plays at most {MOST_ROOMS} "
                 "without --allow-sweep.")
@@ -137,7 +137,7 @@ def main(argv=None) -> int:
     ap.add_argument("--think-seconds", type=int, default=3, help="seconds one thought of a thinker takes")
     ap.add_argument("--per", default="plan", choices=PER, help="what a thinker that stands anywhere is charged for")
     ap.add_argument("--out", metavar="FILE.csv", help="write one row for each player and room to this file")
-    ap.add_argument("--allow-sweep", action="store_true", help="only after CR has said yes to the sweep")
+    ap.add_argument("--allow-sweep", action="store_true", help="only after the owner has said yes to the sweep")
     args = ap.parse_args(argv)
     numbers = list(range(args.first_room, args.first_room + args.rooms))
     refused = refusal(numbers, args.allow_sweep)

@@ -3,8 +3,8 @@
 # and experiment 3 (does a program break on a task it was not written for).
 #   1. the fast rules (with and without batching) on rooms 0-99;
 #   2. the oracle (batched bases) and the fair oracle (4 futures) on rooms 0-99, one room per job;
-#   3. the fair oracle on training rooms 100-109, saving its games, then Liane's method from those games (Opus, through
-#      Terry's gateway: more_tasks_compiled.sh with TEACHER=planner);
+#   3. the fair oracle on training rooms 100-109, saving its games, then the written-program method from those games (Opus, through
+#      the lab's model gateway: more_tasks_compiled.sh with TEACHER=planner);
 #   4. experiment 3: the planner-taught programs of section 10 play the composed tasks, rooms 0-99 (no model):
 #      fire's on burst; alarm's, glass's and people's on combo.
 # KT_API_BASE must be exported; the key is read only inside the writer's commands and never printed.

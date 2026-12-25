@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TASKS.md section 13 (Dec 2): Tom's question, is it easier to learn WHEN to think than WHAT to do? From the very same
+# TASKS.md section 13 (Dec 2): the question of Dec 1, is it easier to learn WHEN to think than WHAT to do? From the very same
 # reviews (the fair oracle's verdicts on the fire program's decisions in rooms 100-109, keep_learning/fire_to_<task>/
 # review_round1) Opus writes, three times each: (a) a new program (compile.py --review), (b) a router over the old
 # program (router.py --write). Write 1 of each exists already (keep_learning round 1, router/compiled_<task>); this

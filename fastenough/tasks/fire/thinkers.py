@@ -6,7 +6,7 @@
   commit True,  moving True    as commit, but the reflex acts while the plan is being made ("moving", the
                                reflex-while-planning agent).
 None of the three is RRARA (Zheng et al. 2025): RRARA version 1 is a rule that acts plus a language model that
-checks the rule's action in the background; its spec for this task is PLAN.md section 7 (CR, Nov 23).
+checks the rule's action in the background; its spec for this task is PLAN.md section 7 (Nov 23).
 Each thought is costed by a Clock (fastenough/tasks/fire/clock.py) and recorded with what the agent saw, for the saved games.
 """
 

@@ -175,8 +175,8 @@ def point(w: Seen, s: State) -> tuple:
 def step_ticks(slow_a: float, slow_b: float, cell: float = 0.2, step: float = 0.05) -> int:
     """Ticks to drive from the centre of one cell to the centre of the next, when the base moves 1/slow_a as far a
     tick while its centre is in the first cell and 1/slow_b in the second. This is Skills._drive on env.step, counted:
-    the drive asks for `slow` times what is left, at most `step`, and the env divides the move by the slow (Liane's fix
-    of Dec 2, 4275c13). So a slowed tick covers step / slow: 8 ticks a cell in water or with a person, 6 where only
+    the drive asks for `slow` times what is left, at most `step`, and the env divides the move by the slow (the fix
+    of Dec 2, commit 4275c13). So a slowed tick covers step / slow: 8 ticks a cell in water or with a person, 6 where only
     one of the two cells is slow, 4 where nothing is. Before that fix the drive asked for only what was left, the last
     5 cm were closed by halves, and a slow cell took 15 ticks (A125). test_rooms_grid.py holds this to the room."""
     done, ticks = 0.0, 0
@@ -190,7 +190,7 @@ def reach(w: Seen, s: State, cross: bool, glass: bool) -> tuple:
     """From where the robot is, the best way to every cell at once: (cost of each cell, the cell before it). A cost is
     (pieces stepped on, tick of arrival), fewest pieces first, as Skills.route. A cell is kept out of if it burns when
     the robot would get there (unless cross), has pieces (unless glass), or is behind the shut door. The door waits
-    for a robot that is in the doorway when its tick comes (Liane's fix of Dec 2, a5bc393), so from inside the doorway
+    for a robot that is in the doorway when its tick comes (the fix of Dec 2, commit a5bc393), so from inside the doorway
     every way stays open; from outside, the doorway is shut from that tick on. Wading and walking with a person are
     slower."""
     fl = w.fl

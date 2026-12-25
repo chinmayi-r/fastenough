@@ -1,4 +1,4 @@
-"""The hidden room ("part of the room is hidden", CR's task 15) in the 3D room: the maze's room, floors and cart
+"""The hidden room ("part of the room is hidden", task 15) in the 3D room: the maze's room, floors and cart
 (env.py), with eight closed cupboards on the item squares. Display name "hidden room".
 
 The rules are the grid version's (fastenough/design/cupboard_grid.py), played in ticks on the maze's own tick rules

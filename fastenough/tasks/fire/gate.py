@@ -1,6 +1,6 @@
 """Gate check: on a given set of task rules, do random, the reflex and an unlimited-time planner separate?
 
-CR's three conditions (PLAN.md 0a, A65), clock off: random does badly, the reflex does clearly worse
+The three conditions (PLAN.md 0a, A65), clock off: random does badly, the reflex does clearly worse
 than an agent with unlimited time, the reflex is not near the ceiling. This file models the task on the
 bare fire grid, with no simulator and no LLM, so a set of rules can be rejected before anything is
 built in kinder. The agents: random; the reflex (most valuable item, bank after every pick) and three
@@ -11,7 +11,7 @@ rest, and can be charged ticks for every decision (the clock).
 Runners: firelab/gate_grid.py (rule-set grid), firelab/gate_clock.py (layouts, 100 seeds, the clock).
 Simplifications against the kinder env: A66, A68, A69.
 
-Changed Dec 18 2026 (CR: "ok do the gate too"), and only in how a walk and a wait are counted (driving.py):
+Changed Dec 18 2026 (word given: "ok do the gate too"), and only in how a walk and a wait are counted (driving.py):
   - the base begins at the room's home point, half a cell beside START's centre, so its first step takes 2 or 6
     ticks and not 4 (HOME_XY, State.xy, point);
   - health is taken tick by tick in the cell the base is really in, after the fire has spread (walk, spend).
@@ -295,7 +295,7 @@ def by_value_per_tick(w: World, s: State, k: int) -> float:
     return -1.0 if path is None else value(w, k, s.t) / (STEP_TICKS * max(1, len(path)))
 
 
-# When a reflex with a bag turns for home. "reflex" is the official one (CR, Nov 22): bank after every pick.
+# When a reflex with a bag turns for home. "reflex" is the official one (Nov 22): bank after every pick.
 EXIT_RULES = {
     "reflex": {"every": 1},
     "reflex_two": {"every": 2},

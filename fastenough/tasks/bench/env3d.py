@@ -5,7 +5,7 @@ as fastenough/tasks/fire/env.py does: one env step is one tick, the base moves a
 square), kinder takes a move back when the base then touches a solid body or when the fence says so, the gripper
 "close" starts a grab or a pick, "open" puts the bag down. `reset(seed=n)` builds rooms.make_room(n, **settings).
 
-What stands where (CR, Dec 18: an inner wall is a MARKED STRIP of floor the robot's centre may not enter, with no
+What stands where (Dec 18: an inner wall is a MARKED STRIP of floor the robot's centre may not enter, with no
 solid body; squares stay 0.2 m; so rooms.py, rules.py and every stored grid score stay as they are):
   - the board: cell (0, 0) of the drawing at ORIGIN, rows downward along -y (fastenough/tasks/grid3d/plan.py); the
     robot walks columns 0 to 12 and rows 1 to 6, 2.6 m by 1.2 m, inside the lab floor and clear of the lab's cabinets

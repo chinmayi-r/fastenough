@@ -1,4 +1,4 @@
-"""The validation step of Liane's method on the fire task (A99; a port of scripts/compiled/validate.py).
+"""The validation step of the written-program method on the fire task (A99; a port of scripts/compiled/validate.py).
 
 A program plays a list of rooms alone, with no model. For every room: the score, whether the robot died, how many
 of its commands were illegal or raised, the number of decisions and the time `decide` took. Our reflex plays the

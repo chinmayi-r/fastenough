@@ -16,7 +16,7 @@ How a person's time is counted (the paper helper's script counted the same way; 
       shortest way. Two people may share a cell.
 
 Where the paper's named cells lie in a drawing (`places`). The paper names them for its one example maze only;
-for the other mazes these are the builder's rules, to be reviewed by CR:
+for the other mazes these are the builder's rules, to be reviewed:
     ring corners   the four corners of the box around all aisle cells that are not the cell in front of a door.
                    In the example maze: (2, 1), (10, 1), (10, 7), (2, 7), as on the paper's page.
     staff doors    the aisle column farthest from the strip; its top cell and its bottom cell. In the example

@@ -31,7 +31,7 @@ THE SETTINGS. Every convention is a named setting of a Room. The defaults:
                          script, which let the robot start toward a cell that a person leaves within 0.2 s.
     step_aside=False     False: NOBODY STEPS ASIDE; A HEAD-ON MEETING IN AN AISLE IS A CONTACT (see below).
                          True: the robot's body steps aside by itself where it can. The rule is in
-                         people_aside.py. The simulator cannot do it today; whether the task uses it is CR's choice.
+                         people_aside.py. The simulator cannot do it today; whether the task uses it is the owner's choice.
     robot_ticks=4 (one cell), pick_ticks=10, person_ticks=6 (one cell), run_ticks=500, bag=3
                          person_ticks must be above robot_ticks: the built-in wait looks at the next cell now and
                          on the tick the robot would arrive, and a quicker person could cross it between the looks.

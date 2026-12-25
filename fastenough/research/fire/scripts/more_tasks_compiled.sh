@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Liane's method on the wind, flood, people and extinguisher tasks (TASKS.md section 6), through Terry's gateway:
+# The written-program method on the wind, flood, people and extinguisher tasks (TASKS.md section 6), through the lab's model gateway:
 # Haiku plays rooms 100-109, Opus writes a program from those games (two rounds, 40 000 output tokens), the program is
 # checked on rooms 110-119, and the better round plays rooms 0-49 and 50-99 (no model calls there).
 # One chain per task, four at once. A 429 is waited out (FIRELAB_RATE_RETRIES); a connection or certificate error stops.

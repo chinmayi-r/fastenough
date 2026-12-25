@@ -31,7 +31,7 @@ With foresight every copy holds what the room really holds: UNFAIR, an upper ref
 the cart it still plans over FILLINGS copies, which then differ only in their guess of the ties; otherwise over
 one copy with FILLINGS times the width. Either way it plays about as many commands as the fair search.
 
-<<< TWO CHOICES OF THE BUILDER, NOT OF CR, made after the example room was played with the cart and before any
+<<< TWO CHOICES OF THE BUILDER, NOT OF THE OWNER, made after the example room was played with the cart and before any
 generated room was played. Both change how the search works, not a number; neither was tried on a generated room. >>>
   1. The search keeps its line and plans again only when it has learnt something (an opening), or its line is
      used up, or the line's next command fails its check. A first version planned afresh at every ask, as the

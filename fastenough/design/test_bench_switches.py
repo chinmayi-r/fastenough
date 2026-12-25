@@ -1,4 +1,4 @@
-"""Tests for the switches of the bench task (idea 6) that CR has not decided, and for the review's fixes of Dec 8.
+"""Tests for the switches of the bench task (idea 6) that are not yet decided, and for the review's fixes of Dec 8.
 
 Run: python -m pytest -p no:cacheprovider -q fastenough/design/test_bench_switches.py
 

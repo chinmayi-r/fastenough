@@ -1,4 +1,4 @@
-"""The follower in the maze (CR's task 12) and the two tasks built on its floors, the hidden room (15) and people
+"""The follower in the maze (task 12) and the two tasks built on its floors, the hidden room (15) and people
 walking (14), in the 3D room. Rules in squares and ticks, as the grid versions (fastenough/design/maze_*.py,
 cupboard_*.py, people_*.py) play them; the simulator only moves the base and draws the rest.
 

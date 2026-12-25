@@ -2,7 +2,7 @@
 # TASKS.md section 13, experiment 2 continued (Dec 2): a language model as the router. The fire task's planner-taught
 # program proposes; before each command a model decides whether to stop for the fair oracle (T ticks of standing).
 #   model:<id>  asked "the program's command now, or the planner?" (a separate router model)
-#   self:<id>   shown the whole menu plus "ask the planner": one model that decides for itself (Liane's question)
+#   self:<id>   shown the whole menu plus "ask the planner": one model that decides for itself
 # The model's own answer is charged at its real time (--call-time measured; the gateway's 429 waits are not counted).
 # Opus and Haiku, fire and burst, T = 15 and 50, rooms 0-49, one room per job. KT_API_BASE must be exported.
 #   bash fastenough/research/fire/scripts/model_routers.sh <python> > logs/model_routers.log 2>&1

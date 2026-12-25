@@ -25,7 +25,7 @@ Score = the value banked on the safe strip / the value on the floor at the start
 | `oracle_forgood/` | the oracle on the extinguisher before section 8 | 8 |
 | `planner_games/` | the fair oracle on training rooms 100-109 (`<task>_1NN.csv`), and its saved games (`<task>/room_NNN_model.jsonl`, with the score it expected at each decision; like all saved games, not in git, but each prompt in `compiled_planner/` shows them as the writer saw them). These games are what the planner-taught programs learned from | 10 |
 
-## Programs written by Opus (Liane's method)
+## Programs written by Opus (the written-program method)
 
 Each folder holds, per round: the prompt sent (`prompt_roundN.md`), the reply (`reply_roundN.md`), the program
 (`policy_roundN.py`), the cost and the audit (`compile_roundN.json`), and its scores on validation rooms 110-119

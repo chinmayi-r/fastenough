@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # TASKS.md section 10, on della-tridao. Every task, the batched fast rules as the base agents:
 #   1. the fair oracle (4 redrawn futures) plays training rooms 100-109 and saves its games;
-#   2. then Liane's method learns from those games (more_tasks_compiled.sh with TEACHER=planner, through Terry's gateway),
+#   2. then the written-program method learns from those games (more_tasks_compiled.sh with TEACHER=planner, through the lab's model gateway),
 #      while
 #   3. the oracle and the fair oracle play rooms 0-99, one room per job, JOBS - 70 at once (alongside 1 and 2).
 # A 429 is waited out; a connection or certificate error stops the writer. The key is read only inside the writer's

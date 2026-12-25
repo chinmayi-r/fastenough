@@ -25,7 +25,7 @@ on_strip = lambda obs: obs["map"][obs["robot"][1]][obs["robot"][0]] == "S"
 def test_the_report_refuses_a_sweep(capsys):
     assert main(["--rooms", "4"]) == 2
     said = capsys.readouterr().out
-    assert "Refused: 4 rooms" in said and "sweep needs CR's yes" in said and "mean score" not in said
+    assert "Refused: 4 rooms" in said and "sweep needs the owner's yes" in said and "mean score" not in said
     assert refusal([0, 1, 2]) is None and refusal([0, 1, 2, 3]) and refusal([0, 1, 2, 3], allow_sweep=True) is None
     with pytest.raises(ValueError):
         report({number: None for number in range(4)})  # the function refuses too, before any room is played

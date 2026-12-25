@@ -196,9 +196,9 @@ def test_with_cut_walk_on_a_plan_made_once_finishes_a_command_that_was_cut():
     assert round(play(room, search_player(foresight=True), unfair=True).score * 24) == 22
 
 
-def test_the_report_refuses_a_sweep_without_crs_yes(capsys):
+def test_the_report_refuses_a_sweep_without_the_owners_yes(capsys):
     assert bench_report.main(["--rooms", "4"]) == 2
-    assert "CR's yes" in capsys.readouterr().out
+    assert "the owner's yes" in capsys.readouterr().out
     rows = bench_report.report(range(1), random_plays=2)
     assert len(rows) == 18 and all(0.0 <= mean <= 1.0 and caught <= tipped for _, mean, caught, tipped, _, _ in rows)  # 14 + 4 new
     names = [name for name, *_ in rows]

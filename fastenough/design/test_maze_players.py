@@ -145,7 +145,7 @@ def test_every_player_returns_only_legal_commands_on_three_generated_rooms():
 def test_the_report_refuses_a_sweep_and_gives_one_plain_line_per_player(capsys):
     assert main(["--rooms", "4"]) == 2
     out = capsys.readouterr().out
-    assert "Refused" in out and "CR's yes" in out
+    assert "Refused" in out and "the owner's yes" in out
     lines = []
     results = report({0: make_room(0)}, width=6, show=lines.append)
     assert len(lines) == len(PLAYERS) == len(results) and all("mean score" in line and "Caught in" in line for line in lines)

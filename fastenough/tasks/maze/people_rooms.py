@@ -122,11 +122,11 @@ def entry_tick(rng, number, people):
 def make_room(room_number, layout=None, people=6, bag=3, **settings):
     """Room number `room_number` with `people` people: the same number and arguments always give the same room.
 
-    WHICH NUMBERS ARE FOR WHAT, as in the maze task (the coordinator's numbering of Dec 8, 2026, for CR to confirm):
+    WHICH NUMBERS ARE FOR WHAT, as in the maze task (the coordinator's numbering of Dec 8, 2026, to be confirmed):
         0 to 2        seen during building, with every player. So was the example room. Smoke trials only; never
                       part of a result.
         100 to 149    the fifty measured rooms. Not played by anyone before the measured run.
-        150 to 199    KEPT BACK. They must not be played until CR says so. people_report refuses them.
+        150 to 199    KEPT BACK. They must not be played until the owner says so. people_report refuses them.
     A room is a pure function of its number, so nothing in the code can stop a player from making it: the numbers
     above are a rule for the people and programs that run trials, not a lock.
 

@@ -1,7 +1,7 @@
 """The three conditions and the charged-thinking check for the fire room's tasks, from stored rows (DESIGN.md, chunk 19).
 
 It plays nothing. It reads the grid version's rows (results/tasks/board_rooms_0), the planners' rows
-(results/tasks/board_planners_v2) and Liane's fair oracle (results/tasks/oracle_fair), and prints one block per task
+(results/tasks/board_planners_v2) and the fair oracle (results/tasks/oracle_fair), and prints one block per task
 on the rooms every agent in the line has played.
 Run:  python -m fastenough.design.rooms_report
 """
@@ -44,14 +44,14 @@ def report(task: str) -> list:
     reflex, random = rows("board_rooms_0", f"{task}.csv", "reflex"), rows("board_rooms_0", f"{task}.csv", "random")
     fair, careful = rows("oracle_fair", f"{task}_0*.csv"), rows("board_planners_v2", f"{task}_careful.csv")
     out = [f"{task}: random {scores(random, sorted(random)).mean():.3f}, reflex {scores(reflex, sorted(reflex)).mean():.3f}, "
-           f"her fair oracle {scores(fair, sorted(reflex)).mean():.3f} (rooms 0 to 49)"]
+           f"the fair oracle {scores(fair, sorted(reflex)).mean():.3f} (rooms 0 to 49)"]
     for name, what in PLANNERS.items():
         table = rows("board_planners_v2", f"{task}_{name}.csv")
         rooms = sorted(set(table) & set(reflex))
         if rooms:
             s = scores(table, rooms)
             out.append(f"  {what}: {s.mean():.3f} on {len(rooms)} rooms; minus reflex {gap(s, scores(reflex, rooms))}; "
-                       f"minus her fair oracle {gap(s, scores(fair, rooms))}; rooms at 0: {int((s == 0).sum())}; "
+                       f"minus the fair oracle {gap(s, scores(fair, rooms))}; rooms at 0: {int((s == 0).sum())}; "
                        f"plans cut at the cap: {sum(int(table[k]['capped']) for k in rooms)}; "
                        f"a plan {np.mean([float(table[k]['think_mean']) for k in rooms]):.2f} s on average, "
                        f"{max(float(table[k]['think_max']) for k in rooms):.1f} s at most")

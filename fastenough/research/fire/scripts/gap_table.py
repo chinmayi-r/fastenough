@@ -1,6 +1,6 @@
 """The gap table (Nov 23): every simulator run on rooms 0-49 against the reflex-like agent that has the same commands.
 
-Reads rows files only; plays nothing. Two gaps per row. "To the reflex" is the one that counts since CR's decision
+Reads rows files only; plays nothing. Two gaps per row. "To the reflex" is the one that counts since the decision
 of Nov 23 about 12:00 (A98): the reflex is the baseline and stays out of fire; smarter agents may walk through it.
 "To the same-commands agent" is the earlier like-for-like reading, kept for the record: the reflex for a row without
 fire, Jev before every command with the fire menu (jev_run50) for a row with fire.

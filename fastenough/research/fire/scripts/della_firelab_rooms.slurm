@@ -1,7 +1,7 @@
 #!/bin/bash
-# firelab rooms on Della as a Slurm job array: one room per task, one core per task (CR, Nov 23). CPU only.
+# firelab rooms on Della as a Slurm job array: one room per task, one core per task (Nov 23). CPU only.
 # Written on the laptop; NOT yet run on Della (A80, A86). Needs scripts/della_firelab_setup.sh to have been run once.
-# Nov 25: names follow the move into the fastenough repository. Not run on Della since the move; the Della folder is for CR to confirm.
+# Nov 25: names follow the move into the fastenough repository. Not run on Della since the move; the Della folder is to be confirmed.
 #
 # Submit from a login node, from inside the git clone. The job uses the folder
 # it was submitted from, so no folder name is written into it:

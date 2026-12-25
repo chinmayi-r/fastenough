@@ -1,8 +1,8 @@
 """Players of the hidden cupboards that never search. The rules are in cupboard_grid.py.
 
-THE SIMPLE RULE for CR's three conditions (random must do badly; the simple rule must do clearly worse than a
+THE SIMPLE RULE for the three conditions (random must do badly; the simple rule must do clearly worse than a
 player with unlimited time; the simple rule must not be near the top) is `fair_simple`. Named by the builder on
-Dec 8, 2026, from the paper's "fair simple rule", for CR to confirm. In plain words:
+Dec 8, 2026, from the paper's "fair simple rule", to be confirmed. In plain words:
     1. If the cupboard I stand at is open with its item inside, my bag has room and it is safe now: take it.
     2. Else count each closed cupboard as its listed value times its chance of being full (cupboard_belief.py,
        worked out again after every look), and each opened cupboard whose item is still inside as its value.
@@ -17,7 +17,7 @@ last tick. With no cart it is only that clock count. With the cart the rules als
 rule does on the strip: a cupboard that is not safe from here is counted from the other door, and with nothing
 safe the robot walks to the door farther from the cart.
 
-<<< TWO CHOICES OF THE BUILDER, NOT OF CR, both made before any generated room was played >>>
+<<< TWO CHOICES OF THE BUILDER, NOT OF THE OWNER, both made before any generated room was played >>>
   - "Time is short" counts the FULL pick. The paper helper's script (calc_docB/e12.py, `rule`) counted the pick at
     its expected length (chance times pick) and then took whatever it found, which can leave the robot in a bay
     with a full bag and no time to walk home. Counting the full pick cannot do that. It makes both rules stronger,

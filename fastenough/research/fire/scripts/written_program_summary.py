@@ -1,9 +1,9 @@
-"""Liane's method on the fire task: the test file of the kept program beside the other agents on rooms 50-99 (A99).
+"""The written-program method on the fire task: the test file of the kept program beside the other agents on rooms 50-99 (A99).
 
 Reads files only; plays nothing. The test file is what fastenough/tasks/fire/validate.py writes with --first 50 --rooms 50.
 For every other agent that has played rooms 50-99 (the held_* runs) it prints that agent's score and the program's
 score minus it, room by room, with a 95 % interval.
-Run: venv_kinder\\Scripts\\python.exe fastenough\\research\\fire\\scripts\\liane_summary.py fastenough\\research\\fire\\results\\firelab_compiled\\v1\\test_rooms_50_99.json
+Run: venv_kinder\\Scripts\\python.exe fastenough\\research\\fire\\scripts\\written_program_summary.py fastenough\\research\\fire\\results\\firelab_compiled\\v1\\test_rooms_50_99.json
      (PYTHONPATH = repo root)
 """
 import csv

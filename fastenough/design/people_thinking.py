@@ -20,7 +20,7 @@ thought ends. None of them is the doc's "LLM alone". The fourth is.
                     the search plans for the state after them, in each of its guessed futures. The robot does
                     those commands, stands until the answer has come if they were done sooner, and then follows
                     the answer. News that comes during a thought waits for the next thought.
-    "stale"         THE DOC'S THINKER (CR's doc, idea 5: "LLM alone: its plan is for where the people were when
+    "stale"         THE DOC'S THINKER (the task doc, idea 5: "LLM alone: its plan is for where the people were when
                     it started thinking"). It does not know that it is slow. Its plan is made from what is seen
                     when the thought begins, as if the answer came at once: for that tick, with no standing
                     counted before the first command or between commands. The robot stands think_ticks, as in
@@ -34,7 +34,7 @@ What a thought is charged for, in modes "stand" and "stale" (the other two alway
                     every later command (Search.plan, pause).
     per="plan"      One thought when a new plan is made: when the plan is used up, was dropped, or there is news.
     The maze task's default is "plan", because its commands are short hops. Here a command is a whole fetch, as
-    in the paper, so "command" is the paper's count. Chosen by the builder on Dec 8, 2026, for CR to confirm.
+    in the paper, so "command" is the paper's count. Chosen by the builder on Dec 8, 2026, to be confirmed.
 What a standing thinker sees:
     sees="start"    (the default) The plan is made from what is seen when the thought begins, for the moment it
                     ends: the search is told that the robot will first stand think_ticks. What is revealed while

@@ -1,9 +1,9 @@
 """Players of "people walking through the room" that never search. The rules are in people_grid.py.
 
-THE SIMPLE RULE for CR's three conditions (random must do badly; the simple rule must do clearly worse than a
+THE SIMPLE RULE for the three conditions (random must do badly; the simple rule must do clearly worse than a
 player with unlimited time; the simple rule must not be near the top) is `fair_simple`: the paper's fair simple
-rule, doc_ideas_B.md, idea 5, part 4. Named so by the builder on Dec 8, 2026, as the build brief asks, for CR to
-confirm. In the paper's words:
+rule, doc_ideas_B.md, idea 5, part 4. Named so by the builder on Dec 8, 2026, as the build brief asks, to be
+confirmed. In the paper's words:
     "Fetch the most valuable item that is clear now. Bag full or nothing clear: go home by a door that is clear.
     On the strip with nothing clear: wait a second and look again. Start no fetch that cannot be home by second 50."
 "Clear now" is the paper's straight count, one fetch ahead (`clear_fetch`): the walk there, the pick and the walk

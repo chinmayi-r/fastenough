@@ -27,7 +27,7 @@ as the upper reference. Section 8 is the change to the extinguisher that section
 - The fire is unchanged and passes the shut door (the fire never depends on the robot or the door, which is what the planners assume).
 - Observation (`Session.observe()["alarm"]`): `on`, `since`, `deadline` and `ticks_to_deadline` (None until the alarm sounds), `passed`, `door_open`, `door_cells`, and the public rules `earliest`, `latest`, `warning`, `effect`, `signal`. The full state vector (for `set_state`) does hold the deadline; agents read the interface, which hides it.
 
-## 2. The glass: pieces on the floor that hurt to walk on (`fastenough/tasks/fire/glass.py`; glass or small Lego pieces, Liane's idea)
+## 2. The glass: pieces on the floor that hurt to walk on (`fastenough/tasks/fire/glass.py`; glass or small Lego pieces)
 
 - 12 floor cells have pieces, never under an item, the robot's start or the safe strip.
 - Each step onto a cell with pieces costs 15 health (fire costs 2 per tick, so one step is like 7.5 ticks in fire). Standing still on it does not hurt again; stepping off and back on does. At health 0 the episode ends and the bag is lost, as in fire.
@@ -86,7 +86,7 @@ Reading:
 - **Alarm.** How much it costs depends on when the deadline can fall: from nothing (late) to -0.13 (early). The warning time decides whether a fast rule helps: with no warning it cannot, and with 60 ticks it recovers most of the loss. When the deadline simply ends the episode, the rule cannot help at all; only knowing roughly when the deadline will come can. The settings that leave the most for thinking are "ends at the deadline", "early", and "no warning".
 - **Glass.** The doorway pieces make the glass matter: -0.14 for the reflex that only walks around. But a one-line change to the rule (step, or sweep) gets almost all of it back. Which of the two is right depends on the damage: at 40 health a step, stepping kills the robot in half the rooms and sweeping is right; at 5, stepping is right. So the agent has a real choice, but the best simple rule is already close to the fire task's score. The question that matters, how far a thinking agent can get above the best rule, needs a planner that knows the glass, and there is none yet.
 
-## 5. Model agents (della-tridao, Nov 25, through Terry's gateway; `fastenough/research/fire/scripts/tasks_models.sh`)
+## 5. Model agents (della-tridao, Nov 25, through the lab's model gateway; `fastenough/research/fire/scripts/tasks_models.sh`)
 
 Main settings. Rows and saved games (games not in git) in `fastenough/research/fire/results/firelab_sim/tasks_opus_<task>/` and `tasks_haiku_<task>/`; logs in `fastenough/research/fire/results/tasks/models/logs/`.
 
@@ -103,7 +103,7 @@ The first try ran 8 processes at once and got a 429 from the gateway within a mi
 - Glass: the 5.40-dollar cap stopped it after 7 rooms (34 calls a room), so the interval is too wide to say anything. It scored 0 in room 6.
 - The same rooms on the fire task give the reflex 0.575 (rooms 0 to 14) and 0.497 (0 to 6). There is no Opus run on the fire task in these rooms here, so it is not known how much of Opus's lead is the new rules and how much it would have anyway.
 
-**Liane's method.** Haiku played the training rooms 100 to 109 (alarm 0.316, glass 0.322; 0.07 dollars).
+**The written-program method (a model writes a program before the room starts; the program plays with no model call).** Haiku played the training rooms 100 to 109 (alarm 0.316, glass 0.322; 0.07 dollars).
 
 - **First try: no program.** Opus wrote in two rounds per task, and all four replies stopped at `max_tokens`: the whole 16 000 output tokens went to thinking, with no code written (2.03 dollars; `fastenough/research/fire/results/tasks/compiled/`).
 - **Second try** (`fastenough/research/fire/scripts/tasks_compile_rerun.sh`, `FIRELAB_WRITER_MAX_TOKENS=40000`, the same Haiku games; `fastenough/research/fire/results/tasks/compiled_v2/`). All four replies ended normally and passed the audit. Round 1 used about 31 000 output tokens, round 2 about 13 000; 3.34 dollars.
@@ -253,7 +253,7 @@ bootstrap interval.
 - **best fast rule**: the better of the task's one-line variants of the reflex (section 4 and section 6). The fire
   task's two (`run_tasks.py`, added Nov 27): `reflex_ratio` fetches the item with the most value per cell walked
   (0.603 and 0.634, no gain), and `reflex_batch` picks up any item within 3 cells before going home.
-- **compiled program**: Liane's method. Haiku plays 10 rooms, Opus writes a program from those games (two rounds, the
+- **compiled program**: the written-program method. Haiku plays 10 rooms, Opus writes a program from those games (two rounds, the
   better on rooms 110-119 is kept), and the program plays with no model. Scripts: `scripts/tasks_compile_rerun.sh`
   (alarm, glass; folder `results/tasks/compiled_v2`) and `scripts/more_tasks_compiled.sh` (fire and the other four;
   `results/tasks/compiled_more`, the fire task run with `TASKS=fire` on Nov 27).
@@ -318,7 +318,7 @@ Reading:
   tasks' rules all bank after every pick, so batching might help there too; not measured yet.
 - Model agents (Opus every command) played only the alarm (rooms 0-14) and the glass (rooms 0-6), section 5: 0.640 and 0.620.
 
-Costs (Terry's gateway): the fire task's program 1.27 dollars; the four new tasks' programs about 8 dollars in all (Haiku games 0.04 dollars per task, the
+Costs (the lab's model gateway): the fire task's program 1.27 dollars; the four new tasks' programs about 8 dollars in all (Haiku games 0.04 dollars per task, the
 rest Opus writing), including the extinguisher twice (before and after section 8). The oracle and the no-model
 agents cost CPU only (the oracle about 1 to 17 minutes per room, people the slowest).
 
@@ -335,7 +335,7 @@ route; it cannot end the fire. Programs see `source` and `regrows` in `obs["exti
 `run_tasks.py --ext-for-good` gives the first setting back; `scripts/more_tasks_ablations.sh` and
 `scripts/more_tasks_stronger.sh` pass it, so they still measure what section 6 reports.
 
-Rerun with `scripts/extinguisher_source.sh` (rooms 0-99: the no-model agents, the oracle, and Liane's method from new
+Rerun with `scripts/extinguisher_source.sh` (rooms 0-99: the no-model agents, the oracle, and the written-program method from new
 Haiku games). The first setting's results are kept, not deleted, in folders ending in `_forgood`
 (`results/tasks/all_tasks_rooms_0_forgood`, `all_tasks_rooms_50_forgood`, `oracle_forgood`,
 `compiled_more/extinguisher_forgood`).
@@ -375,7 +375,7 @@ Three changes, all on rooms 0-99, main settings, clock off (the extinguisher in 
 3. **Programs taught by the planner** (`compile.py --teacher planner`; `more_tasks_compiled.sh` with
    `TEACHER=planner`). The fair oracle played training rooms 100-109 and saved its games, with the score it
    expected per decision. Opus then wrote programs from those games instead of Haiku's, with the same 2 rounds,
-   validation rooms 110-119 and test rooms 0-99 as before. Cost: 14.92 dollars through Terry's gateway (fire 1.40,
+   validation rooms 110-119 and test rooms 0-99 as before. Cost: 14.92 dollars through the lab's model gateway (fire 1.40,
    alarm 2.57, glass 2.84, wind 1.78, flood 1.45, people 2.74, extinguisher 2.14). Some 429s were waited out, and there
    were no other errors. The best rounds were 2, 2, 2, 1, 2, 2 and 1 in that order.
 
@@ -440,9 +440,9 @@ user.
 
 ### Why
 
-At the Dec 1 meeting (Tom, Chinmayi, Liane) Liane proposed tasks that need both kinds of thinking: most of the time a
+At the Dec 1 meeting, tasks were proposed that need both kinds of thinking: most of the time a
 fast program is enough, but sometimes something new happens and only a slow reasoner handles it. The question is not
-fast against slow, but when it is worth spending time. Tom asked a related question: is it easier to learn *when*
+fast against slow, but when it is worth spending time. A related question was asked: is it easier to learn *when*
 to call a slow model (routing) than to learn *what* to do (planning)? These two tasks are made for that question.
 
 ### The tasks (`env.py` `COMPOSED`, `flood.py` `onset`; tests in `tasks/fire/tests/test_composed_tasks.py`)
@@ -489,15 +489,15 @@ Mean score, and the paired gap to the reflex in the same rooms (bootstrap 95%).
 
 ### Experiments planned (Dec 1)
 
-| # | experiment | what it answers | who |
-|---|---|---|---|
-| 1 | **Thinking time against score.** Opus plays with each decision charged a fixed time (0, 1.5, 5, 15, 30 s; it has to be played again, since a slower robot meets other states). The compiled program (about 0 s) and the fair oracle are drawn on the same plot | Tom's question: a smooth drop or a cliff, and where? From what time on does a program written beforehand beat Opus thinking live? | Liane |
-| 2 | **Compile the router.** From the same recorded games Opus writes two programs: (a) one that decides what to do, as now; (b) one that decides when to stop and ask the slow planner, and otherwise runs the fast program. Clock on. Compared with: the program alone, the planner alone, Opus deciding live when to think, a separate router model, and a simple rule ("think when something new happens"). The fair oracle's expected score per command (`expected`, `rule_expected` in its games) says where thinking would have paid | Tom: is routing easier to learn than planning? Liane: one model that decides for itself, or a separate router? | Liane |
-| 3 | **When a program breaks.** Programs from fire games play burst; programs from single-hazard games play combo; also rooms with more items or another layout | If the program breaks and the planner does not, that is the case for a router. The two composed tasks are this experiment's tasks | Liane (tasks with Chinmayi) |
-| 4 | **Close the search gap on fire and the extinguisher** (0.14 below the fair oracle). Show Opus only the decisions where the program chose differently from the planner, then write again (DAgger-like, in code). About 15 dollars | Is the gap a limit of the method, or of one look at the games? | Liane |
-| 5 | **A program that keeps learning.** Between episodes Opus gets the moments the program failed (new hazards included) and rewrites it; over time, does the system need the slow thinker less? | Liane's view of a model that manages other models and its own tools | Liane |
-| - | The benchmark as standalone code others can use (Kaan is interested); LLMs as anytime planners (a cascade of models with shared context) | | Chinmayi |
-| - | Liane's results (compiled programs, fair oracle) into the shared table, with the same column names | | Liane with Chinmayi |
+| # | experiment | what it answers |
+|---|---|---|
+| 1 | **Thinking time against score.** Opus plays with each decision charged a fixed time (0, 1.5, 5, 15, 30 s; it has to be played again, since a slower robot meets other states). The compiled program (about 0 s) and the fair oracle are drawn on the same plot | A smooth drop or a cliff, and where? From what time on does a program written beforehand beat Opus thinking live? |
+| 2 | **Compile the router.** From the same recorded games Opus writes two programs: (a) one that decides what to do, as now; (b) one that decides when to stop and ask the slow planner, and otherwise runs the fast program. Clock on. Compared with: the program alone, the planner alone, Opus deciding live when to think, a separate router model, and a simple rule ("think when something new happens"). The fair oracle's expected score per command (`expected`, `rule_expected` in its games) says where thinking would have paid | Is routing easier to learn than planning? One model that decides for itself, or a separate router? |
+| 3 | **When a program breaks.** Programs from fire games play burst; programs from single-hazard games play combo; also rooms with more items or another layout | If the program breaks and the planner does not, that is the case for a router. The two composed tasks are this experiment's tasks |
+| 4 | **Close the search gap on fire and the extinguisher** (0.14 below the fair oracle). Show Opus only the decisions where the program chose differently from the planner, then write again (DAgger-like, in code). About 15 dollars | Is the gap a limit of the method, or of one look at the games? |
+| 5 | **A program that keeps learning.** Between episodes Opus gets the moments the program failed (new hazards included) and rewrites it; over time, does the system need the slow thinker less? | A model that manages other models and its own tools |
+| - | The benchmark as standalone code others can use; LLMs as anytime planners (a cascade of models with shared context) | |
+| - | The compiled-program and fair-oracle results into the shared table, with the same column names | |
 
 Suggested order: 1 (small, cheap, a plot for the next meeting), then 3, then 2 (the main story), with 4 and 5 after.
 
@@ -550,7 +550,7 @@ Opus minus the program, paired (bootstrap 95%):
 | combo | −0.061 [−0.116, −0.006] | −0.115 [−0.169, −0.057] | −0.184 [−0.248, −0.121] |
 | burst | +0.053 [+0.028, +0.082] | −0.016 [−0.059, +0.022] | −0.176 [−0.243, −0.118] |
 
-The first launch capped each process at 12 dollars, which stopped 71 rooms at 0 and 0.5 s; on Liane's word the cap
+The first launch capped each process at 12 dollars, which stopped 71 rooms at 0 and 0.5 s; the cap
 was removed and those rooms played again (`scripts/thinking_time_fill.sh`). Combo and burst were first run on 20
 rooms; at 0 s the gap to the program could not be told from 0, so they were widened to 50 like the others.
 
@@ -588,7 +588,7 @@ which costs `T` ticks of standing still. Score, paired gap to the program alone,
   crosses fire, only before a `get` or `home`).
 - **The "oracle" router is not an upper bound once thinking costs time**: it asks where the planner's choice is
   better, not whether it is better by more than the ticks spent. At T=50 the compiled router beats it.
-- Tom's question, *is routing easier to learn than planning?* Here, from one writer call on 10 training rooms,
+- The question of Dec 1, *is routing easier to learn than planning?* Here, from one writer call on 10 training rooms,
   the router learned something useful (to think rarely) and safe; the planning program learned more (it is most of
   the score). With a planner that costs 1.5-5 s a call, the right amount of thinking in these tasks is almost none.
 
@@ -639,7 +639,7 @@ Cost about 450 dollars for sections 12 and 13 together: 346 for Opus playing liv
 clock), 47 for the language-model routers, 58 for the writer calls. Paired gaps are bootstrap 95%. All rows of
 section 12 that touch alarm, combo or burst are replaced by this section.
 
-### Two fixes, both found by Chinmayi's grid version, and one bug of ours
+### Two fixes, both found by the grid version, and one bug of ours
 
 - **A124, the door (`env.py` `_clear_of_door`).** The alarm's door waited only for the robot's centre to leave the
   doorway; a robot whose base still overlapped it was shut in or pushed. Now the door shuts only when no part of the
@@ -651,7 +651,7 @@ section 12 that touch alarm, combo or burst are replaced by this section.
   (`walk_fix.sh`, `walk_fix_jobs.py`). No program was rewritten.
 - **`run_tasks` (fixed Dec 2).** The fast-rule runs of burst built new FloodRules and dropped the burst onset, so the
   "burst" rule rows of section 12 were really the flood task. They now replace the task's own rules.
-- For Chinmayi: her grid version copied the old behaviour of both (door and walking), so it needs the same two fixes.
+- The grid version copied the old behaviour of both (door and walking), so it needs the same two fixes.
 
 ### The composed tasks again, rooms 0-99, gap to the reflex
 
@@ -693,7 +693,7 @@ Opus − program, paired: at 0 s fire +0.180, alarm +0.135, burst +0.052, lockdo
 - At its real speed Opus loses to the program by 0.27-0.46 on every task (lockdown −0.46 [−0.57, −0.34]), and dies in 40-50% of rooms (it stands
   in the fire while it thinks).
 - 12 rooms stopped on a gateway timeout (burst 0 s rooms 32-39, lockdown 1.5 s rooms 36-39) and were played again
-  (`thinking_time_fill.sh`, on Liane's word); the two burst model-router rooms (T50, rooms 3 and 22) likewise.
+  (`thinking_time_fill.sh`); the two burst model-router rooms (T50, rooms 3 and 22) likewise.
 
 ### Experiment 2, continued: language models as routers (`model_routers.sh`, `results/tasks/router/`, rooms 0-49)
 
@@ -797,7 +797,7 @@ Each task's program (trained with 8 items, one doorway in the middle), mean scor
 6. Next: repeat the writes (5 per condition) to separate a method from a lucky write; a task where the program is
    badly wrong and thinking is cheap, for the router.
 
-### Liane's rows in Chinmayi's "All eight at a glance" format (after both fixes)
+### The fair oracle, Opus and written-program rows in the "All eight at a glance" format (after both fixes)
 
 | step | fire | alarm | glass | wind | flood | people | extinguisher | combo | burst | lockdown |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -808,7 +808,7 @@ Each task's program (trained with 8 items, one doorway in the middle), mean scor
 | H held-out rooms 50-99 | 0.70 | 0.65 | 0.73 | 0.67 | 0.80 | 0.59 | 0.75 | 0.53 | 0.85 | 0.84 |
 
 The alarm column moves from section 12 (E2 +0.16 → +0.22) because of the door fix; people (+0.20 → +0.15) and flood
-because of the walking fix. Our F3 is 0 s and 0.5 s, not Chinmayi's 0.15 s.
+because of the walking fix. Our F3 is 0 s and 0.5 s, not 0.15 s as in the table this format is taken from.
 
 ### Repeat writes: five writer calls for each program and router (Dec 3, `repeat_writes.sh`)
 
@@ -854,10 +854,10 @@ writes 4-5). Writer cost 36 dollars.
   two of the five fire rewrites make the program clearly worse. Router writes stay within ±0.04 of the program at T15
   and all lose about 0.08 at T50 (on burst, writes 2-5 are different code that thinks once per room at the same
   decision, so they play identically).
-- So Tom's question has a two-part answer here: learning *what to do* has the higher mean and the higher risk;
+- So the question of Dec 1 has a two-part answer here: learning *what to do* has the higher mean and the higher risk;
   learning *when to think* is safe and small. With five writes and a check on held-out rooms, picking the best
   rewrite (+0.15 fire, +0.09 burst on new rooms) beats any router.
-## 11. Timed items: things that rise, hold and go off on clocks nobody can read exactly (`fastenough/tasks/fire/timed.py`; CR, Nov 30)
+## 11. Timed items: things that rise, hold and go off on clocks nobody can read exactly (`fastenough/tasks/fire/timed.py`; Nov 30)
 
 Task 3 of the list, "objects that spoil". Id `firelab/FireLab3D-timed-v0`, task name `timed`. There is no fire in this task.
 The design and its checklist are in `llm_notes/TIMED_ITEMS_SPEC.md`; the build is in `llm_notes/DESIGN.md`, chunks 12a to 12d.

@@ -10,9 +10,9 @@ Run:  python -m fastenough.design.bench_report --rooms 3                  (all d
           (the charged rows only, at 3 ticks a thought. The second review asks for 1, 2, 3, 4, 5, 6, 8 and 30
           ticks: one run for each value. Every charged row has " ticks" in its name and no other row has.)
 
-It plays at most 3 rooms. More is a sweep, and sweeps need CR's yes: only then add --allow-sweep.
+It plays at most 3 rooms. More is a sweep, and sweeps need the owner's yes: only then add --allow-sweep.
 Rooms 0 to 2 are for smoke trials only; which numbers to measure on is in bench_rooms.make_room's text.
-Rooms 150 to 199 are kept back: this file refuses them unless --allow-kept-back is passed, which needs CR's word.
+Rooms 150 to 199 are kept back: this file refuses them unless --allow-kept-back is passed, which needs the owner's word.
 
 For each player it prints the mean score over the rooms, how many flasks it caught while they wobbled of how many
 wobbled on the bench, the score in each room, and the real time the player took per question in milliseconds
@@ -22,7 +22,7 @@ The two search settings printed (bench_search.search_player lists what each word
   search A   4 futures drawn new at every search, searching at every question. Today's default, kept so that old
              numbers reproduce. The review found it the weakest setting it tried.
   search B   8 futures fixed per run, searching every 2 s while it stands.
-WHICH OF THE TWO IS "THE SEARCH" IS CR'S CHOICE AND IS NOT MADE. So every report prints both, and under the rows
+WHICH OF THE TWO IS "THE SEARCH" IS A CHOICE NOT YET MADE. So every report prints both, and under the rows
 both gaps of each: search minus the fair simple rule, and search minus the short rule (`gaps`). The 50-room run of
 Dec 8 printed both rows; its write-up then used search B, the higher one (the second review, "must fix" 1).
 
@@ -55,9 +55,9 @@ SEARCH_A = {"futures": 4, "fixed": False, "rethink": 1}
 SEARCH_B = {"futures": 8, "fixed": True, "rethink": 20}
 LEGEND = ("Search A = 4 futures drawn new at every search, searching at every question (today's default). "
           "Search B = 8 futures fixed per run, searching every 2 s while it stands. Seed of every search = the room number.\n"
-          "WHICH SEARCH IS \"THE SEARCH\" IS CR'S CHOICE AND IS NOT MADE: both are printed, and both gaps of each "
+          "WHICH SEARCH IS \"THE SEARCH\" IS A CHOICE NOT YET MADE: both are printed, and both gaps of each "
           "(to the fair simple rule and to the short rule) are under the rows.\n"
-          "THE simple rule is CR's choice and is not made: the fair simple rule (the reviewer's reading) and the short rule "
+          "THE simple rule is a choice not yet made: the fair simple rule (the reviewer's reading) and the short rule "
           "(the paper's best short rule) are both printed. The built simple rule is the old reflex, for information only.\n"
           "\"Knows it is slow\" = in its inner model every answer costs the thought's ticks, the robot standing. When it "
           "keeps going it also plans from where its old list will have put it, and its list opens with no \"go\" or short "
@@ -126,9 +126,9 @@ def tally(player) -> dict:
 
 def gaps(rows) -> list:
     """Lines with both gaps of both searches, in mean score over the rooms played. Which search is THE search is
-    CR's choice and is not made, so none is left out. A row that was not played (--only) is said to be missing."""
+    a choice not yet made, so none is left out. A row that was not played (--only) is said to be missing."""
     by_name = {name: (mean, scores) for name, mean, _, _, scores, _ in rows}
-    lines = ["Gaps in mean score. Which search is THE search is CR's choice and is not made, so both are given:"]
+    lines = ["Gaps in mean score. Which search is THE search is a choice not yet made, so both are given:"]
     for search in ("search A", "search B"):
         for rule in ("fair simple rule", "short rule"):
             if search in by_name and rule in by_name:
@@ -186,18 +186,18 @@ def main(argv=None) -> int:
                     "the second review asks for 1, 2, 3, 4, 5, 6, 8 and 30: one run for each value")
     ap.add_argument("--random-plays", type=int, default=20)
     ap.add_argument("--only", default="", help="play only the rows whose name holds this text")
-    ap.add_argument("--allow-sweep", action="store_true", help="more than 3 rooms. Only with CR's yes.")
-    ap.add_argument("--allow-kept-back", action="store_true", help="only after CR has said rooms 150 to 199 may be played")
+    ap.add_argument("--allow-sweep", action="store_true", help="more than 3 rooms. Only with the owner's yes.")
+    ap.add_argument("--allow-kept-back", action="store_true", help="only after the owner has said rooms 150 to 199 may be played")
     args = ap.parse_args(argv)
     if args.think < 0:
         ap.error("--think is a number of ticks, 0 or more")
     if args.rooms > MOST_ROOMS and not args.allow_sweep:
-        print(f"Refused: {args.rooms} rooms is a sweep. Sweeps need CR's yes (what, where, how long). "
-              f"With her yes, add --allow-sweep. Without it, at most {MOST_ROOMS} rooms.")
+        print(f"Refused: {args.rooms} rooms is a sweep. Sweeps need the owner's yes (what, where, how long). "
+              f"With that yes, add --allow-sweep. Without it, at most {MOST_ROOMS} rooms.")
         return 2
     rooms = range(args.first, args.first + args.rooms)
     if any(n in KEPT_BACK for n in rooms) and not args.allow_kept_back:
-        print("Refused: rooms 150 to 199 are kept back and must not be played until CR says so.")
+        print("Refused: rooms 150 to 199 are kept back and must not be played until the owner says so.")
         return 2
     print(switches(args.take_early, not args.no_auto_grab, args.pair_overlap))
     print(f"cut_walk {'on' if args.cut_walk else 'off'}. Rooms {rooms[0]} to {rooms[-1]}. A thought = {args.think} ticks.")
@@ -205,7 +205,7 @@ def main(argv=None) -> int:
     if any(n <= 2 for n in rooms):
         print("NOTE: rooms 0 to 2 have been seen with over 30 settings. They are for smoke trials only, never a result.")
     if any(n in KEPT_BACK for n in rooms):
-        print("WARNING: kept-back rooms 150 to 199 are being played (--allow-kept-back). That needs CR's word.")
+        print("WARNING: kept-back rooms 150 to 199 are being played (--allow-kept-back). That needs the owner's word.")
     began, counts = time.perf_counter(), {}
     rows = report(rooms, args.think, args.random_plays, args.only, counts, take_early=args.take_early,
                   cut_walk=args.cut_walk, auto_grab=not args.no_auto_grab, pair_overlap=args.pair_overlap)

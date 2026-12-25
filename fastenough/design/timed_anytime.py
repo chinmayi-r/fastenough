@@ -1,5 +1,5 @@
 """The timed task's planner as an anytime thinker: how good its answer is for how much search, apart from what the
-wait costs (Tom, Nov 23: thinking time against performance, and an ideal anytime planner to compare with).
+wait costs (Nov 23: thinking time against performance, and an ideal anytime planner to compare with).
 
 Grid version only: no simulator, no model, no cost. Two things are set apart for every decision:
   cap     the most states the planner's search may open. At the cap it stops and gives the best plan found so far.

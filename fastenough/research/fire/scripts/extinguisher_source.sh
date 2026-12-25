@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The extinguisher task after the Nov 26 change (TASKS.md section 8): the fire's source never goes out and floor put out
 # can burn again. Reruns on rooms 0-99 what the first setting was measured with: the agents that need no model, the
-# oracle, and Liane's method (Haiku plays rooms 100-109 again, through Terry's gateway; about 2 dollars).
+# oracle, and the written-program method (Haiku plays rooms 100-109 again, through the lab's model gateway; about 2 dollars).
 # The first setting's results are moved aside (folders ending in _forgood), not deleted.
 #   bash fastenough/research/fire/scripts/extinguisher_source.sh <python> > logs/extinguisher_source.log 2>&1
 set -uo pipefail

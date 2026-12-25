@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dec 2: everything stored for the alarm and combo tasks played again after the door fix (A124, found by Chinmayi:
+# Dec 2: everything stored for the alarm and combo tasks played again after the door fix (A124:
 # the door could shut on the back of a robot walking out and hold it; env.py _clear_of_door). Same rooms, same
 # agents, same programs (no program is rewritten): (1) the fast rules, rooms 0-99; (2) the oracle and the fair oracle,
 # rooms 0-99; (3) every stored program on rooms 0-99 (planner-taught, Haiku-taught, the transfers to combo, the

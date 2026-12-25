@@ -1,5 +1,5 @@
 """Tests for the side step of "people walking through the room" (people_aside.py): the room setting step_aside,
-CR's doc's "Reflex alone: it steps aside". Off by default; the task as built has nobody stepping aside. No
+the task doc's "Reflex alone: it steps aside". Off by default; the task as built has nobody stepping aside. No
 simulator, no model. Rooms 0 to 2 are seen rooms. The ticks below were counted by hand on the paper's example room
 and then checked against the code.
 

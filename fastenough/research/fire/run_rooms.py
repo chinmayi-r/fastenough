@@ -6,7 +6,7 @@ Agents: random, reflex (fastenough/tasks/fire/agents.py); always, commit, moving
 A run is a folder fastenough/research/fire/results/firelab_sim/<tag>/ holding
   rows_<first room>.csv   one row per room and agent: the scores, the ticks, the thinking in both costs;
   games/room_NNN_<agent>.jsonl   the game, decision by decision: what the agent saw, what it planned, how long
-                          it thought (measured and declared), every command and its result (CR, Nov 23).
+                          it thought (measured and declared), every command and its result (Nov 23).
 Each invocation appends to its own rows file, so rooms can run in parallel, one process per room (Della).
 
 Run:    venv_kinder\\Scripts\\python.exe -m fastenough.research.fire.run_rooms --tag run1_off --agents always --clock off --rooms 50

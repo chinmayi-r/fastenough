@@ -1,4 +1,4 @@
-"""Tests for fastenough.research.fire.compile and fastenough.tasks.fire.validate (Liane's method, offline; A99). No network.
+"""Tests for fastenough.research.fire.compile and fastenough.tasks.fire.validate (the written-program method, offline; A99). No network.
 
 The writing step is driven by a stand-in for the model; one 6-item room is built to play three rooms (about 20 s).
 Run: venv_kinder\\Scripts\\python.exe -m pytest -p no:cacheprovider -q fastenough/research/fire/tests/test_compile.py

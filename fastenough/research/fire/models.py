@@ -7,9 +7,9 @@ Two models stand behind it:
           (read Nov 23). claude-opus-5-5 cannot have thinking switched off, so the request leaves the thinking
           setting out and sets only output_config.effort; no temperature. The stop reason is checked BEFORE the
           answer is read: only "end_turn" is read as an answer. A refusal, a cut-off (max_tokens) or an API error
-          is recorded as no answer, and no second model is asked in its place (CR, Nov 23).
+          is recorded as no answer, and no second model is asked in its place (Nov 23).
 A key is given as a file path only; its first line is read, handed to the client, and never printed or stored.
-Or, with no key file, Terry's gateway (Nov 25): the key comes from the environment variable KT_ANTHROPIC_KEY, set
+Or, with no key file, the lab's model gateway (Nov 25): the key comes from the environment variable KT_ANTHROPIC_KEY, set
 only inside the command that runs the agent, and the address from KT_API_BASE. Through the gateway a 429 or a
 connection or certificate error stops the run (GatewayStop) instead of being retried, and FIRELAB_BUDGET_USD, if set,
 stops a process once its own spending passes that many dollars.
@@ -50,7 +50,7 @@ class GatewayStop(RuntimeError):
 
 def rate_retries() -> int:
     """How many times a 429 from the gateway is waited out before the run stops (FIRELAB_RATE_RETRIES, default 0:
-    stop at the first 429). Liane asked for this on Nov 25 2026; certificate and connection errors still stop at once."""
+    stop at the first 429). This was asked for on Nov 25 2026; certificate and connection errors still stop at once."""
     return int(os.environ.get("FIRELAB_RATE_RETRIES") or 0)
 
 
@@ -88,7 +88,7 @@ def anthropic_client(key_file=None):
     return anthropic.Anthropic(api_key=key, base_url=gateway_url(), max_retries=0), True
 
 
-# The posting trial (chunk 23): the model writes a pick at once and may then change it. CR's idea of Dec 1.
+# The posting trial (chunk 23): the model writes a pick at once and may then change it. An idea of Dec 1.
 # POSTING_REFUSED is the first wording, of Dec 8 07:50. It asked the model to reason in the open between picks, and
 # the service refused every call with it (stop reason "refusal", category "reasoning_extraction"). Kept for the
 # record; never send it. POSTING asks for picks only.

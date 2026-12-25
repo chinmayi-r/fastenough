@@ -128,7 +128,7 @@ def main(argv=None) -> int:
     ap.add_argument("--width", type=int, default=WIDTH)
     ap.add_argument("--out", metavar="FILE.csv")
     ap.add_argument("--compare", nargs=2, metavar=("BOARD.csv", "SIM.csv"), help="hold two row files to each other and stop")
-    ap.add_argument("--allow-kept-back", action="store_true", help="only after CR has said rooms 150 to 199 may be played")
+    ap.add_argument("--allow-kept-back", action="store_true", help="only after the owner has said rooms 150 to 199 may be played")
     args = ap.parse_args(argv)
     if args.compare:
         equal, differ = compare(read(args.compare[0]), read(args.compare[1]))
@@ -138,7 +138,7 @@ def main(argv=None) -> int:
         return 0 if not differ else 1
     numbers = range(args.first, args.first + args.rooms)
     if any(n in KEPT_BACK for n in numbers) and not args.allow_kept_back:
-        print("Refused: rooms 150 to 199 are kept back and must not be played until CR says so.")
+        print("Refused: rooms 150 to 199 are kept back and must not be played until the owner says so.")
         return 2
     how, skills = settings_of(args), None
     if args.simulator:

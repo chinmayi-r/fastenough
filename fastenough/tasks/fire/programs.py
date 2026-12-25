@@ -1,4 +1,4 @@
-"""Programs (chunk 7c): Liane's contract on this task. A port of the loader in scripts/compiled/api.py.
+"""Programs (chunk 7c): the written-program contract on this task. A port of the loader in scripts/compiled/api.py.
 
 A program is a Python file that defines
 

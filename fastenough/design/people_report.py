@@ -13,8 +13,8 @@ The players and their sentences are in people_cast.py.
 
 Which rooms (people_rooms.make_room): 0 to 2 have been seen and are for trials like this one. 100 to 149 are the
 measured rooms: this file refuses them unless --allow-sweep is passed. 150 to 199 are kept back: this file
-refuses them unless --allow-kept-back is passed, which needs CR's word. The laptop is for tests and trials of at
-most 3 rooms. More rooms is a sweep: this file refuses it unless --allow-sweep is passed, and a sweep needs CR's
+refuses them unless --allow-kept-back is passed, which needs the owner's word. The laptop is for tests and trials of at
+most 3 rooms. More rooms is a sweep: this file refuses it unless --allow-sweep is passed, and a sweep needs the owner's
 yes first (what, where, how long). The function `report` itself plays whatever rooms it is handed.
 No simulator and no AI model is used. One run takes well under a second for a rule, and 0.9 to 7.4 seconds for a
 player that searches at width 40 (the reviewer's 48 runs of Dec 8, 2026; this laptop varies by a factor of two).
@@ -37,7 +37,7 @@ from fastenough.design.people_thinking import PER, SEES
 MOST_ROOMS = 3
 MEASURED = range(100, 150)
 KEPT_BACK = range(150, 200)
-REMINDER = ("Reminder: more than 3 rooms is a sweep. A sweep needs CR's yes before it is started: "
+REMINDER = ("Reminder: more than 3 rooms is a sweep. A sweep needs the owner's yes before it is started: "
             "say what will run, where, and for how long.")
 COLUMNS = (["room", "layout", "player", "points", "points_before_cut", "value_home", "contacts", "total",
             "best_with_foresight", "end_tick", "commands", "seconds", "people", "bag", "run_ticks"] + list(RULES)
@@ -109,7 +109,7 @@ def main(argv=None) -> int:
                     help="a person steps in on the tick the robot steps out: a contact, or clear (the paper)")
     ap.add_argument("--first-mover", default="people", choices=("people", "robot"))
     ap.add_argument("--step-aside", action="store_true", help="the robot's body steps aside where it can "
-                    "(people_aside.py). Not in the simulator today; whether the task uses it is CR's choice")
+                    "(people_aside.py). Not in the simulator today; whether the task uses it is the owner's choice")
     ap.add_argument("--bag", type=int, default=3)
     ap.add_argument("--width", type=int, default=WIDTH, help="lines of play the search keeps after every command")
     ap.add_argument("--futures", type=int, default=FUTURES, help="guessed futures every search counts with")
@@ -121,10 +121,10 @@ def main(argv=None) -> int:
     ap.add_argument("--check", default="worth", choices=CHECKS, help="how a stored command is checked before it is "
                     "given: worth (kept if still worth more than standing), or count (the check before Dec 8, 2026)")
     ap.add_argument("--out", metavar="FILE.csv", help="write one row for each player and room to this file")
-    ap.add_argument("--allow-sweep", action="store_true", help="only after CR has said yes to the sweep; also "
+    ap.add_argument("--allow-sweep", action="store_true", help="only after the owner has said yes to the sweep; also "
                     "needed for the measured rooms, 100 to 149")
     ap.add_argument("--allow-kept-back", action="store_true",
-                    help="only after CR has said the kept-back rooms may be played")
+                    help="only after the owner has said the kept-back rooms may be played")
     args = ap.parse_args(argv)
     numbers = range(args.first_room, args.first_room + args.rooms)
     if args.rooms > MOST_ROOMS and not args.allow_sweep:
@@ -132,11 +132,11 @@ def main(argv=None) -> int:
         print(REMINDER)
         return 2
     if any(n in KEPT_BACK for n in numbers) and not args.allow_kept_back:
-        print("Refused: rooms 150 to 199 are kept back and must not be played until CR says so.")
+        print("Refused: rooms 150 to 199 are kept back and must not be played until the owner says so.")
         return 2
     if any(n in MEASURED for n in numbers) and not args.allow_sweep:
         print("Refused: rooms 100 to 149 are the measured rooms. They are played in the measured run only, which "
-              "is a sweep: it needs CR's yes and --allow-sweep. Rooms 0 to 2 are for trials.")
+              "is a sweep: it needs the owner's yes and --allow-sweep. Rooms 0 to 2 are for trials.")
         return 2
     if args.rooms > MOST_ROOMS:
         print(REMINDER)
@@ -156,7 +156,7 @@ def main(argv=None) -> int:
           f"command is checked by '{args.check}'.")
     if args.step_aside:
         print("Step aside: ON. The robot's body steps aside by itself where a side cell is free (people_aside.py). "
-              "Not the task as built; the simulator cannot do it today; whether the task uses it is CR's choice. "
+              "Not the task as built; the simulator cannot do it today; whether the task uses it is the owner's choice. "
               "The row nearest the doc's 'Reflex alone' is then the built simple rule: its body steps aside and "
               "it plans no way round anybody.")
     else:

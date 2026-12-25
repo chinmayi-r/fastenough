@@ -143,11 +143,11 @@ def make_room(room_number, layout=None, bag=3, called=4, follower_ticks=6, time_
     comes from random.Random(room_number), drawn in one fixed order, so a change of bag, called, follower_ticks,
     time_scale or a setting leaves the shelves, values, start cells and the order of the calls as they were.
 
-    WHICH NUMBERS ARE FOR WHAT. This numbering is the coordinator's choice of Dec 8, 2026, to be confirmed by CR:
+    WHICH NUMBERS ARE FOR WHAT. This numbering is the coordinator's choice of Dec 8, 2026, to be confirmed:
         0 to 2        seen during building, by the builder, the reviewer and the fixer, with every player. So was
                       the example room. Smoke trials only; never part of a result.
         100 to 149    the fifty measured rooms, ten of each maze. Not played by anyone before the measured run.
-        150 to 199    kept back. They must not be played until CR says so.
+        150 to 199    kept back. They must not be played until the owner says so.
     A room is a pure function of its number, so nothing in the code can stop a player from making it: the numbers
     above are a rule for the people and programs that run trials, not a lock.
 

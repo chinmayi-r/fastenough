@@ -14,7 +14,7 @@ ties fall (maze_ties.holds: not caught during it, and a way home that cannot fai
 follows a stored plan checks each command the same way before giving it (next_safe), and a player with no plan
 that holds starts the way home that cannot fail (fall_back). Under a fixed tie order `plan` is as it was.
 
-A known weakness under tie="random", for CR: only the first command is held to that. The rest of each plan is
+A known weakness under tie="random": only the first command is held to that. The rest of each plan is
 still built on one guess of the ties, and a new guess is made at every ask, so one plan can undo the last. In
 room 2 at follower speed 6 the search walked about for 13 seconds with two items in its bag and brought home 6 of
 13 (8 with the guard switched off; the simple rule 11). One seen room, the fixer's smoke trial: not a result.

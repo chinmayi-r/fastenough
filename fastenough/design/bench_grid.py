@@ -1,4 +1,4 @@
-"""The grid version of "an object about to fall off a counter" (CR's task doc, idea 6): the rules. No simulator.
+"""The grid version of "an object about to fall off a counter" (the task doc, idea 6): the rules. No simulator.
 
 Paper design: results/tasks_dec08/doc_ideas_A.md, section "Idea 6". A lab bench is the top wall (row 0). Flasks stand
 on it and each starts to wobble at a hidden tick, wobbles for `wobble` ticks and is then gone. The robot grabs a flask

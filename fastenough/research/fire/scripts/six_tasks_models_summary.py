@@ -1,8 +1,9 @@
-"""Jev and the first-option control on Liane's six tasks, beside her own rows. Reads files only; plays nothing.
+"""Jev and the first-option control on the six tasks alarm, glass, wind, flood, people and extinguisher, beside the
+rows already stored for those tasks. Reads files only; plays nothing.
 
-Per task, rooms 0 to 49: the reflex and the fair oracle from her rows, her two written programs, Jev before every
+Per task, rooms 0 to 49: the reflex and the fair oracle from the stored rows, the two written programs, Jev before every
 command and the control that always takes option A of the menu, with paired gaps and bootstrap 95 % intervals. For
-the alarm and the glass also her Opus rows against the control on the rooms Opus played.
+the alarm and the glass also the stored Opus rows against the control on the rooms Opus played.
 Run: python fastenough/research/fire/scripts/six_tasks_models_summary.py   (PYTHONPATH = repo root)
 """
 import csv
@@ -60,6 +61,6 @@ for task in TASKS:
     opus = {k: float(r["sim"]) for k, r in sim(f"tasks_opus_{task}").items()}
     if opus:
         rooms = sorted(opus)
-        print(f"   her Opus, rooms {rooms[0]} to {rooms[-1]}: {mean(opus)}; on those rooms: reflex {mean({k: reflex[k] for k in rooms})}, "
+        print(f"   the stored Opus rows, rooms {rooms[0]} to {rooms[-1]}: {mean(opus)}; on those rooms: reflex {mean({k: reflex[k] for k in rooms})}, "
               f"first option {mean({k: first[k] for k in rooms if k in first})}, Jev {mean({k: jev[k] for k in rooms if k in jev})}; "
               f"Opus - first option {gap(opus, first)}; Opus - Jev {gap(opus, jev)}")

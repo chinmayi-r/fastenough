@@ -145,7 +145,7 @@ def test_lockdown_hides_a_rare_alarm_until_it_sounds():
 
 
 def test_the_door_waits_for_the_whole_base():
-    """A124 (Chinmayi, Dec 1): the door shut on the back of a robot walking out and held it (room 36's reflex ended at
+    """A124 (Dec 1): the door shut on the back of a robot walking out and held it (room 36's reflex ended at
     0.27 with the hold, 0.83 without). The door now shuts only when no part of the base is in the doorway."""
     from fastenough.tasks.fire.agents import reflex
     env = FireLab3DEnv(level=2, task="alarm", realistic_bg=False)
@@ -165,7 +165,7 @@ def test_the_door_waits_for_the_whole_base():
 
 
 def test_a_slowed_step_takes_the_ticks_an_agent_is_told():
-    """A125 (Chinmayi, Dec 1): a step in water took 15 ticks while the agent was told 8, because the last 5 cm were
+    """A125 (Dec 1): a step in water took 15 ticks while the agent was told 8, because the last 5 cm were
     closed by halves. A dry step is 4 ticks and a wet one 8, as walk_ticks says."""
     env = FireLab3DEnv(level=2, task="flood", realistic_bg=False)
     skills = Skills(env)

@@ -14,7 +14,7 @@ What is not the simulator's: the robot is a point, so a move is refused only if 
 blocked cell (Skills never tries either), or if the alarm's door is shut and the base would touch it. That last rule
 is the simulator's, measured there on Dec 1 (A124): the base is 0.55 m deep. Until Dec 2 the door shut as soon as the
 base's centre had left the doorway's cells, so it shut on the back half of a robot walking out and held it for the
-rest of the episode. Liane's fix (a5bc393) makes the door wait for the whole base, so on this code the rule never
+rest of the episode. The fix in commit a5bc393 makes the door wait for the whole base, so on this code the rule never
 fires in play; it stays because it is what the simulator does to a base that touches the shut door.
 Room(trap=False) leaves it out.
 

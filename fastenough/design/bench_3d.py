@@ -7,7 +7,7 @@ unchanged (fastenough/tasks/bench/skills.py). Agents:
   built_simple  the old reflex (for information)      fair_simple   the paper's fair simple rule
   short_rule    the paper's best short rule           search_a      the planner, setting A (bench_report.SEARCH_A)
   search_b      the planner, setting B                foresight     the cheat planner (told the hidden moments)
-Which rule is THE reflex rule and which search THE planner is CR's choice and is not made (bench_report.py).
+Which rule is THE reflex rule and which search THE planner is a choice not yet made (bench_report.py).
 --charge N makes the player wait N ticks before every command (bench_thinking.charged, "stand"), one row per charge.
 
 Run:  python -m fastenough.design.bench_3d --agent short_rule --first 0 --rooms 50 --out FILE.csv [--simulator]
@@ -167,7 +167,7 @@ def main(argv=None) -> int:
         return 0
     rooms = range(args.first, args.first + args.rooms)
     if any(n in KEPT_BACK for n in rooms):
-        print("Refused: rooms 150 to 199 are kept back and must not be played until CR says so.")
+        print("Refused: rooms 150 to 199 are kept back and must not be played until the owner says so.")
         return 2
     if args.check:
         bad = check(rooms, args.agents, args.charge[0])

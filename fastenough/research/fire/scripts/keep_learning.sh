@@ -8,7 +8,7 @@
 #   how often the final program still needs the planner.
 # Experiment 4: fire -> fire and extinguisher -> extinguisher, 1 round (close the search gap).
 # Experiment 5: fire -> burst and glass -> combo, 3 rounds (a hazard the program never saw; does it need the planner less?).
-# Through Terry's gateway, about 1.2 dollars a round. KT_API_BASE must be exported; the key is never printed.
+# Through the lab's model gateway, about 1.2 dollars a round. KT_API_BASE must be exported; the key is never printed.
 #   bash fastenough/research/fire/scripts/keep_learning.sh <python> > logs/keep_learning.log 2>&1
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"; cd "$ROOT" || exit 1

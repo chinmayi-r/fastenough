@@ -4,7 +4,7 @@
 # (router.py). Routers: never, always, new (a simple rule), oracle (thinks exactly where it pays; an upper bound) and
 # compiled (Opus writes it from the critic's reviews of the program on training rooms 100-109, which keep_learning.sh
 # makes: keep_learning/fire_to_fire/review_round1 and fire_to_burst/review_round1). T = 15 and 50 ticks (1.5 and 5 s).
-# Rooms 0-49, one room per job. The writer goes through Terry's gateway (2 calls); KT_API_BASE must be exported.
+# Rooms 0-49, one room per job. The writer goes through the lab's model gateway (2 calls); KT_API_BASE must be exported.
 #   bash fastenough/research/fire/scripts/router.sh <python> > logs/router.log 2>&1
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"; cd "$ROOT" || exit 1

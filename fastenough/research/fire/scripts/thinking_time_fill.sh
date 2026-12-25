@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Experiment 1 (TASKS.md section 12): play again the rooms that thinking_time.sh left unplayed when a process reached
-# the old 12-dollar cap (Dec 2, on Liane's word: no cap). Reads lines "task seconds room" on stdin; one process per
+# the old 12-dollar cap (Dec 2: no cap). Reads lines "task seconds room" on stdin; one process per
 # room, writing rows_<room>.csv beside the others in results/firelab_sim/think_<task>_<s>s/.
 #   bash fastenough/research/fire/scripts/thinking_time_fill.sh <python> < missing.txt > logs/thinking_time_fill.log 2>&1
 set -uo pipefail

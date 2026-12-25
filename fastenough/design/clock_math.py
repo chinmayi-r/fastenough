@@ -75,7 +75,7 @@ if __name__ == "__main__":
     calibrate()
     W = 200
     study("proposed: 10 % stages, memory of one halving", W, 0.9, 0.55, math.log(2), math.log(2.8))
-    study("CR's rule: one draw per halving, no memory", W, 0.5, 0.55, 0.0, math.log(2.8))
+    study("the owner's rule: one draw per halving, no memory", W, 0.5, 0.55, 0.0, math.log(2.8))
     study("batch-like: 10 % stages, long memory", W, 0.9, 0.55, 8.0, math.log(2.8))
     # fresh noise every tick, for contrast: rate uniform in [0.8, 1.2] per tick
     rng = np.random.default_rng(1)

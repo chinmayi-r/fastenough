@@ -129,7 +129,7 @@ def make_room(room_number, clock="cart", layout=None, bag=3, follower_ticks=5, o
         0 to 2        seen during building, with every player. So was the example room. Smoke trials only; never
                       part of a result.
         100 to 149    the fifty measured rooms, ten of each maze. Not played by anyone before the measured run.
-        150 to 199    KEPT BACK. They must not be played until CR says so. cupboard_report.py refuses them.
+        150 to 199    KEPT BACK. They must not be played until the owner says so. cupboard_report.py refuses them.
     A room is a pure function of its number, so nothing here can stop a program from making it: the numbers are a
     rule for the people and programs that run trials, not a lock. A way to cheat that follows from this and that
     no code here can stop: the map and the list at tick 0 name the room number, and the number gives what the
