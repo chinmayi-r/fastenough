@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Thu Dec 24 2026, 20:20 (Eastern time).
+Last updated: Thu Dec 24 2026, 21:45 (Eastern time).
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Thu Dec 24 2026, 20:20 (Eastern time).
 
 ## Right now
 
+- **Dec 24 21:45: the checklist page has 16 new lines, a kind on every line, and rating bubbles; names are being taken out of the release branch.**
+  - CR's ask (Dec 24): "in the conditions, we need to define rigid and bit lax, just rate on a scale of 1 to 5 or smth", "anything above a 3", "can we modify the existing checklist to add the new ones, and also an extra bubble of an rating? can you make them easy for me to review too".
+  - The page (`what-next/task_checklist/index.html`, the public artifact) now holds the 16 lines P1 to P9, L1 to L4, B1 to B3 beside the 15 earlier ones. Each line is marked "must hold" or "rated 1 to 5"; a rated line passes at 4 or 5. Part 3a lists the new lines once, each with where it comes from and what a 5 and a 1 would be. Part 3b shows the picked task against all 31 lines. A press switches a line's kind or sets a rating; these are kept in her browser, and a button writes them out as text.
+  - All of this is a proposal (A149). The 15 earlier lines were not loosened: all are still "must hold". Only the hidden room is rated on the new lines.
+  - One thing the rating showed: on the built hidden room both simple rules are about 0.23 below the planner (0.301 and 0.278 against 0.532), which my Dec 24 review of task 15 did not say. That review leaned on the paper test with no cart.
+  - CR's ask (Dec 24): "In the github, dont name name's like lianes method" and "can we use the terminology we made up?". The table she read ("The agents that exist") is in the old README on `main`, which is untouched. On `release-prep`: a short "The players" part was added to the README with the fixed terms, and a helper is replacing person names in tracked files outside `llm_notes/` (comments and text only). Not committed until its changes are checked.
 - **Dec 24 20:10: a README for the release branch is drafted, and a task-by-task review has started.**
   - *README.* You said yes to a short README on the release branch with only lines that are true today. The draft is `G:\iw-thinking-fast\release-prep\README.md`. It is not committed and not on GitHub yet.
   - Every command in it was run on a clean copy of the GitHub version of the release branch, 3 rooms each, no model: all eleven fire-room tasks with random play and the reflex rule, the fire task with the planner, the example written program, the four other tasks on their grid versions, and the plot script. All ended without error.
