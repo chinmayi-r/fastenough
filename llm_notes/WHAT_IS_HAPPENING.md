@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Thu Dec 24 2026, 16:55 (Eastern time).
+Last updated: Thu Dec 24 2026, 20:10 (Eastern time).
 
 ## Words used here
 
@@ -14,6 +14,13 @@ Last updated: Thu Dec 24 2026, 16:55 (Eastern time).
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 24 20:10: a README for the release branch is drafted, and a task-by-task review has started.**
+  - *README.* You said yes to a short README on the release branch with only lines that are true today. The draft is `G:\iw-thinking-fast\release-prep\README.md`. It is not committed and not on GitHub yet.
+  - Every command in it was run on a clean copy of the GitHub version of the release branch, 3 rooms each, no model: all eleven fire-room tasks with random play and the reflex rule, the fire task with the planner, the example written program, the four other tasks on their grid versions, and the plot script. All ended without error.
+  - Found: on this Windows laptop the maze does not start in the 3D room (the command sat 36 minutes using no processor and was stopped). So the README shows the four other tasks on their grid versions, and says their stored 3D rows were made on Linux, on Della.
+  - Still running when this was written: the fire-room tests. The README is committed and pushed to `release-prep` after they end. The default branch `main` is not touched.
+  - *Task review.* You asked to go through all 15 tasks from the last one, against the checklist and what you and Liane discussed on Dec 21, and to put forward replacements. The numbered list of conditions is `G:\iw-thinking-fast\what-next\Task review - conditions (Dec 24).md`. Task 15 (hidden room) was gone over first, in the chat. Nothing was built and no experiment was run for it.
 
 - **Dec 24 16:55: what is due before the next meetings, and whether the code can be given to Tom as it is.** You asked: "look at most recent liane meeting. whats needs to be done by next time?" and "can i release the code i have now? as first iter of db, like is it organisee anough to do that?".
   - Next meetings, from your calendar: Sun Dec 27, 10:30 Eastern, you and Liane (invite not answered). Mon Dec 28, 12:00 Eastern, "30 min with Tom", set as in person in EQuad B426. Tue Dec 29, 11:00 Eastern, you, Liane and Tom.
