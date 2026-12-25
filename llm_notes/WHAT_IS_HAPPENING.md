@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Thu Dec 24 2026, 08:27 (Eastern time).
+Last updated: Thu Dec 24 2026, 21:57 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,7 +15,7 @@ Last updated: Thu Dec 24 2026, 08:27 (Eastern time).
 
 ## Right now
 
-- **Dec 24 08:27: one name for each player in every command, on the laptop only; the written program's distance from the best score is on the checklist page for ten tasks.**
+- **Dec 24 21:57: one name for each player in every command, on the laptop only; the written program's distance from the best score is on the checklist page for ten tasks.**
   - CR (Dec 24): "is oracle useful too? add to the list. and make the names ... cheat planner and planner. make these kinds of this consistant with terminology too".
   - Commit `c3acc66` on `release-prep`, **not pushed**: a new file `fastenough/names.py`; the runners of maze, people walking and hidden room take `cheat_planner` (was `cheat`); the falling object takes `planner_a`, `planner_b`, `cheat_planner` (were `search_a`, `search_b`, `foresight`); `run_tasks` (timed task) and `rooms_planners` take `planner` and `cheat_planner` (were `planner_shown`, `planner_known`). Earlier names typed on a command line are still accepted. The label was changed in 1950 stored rows of the four tasks and 14 stored files of the falling object were renamed; no number changed. The README lists the two oracles.
   - **No test was run: the laptop was on battery (48 percent).** Checked without playing a room: the code compiles, each runner lists the new names, no earlier name is left in the changed runners, tests or stored rows of the four tasks. Not pushed until the tests have run on mains (A150).
