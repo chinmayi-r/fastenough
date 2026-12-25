@@ -7,7 +7,7 @@ Run from the repo root with the project's Python (the simulator only on della-vi
     python -m fastenough.design.people_3d --compare board.csv sim.csv
 The players (--players, all by default): random (people_players.random_play(room number)), reflex (THE reflex rule,
 people_players.fair_simple), short (the paper's best short rule), planner (people_search.search_player under the
-room number as its seed, 4 guessed futures, width 40), cheat (the same told every pick length).
+room number as its seed, 4 guessed futures, width 40), cheat_planner (the same told every pick length).
 --wait N [N ...] (Dec 18): the planner MADE TO WAIT, one row per room per N beside the other players' rows: the robot
 stands N ticks (the command ("wait", N) through the grid rules, as the fire room's --charge does) before every plan,
 and this planner plans before every command: people_thinking.charged(Search, N, "stand", per="command", sees="start").
@@ -34,6 +34,7 @@ from fastenough.design.people_rooms import make_room
 from fastenough.design.people_search import FUTURES, STEPS, WIDTH, Search, search_player
 from fastenough.design.people_thinking import charged
 from fastenough.design.people_view import play, unfair_people
+from fastenough.names import player_name
 
 KEPT_BACK = range(100, 200)
 PLAYERS = {
@@ -41,7 +42,7 @@ PLAYERS = {
     "reflex": lambda room, number, width: fair_simple,
     "short": lambda room, number, width: short_rule,
     "planner": lambda room, number, width: search_player(number, width, FUTURES),
-    "cheat": lambda room, number, width: search_player(number, width, FUTURES, foresight=True, truth=unfair_people(room)),
+    "cheat_planner": lambda room, number, width: search_player(number, width, FUTURES, foresight=True, truth=unfair_people(room)),
 }
 
 
@@ -49,7 +50,7 @@ def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--first", type=int, default=0)
     ap.add_argument("--rooms", type=int, default=3)
-    ap.add_argument("--players", nargs="+", default=list(PLAYERS), choices=list(PLAYERS))
+    ap.add_argument("--players", nargs="+", type=player_name, default=list(PLAYERS), choices=list(PLAYERS))
     ap.add_argument("--simulator", action="store_true", help="play in the 3D room, not on the grid version")
     ap.add_argument("--people", type=int, default=6, help="how many people come in during a run (2, 4, 6 or 8; 0: nobody)")
     ap.add_argument("--roster-hidden", action="store_true", help="each person is shown only from the tick they come in")

@@ -7,7 +7,8 @@ Run from the repo root with the project's Python (the simulator only on della-vi
     python -m fastenough.design.maze_3d --compare board.csv sim.csv
 The players (--players, all by default): random (maze_players.random_play(room number)), reflex (THE reflex rule,
 maze_players.fair_simple), planner (the search program, maze_search.search_player at width 40, told no future),
-fast_cart (maze_fast_cart.fast_cart_rule) and cheat (the search program told the calls to come: maze_report.foresight).
+fast_cart (maze_fast_cart.fast_cart_rule) and cheat_planner (the search program told the calls to come:
+maze_report.foresight).
 A player sees the same observation in both worlds (fastenough/tasks/maze/skills.py gives maze_grid.observe key for
 key), so the same player gives the same commands, and the rows are held equal column by column by `compare`.
 Rooms 150 to 199 are kept back (maze_rooms.make_room) and refused without --allow-kept-back.
@@ -27,6 +28,7 @@ from fastenough.design.maze_players import fair_simple, random_play
 from fastenough.design.maze_report import foresight, searching
 from fastenough.design.maze_rooms import LAYOUTS, NAMES, make_room
 from fastenough.design.maze_search import STEPS, WIDTH
+from fastenough.names import player_name
 
 KEPT_BACK = range(150, 200)
 COLUMNS = ["task", "room", "layout", "player", "world", "score", "points", "total", "caught", "ticks", "commands", "wait",
@@ -40,7 +42,7 @@ PLAYERS = {
     "reflex": lambda room, number, width: fair_simple,
     "planner": lambda room, number, width: searching(width),
     "fast_cart": lambda room, number, width: fast_cart_rule,
-    "cheat": lambda room, number, width: foresight(room, width),
+    "cheat_planner": lambda room, number, width: foresight(room, width),
 }
 
 
@@ -116,7 +118,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--first", type=int, default=0)
     ap.add_argument("--rooms", type=int, default=3)
-    ap.add_argument("--players", nargs="+", default=list(PLAYERS), choices=list(PLAYERS))
+    ap.add_argument("--players", nargs="+", type=player_name, default=list(PLAYERS), choices=list(PLAYERS))
     ap.add_argument("--simulator", action="store_true", help="play in the 3D room, not on the grid version")
     ap.add_argument("--follower-ticks", type=int, default=6, help="the cart's ticks for one square (5 in the stored result with the largest lead)")
     ap.add_argument("--tie", default="random")

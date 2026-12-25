@@ -5,13 +5,13 @@ The players are the grid version's (bench_players.py, bench_search.py, bench_thi
 unchanged (fastenough/tasks/bench/skills.py). Agents:
   random        random play, one play a room (stream "bench random <room> play <i>"; --random-plays for more, averaged)
   built_simple  the old reflex (for information)      fair_simple   the paper's fair simple rule
-  short_rule    the paper's best short rule           search_a      the planner, setting A (bench_report.SEARCH_A)
-  search_b      the planner, setting B                foresight     the cheat planner (told the hidden moments)
+  short_rule    the paper's best short rule           planner_a     the planner, setting A (bench_report.SEARCH_A)
+  planner_b     the planner, setting B                cheat_planner the cheat planner (told the hidden moments)
 Which rule is THE reflex rule and which search THE planner is a choice not yet made (bench_report.py).
 --charge N makes the player wait N ticks before every command (bench_thinking.charged, "stand"), one row per charge.
 
 Run:  python -m fastenough.design.bench_3d --agent short_rule --first 0 --rooms 50 --out FILE.csv [--simulator]
-      python -m fastenough.design.bench_3d --check --agents random short_rule search_a --first 0 --rooms 3
+      python -m fastenough.design.bench_3d --check --agents random short_rule planner_a --first 0 --rooms 3
       python -m fastenough.design.bench_3d --compare GRID.csv SIM.csv       (rows already written, room by room)
       python -m fastenough.design.bench_3d --lead PLANNER.csv REFLEX.csv    (mean lead, paired 95 % interval)
 Rows: task,room,agent,charge,world,score,ticks,caught,tipped,commands,log,think_mean,think_max,seconds,sim_seconds,
@@ -35,8 +35,9 @@ from fastenough.design.bench_players import built_simple, fair_simple, random_pl
 from fastenough.design.bench_report import SEARCH_A, SEARCH_B, Clocked
 from fastenough.design.bench_search import search_player
 from fastenough.design.bench_thinking import charged
+from fastenough.names import player_name
 
-AGENTS = ("random", "built_simple", "fair_simple", "short_rule", "search_a", "search_b", "foresight")
+AGENTS = ("random", "built_simple", "fair_simple", "short_rule", "planner_a", "planner_b", "cheat_planner")
 COLUMNS = ["task", "room", "agent", "charge", "world", "score", "ticks", "caught", "tipped", "commands", "log", "think_mean",
            "think_max", "seconds", "sim_seconds", "steps_max", "steps_total"]
 KEPT_BACK = range(150, 200)
@@ -46,11 +47,11 @@ def players(agent: str, room: int, random_plays: int = 1) -> tuple:
     """([a new player for each play of the room], unfair). Every search player is made new for every game."""
     if agent == "random":
         return [random_play(f"{room} play {i}") for i in range(random_plays)], False
-    if agent == "search_a":
+    if agent == "planner_a":
         return [search_player(seed=room, **SEARCH_A)], False
-    if agent == "search_b":
+    if agent == "planner_b":
         return [search_player(seed=room, **SEARCH_B)], False
-    if agent == "foresight":
+    if agent == "cheat_planner":
         return [search_player(seed=room, foresight=True)], True
     return [{"built_simple": built_simple, "fair_simple": fair_simple, "short_rule": short_rule}[agent]], False
 
@@ -146,8 +147,8 @@ def lead(planner_file, reflex_file, charge: int = 0) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--agent", default="short_rule", choices=AGENTS)
-    ap.add_argument("--agents", nargs="+", default=["random", "short_rule", "search_a"], choices=AGENTS, help="for --check")
+    ap.add_argument("--agent", type=player_name, default="short_rule", choices=AGENTS)
+    ap.add_argument("--agents", nargs="+", type=player_name, default=["random", "short_rule", "planner_a"], choices=AGENTS, help="for --check")
     ap.add_argument("--charge", type=int, nargs="+", default=[0], help="ticks the player waits before every command; several: one row each")
     ap.add_argument("--first", type=int, default=0)
     ap.add_argument("--rooms", type=int, default=50)

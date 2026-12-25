@@ -88,9 +88,9 @@ def test_the_search_step_counter_changes_no_decision_and_counts_the_same_twice()
 
     how = maze_3d.settings_of(_defaults())
     stored = [row for row in maze_3d.read(Path(maze_3d.__file__).parent / "results/maze_3d/maze_cart6_board_rooms_0.csv")
-              if int(row["room"]) < 3 and row["player"] in ("planner", "cheat")]
-    first = [maze_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat")]
-    second = [maze_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat")]
+              if int(row["room"]) < 3 and row["player"] in ("planner", "cheat_planner")]
+    first = [maze_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat_planner")]
+    second = [maze_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat_planner")]
     equal, differ = maze_3d.compare(stored, first)
     assert not differ and equal == 6, differ
     for a, b in zip(first, second):

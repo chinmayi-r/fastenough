@@ -21,7 +21,8 @@ Timed task: five rules that wait by a rising item until it has risen, then pick 
   reflex_ready  the item worth most at its best      reflex_near  the nearest item      reflex_soon  the item that ends soonest
   reflex_rate   the most value per tick left         reflex_errands  anything that is not rising first, then as reflex_soon
   "Ends" and "ticks left" are read off what an agent is shown, never off the clock itself. The plain reflex picks on arrival.
-  planner_shown, planner_shown_bag1, planner_known: the board's planners, one command at a time (timed_planners.py)
+  planner, planner_bag1, cheat_planner: the timed task's planners, one command at a time (timed_planners.py; there they
+  are planner_shown, planner_shown_bag1, planner_known). The other fire-room tasks' planner is played by rooms_planners.py.
 
 Run:    python -m fastenough.research.fire.run_tasks --task alarm --agents random reflex reflex_alarm --first 0 --rooms 50 --out fastenough/research/fire/results/tasks/alarm_000.csv
 """
@@ -35,6 +36,7 @@ import time
 from pathlib import Path
 
 import fastenough.tasks.fire  # noqa: F401
+from fastenough.names import player_name
 from fastenough.tasks.fire.agents import random_agent, reflex, reflex_choice
 from fastenough.tasks.fire.alarm import AlarmRules
 from fastenough.tasks.fire.env import TASKS, FireLab3DEnv, level_config
@@ -51,8 +53,10 @@ from fastenough.tasks.fire.wind import VECTORS, WindRules
 AGENTS = ("random", "reflex", "reflex_alarm", "reflex_step", "reflex_sweep", "reflex_wind", "reflex_wet",
           "reflex_items_first", "reflex_spray", "reflex_guard", "reflex_ratio", "reflex_batch",
           "reflex_ready", "reflex_near", "reflex_soon", "reflex_rate", "reflex_errands",
-          "planner_shown", "planner_shown_bag1", "planner_known",
+          "planner", "planner_bag1", "cheat_planner",
           "planner_moving_5", "planner_moving_20", "planner_moving_cut_5", "planner_moving_cut_20")
+# The names timed_planners.py has for the three planners a command names planner, planner_bag1 and cheat_planner.
+TIMED_PLANNERS = {"planner": "planner_shown", "planner_bag1": "planner_shown_bag1", "cheat_planner": "planner_known"}
 COLUMNS = ["setting", "task", "room", "agent", "score", "ticks", "health", "died", "commands", "deadline", "door_shut",
            "trapped", "glass_steps", "glass_swept", "wind_turn", "embers", "wet_cells", "people_saved", "people_value", "sprays",
            "put_out", "swapped", "unfit", "plain_share", "timed_saved", "timed_value", "think_mean", "think_max", "seconds"]
@@ -325,9 +329,9 @@ def run_agent(skills: Skills, agent: str, room: int = 0) -> list:
         return run_agent(Batching(skills), agent[: -len("+batch")], room)
     if agent == "random":
         return random_agent(skills, 10_000 + room)
-    if agent.startswith("planner_"):  # timed task only
+    if agent in TIMED_PLANNERS or agent.startswith("planner_"):  # timed task only
         from fastenough.research.fire.timed_planners import run  # pylint: disable=import-outside-toplevel
-        return run(skills, agent)
+        return run(skills, TIMED_PLANNERS.get(agent, agent))
     if agent == "reflex":
         log = reflex(skills)
     elif agent == "reflex_alarm":
@@ -411,7 +415,7 @@ def play(env, skills: Skills, task: str, room: int, agent: str) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--task", default="fire", choices=TASKS)
-    ap.add_argument("--agents", nargs="+", default=list(AGENTS), choices=AGENTS + tuple(a + "+batch" for a in AGENTS[1:]))
+    ap.add_argument("--agents", nargs="+", type=player_name, default=list(AGENTS), choices=AGENTS + tuple(a + "+batch" for a in AGENTS[1:]))
     ap.add_argument("--first", type=int, default=0)
     ap.add_argument("--rooms", type=int, default=50)
     ap.add_argument("--items", type=int, default=8)

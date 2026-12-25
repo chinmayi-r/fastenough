@@ -93,9 +93,9 @@ def test_the_search_step_counter_changes_no_decision_and_counts_the_same_twice()
 
     how = cupboard_3d.settings_of(cupboard_3d.parser().parse_args([]))
     stored = [row for row in cupboard_3d.read(Path(cupboard_3d.__file__).parent / "results/maze_3d/cupboard_board_rooms_0.csv")
-              if int(row["room"]) < 3 and row["player"] in ("planner", "cheat")]
-    first = [cupboard_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat")]
-    second = [cupboard_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat")]
+              if int(row["room"]) < 3 and row["player"] in ("planner", "cheat_planner")]
+    first = [cupboard_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat_planner")]
+    second = [cupboard_3d.one_run(n, name, how) for n in range(3) for name in ("planner", "cheat_planner")]
     equal, differ = cupboard_3d.compare(stored, first)
     assert not differ and equal == 6, differ
     for a, b in zip(first, second):

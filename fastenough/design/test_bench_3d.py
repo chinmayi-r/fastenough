@@ -89,7 +89,7 @@ def test_compare_and_lead_read_rows_back(tmp_path):
 
 def test_the_step_counter_changes_no_decision_and_counts_the_same_twice():
     stored = Path(__file__).parent / "results" / "bench_3d"
-    for agent in ("search_a", "search_b", "foresight"):
+    for agent in ("planner_a", "planner_b", "cheat_planner"):
         kept = rows_of(stored / f"{agent}_grid_rooms_0.csv")
         for room in range(3):
             first, second = one(None, room, agent), one(None, room, agent)

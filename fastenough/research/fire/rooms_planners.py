@@ -7,15 +7,15 @@ decision the room is written as tables, the
 best plan on them is found, and its first command is done. Then it is all done again, as the fire planner was played
 (fastenough.tasks.fire.planner) and the timed one (timed_planners.py).
 
-  planner_shown   the tables are a forecast from what an agent is shown
-  planner_known   the reference: the tables are the room's own future
+  planner         the tables are a forecast from what an agent is shown
+  cheat_planner   the reference: the tables are the room's own future
   --charge N      every decision costs N ticks, and the robot stands while it thinks. The planner knows the cost: it
                   plans from the state the robot will be in when the thought ends (gate.thinker).
 
 By default the room is the grid version (fastenough.design.rooms_grid.Room). --simulator plays the same in kinder.
 Log rows: (command, None, tick, result, seconds thought, search steps).
 
-Run: python -m fastenough.research.fire.rooms_planners --task alarm --agent planner_shown --rooms 50 --out alarm_shown.csv
+Run: python -m fastenough.research.fire.rooms_planners --task alarm --agent planner --rooms 50 --out alarm_planner.csv
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ import time
 from pathlib import Path
 
 from fastenough.design import rooms_planner as rp
+from fastenough.names import player_name
 from fastenough.design.rooms_grid import Room
 from fastenough.tasks.fire.interface import Session
 from fastenough.tasks.fire.skills import Skills
@@ -37,7 +38,7 @@ COLUMNS = ["task", "room", "agent", "charge", "world", "score", "ticks", "health
 
 def run(skills: Skills, tables: tuple | None = None, charge: int = 0, caution: float = 1.0, alarm: str = "middle",
         limit: int = 200_000) -> list:
-    """Play from now until the planner has nothing left to do. tables: the room's own future (planner_known)."""
+    """Play from now until the planner has nothing left to do. tables: the room's own future (cheat_planner)."""
     session, log = Session(skills), []
     while not skills.over:
         began = time.perf_counter()
@@ -86,7 +87,7 @@ def play(env, skills: Skills, task: str, room: int, agent: str, charge: int = 0,
     env.reset(seed=room)
     skills.start()
     tables = None
-    if agent == "planner_known":
+    if agent in ("cheat_planner", "planner_known"):
         spare.reset(seed=room)
         tables = rp.true_tables(spare)
     began = time.perf_counter()
@@ -102,7 +103,7 @@ def play(env, skills: Skills, task: str, room: int, agent: str, charge: int = 0,
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--task", default="fire", choices=TASKS)
-    ap.add_argument("--agent", default="planner_shown", choices=["planner_shown", "planner_known"])
+    ap.add_argument("--agent", type=player_name, default="planner", choices=["planner", "cheat_planner"])
     ap.add_argument("--charge", type=int, nargs="+", default=[0], help="ticks every decision costs; several: one run each")
     ap.add_argument("--first", type=int, default=0)
     ap.add_argument("--rooms", type=int, default=50)

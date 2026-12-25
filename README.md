@@ -37,13 +37,14 @@ The rules of each task are written in its file. `combo`, `burst` and `lockdown` 
 
 ## The players
 
-Five players come with the tasks. The name used in the commands is in brackets.
+Each player has one name, the same in every command ([names.py](fastenough/names.py)).
 
 - **Random play** (`random`): picks among the allowed commands at random.
 - **The reflex rule** (`reflex`): a fixed rule with no search. On the fire-room tasks: the most valuable item first, to the safe strip after every pick, never into fire.
-- **The planner** (`planner`; `search_a` on the falling object): a search over the orders in which the commands can be given. It is told nothing about the future of the room.
-- **The cheat planner** (`cheat` on maze, people walking and hidden room; `foresight` on the falling object): the same search, told the future of the room. Its score shows what a room allows.
+- **The planner** (`planner`): a search over the orders in which the commands can be given. It is told nothing about the future of the room. The falling object has two settings of it, `planner_a` and `planner_b`.
+- **The cheat planner** (`cheat_planner`): the same search, told the future of the room. Its score shows what a room allows.
 - **A written program** (`--program file.py` on the fire task): a Python file that plays with no model call.
+- **The cheat oracle and the fair oracle** ([oracle.py](fastenough/research/fire/oracle.py), fire-room tasks): players that need no planner written for the task. At every decision they try each command on the menu by playing the room forward in the simulator and letting a fast rule finish (the reflex rule, or the task's own fast rule), and they take the command with the best final score. The cheat oracle plays forward the room's real future. The fair oracle redraws everything not yet known, K times, and takes the best mean score. In stored rows they are `oracle` and `fair_oracle_K`.
 
 ## Where things are
 

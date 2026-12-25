@@ -7,7 +7,7 @@ Run from the repo root with the project's Python (the simulator only on della-vi
     python -m fastenough.design.cupboard_3d --compare board.csv sim.csv
 The players (--players, all by default): random (cupboard_players.random_play(room number)), reflex (THE reflex rule,
 cupboard_players.fair_simple), short (the paper's best short rule), planner (cupboard_search.search_player, told
-nothing), cheat (the same told what every cupboard holds).
+nothing), cheat_planner (the same told what every cupboard holds).
 --wait N [N ...] (Dec 18): the planner MADE TO WAIT, one row per room per N beside the other players' rows: the robot
 stands N ticks (the command ("wait", N) through the grid rules, as the fire room's --charge does) before every plan,
 cupboard_thinking.charged(plan, N, "stand", per="plan"): a plan is made at the start, after every opening, and when the
@@ -32,6 +32,7 @@ from fastenough.design.cupboard_search import FILLINGS, STEPS, WIDTH, plan, sear
 from fastenough.design.cupboard_thinking import charged
 from fastenough.design.maze_3d import COLUMNS, compare, read
 from fastenough.design.maze_rooms import NAMES
+from fastenough.names import player_name
 
 KEPT_BACK = range(100, 200)
 PLAYERS = {
@@ -39,7 +40,7 @@ PLAYERS = {
     "reflex": lambda room, number, width: fair_simple,
     "short": lambda room, number, width: short_rule,
     "planner": lambda room, number, width: search_player(width, FILLINGS),
-    "cheat": lambda room, number, width: search_player(width, FILLINGS, unfair_truth(room)),
+    "cheat_planner": lambda room, number, width: search_player(width, FILLINGS, unfair_truth(room)),
 }
 
 
@@ -47,7 +48,7 @@ def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--first", type=int, default=0)
     ap.add_argument("--rooms", type=int, default=3)
-    ap.add_argument("--players", nargs="+", default=list(PLAYERS), choices=list(PLAYERS))
+    ap.add_argument("--players", nargs="+", type=player_name, default=list(PLAYERS), choices=list(PLAYERS))
     ap.add_argument("--simulator", action="store_true", help="play in the 3D room, not on the grid version")
     ap.add_argument("--clock", default="cart", choices=("cart", "short_run"))
     ap.add_argument("--follower-ticks", type=int, default=5, help="the cart's ticks for one square (this task's default is 5)")
