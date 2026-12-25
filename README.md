@@ -35,9 +35,19 @@ Four tasks have their own floor. Score = value brought to the safe strip / value
 
 The rules of each task are written in its file. `combo`, `burst` and `lockdown` are put together in `env.py`.
 
+## The players
+
+Five players come with the tasks. The name used in the commands is in brackets.
+
+- **Random play** (`random`): picks among the allowed commands at random.
+- **The reflex rule** (`reflex`): a fixed rule with no search. On the fire-room tasks: the most valuable item first, to the safe strip after every pick, never into fire.
+- **The planner** (`planner`; `search_a` on the falling object): a search over the orders in which the commands can be given. It is told nothing about the future of the room.
+- **The cheat planner** (`cheat` on maze, people walking and hidden room; `foresight` on the falling object): the same search, told the future of the room. Its score shows what a room allows.
+- **A written program** (`--program file.py` on the fire task): a Python file that plays with no model call.
+
 ## Where things are
 
-- [fastenough/tasks/fire/](fastenough/tasks/fire/): the eleven fire-room tasks. One file per added rule (`alarm.py`, `glass.py`, `wind.py`, `flood.py`, `people.py`, `extinguisher.py`, `timed.py`) and the room in `env.py`. Random play and the reflex rule are in `agents.py`, the planner in `planner.py` and `thinkers.py`, and `programs.py` plays a written program.
+- [fastenough/tasks/fire/](fastenough/tasks/fire/): the eleven fire-room tasks. One file per added rule (`alarm.py`, `glass.py`, `wind.py`, `flood.py`, `people.py`, `extinguisher.py`, `timed.py`) and the room in `env.py`. Random play and the reflex rule are in `agents.py`. The planner's search is in `planner.py`, and `thinkers.py` holds the loop that asks the planner before every command. `programs.py` plays a written program.
 - [fastenough/tasks/maze/](fastenough/tasks/maze/): maze, people walking (`people.py`) and hidden room (`cupboard.py`) in the simulator.
 - [fastenough/tasks/bench/](fastenough/tasks/bench/): falling object in the simulator.
 - [fastenough/design/](fastenough/design/): grid versions of the tasks (the same rules, played without the simulator), the players and commands of the four tasks with their own floor, and the tools used to choose task settings. [fastenough/design/results/](fastenough/design/results/) holds their stored rows.
