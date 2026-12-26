@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 10:14 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 10:41 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,13 @@ Last updated: Sat Dec 26 2026, 10:14 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 10:41: a deck "Task slides" is started: for each task, the equivalents of slides 3 and 4 of the Nov 23 deck.**
+  - CR: "this is the slides we presented nov 23 for the fire task. lest recreate this for each task (the parts about the first task). lets start making slides. for each task. can you do the equi of slide numeber 3 and 4? for task 15?"
+  - Slide 3 of that deck is "The fire task" (one room from above, a colour key, seven rules). Slide 4 is "The same room in the simulator" (one 3D picture and a caption).
+  - Made for task 15, the hidden room: "The hidden room task" (floor plan of room 0 drawn from the room maker, key, seven rules read from `cupboard_grid.py` and `cupboard_rooms.py`) and "The same room in the simulator" (caption from `tasks/maze/cupboard.py`; the picture is an orange placeholder, because this task's 3D room does not start on the Windows laptop and no picture of it exists here).
+  - Files: `G:\iw-thinking-fast\results\slides_tasks` (`make_pictures.py`, `hidden_room.png`, `make_preview.py`, `project/`). Slides Artifact, private: https://claude.ai/artifact/5d7shimGSTSjbHxKHvUyFM
+  - Nothing was played and no model was called. She also said, about playing the two players on the example room: "why are we playing? im just asking for details right now". So no runs for this.
+  - Open: the 3D picture needs the cluster and a way to bring one picture file back, which needs her words.
 - **Dec 26 10:14: CR answered what "the simple obvious program" is.**
   - The collaborator's Dec 21 Slack sentence was "for each one, how far is the simple obvious program from the best possible score?"
   - CR, Dec 26: "she was talking about the plan or code an llm comes up with to solve each task. id pointed out that the llm often didnt try very hard just made simple programs as responses".
