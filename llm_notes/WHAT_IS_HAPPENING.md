@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 12:29 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 12:39 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Sat Dec 26 2026, 12:29 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 12:39: the larger floor is worked out on paper. Note: `G:\iw-thinking-fast\what-next\Larger floor - on paper (Dec 26).md`.**
+  - CR chose "The larger floor" and said: "keep to the smaller robot footprint while increasing so it means smoething? mayeb jus shrink the robot lol. maybe we can make up simplified versions later for real life." So squares stay 0.2 m and only the centre square counts.
+  - Measured on mains with `results/slides_tasks/make_floor_plan_idea.py` (the room built once; no task, no player): today's floor has 203 free squares of 240; her play space A has 461 (18.4 square metres); the buffer C is 11 squares wide and the only way to her safe space (50 squares). The walk from a play square to the safe space is 8.9 s on average and 16.8 s at most, against 2.4 s and 4.4 s for the fire task today.
+  - Found: the simulator checks the robot only against the furniture (`prpl3d.py` line 230), so walls and stairs do not stop it. The robot library has no size option.
+  - Not done and not asked: any task on the new floor. The collaborator's words of Dec 21 still stand: no new experiments this week.
 - **Dec 26 12:29: CR's two open design thoughts, put to her on paper only: a larger floor, and what replaces task 15.**
   - Her floor idea, her words: "in B box then boxes with centre y: 2.5 to 3.5; x: -3.5 to -1.5 can be safe space, C is like a buffer zone, and A is the whole of the play space? or maybe A with a slightly bigger buffer like 1/4 of a metre more?" (A, B, C are the areas on `results/slides_tasks/room_from_above_marked.png`.)
   - Her point about the box: the real robot's box is kept, yet the four own-floor tasks count only the square under the base's centre and have aisles the base does not fit. I agreed: the box does not make those tasks runnable on the real robot. The 11 fire-room tasks were not re-read for this today.
