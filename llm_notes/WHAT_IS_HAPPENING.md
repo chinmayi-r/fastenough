@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 14:08 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 14:15 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Sat Dec 26 2026, 14:08 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 14:15: CR asked for the problems of a fire task that counts the whole robot, with fixes; worked out on paper.**
+  - Her words: "this line is useless. makes the walls just almost useelss ... i meant make it last only till the first wall" and "list the probs and how to solve them. but inceasing boudry? more objects? increase aboudry adn faster fire and more objects?"
+  - Arithmetic with no player (`results/slides_tasks/fire_body_arithmetic.py`, the fire of rooms 0 to 49 as the rule check makes it): with the whole body counted, the share of play squares with a fire-free way home is 12 points lower at seconds 10 to 25 (82, 68, 56, 46% against 70, 56, 45, 34%), and the doorway closes at median second 17 instead of 24. On empty floors, half burns in 31 s today; a floor of 24 by 18 needs speed 0.02 to give 30 s.
+  - The list of seven problems with fixes is in `what-next/Larger floor - on paper (Dec 26).md`. The safe line is redrawn to end at the wall.
+  - I counted this as paper arithmetic, not an experiment: no player played and no score was produced. Nothing in the fire task was changed.
+  - Also answered: in HAZARD objects are physics bodies (non-kinematic, with gravity; the flood pushes them with forces), and a grasp can fail (`fireagent_controller.py` lines 243 and 429 to 434).
 - **Dec 26 14:08: the task review now goes from task 1 to task 15; the fire task has its note in the vault.**
   - CR: "ig fire already done cant do any thing. its file well go from task 1 to 15 rather than the other way around. i thing a lot of the later ones are wirdly constructed, not rly 3d, ect. fine extract the nov 23 slides. can you draw the 3d render in a more useful way? and make the slide 2 grid a real eg too."
   - Made: `PRPL Research\Tasks\Task 1 - fire.md` in the vault, 11 slides. The first two have new pictures of a real room (room 0, 15 seconds in, robot standing still): a grid drawing and a 3D picture with tiles on the burning and safe squares and a label on each item (`results/slides_tasks/make_fire_example.py`; one room built, no player, no model). The other nine are the Nov 23 slides word for word with their three charts. Left out: the cover, "What I planned for this week" and "Next week". All 11 fit, checked in the plugin's own preview.
