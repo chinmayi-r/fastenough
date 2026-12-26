@@ -1,4 +1,4 @@
-"""The grid version of the timed task (PLAN.md section 13, llm_notes/SLIDES_PLAN_TIMED.md): rooms as boards, no simulator.
+"""The grid version of the timed task: rooms as boards, no simulator.
 
 The fire task's rules were chosen on its rule check (gate.py, gate_grid.py), which plays a room in milliseconds. This
 is the same for the timed task. `save` asks the simulator once for the floor and the items of each room. After that a

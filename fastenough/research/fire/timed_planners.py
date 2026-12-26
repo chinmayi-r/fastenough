@@ -1,4 +1,4 @@
-"""The timed task's planners, played in the simulator (llm_notes/SLIDES_PLAN_TIMED.md, step 5).
+"""The timed task's planners, played in the simulator.
 
 The planners live on the board (fastenough.design.timed_grid). Here one is asked at every decision for one command,
 on the board of the simulator's room as it is at that tick (timed_planner.board_from), and the simulator does it.

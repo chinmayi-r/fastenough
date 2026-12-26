@@ -1,5 +1,5 @@
 """The fire room's tasks without the simulator: the grid version of fire, alarm, glass, wind, flood, people and
-extinguisher (llm_notes/DESIGN.md, chunk 18).
+extinguisher.
 
 The rule files (fire.py, items.py, alarm.py, glass.py, wind.py, flood.py, people.py, extinguisher.py) know only cells
 and ticks. The simulator does two things more: it moves the base, and it stops the base at walls. A Room is the

@@ -1,4 +1,4 @@
-"""A grid version for task 8, a delicate object in hand (llm_notes/SLIDES_PLAN_DELICATE.md). Board only: no simulator.
+"""A grid version for task 8, a delicate object in hand. Board only: no simulator.
 
 A trial, to see which rules make a task before anything is built in the simulator, as the fire task's rules were
 chosen on its rule check. Some of the 8 items are cups. A cup in the bag loses `spill` of its best value for every

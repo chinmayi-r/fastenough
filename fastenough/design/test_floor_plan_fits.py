@@ -1,4 +1,4 @@
-"""The numbers of llm_notes/GRID_TASKS_IN_3D.md, sections 3 and 6, counted from the tasks' own drawings.
+"""How much of the 3D room's floor the four grid-only tasks need, counted from the tasks' own drawings.
 
 The maze's five drawings (also the floor of people walking and of the hidden room) and the falling object's seen
 rooms are laid on the floor with fastenough/tasks/grid3d/plan.py. No room is played and no simulator is started.

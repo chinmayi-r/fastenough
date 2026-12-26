@@ -860,7 +860,6 @@ writes 4-5). Writer cost 36 dollars.
 ## 11. Timed items: things that rise, hold and go off on clocks nobody can read exactly (`fastenough/tasks/fire/timed.py`; Nov 30)
 
 Task 3 of the list, "objects that spoil". Id `firelab/FireLab3D-timed-v0`, task name `timed`. There is no fire in this task.
-The design and its checklist are in `llm_notes/TIMED_ITEMS_SPEC.md`; the build is in `llm_notes/DESIGN.md`, chunks 12a to 12d.
 
 **Rules.** Room n has the fire task's floor, item cells and item values. Five of the eight items are on a clock:
 

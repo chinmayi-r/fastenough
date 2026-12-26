@@ -1,8 +1,7 @@
 """A floor plan: a board of squares laid on the 3D room's floor, in metres. No rule of any task is in this file.
 
 The four grid-only tasks (maze, falling object, people walking, hidden room) are drawn on squares, and no file says
-how large a square is or what a wall is made of. Both are the owner's to choose (llm_notes/GRID_TASKS_IN_3D.md, section
-11), so both are arguments here and neither has a default. A Plan answers what every choice needs answered: where
+how large a square is or what a wall is made of. Both are the owner's to choose, so both are arguments here and neither has a default. A Plan answers what every choice needs answered: where
 the centre of a square is, which boxes the walls are, how much floor the board covers, and whether the robot's
 base fits on every square it is meant to stand on and on every straight step between two of them.
 

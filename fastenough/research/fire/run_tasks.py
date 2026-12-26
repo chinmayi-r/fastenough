@@ -447,6 +447,10 @@ def main(argv=None) -> int:
     ap.add_argument("--ext-for-good", action="store_true", help="sprays put fire out for good, the source too (the first setting)")
     ap.add_argument("--timed-exact", action="store_true", help="the twin of the timed task: the same clocks, exact times shown")
     args = ap.parse_args(argv)
+    planners = [a for a in args.agents if a in TIMED_PLANNERS or a.startswith("planner_")]
+    if planners and args.task != "timed":  # without this the run stops inside the timed planner with an AttributeError
+        ap.error(f"{', '.join(planners)}: in this command the planners play the timed task only. The planner of the "
+                 f"{args.task} task is played by: python -m fastenough.research.fire.rooms_planners --task {args.task} --agent planner")
     cfg = level_config(2, num_items=args.items, task=args.task)
     if cfg.glass:
         cfg = dataclasses.replace(cfg, glass=GlassRules(count=args.glass_count, damage=args.glass_damage,

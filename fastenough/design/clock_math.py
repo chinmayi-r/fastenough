@@ -1,4 +1,4 @@
-"""Check the maths of the timed-items clock rule (llm_notes/TIMED_ITEMS_SPEC.md) by drawing many clocks.
+"""Check the maths of the timed-items clock rule (written at the top of fastenough/tasks/fire/timed.py) by drawing many clocks.
 
 No simulator, no rooms; about 10 seconds. Run: python -m fastenough.design.clock_math
 

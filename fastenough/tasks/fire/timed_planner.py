@@ -11,7 +11,7 @@ This is the same for the timed task. There is no fire here, so a walk between tw
 Four commands: ("get", k), ("get", k, "ready"), ("home",), ("home", "ready"). "ready" waits until nothing it concerns
 is still rising: the item for a get, the bag for a home. Standing through part of a rise is not searched.
 
-Cups (task 8, a delicate object in hand; a trial on the board only, llm_notes/SLIDES_PLAN_DELICATE.md): Board.cups
+Cups (task 8, a delicate object in hand; a trial on the board only): Board.cups
 names the items that spill. A cup in the bag loses `spill` of its best value for every tick the robot walks at full
 speed. With a cup in the bag every command is also offered with the word "slow" last: the walk takes `slow` times
 longer and spills nothing. With no cups the board is the timed board, unchanged.

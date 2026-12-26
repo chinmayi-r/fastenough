@@ -1,14 +1,13 @@
-"""A planner for the fire room's tasks: every order of commands, on tables of when each cell burns, floods or shuts
-(llm_notes/DESIGN.md, chunk 19).
+"""A planner for the fire room's tasks: every order of commands, on tables of when each cell burns, floods or shuts.
 
 gate.py does this for the fire task: the fire never depends on the robot, so its future is one table, and a search
 over orders of commands reads the table. The same holds for the alarm, glass, wind, flood and people tasks, and for
 the composed tasks burst, lockdown and combo, so one search covers them. Burst: the agent is told nothing of water
 until the pipe bursts, so the planner plans the fire task until a wet cell is shown, then forecasts the water from
 the wet cells as in the flood task. Lockdown: the alarm is hidden, so no door is forecast until it sounds; then its
-deadline is known (A138, llm_notes/ASSUMPTIONS_planner_more.md). It does not hold for the extinguisher: a spray
+deadline is known. It does not hold for the extinguisher: a spray
 changes the fire. So the search carries the sprays made so far in its state, and reads the fire off the table those
-sprays leave (A139, same file): a spray at tick t puts out the burning cells of the 5 x 5 square around its target
+sprays leave: a spray at tick t puts out the burning cells of the 5 x 5 square around its target
 (never the fire's first cell); outside the square the table is as it was; inside, each cell catches again from a
 burning neighbour one front step later, and from there the front crosses the square at its pace. What an item lost
 before the spray stays lost. The episode's end tick is left as without the spray (the room ends it later, if
@@ -476,7 +475,7 @@ def seen_now(skills, caution: float = 1.0, alarm: str = "middle") -> Seen:
         if told["on"]:
             door = told["deadline"]
         elif not fl.alarm.hidden:  # the lockdown task's alarm is hidden: until it sounds the agent is told nothing of a
-            #                        door, so none is forecast (A138, llm_notes/ASSUMPTIONS_planner_more.md)
+            #                        door, so none is forecast
             door = {"middle": (low + max(fl.alarm.latest, low)) / 2, "early": low, "late": max(fl.alarm.latest, low)}[alarm]
     return _seen(skills, burn, wet, door, caution)
 

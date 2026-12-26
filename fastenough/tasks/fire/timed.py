@@ -5,8 +5,7 @@ the item runs is redrawn each time a share 1 - gamma of the work left is done; t
 of the slowness, is a chain with memory:
     x_n = clip(shift + rho (x_{n-1} - shift) + sigma sqrt(1 - rho^2) eps_n, -xmax, +xmax),    eps_n ~ N(0, 1)
 and stage n lasts (its work) * exp(x_n) ticks. Every eps is drawn before the episode starts, so every end time is
-fixed then: nothing is drawn during the run, and nothing depends on the robot (llm_notes/TIMED_ITEMS_SPEC.md,
-sections 2 and 3).
+fixed then: nothing is drawn during the run, and nothing depends on the robot.
 
 An agent is never shown an end time. It is shown a range for the ticks left: the rest of the present stage, which
 is known, plus a log-normal fit to the sum of the later stages given the present slowness. The truth is inside the
