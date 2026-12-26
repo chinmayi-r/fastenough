@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 11:58 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 12:10 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Sat Dec 26 2026, 11:58 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 12:10: the whole simulated room was measured from above; CR is thinking about using more of its floor.**
+  - CR: "i had been thinking the whole floor seemed to be sort of L shaped? ... the 1x1 could be the safe zone, and the whole of the 1x2 the playground for tasks? is there a problem with this? maybe we could make grids actually large enought to robot to go into."
+  - Where the 3.2 m by 3.0 m comes from: `G:\iw-thinking-fast\prpl-tidybot\conf\config.yaml`, `preview.floor_bounds: [-1.5, 1.7, -1.5, 1.5]`. That repository is the lab's code for the real robot. Its comment says the box limits the base's centre for every planned position, is the same box one simulator task samples in, and "Tighten per lab". So it is the lab's default safety box for the real robot, not a measurement of the real room.
+  - Measured on mains with `results/slides_tasks/make_room_map.py` (the room built once, no task, no player): the room model is about 7.3 m by 12.9 m and its floor is L-shaped. Read off `room_from_above_marked.png` to about 0.2 m: A, the floor in front of the cabinets, about 5.9 m by 3.4 m; B, the floor behind the cabinet row, about 4.2 m by 3.9 m or more; C, the strip joining them, about 2.5 m by 1.0 m. kinder lets the base go to plus or minus 10 m; the fence is ours. The room model has a collision mesh; whether it stops the base was not tried.
+  - Compared in code: the maze task and the hidden room share the floor drawings, the cart's rules, the strip, the bag of 3, the walking speed and the 50 seconds. They differ in what is unknown (4 of 8 items appear during the run, against 8 cupboards that may be empty), in the open step (1 second), in the cart's speed (6 ticks a square against 5) and in what the score is divided by.
+  - Nothing in the task code was changed. Changing the floor or the square size changes every task's rules and is CR's to decide.
 - **Dec 26 11:58: the plugin trial works, and CR asked why the maze floor is small and what is wrong with task 15.**
   - CR: "works. ok lets do the problems then. 1. in the kinder room, what are the boundaries or editable floors? the room so big why the grid so small? because for a cart using a path finding alg, there isnt rly much of a maze to navigate."
   - Read from code: the floor every task stays on is 3.2 m by 3.0 m (`FireGridConfig` in `fastenough/tasks/fire/fire.py`, comment: `prpl-tidybot conf/config.yaml preview.floor_bounds`). A square is 0.2 m, so at most 16 by 15 squares. The base is 0.51 m by 0.55 m, so it does not fit a 0.2 m aisle; `test_floor_plan_fits.py` shows that squares the base fits (0.6 m) need 7.2 m by 5.4 m or more.
