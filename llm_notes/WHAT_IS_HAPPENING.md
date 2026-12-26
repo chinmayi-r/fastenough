@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 10:41 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 11:20 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Sat Dec 26 2026, 10:41 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 11:20: the hidden room's 3D room starts on the Windows laptop, and its slide has a real 3D picture.**
+  - CR, looking at the placeholder: "no 3d?". Then: "It's plugged in".
+  - Why it hung before: the cause in A63 (Nov 22). The kinder function `prpl3d._suppress_urdf_warnings` waits forever on Windows. The fire package switches it off on Windows (`fastenough/tasks/fire/__init__.py`); the maze and falling object packages do not. On Dec 24 I wrote only "does not start on Windows" and did not connect it to A63.
+  - Tried on mains: `results/slides_tasks/make_sim_picture.py` switches the function off the same way, builds room 0 of the hidden room in 3D (6 to 8 seconds) and saves two pictures. No player played. The task code is not changed.
+  - **Found in the picture: 8 cupboards are drawn as 5 brown boxes in room 0.** `shelf_beside` in `fastenough/tasks/maze/cupboard.py` (lines 108 to 117) can give two cupboards the same shelf square. Counted without playing: in 79 of rooms 0 to 99 at least two cupboards share a square. The rules are counted by cell and are not affected; only the drawing is. Not fixed; put to CR. The slide says so in orange.
+  - Not done: the same Windows lines in the code of the maze, people walking, hidden room and falling object; the 3D-room tests of those four on the laptop.
 - **Dec 26 10:41: a deck "Task slides" is started: for each task, the equivalents of slides 3 and 4 of the Nov 23 deck.**
   - CR: "this is the slides we presented nov 23 for the fire task. lest recreate this for each task (the parts about the first task). lets start making slides. for each task. can you do the equi of slide numeber 3 and 4? for task 15?"
   - Slide 3 of that deck is "The fire task" (one room from above, a colour key, seven rules). Slide 4 is "The same room in the simulator" (one 3D picture and a caption).
