@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 12:39 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 12:46 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Sat Dec 26 2026, 12:39 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 12:46: second layout of the larger floor, on CR's word: a rectangular play space and a longer safe space.**
+  - CR: "please shear of the protrusions keep the A zone as a rectangle. make the safe space longer. lengthen it till it reaches the wall." She also asked whether the buffer C is good or "just bad and adds a lot of complications", and whether a longer run is advisable.
+  - Drawn by `results/slides_tasks/make_floor_idea_v2.py` from the measured squares (no simulator): play space 27 by 14 squares (378; today's floor has 203 free), safe space 19 by 6 ("the wall" read as the wall on its right at x = 0.5; one row added so it touches the buffer), buffer 11 by 7. Walk home 7.8 s on average and 14.8 s at most with the buffer; 5.0 s and 12.0 s if the safe space takes the buffer's place; 2.4 s and 4.4 s in the fire task today.
+  - My view, given to her as a view: the buffer as a zone of its own mostly adds rules; and a longer run is sound only if the hazards keep their speeds, because a run stretched with slower hazards makes thinking time matter less (her condition C7 and her own Dec 21 example of the minute that does not matter). The other paper's README gives a 60-second timeout per instance.
+  - Added to the note `what-next/Larger floor - on paper (Dec 26).md`. Nothing played, no task code changed.
 - **Dec 26 12:39: the larger floor is worked out on paper. Note: `G:\iw-thinking-fast\what-next\Larger floor - on paper (Dec 26).md`.**
   - CR chose "The larger floor" and said: "keep to the smaller robot footprint while increasing so it means smoething? mayeb jus shrink the robot lol. maybe we can make up simplified versions later for real life." So squares stay 0.2 m and only the centre square counts.
   - Measured on mains with `results/slides_tasks/make_floor_plan_idea.py` (the room built once; no task, no player): today's floor has 203 free squares of 240; her play space A has 461 (18.4 square metres); the buffer C is 11 squares wide and the only way to her safe space (50 squares). The walk from a play square to the safe space is 8.9 s on average and 16.8 s at most, against 2.4 s and 4.4 s for the fire task today.
