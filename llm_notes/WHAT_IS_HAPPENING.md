@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Thu Dec 24 2026, 23:15 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 08:50 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,18 @@ Last updated: Thu Dec 24 2026, 23:15 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 08:50: the README of the release branch is rewritten in the order of the `robocode` repository (the code of arXiv 2609.30233), and the notes folder is off the release branch.**
+  - You asked: "can you pull up toms other paper ... read the github see how they handle each section ... can ywe copy instead how the other paper does it?" and, about `llm_notes`, "this shouldnt be on a release no?".
+  - Their order: Installation (Python version, then commands to copy), Quickstart (one command and one paragraph on what it does), a table from each environment to its name in commands, a table of methods, a table of the files a run writes, further documentation.
+  - Ours now, on `release-prep`: Quickstart; "Commands and players" (one table, 7 commands); Examples; "Files a run writes" (one table); stored results and the plot; Tests; Further documentation. The sections before (the tasks, the players, where things are) keep their content.
+  - Every command in it was run on the laptop for three rooms on mains, no model called (12 commands, 1 to 64 seconds each).
+  - `llm_notes/` is removed from `release-prep` (44 files). All 44 are unchanged at the tip of `joined-dec18`, and the live notes stay here on `spoil-delicate`. 15 pointers into the folder were taken out of comments in 13 files. 82 comment lines still carry tags such as "A63" that pointed into the notes.
+  - Found while running the commands: `run_tasks --task alarm --agents planner` stopped with a Python error. It now stops with a sentence that names the command to use (`rooms_planners`).
+  - A fresh helper read the new README as a CS undergraduate; its list of unclear words was applied (commit `424f81b`). It caught one wrong line of mine: the falling object's `log` column is a short code, not the list of commands.
+  - Local commits on `release-prep`: `e3db07a` and `424f81b` (checked; pushed when the tests pass), then `da3e949` (kept on the laptop).
+  - **Kept on the laptop, not on GitHub: `da3e949`**, the Installation section with `install.sh` and `requirements.txt`. Nobody has run that install from nothing. Running it means downloading packages, which needs your yes.
+  - **Your answers on Dec 26:** the 0.15 lead stays "must hold"; a rating passes at 4 or 5; `llm_notes` is not released and stays on another branch with the names left in.
+  - Your word-for-word copy of the task 15 review is saved: `G:\iw-thinking-fast\what-next\Task 15 hidden room - review (Dec 24).md`.
 - **Dec 24 23:15: the tests passed on mains, and the names change is on GitHub.**
   - `release-prep` on GitHub is now `c3acc66` (one name for each player), on top of `c74eee8` (no person named in the code).
   - 487 tests passed on the laptop, on mains, with no model called: the layers (2), the grid parts of the runners of maze, hidden room, people walking and the falling object (22), the four test files that compare printed lines (38), the rest of the design tests (140), `test_timed_agents.py`, `test_rooms_grid.py` and `test_compile.py` (30), and the fire-room tests (255). About 24 minutes in all.
