@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 12:10 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 12:29 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Sat Dec 26 2026, 12:10 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 12:29: CR's two open design thoughts, put to her on paper only: a larger floor, and what replaces task 15.**
+  - Her floor idea, her words: "in B box then boxes with centre y: 2.5 to 3.5; x: -3.5 to -1.5 can be safe space, C is like a buffer zone, and A is the whole of the play space? or maybe A with a slightly bigger buffer like 1/4 of a metre more?" (A, B, C are the areas on `results/slides_tasks/room_from_above_marked.png`.)
+  - Her point about the box: the real robot's box is kept, yet the four own-floor tasks count only the square under the base's centre and have aisles the base does not fit. I agreed: the box does not make those tasks runnable on the real robot. The 11 fire-room tasks were not re-read for this today.
+  - Her words on task 15: "who said make this new task? cause the changes from task 14 seem trivial. do you agree?" (I read "task 14" as the maze task, task 12.) Found: the idea is idea 12 of her own idea doc ("It needs a clock from tasks 1 to 7"); the Dec 8 paper test (`results/tasks_dec08/doc_ideas_B.md`) said it fails alone and should be "laid over a task that has a clock"; the Dec 8 building sessions then built it as a task on the maze floor with the cart. I find no words of hers choosing the cart or making it a task of its own. The Dec 8 review (`review_cupboard_build.md`) found that a rule blind to the zones scored the same as the simple rule in 15 of 16 runs.
+  - Put to her, nothing built: three replacements on paper (moved stock with habits not told; orders that count only when complete; a sheet to read during the run, which may overlap the collaborator's unmerged lock tasks). Her process applies: paper test and attack by a fresh helper before any build.
 - **Dec 26 12:10: the whole simulated room was measured from above; CR is thinking about using more of its floor.**
   - CR: "i had been thinking the whole floor seemed to be sort of L shaped? ... the 1x1 could be the safe zone, and the whole of the 1x2 the playground for tasks? is there a problem with this? maybe we could make grids actually large enought to robot to go into."
   - Where the 3.2 m by 3.0 m comes from: `G:\iw-thinking-fast\prpl-tidybot\conf\config.yaml`, `preview.floor_bounds: [-1.5, 1.7, -1.5, 1.5]`. That repository is the lab's code for the real robot. Its comment says the box limits the base's centre for every planned position, is the same box one simulator task samples in, and "Tighten per lab". So it is the lab's default safety box for the real robot, not a measurement of the real room.
