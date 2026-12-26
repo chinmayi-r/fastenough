@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 11:35 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 11:58 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Sat Dec 26 2026, 11:35 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 11:58: the plugin trial works, and CR asked why the maze floor is small and what is wrong with task 15.**
+  - CR: "works. ok lets do the problems then. 1. in the kinder room, what are the boundaries or editable floors? the room so big why the grid so small? because for a cart using a path finding alg, there isnt rly much of a maze to navigate."
+  - Read from code: the floor every task stays on is 3.2 m by 3.0 m (`FireGridConfig` in `fastenough/tasks/fire/fire.py`, comment: `prpl-tidybot conf/config.yaml preview.floor_bounds`). A square is 0.2 m, so at most 16 by 15 squares. The base is 0.51 m by 0.55 m, so it does not fit a 0.2 m aisle; `test_floor_plan_fits.py` shows that squares the base fits (0.6 m) need 7.2 m by 5.4 m or more.
+  - Counted today, nothing played: the five maze drawings have 1, 2, 1, 3 and 1 loops (`one_ring`, `two_rings`, `close_doors`, `three_rings`, `deep_bays`) and 42 to 64 aisle squares. In rooms 0 to 99 of the hidden room, 75% of zones hold one or two cupboards (108 zones of one, 182 of two, of 388). Two of the 100 rooms have 2 zones, though the comment in `cupboard_rooms.py` says 3 to 5.
+  - Not measured: how large the simulated room is beyond those bounds, and whether the base can drive there.
 - **Dec 26 11:35: a folder `Tasks` is started in the vault, with task 15's two slides as a note, to try the Obsidian plugin Slides Extended.**
   - CR: "you know how its been really hard to reference the nov 23 slides cause you made it i presented it and then it dies, the only copy left was with you ... lets try it. i can have a folder of the state of all the tasks right now?"
   - Written, on her word, as new files only: `G:\Obsidian\Princeton-Obsidian\Princeton\PRPL Research\Tasks\` with `Start here.md`, `Task 15 - hidden room.md`, `task-slides.css`, and `pictures\` (floor plan 17 KB, 3D picture saved as JPG, 154 KB). Nothing else in the vault was touched and nothing was committed there.
