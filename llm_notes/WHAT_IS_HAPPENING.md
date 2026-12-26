@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 14:15 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 14:43 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Sat Dec 26 2026, 14:15 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 14:43: CR set what the task slides are: the story of making the task, not the checklist. One new slide is in the fire note; the slides on preparation are described, not built.**
+  - Her words: "im not trying to rehash the task list. no point. i just cant see the process of making each task. and ensuring compliant to the themes of the dataset. and the slides while describing, happen to go along fulfilling every task on checklist. next slide is what we would check or write and check next. and what exactly we are writing so it sont obcured behind a work jargon like 'planner'". Also: "the graphs and images were what were forcing a true confirmation" and "describe no going around building images then discarding when i make correction next chat".
+  - On steps 4 to 8 (cheat planner, simulator check, thinking time, models): "seems like cheacklist work that is a given need not be emphasised while in slides". After the making slides come graphs for the lines from the Dec 21 meeting, starting with P1: "slides of what the agent was fed the promt, and what it came up with after, was it uniform across all test rooms, if not what are the variation types it came up with".
+  - Added to `PRPL Research\Tasks\Task 1 - fire.md`: the slide "The same check on 50 new rooms" after the three conditions. Chart from stored scores only (`results/slides_tasks/make_fire_new_rooms_chart.py`): random 0.04 and 0.06, reflex rule 0.60 and 0.63, planner 0.82 and 0.88 on rooms 0 to 49 and 50 to 99; lead 0.22 (0.12 to 0.32) and 0.25 (0.16 to 0.34); the grid version and the 3D room give the planner the same score in 50 of 50 rooms in both sets. The note has 12 slides and all fit.
+  - Found for P1, from `results/tasks/compiled_planner/fire` and `fire_w2` to `fire_w5` (stored files, nothing run): the prompt is about 141,000 characters, of which 89% is recorded games of the planner on practice rooms 100 to 109 and the task itself is two sentences; five programs were written from it by Opus (0.45 to 1.11 dollars and 110 to 282 seconds for the first round). On rooms 0 to 99 they score 0.70, 0.80, 0.72, 0.76 and 0.83 (reflex rule 0.61, planner 0.85). Two search orders of items (writings 4 and 5); three score one item at a time. The best one died in 31 of 100 rooms and never scored 0.
 - **Dec 26 14:15: CR asked for the problems of a fire task that counts the whole robot, with fixes; worked out on paper.**
   - Her words: "this line is useless. makes the walls just almost useelss ... i meant make it last only till the first wall" and "list the probs and how to solve them. but inceasing boudry? more objects? increase aboudry adn faster fire and more objects?"
   - Arithmetic with no player (`results/slides_tasks/fire_body_arithmetic.py`, the fire of rooms 0 to 49 as the rule check makes it): with the whole body counted, the share of play squares with a fire-free way home is 12 points lower at seconds 10 to 25 (82, 68, 56, 46% against 70, 56, 45, 34%), and the doorway closes at median second 17 instead of 24. On empty floors, half burns in 31 s today; a floor of 24 by 18 needs speed 0.02 to give 30 s.
