@@ -6,7 +6,7 @@ Fifteen tasks for a simulated robot in a room that keeps changing while the robo
 - Time is counted in ticks. One tick is 0.1 s.
 - The time a player takes to decide can be counted in ticks too: ticks = ceil(seconds x 10) ([clock.py](fastenough/tasks/fire/clock.py)). The room moves on during those ticks.
 - A room is named by a number. The same number is the same room every time, for every player.
-- The tasks run in the lab room of the kinder simulator ([kindergarden](https://github.com/Princeton-Robot-Planning-and-Learning/kindergarden) at commit `86c55a4`, pybullet).
+- The tasks run in the lab room of the kinder simulator ([kindergarden](https://github.com/Princeton-Robot-Planning-and-Learning/kindergarden) at commit `86c55a4`, on the pybullet physics engine). This page calls that room the 3D room.
 
 ## The tasks
 
@@ -68,13 +68,13 @@ Run the commands on this page from the top of the repository, with `PYTHONPATH` 
 python -m fastenough.research.fire.run_tasks --task fire --agents random reflex --first 0 --rooms 3 --out my_fire.csv
 ```
 
-This plays rooms 0, 1 and 2 of the `fire` task in the 3D room, once with random play and once with the reflex rule. It writes one row per room and player to `my_fire.csv`. It takes about 20 seconds on a laptop and calls no model. To check your copy: the reflex rule scores 0.625, 0.619 and 0.708 in rooms 0, 1 and 2.
+This plays rooms 0, 1 and 2 of the `fire` task in the 3D room, once with random play and once with the reflex rule. It writes one row per room and player to `my_fire.csv`. It takes about 20 seconds on a laptop and calls no model. To check your copy: in rooms 0, 1 and 2 the reflex rule scores 0.625, 0.619 and 0.708, and random play scores 0, 0 and 0.042.
 
 ## Running the tasks
 
 ### Commands and players
 
-Each row is one command, run as `python -m <command>`. In every command, `--first 0 --rooms 3` plays rooms 0, 1 and 2, and `--out` names the file to write. The table gives the main players of each command. `--help` lists the rest, and every setting of the task.
+Each row of the table is one command: a Python module, run as `python -m <command>`. In every command, `--first 0 --rooms 3` plays three rooms starting at room 0, and `--out` names the file to write. The table gives the main players of each command. `--help` lists the other players and every setting of the task. Some flags and columns say `agent` where this page says player.
 
 | Command | Tasks | Players |
 | --- | --- | --- |
@@ -86,7 +86,9 @@ Each row is one command, run as `python -m <command>`. In every command, `--firs
 | `fastenough.design.people_3d` | people walking | `--players random reflex planner cheat_planner` |
 | `fastenough.design.cupboard_3d` | hidden room | `--players random reflex planner cheat_planner` |
 
-Every task has a grid version: the same rules on squares, played without the simulator. `run_tasks` and `tasks.fire.run` play in the 3D room. The other five commands play the grid version, and play the 3D room when `--simulator` is added.
+Every task has a grid version: the same rules on squares, played without the simulator. `run_tasks` and `tasks.fire.run` play in the 3D room. The other five play the grid version unless `--simulator` is added.
+
+The falling object has three fixed rules and two settings of the planner. `short_rule` is one of the rules, and `planner_a` and `planner_b` are the two settings.
 
 ### Examples
 
@@ -112,7 +114,7 @@ python -m fastenough.tasks.fire.run --agents random reflex planner --first 0 --r
 python -m fastenough.tasks.fire.run --program fastenough/tasks/fire/examples/reflex_program.py --first 0 --rooms 3 --out my_program_run
 ```
 
-The example program plays the reflex rule, so it scores what the reflex rule scores. What a written program is shown and what it may answer is in [PROGRAM_API.md](fastenough/tasks/fire/PROGRAM_API.md).
+Here `--out` names a folder, and each run writes `rows.csv` and `summary.json` into it. The example program plays the reflex rule, so it scores what the reflex rule scores. [PROGRAM_API.md](fastenough/tasks/fire/PROGRAM_API.md) lists what a written program is given and what it may return.
 
 The four tasks with their own floor:
 
@@ -129,30 +131,30 @@ A player that is made to wait before every command, while the room moves on:
 python -m fastenough.design.bench_3d --agent planner_a --charge 0 5 --first 0 --rooms 3 --out my_wait.csv
 ```
 
-`--charge 0 5` plays every room twice: once with no wait, and once with the planner made to wait 5 ticks before every command. `rooms_planners` takes `--charge` in the same way.
+The flag for the wait is named `--charge`. `--charge 0 5` plays every room twice: once with no wait, and once with the planner made to wait 5 ticks before every command. `rooms_planners` takes `--charge` in the same way.
 
 ### Files a run writes
 
 | File | Contents |
 | --- | --- |
-| The `--out` file of `run_tasks` | One row per room and player: `task`, `room`, `agent`, `score`, `ticks` played, `health` left, `commands` given, then columns that belong to single tasks (for example `door_shut`, `glass_steps`, `people_saved`) |
-| The `--out` file of `rooms_planners` | One row per room: `agent`, `charge` (ticks waited before every command), `world`, `score`, `ticks`, `health`, `commands` |
-| `rows.csv` in the `--out` folder of `tasks.fire.run` | One row per room and player: `score`, `ticks`, `health`, `commands`, and `decide_s`, the seconds the player took to decide over the whole room |
-| `summary.json` in the same folder | For each player: the number of rooms, the mean score, and the difference to the reflex rule on the same rooms with its interval |
+| The `--out` file of `run_tasks` | One row per room and player: `task`, `room`, `agent`, `score`, `ticks` played, `health` left out of 100, the number of `commands` given, then columns that belong to single tasks (for example `door_shut`, `glass_steps`, `people_saved`) |
+| The `--out` file of `rooms_planners` | One row per room and wait: `agent`, `charge` (ticks waited before every command), `world`, `score`, `ticks`, `health`, `commands` |
+| `rows.csv` in the `--out` folder of `tasks.fire.run` | One row per room and player: `score`, `ticks`, `health`, `commands`, and `decide_s`, the seconds the player took to decide, added up over the room |
+| `summary.json` in the same folder | For each player: the number of rooms, the mean score, and the difference to the reflex rule on the same rooms with its 95% interval |
 | The `--out` file of `maze_3d`, `people_3d`, `cupboard_3d` | One row per room and player: `world`, `score`, `ticks`, `commands`, and `command_list`, every command the player gave |
-| The `--out` file of `bench_3d` | One row per room and wait: `agent`, `charge`, `world`, `score`, `ticks`, `commands`, and `log`, every command the player gave |
+| The `--out` file of `bench_3d` | One row per room and wait: `agent`, `charge`, `world`, `score`, `ticks`, `commands`, and `log`, a short code that is the same for two rows when the same commands were given at the same ticks |
 
 In the `world` column, `board` is the grid version and `simulator` is the 3D room.
 
 ### Stored results and the plot
 
-The rows behind the reported scores are in the repository: [fastenough/research/fire/results/](fastenough/research/fire/results/) for the fire-room tasks and [fastenough/design/results/](fastenough/design/results/) for the four tasks with their own floor. One row is one player in one room. The stored 3D rows of the four tasks with their own floor were made on Linux, on the Della cluster.
+The rows of the runs already made are in the repository: [fastenough/research/fire/results/](fastenough/research/fire/results/) for the fire-room tasks and [fastenough/design/results/](fastenough/design/results/) for the four tasks with their own floor. One row is one player in one room. The stored 3D rows of the four tasks with their own floor were made on Linux, on Princeton's Della cluster.
 
 ```bash
 python fastenough/research/fire/scripts/thinking_time_plot.py
 ```
 
-This reads stored rows and plays nothing. It takes about 20 seconds on a laptop and writes `thinking_time.png` and `thinking_time.csv` into `fastenough/research/fire/results/tasks/plots/`. The picture has one panel for each of six tasks (fire, alarm, glass, combo, burst, lockdown; rooms 0 to 49). Each panel shows the score of the language model Claude Opus against the number of seconds each of its calls takes. Beside it are two players on the same rooms: a written program (the legend's "compiled program") and the fair oracle.
+This reads stored rows and plays nothing. It takes about 20 seconds on a laptop and writes `thinking_time.png` and `thinking_time.csv` into `fastenough/research/fire/results/tasks/plots/`. The picture has one panel for each of six tasks (fire, alarm, glass, combo, burst, lockdown; rooms 0 to 49). Each panel plots the score of the language model Claude Opus against the seconds each of its calls takes. Beside it are two players on the same rooms: a written program (the legend's "compiled program") and the fair oracle.
 
 ## Tests
 
@@ -160,7 +162,7 @@ This reads stored rows and plays nothing. It takes about 20 seconds on a laptop 
 python -m pytest -q fastenough/tasks/fire fastenough/test_layers.py
 ```
 
-These are the 257 tests of the fire-room tasks and of the layers. They take about 8 minutes on a laptop.
+These are the 257 tests of the fire-room tasks and of the import rule between `tasks`, `design` and `research`. They take about 8 minutes on a laptop.
 
 ## Further documentation
 
