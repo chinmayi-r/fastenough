@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 11:20 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 11:35 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Sat Dec 26 2026, 11:20 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 11:35: a folder `Tasks` is started in the vault, with task 15's two slides as a note, to try the Obsidian plugin Slides Extended.**
+  - CR: "you know how its been really hard to reference the nov 23 slides cause you made it i presented it and then it dies, the only copy left was with you ... lets try it. i can have a folder of the state of all the tasks right now?"
+  - Written, on her word, as new files only: `G:\Obsidian\Princeton-Obsidian\Princeton\PRPL Research\Tasks\` with `Start here.md`, `Task 15 - hidden room.md`, `task-slides.css`, and `pictures\` (floor plan 17 KB, 3D picture saved as JPG, 154 KB). Nothing else in the vault was touched and nothing was committed there.
+  - The note's layout uses the plugin's `<grid drag="..." drop="...">` blocks and `css: ./task-slides.css`, written from the plugin's documentation pages. **Not seen rendered:** the plugin is not installed. Installing is a download into her vault, so the clicks are hers (Settings, Community plugins, Browse, "Slides Extended", Install, Enable).
+  - Plan for one current copy: if the trial works, the vault note is the copy that is kept current, and the Slides Artifact is rebuilt from it only when a link is needed.
+  - She also asked whether this chat is too long. The chat has been summarised several times; the state needed to go on is in this file, in `llm_notes/ASSUMPTIONS.md` and in the memory files.
 - **Dec 26 11:20: the hidden room's 3D room starts on the Windows laptop, and its slide has a real 3D picture.**
   - CR, looking at the placeholder: "no 3d?". Then: "It's plugged in".
   - Why it hung before: the cause in A63 (Nov 22). The kinder function `prpl3d._suppress_urdf_warnings` waits forever on Windows. The fire package switches it off on Windows (`fastenough/tasks/fire/__init__.py`); the maze and falling object packages do not. On Dec 24 I wrote only "does not start on Windows" and did not connect it to A63.
