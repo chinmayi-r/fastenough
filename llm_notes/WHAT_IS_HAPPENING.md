@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 13:52 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 14:08 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Sat Dec 26 2026, 13:52 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 14:08: the task review now goes from task 1 to task 15; the fire task has its note in the vault.**
+  - CR: "ig fire already done cant do any thing. its file well go from task 1 to 15 rather than the other way around. i thing a lot of the later ones are wirdly constructed, not rly 3d, ect. fine extract the nov 23 slides. can you draw the 3d render in a more useful way? and make the slide 2 grid a real eg too."
+  - Made: `PRPL Research\Tasks\Task 1 - fire.md` in the vault, 11 slides. The first two have new pictures of a real room (room 0, 15 seconds in, robot standing still): a grid drawing and a 3D picture with tiles on the burning and safe squares and a label on each item (`results/slides_tasks/make_fire_example.py`; one room built, no player, no model). The other nine are the Nov 23 slides word for word with their three charts. Left out: the cover, "What I planned for this week" and "Next week". All 11 fit, checked in the plugin's own preview.
+  - **Correction to earlier numbers of mine:** the walk home on today's fire floor is 3.1 s on average and 7.2 s at most with the wall counted, not 2.4 and 4.4. Corrected in `what-next/Larger floor - on paper (Dec 26).md`.
+  - Her ideas for the fire task (one safe line outside the box on the left, a slightly bigger box, a faster and more random fire, the whole base counted for fire) were worked out on paper only: `results/slides_tasks/fire_floor_idea.png`. Nothing in the fire task was changed; every stored fire result stands.
 - **Dec 26 13:52: CR asked whether the fire task can be scaled up until the robot is its normal size.**
   - Her words: "instead can we scale up fire task until robot normal size?"
   - On paper, from the measured squares: squares of 0.6 m on the play rectangle give 9 by 5 = 45 play squares and 22 safe squares (today 176 play squares). Picture `results/slides_tasks/floor_idea_robot_sized_squares.png`.
