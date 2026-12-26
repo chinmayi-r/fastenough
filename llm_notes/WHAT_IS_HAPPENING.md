@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 08:46 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 10:14 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,12 @@ Last updated: Sat Dec 26 2026, 08:46 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 10:14: CR answered what "the simple obvious program" is.**
+  - The collaborator's Dec 21 Slack sentence was "for each one, how far is the simple obvious program from the best possible score?"
+  - CR, Dec 26: "she was talking about the plan or code an llm comes up with to solve each task. id pointed out that the llm often didnt try very hard just made simple programs as responses".
+  - So on the checklist, line P3 compares the written program (the code a model writes before the run) with the planner or the cheat planner. This matches the reading used so far; it is now hers, not an assumption.
+  - Also explained to her in chat today, nothing changed in code: the falling object's two planner settings, what the tests check, where the kept-back room sentences are (docstrings, `--help` lines and refusal messages, about 59 places in 16 files), and task 15 in full.
+  - Still open from her list of Dec 26: the word "the owner" in released files; merging the collaborator's two commits; what task 15 becomes; the falling object's planner setting; the test install (about 2.3 GB on G).
 - **Dec 26 08:46: the README of the release branch is rewritten in the order of the `robocode` repository (the code of arXiv 2609.30233), and the notes folder is off the release branch.**
   - You asked: "can you pull up toms other paper ... read the github see how they handle each section ... can ywe copy instead how the other paper does it?" and, about `llm_notes`, "this shouldnt be on a release no?".
   - Their order: Installation (Python version, then commands to copy), Quickstart (one command and one paragraph on what it does), a table from each environment to its name in commands, a table of methods, a table of the files a run writes, further documentation.
