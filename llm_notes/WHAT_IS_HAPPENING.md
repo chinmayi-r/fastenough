@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 13:49 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 13:52 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Sat Dec 26 2026, 13:49 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 13:52: CR asked whether the fire task can be scaled up until the robot is its normal size.**
+  - Her words: "instead can we scale up fire task until robot normal size?"
+  - On paper, from the measured squares: squares of 0.6 m on the play rectangle give 9 by 5 = 45 play squares and 22 safe squares (today 176 play squares). Picture `results/slides_tasks/floor_idea_robot_sized_squares.png`.
+  - Read in the fire-room code: the base's real size is already respected by the wall, the furniture, the 0.8 m doorway and the reach of a pick. Only fire damage uses the centre's square. So for the fire-room tasks the odd look comes from small squares, not from rules that ignore the body; the four maze-floor tasks are the ones whose rules ignore it.
+  - Nothing changed in code. Which way to go is hers.
 - **Dec 26 13:49: CR decided that the floor box is a suggestion, not a rule, and that the floor may differ from task to task.**
   - Her words: "from now on we'll make the allowed space box place just a suggestion not a rule. maybe the floor can change size every task maybe artificially srink robot till its 1x1? so our dataset not truly 3d is face 3d. is hazard like that oo? tome ddataset?"
   - Decided by her: the 3.2 m by 3.0 m box no longer binds a task's floor. Not decided: shrinking the robot (she wrote "maybe").
