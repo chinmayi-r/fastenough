@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 13:46 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 13:49 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,12 +15,11 @@ Last updated: Sat Dec 26 2026, 13:46 (Eastern time). The laptop clock changed to
 
 ## Right now
 
-- **Dec 26 13:46: CR on the layout: the safe place is a suggestion, the floor may differ per task; and she named what the dataset is.**
-  - Her words: "does it use all of the safe space? from now on we'll make the safe place just a suggestion not a rule. maybe the floor can change size every task maybe artificially srink robot till its 1x1? so our dataset not truly 3d is face 3d. is hazard like that oo? tome ddataset?"
-  - My reading, to confirm with her: where the safe space is and how large, and the size of the floor, are chosen task by task; the layout drawn on Dec 26 is a default and not a rule for all 15 tasks.
-  - Read from code and a replay of room 0 (one room, reflex rule, no model): the robot dropped all four loads in the first row of the safe area (`Skills.home` walks to the safe strip and drops); the other three rows were not used in that run. Picking needs the base's centre within one square of the item and 1 second; dropping needs the centre in the safe area and half a second; items do not block the base (`items_block_base = False`).
-  - Told her plainly: the rules of every task are squares and ticks; the 3D room moves the base, stops it at furniture and the task's walls, and draws the rest. HAZARD runs on a physics engine with its own walking and picking but its fire is also a rule on 0.2 m boxes; the other paper's tasks are about arm and base motion with real geometry, with no world that moves while the program computes.
-  - Nothing built, nothing changed in any task.
+- **Dec 26 13:49: CR decided that the floor box is a suggestion, not a rule, and that the floor may differ from task to task.**
+  - Her words: "from now on we'll make the allowed space box place just a suggestion not a rule. maybe the floor can change size every task maybe artificially srink robot till its 1x1? so our dataset not truly 3d is face 3d. is hazard like that oo? tome ddataset?"
+  - Decided by her: the 3.2 m by 3.0 m box no longer binds a task's floor. Not decided: shrinking the robot (she wrote "maybe").
+  - Told her, from code: in room 0 of the fire task the reflex rule dropped every load in the first row of the safe area (centre y = 0.8); the safe area has 27 free squares. The robot library loads the robot at its real size with no size option. HAZARD's agent turns, reaches and grasps in a physics simulator (`HAZARD/src/HAZARD/envs/fire/agent.py`, `pick_up`). The lab's 3D tasks need arm motion and a grasp. Our tasks send base motion and use the gripper signal only to start a pick that the rules carry out.
+  - Nothing in the task code was changed. A task whose floor changes needs its conditions checked again.
 - **Dec 26 12:59: CR decided "No buffer" for the larger floor, and asked to see a fire run from above.**
   - Her words: "No buffer. also, the bigger the robot the shorter the run right? is there a sweet spot here? was the small space rly that bad all the time? can you make up a grid of fire task, then render a top down view with robot and everythng what the run would have looked like on the floor?"
   - I read the last sentence as: today's fire task, one run, from above, robot at true size. Made on mains with `results/slides_tasks/make_fire_run_from_above.py`: room 0, reflex rule, one run in the 3D room, six pictures with fire, safe area, items and the base's outline drawn on. Score 0.625 at tick 270, equal to the stored row, so the pictures changed nothing. No model called.
