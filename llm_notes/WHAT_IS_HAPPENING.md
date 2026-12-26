@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 12:46 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 12:59 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Sat Dec 26 2026, 12:46 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 12:59: CR decided "No buffer" for the larger floor, and asked to see a fire run from above.**
+  - Her words: "No buffer. also, the bigger the robot the shorter the run right? is there a sweet spot here? was the small space rly that bad all the time? can you make up a grid of fire task, then render a top down view with robot and everythng what the run would have looked like on the floor?"
+  - I read the last sentence as: today's fire task, one run, from above, robot at true size. Made on mains with `results/slides_tasks/make_fire_run_from_above.py`: room 0, reflex rule, one run in the 3D room, six pictures with fire, safe area, items and the base's outline drawn on. Score 0.625 at tick 270, equal to the stored row, so the pictures changed nothing. No model called.
+  - Put to her as reasoning, not a result: a bigger floor makes one slow thought a smaller share of a trip (today about 3 s of a 5 s trip; about 3 s of 10 s on the new floor without the buffer). Whether thinking time still matters there is condition C7 and needs a run.
+  - The layout decision is hers and recorded in the note; no task code changed.
 - **Dec 26 12:46: second layout of the larger floor, on CR's word: a rectangular play space and a longer safe space.**
   - CR: "please shear of the protrusions keep the A zone as a rectangle. make the safe space longer. lengthen it till it reaches the wall." She also asked whether the buffer C is good or "just bad and adds a lot of complications", and whether a longer run is advisable.
   - Drawn by `results/slides_tasks/make_floor_idea_v2.py` from the measured squares (no simulator): play space 27 by 14 squares (378; today's floor has 203 free), safe space 19 by 6 ("the wall" read as the wall on its right at x = 0.5; one row added so it touches the buffer), buffer 11 by 7. Walk home 7.8 s on average and 14.8 s at most with the buffer; 5.0 s and 12.0 s if the safe space takes the buffer's place; 2.4 s and 4.4 s in the fire task today.
