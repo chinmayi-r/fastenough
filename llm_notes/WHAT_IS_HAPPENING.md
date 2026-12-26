@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 14:43 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sat Dec 26 2026, 14:49 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Sat Dec 26 2026, 14:43 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 26 14:49: the three preparation slides are in the fire note, on CR's word ("if so build").**
+  - They sit after "The same check on 50 new rooms" and before the Nov 23 slides; nothing was removed, the note has 15 slides and the three new ones fit. Charts from stored files only: `results/slides_tasks/make_fire_preparation_charts.py`.
+  - Slide 5, what the model was given (the prompt by part; the task word for word; cost). Slide 6, five programs from the same prompt (0.70, 0.80, 0.72, 0.76, 0.83; reflex rule 0.61; planner 0.85); checked in the code that writings 4 and 5 search over orders of items and 1 to 3 do not. Slide 7, room by room against the reflex rule (best: ahead in 89, level in 7, behind in 4).
+  - Her next ask, described to her and not built: one slide of short lines for what then had to be made sure of (the kind of unknown, what the obvious program is and how that was judged, whether the best program is more than the obvious one), and a graph of score against thinking time with a mark at the model's real time. Found: `results/slides_dec08/thinking_time.csv` already holds the fire task's scores for Opus made to wait 0, 0.5, 1.5, 3, 5, 10, 15 and 30 seconds and at its real 3.30 seconds, so that graph needs no new run for Opus. For Jev only two points are stored.
+  - Her idea recorded: draw a little more than a line needs (a whole curve, not one number) so that one test covers two lines of the checklist.
 - **Dec 26 14:43: CR set what the task slides are: the story of making the task, not the checklist. One new slide is in the fire note; the slides on preparation are described, not built.**
   - Her words: "im not trying to rehash the task list. no point. i just cant see the process of making each task. and ensuring compliant to the themes of the dataset. and the slides while describing, happen to go along fulfilling every task on checklist. next slide is what we would check or write and check next. and what exactly we are writing so it sont obcured behind a work jargon like 'planner'". Also: "the graphs and images were what were forcing a true confirmation" and "describe no going around building images then discarding when i make correction next chat".
   - On steps 4 to 8 (cheat planner, simulator check, thinking time, models): "seems like cheacklist work that is a given need not be emphasised while in slides". After the making slides come graphs for the lines from the Dec 21 meeting, starting with P1: "slides of what the agent was fed the promt, and what it came up with after, was it uniform across all test rooms, if not what are the variation types it came up with".
