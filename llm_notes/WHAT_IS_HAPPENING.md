@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sun Dec 27 2026, 01:04 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
+Last updated: Sun Dec 27 2026, 03:23 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,13 @@ Last updated: Sun Dec 27 2026, 01:04 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 27 03:23: the fire task now has a report note of 30 slides in the vault, built for CR's corrections ("yes. i need to see built for further corrections").**
+  - Why: she said the slides so far were not a report ("imagine im a prof looking for a detailed report of the task adn what went into ensuring all parts of the task ... where are the hadoffs whet do they do ... where i the accuracy with thinking time with that star ... what do i care how many chars of a propt is dedicated toward what? but i do care what was the language the model was given. im looking for point fo failure"). Her rule for long material: a cut-down copy with "..." and its context on the slide, and a note with the whole thing and comments.
+  - Built: `PRPL Research\Tasks\Task 1 - fire - report.md` by `results/slides_tasks/make_fire_report_note.py`. Six parts: what the task is; the four handoffs of one decision (room to text, text to answer, command to robot, thinking time to the clock); one check per slide; models during the run; preparing before the run; failures and things not checked. Slides that existed are copied unchanged from `Task 1 - fire.md`, which is left as it was. Six slides hold a dashed orange box saying what will go there and what it needs. All 30 fit in the plugin preview.
+  - New pictures, `results/slides_tasks/make_fire_report_charts.py`, from stored rows except one: the fire in room 0 at seconds 0, 10, 20, 30 (one room built in the simulator on mains, robot standing still, no player); room 100 drawn from the map inside the model's text; score against thinking time for Opus and Jev with a star at each real speed; how long the robot stood waiting; check-room score after the first and second call; one ladder of all players; grid version against 3D room (100 of 100 rooms equal); seconds per plan.
+  - New note `Task 1 - fire - the text given to the model.md` (`make_fire_prompt_note.py`): the whole 2,081-line text with a comment above each part.
+  - **Found while building.** (1) Jev's runs at fixed thinking times are stored (`jev_think_fire_*`: 0.47, 0.57, 0.42, 0.27, 0.16 at 0.5, 1.5, 3, 5, 10 s), which I had told her did not exist. (2) A second stored set `jev_think2_fire_*` disagrees at 0.5 s (0.66) and 5 s (0.32); no note or script records what differs. (3) A first-option player on fire scores 0.41 (`fire_first_option_rooms_0`), below the reflex rule. (4) Opus at real speed stands 19.0 s of a 31.6 s run (6.3 calls a room); Jev 1.8 s of 34.7 s (14 calls). (5) The stored model rows hold totals per room only; no model reply during a run was found on the laptop. (6) The text for writing a program never says how fast the fire spreads, and its sections 6 to 8 describe other versions of the room.
+  - Empty boxes and what each needs: a run as a timeline (one free replay); one command drawn on the room (one free replay); a room where walking through fire decides the score (free); the cheat planner bars (rows on the cluster); one real answer of a model and one decision start to finish (replies not found; 3 rooms with Jev would be a few cents and her yes).
 - **Dec 27 01:04: slide 6 of the fire note now shows the model's own sentences per try, each with an explanation in brackets, on CR's word.**
   - Her words: "yes, change. but in notes in brckets or smth can you explain response so i understand".
   - Slide 6 ("What it came up with: five programs from the same text"): the chart stays on the left with labels "First try" to "Fifth try"; on the right, one paragraph per try with the model's sentences copied and a grey explanation in brackets after each; one result line at the bottom. New style `.tries` in `task-slides.css` (21 px). All 15 slides fit in the plugin preview.
