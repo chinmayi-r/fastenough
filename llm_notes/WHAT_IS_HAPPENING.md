@@ -15,6 +15,13 @@ Last updated: Sun Dec 27 2026, 10:31 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 27, about noon Eastern: the paper draft now lives in one working file that Claude edits, `G:\iw-thinking-fast\what-next\icml-draft\main.tex`. CR's changes are dark blue, with no notes and no struck text.**
+  - Why: CR: "non in the overleaf. she said she didnt care as much about the draft it isnt serious do what you want. she already had some red sections right so just make all my changes a dark blue? put that full overleaf text in a actaul tex file and edit. pasing it all here every time seems like a token intensive cumbersome job".
+  - What the file holds: Liane's draft as CR pasted it on Dec 27, with CR's changes to the abstract, introduction, Contributions and Benchmark section wrapped in `\cradd{...}` (dark blue), and one new Related Work paragraph, "What forces thinking at run time", taken from CR's Dec 7 note `what-next/Prior research - preparation against thinking on the spot.md`. Its nine citations are wrapped in Liane's `\verify` mark: not checked against the PDFs, no keys in references.bib.
+  - Decided without CR, to review: text that was struck is now removed outright (my reading of "do what you want"). The version with strikes and 27 notes is kept beside it as `main_tracked.tex`.
+  - Checked by script: braces balance, environments close, no leftover strike or note macros, and the only words of Liane's that are gone are the intended deletions. Not compiled (no LaTeX on the laptop). An earlier paste into Overleaf failed with "no legal \end found" because I had given only the top half of the file; the bottom half was then given.
+  - Open: the expanded "Preparing ahead" paragraph (CR's note threads 1 and 4) is proposed, not written. Walk-through chunks left: Evaluation Protocol, Results, Discussion, Conclusion.
+
 - **Dec 27, later the same morning: the Benchmark section of the paper draft is rewritten with tracked changes, as one file for CR to paste into Overleaf herself.**
   - File: `G:\iw-thinking-fast\what-next\icml-draft\benchmark_section_tracked.tex`. It replaces the draft from `\section{The Benchmark}` up to the line before `\section{Evaluation Protocol}`. Five macro lines go in the preamble (`\cradd`, `\crdel`, `\crlater`, `\crnote`, and the `ulem` package).
   - New order: two phases and two budgets (new), one task from start to finish: fire (Liane's room and clock text), what is unknown in a task (new; the lock paragraph copied up from Results), the task table (two number columns: "future adds" and "fire's program loses"), three conditions, splits, agents.
