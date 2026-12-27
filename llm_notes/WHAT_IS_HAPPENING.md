@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sun Dec 27 2026, 03:23 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
+Last updated: Sun Dec 27 2026, 05:18 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,15 @@ Last updated: Sun Dec 27 2026, 03:23 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 27 05:18: the fire report has 35 slides; five new ones answer four checklist lines and the oracles, each with a graph from a free check.**
+  - Why: CR asked which checklist lines the report did not cover, then of four of them: "these...seem relevant? the thinking time thing we had a nice rating and graphic with opus and jev. do the abovee", and "are there any oracles related stuffs to say? any graphs? that are actually useful like the opus and jev one".
+  - New slides: "What kind of unknown is the fire?" (my reading: a surprise; her decision), "How random is the fire?", "Can the future fire be read from one look?", "What the two oracles add", "Does each thing in the room have a point?". The slide "Can the room be solved at all?" now has its bars (it was an empty box).
+  - Free checks run on the laptop on mains, no model: `results/slides_tasks/fire_unknown_check.py` (rooms 0 to 49 on the Dec 1 grid version: the fire started 100 more times from the same square; the search program's forecast from one look against what happened) and `fire_things_check.py` (the first grid version, `gate.py`: 8 versions of the rules, one thing taken out at a time, random, reflex rule, search program, search program told the future). Pictures: `make_fire_unknown_charts.py`.
+  - Numbers. Same start, 100 fires: the tick the fire reaches an item ranges over 204 ticks (middle 90 of 100, median over 204 items); the best guess from the start misses by a median of 41 ticks; the one-look forecast by 49. Of 212 items reached in the run: 79 within 3 s of the forecast, 92 later, 41 earlier; 68 more forecast to burn did not. First grid version, rooms 0 to 49: random 0.04, reflex 0.60, search 0.83, told the future 0.986 (this reproduces the 0.99 that was on the cluster only); told minus search 0.155.
+  - One thing out at a time, lead of the search program over the reflex rule (as it is 0.23, interval 0.13 to 0.32): no bag 0.15; no wall 0.21; every item worth the same 0.27; fire costs no health 0.32; items lose nothing in fire 0.25; fire half as fast 0.19; 6 items 0.32. Only the bag clearly changes it.
+  - Oracles on fire, stored rows, 3D room, rooms 0 to 49: cheat oracle 0.826, fair oracle 0.820, search program 0.817, reflex 0.598. The cheat oracle is below the search program told the future in 38 of 50 rooms. The fair oracle is never below the reflex rule (lowest room 0.32); the search program scores 0.00 in 7 rooms.
+  - CR then asked "ok so you think this is good? task 2?". I said the report is good enough as the template and started on task 2 (timed items).
+  - Not done: the 5 empty boxes that remain; whether the 41 early items are the rooms where the search program scores 0.00.
 - **Dec 27 03:23: the fire task now has a report note of 30 slides in the vault, built for CR's corrections ("yes. i need to see built for further corrections").**
   - Why: she said the slides so far were not a report ("imagine im a prof looking for a detailed report of the task adn what went into ensuring all parts of the task ... where are the hadoffs whet do they do ... where i the accuracy with thinking time with that star ... what do i care how many chars of a propt is dedicated toward what? but i do care what was the language the model was given. im looking for point fo failure"). Her rule for long material: a cut-down copy with "..." and its context on the slide, and a note with the whole thing and comments.
   - Built: `PRPL Research\Tasks\Task 1 - fire - report.md` by `results/slides_tasks/make_fire_report_note.py`. Six parts: what the task is; the four handoffs of one decision (room to text, text to answer, command to robot, thinking time to the clock); one check per slide; models during the run; preparing before the run; failures and things not checked. Slides that existed are copied unchanged from `Task 1 - fire.md`, which is left as it was. Six slides hold a dashed orange box saying what will go there and what it needs. All 30 fit in the plugin preview.
