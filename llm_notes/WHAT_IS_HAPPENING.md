@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sun Dec 27 2026, 05:18 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
+Last updated: Sun Dec 27 2026, 05:31 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,14 @@ Last updated: Sun Dec 27 2026, 05:18 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 27 05:31: task 2 (timed items) has a report note of 29 slides in the vault, and two more fire slides are filled from stored games of Jev.**
+  - Why: CR, after the five new fire slides: "ok so you think this is good? task 2?". I answered that the fire report is good enough as the template and built task 2 the same way.
+  - Built: `PRPL Research\Tasks\Task 2 - timed items - report.md` by `results/slides_tasks/make_timed_report_note.py`; pictures by `make_timed_report_charts.py` (six from stored rows, seven copied from `results/slides_dec01`). Same six parts as fire. Sentences marked "Dec 1" are copied from the Dec 1 deck. 4 empty boxes: a run as lines over time, one "wait by it" command on the room, a room where waiting decides the score, and all of Part E (no program was written before the run for this task).
+  - **Correction to what I told CR earlier on Dec 27:** model answers during a run ARE on the laptop. Each decision (the text, the options, the reply, seconds, ticks stood, the command and its result) is in `games/room_NNN_model.jsonl` under `fastenough-repo/fastenough/research/fire/results/firelab_sim/<run>/` (fire, Jev, November) and `fastenough-tasks/fastenough/research/fire/results/firelab_sim/<run>/` (timed and the six tasks, Jev). I had searched `joined-dec18` only, where the games folders are left out of git. Opus's games are not on the laptop.
+  - What the games show. Fire, `jev_run50`, 50 rooms: all 671 replies are one letter, none an impossible command; in room 0 Jev goes home after every item and its last decision is "get item 2, walking through fire", health 0 at tick 345, score 0.625 (the bag was empty, so dying cost nothing). Timed, `timed_jev_rooms_0`: 598 of 912 replies are "A"; in room 0 at tick 230 Jev takes a souring ferment item worth 1.8 (option A) over a plain item worth 1.0 and has 0.3 left at the pick; from tick 368 it is called 12 more times with "wait 10 ticks" as the only option.
+  - Timed numbers drawn from stored rows: rooms 50 to 99 in the 3D room random 0.005, reflex 0.619, search program 0.905 (ahead in 48 of 50); told every true end time 0.959, lowest room 0.833, told minus search 0.069; grid version equals the 3D room in 100 of 100 rooms for the search program; Opus 0.796 at 0 s, 0.805 at 0.15 s, 0.491 at its real 2.3 s a call (245 of 500 ticks stood); Jev 0.646 paused, 0.639 real; always answering A 0.641; Jev higher than always-A in 27 rooms, lower in 22.
+  - The fire report is now 35 slides with 3 empty boxes ("Handoff 2" and "One decision, start to finish" are filled from the stored game of room 0).
+  - Not done: CR has not looked at either report in her own Obsidian window; the empty boxes; a chain picture for task 2 (the fire one names the fire).
 - **Dec 27 05:18: the fire report has 35 slides; five new ones answer four checklist lines and the oracles, each with a graph from a free check.**
   - Why: CR asked which checklist lines the report did not cover, then of four of them: "these...seem relevant? the thinking time thing we had a nice rating and graphic with opus and jev. do the abovee", and "are there any oracles related stuffs to say? any graphs? that are actually useful like the opus and jev one".
   - New slides: "What kind of unknown is the fire?" (my reading: a surprise; her decision), "How random is the fire?", "Can the future fire be read from one look?", "What the two oracles add", "Does each thing in the room have a point?". The slide "Can the room be solved at all?" now has its bars (it was an empty box).
