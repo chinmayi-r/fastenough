@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sun Dec 27 2026, 00:40 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
+Last updated: Sun Dec 27 2026, 01:04 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,14 @@ Last updated: Sun Dec 27 2026, 00:40 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 27 01:04: slide 6 of the fire note now shows the model's own sentences per try, each with an explanation in brackets, on CR's word.**
+  - Her words: "yes, change. but in notes in brckets or smth can you explain response so i understand".
+  - Slide 6 ("What it came up with: five programs from the same text"): the chart stays on the left with labels "First try" to "Fifth try"; on the right, one paragraph per try with the model's sentences copied and a grey explanation in brackets after each; one result line at the bottom. New style `.tries` in `task-slides.css` (21 px). All 15 slides fit in the plugin preview.
+  - "Writing" is now "try" on the charts (`make_fire_preparation_charts.py`, redrawn) and on slides 6 and 7.
+  - The note `Task 1 - fire - what the model returned.md` got the same sentences with explanations at the top of each try; its script stops if a quoted sentence is not in the stored reply. It now takes the mean scores from the stored rows.
+  - Correction: the fourth try's mean on rooms 0 to 99 is 0.75 (0.7549), not 0.76 as I had written to her and in the first version of that note.
+  - Checked against the programs before writing the explanations: first try ranks by value times an urgency factor over time; second try's health budget (health minus 12, need times 1.3); third try returns the wait command; fifth try returns None (stops) and allows up to three trips home.
+  - Still open from Dec 26: slide 5 still has the percentage chart (her question on showing the words instead is unanswered); the "what we then had to make sure of" slide and the thinking-time graph are described, not built.
 - **Dec 27 00:40: CR asked what the model actually returned on each try; the five replies are now a note in the vault, word for word. Slide 6 not changed yet.**
   - Her words: "the graph of what each writing does doesnt rly give me info on what each one covered. keep the graph sue, but in the side could i get what the model actually returned each time?" She also asked for what each slide is about from the start, and which of her asks each answers.
   - Found in the stored files: each reply is 1,200 to 1,800 characters of the model's own words, then one Python program of 274 to 441 lines. Each try had two calls; the kept program is the one with the higher score on check rooms 110 to 119 (try 1: 0.44 then 0.70, second kept; try 2: 0.74 and 0.74, second kept; tries 3 to 5: first kept).
