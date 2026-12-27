@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sun Dec 27 2026, 05:31 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
+Last updated: Sun Dec 27 2026, 10:31 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -14,6 +14,15 @@ Last updated: Sun Dec 27 2026, 05:31 (Eastern time). The laptop clock is on Indi
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 27 10:31: the walk-through of the paper draft with Liane (the ICML draft) moved into this chat. Abstract done, introduction paragraphs 1 and 2 shown. Nothing changed in Overleaf (I cannot open it).**
+  - Why: CR read the other chat ("Liane's meeting action items (fork)") and said it "isnt very good at thinking about what the paper should rly talk about", and asked what the paper should present, judged from the task slides.
+  - Order the paper should present, from the slides: the question (two budgets), the benchmark as two phases, one task from start to finish, what is unknown in each task (kind and a number), the checks that admit a task, every player on one scale, results on thinking time, results on preparation, surprise against novelty, failures. The draft's Benchmark section opens with "The tasks extend HAZARD" (false), describes the fire room as every task, and never mentions the preparation budget.
+  - Abstract: I first replaced Liane's opening with a two-budget opening. CR: "why is what liane say wrong? isnt it the same point as me?" She is right: Liane's question (when must an agent think on the spot instead of acting on what it prepared) is the same question as how much preparation does and cannot do. The abstract kept is Liane's with five small red changes (task sentence, one sentence naming the two budgets, "recorded runs", "chooses every command itself", each task states how predictable it is), four purple parts (the name, 0.16 and 0.07, 0.47, the sentence on what more preparation gives), and the gate gain of 0.19 taken out (glass only; combo gains nothing).
+  - Rule from CR, saved to memory: the draft is shared, so every deletion stays struck through, every addition is red, later items purple, each with a reason Liane can read. No clean rewrites of her text.
+  - Found: the measure "what knowing the future adds" gives 0.006 on fire with Liane's two players (cheat oracle 0.826, fair oracle 0.820) and 0.16 with CR's search program (0.99 told the future, 0.83 not told). The other chat had defined it with Liane's players. Timed items: 0.07. The two numbers are from different versions (fire first grid version, timed 3D room).
+  - Found: figure 1 of the introduction (`paper/figures/make_intro_figure.py`) runs no model. The room and fire are real; the item "the model names" is assumed to be the most valuable one not burning. The caption does not say so.
+  - Not verified: the pasted draft against Overleaf today; 0.47 against the draft's 0.51 (wind); the fire task's own death rate for "nearly half the rooms"; none of the LaTeX was compiled; Liane has seen none of it.
 
 - **Dec 27 05:31: task 2 (timed items) has a report note of 29 slides in the vault, and two more fire slides are filled from stored games of Jev.**
   - Why: CR, after the five new fire slides: "ok so you think this is good? task 2?". I answered that the fire report is good enough as the template and built task 2 the same way.
