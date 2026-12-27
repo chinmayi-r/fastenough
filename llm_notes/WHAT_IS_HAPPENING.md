@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sat Dec 26 2026, 14:49 (Eastern time). The laptop clock changed to India time at about this point; times in this file stay in Eastern time.
+Last updated: Sun Dec 27 2026, 00:40 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,6 +15,11 @@ Last updated: Sat Dec 26 2026, 14:49 (Eastern time). The laptop clock changed to
 
 ## Right now
 
+- **Dec 27 00:40: CR asked what the model actually returned on each try; the five replies are now a note in the vault, word for word. Slide 6 not changed yet.**
+  - Her words: "the graph of what each writing does doesnt rly give me info on what each one covered. keep the graph sue, but in the side could i get what the model actually returned each time?" She also asked for what each slide is about from the start, and which of her asks each answers.
+  - Found in the stored files: each reply is 1,200 to 1,800 characters of the model's own words, then one Python program of 274 to 441 lines. Each try had two calls; the kept program is the one with the higher score on check rooms 110 to 119 (try 1: 0.44 then 0.70, second kept; try 2: 0.74 and 0.74, second kept; tries 3 to 5: first kept).
+  - Written: `PRPL Research\Tasks\Task 1 - fire - what the model returned.md` (a plain note, not slides) by `results/slides_tasks/make_fire_returned_note.py`, from stored files only; listed in `Start here.md`. Not checked inside her Obsidian window.
+  - Open, put to her: the five replies do not fit beside the chart on one slide (about 7,700 characters). Proposed in words: slide 6 keeps the chart and shows a few of the model's own sentences per try; the full replies stay in the note. The label "writing" becomes "try". The two confirmations of Dec 26 (words in place of the percentage chart on slide 5; the rename) are still unanswered.
 - **Dec 26 14:49: the three preparation slides are in the fire note, on CR's word ("if so build").**
   - They sit after "The same check on 50 new rooms" and before the Nov 23 slides; nothing was removed, the note has 15 slides and the three new ones fit. Charts from stored files only: `results/slides_tasks/make_fire_preparation_charts.py`.
   - Slide 5, what the model was given (the prompt by part; the task word for word; cost). Slide 6, five programs from the same prompt (0.70, 0.80, 0.72, 0.76, 0.83; reflex rule 0.61; planner 0.85); checked in the code that writings 4 and 5 search over orders of items and 1 to 3 do not. Slide 7, room by room against the reflex rule (best: ahead in 89, level in 7, behind in 4).
