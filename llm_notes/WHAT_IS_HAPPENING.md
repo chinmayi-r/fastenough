@@ -15,6 +15,13 @@ Last updated: Sun Dec 27 2026, 10:31 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 27, later the same morning: the Benchmark section of the paper draft is rewritten with tracked changes, as one file for CR to paste into Overleaf herself.**
+  - File: `G:\iw-thinking-fast\what-next\icml-draft\benchmark_section_tracked.tex`. It replaces the draft from `\section{The Benchmark}` up to the line before `\section{Evaluation Protocol}`. Five macro lines go in the preamble (`\cradd`, `\crdel`, `\crlater`, `\crnote`, and the `ulem` package).
+  - New order: two phases and two budgets (new), one task from start to finish: fire (Liane's room and clock text), what is unknown in a task (new; the lock paragraph copied up from Results), the task table (two number columns: "future adds" and "fire's program loses"), three conditions, splits, agents.
+  - Checked by script: braces balance, environments close, no struck text holds a citation or math, and every word of Liane's section is still present in order except the old subsection heading (named in a note), the HAZARD citation inside the struck sentence, and the table's column settings.
+  - Not checked: it was not compiled (no LaTeX program on the laptop). Liane has not seen it. CR's word "predictability score" = planner told the future minus the same planner not told; it does not replace novelty (on the lock tasks the planner knows every rule, so the score would not move with the dial; my reasoning, not run).
+  - Earlier chunks (abstract, introduction, Contributions) were shown in chat with the same marks but are not yet in one paste-ready file.
+
 - **Dec 27 10:31: the walk-through of the paper draft with Liane (the ICML draft) moved into this chat. Abstract done, introduction paragraphs 1 and 2 shown. Nothing changed in Overleaf (I cannot open it).**
   - Why: CR read the other chat ("Liane's meeting action items (fork)") and said it "isnt very good at thinking about what the paper should rly talk about", and asked what the paper should present, judged from the task slides.
   - Order the paper should present, from the slides: the question (two budgets), the benchmark as two phases, one task from start to finish, what is unknown in each task (kind and a number), the checks that admit a task, every player on one scale, results on thinking time, results on preparation, surprise against novelty, failures. The draft's Benchmark section opens with "The tasks extend HAZARD" (false), describes the fire room as every task, and never mentions the preparation budget.
