@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Mon Dec 28 2026, 10:56 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
+Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -15,7 +15,15 @@ Last updated: Mon Dec 28 2026, 10:56 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
-- **Dec 28, about 11:00 Eastern: LaTeX is installed on the laptop and the paper file compiles here: 11 pages, no LaTeX errors.**
+- **Dec 28, about 11:15 Eastern: the Overleaf project was rewritten today by someone else, and the working file `main.tex` is now built from today's Overleaf file.**
+  - Why: CR downloaded the Overleaf project as a zip ("see donloads as source. whats new btw"). It is unpacked, untouched, in `G:\iw-thinking-fast\downloads\overleaf_dec28`.
+  - What is new in Overleaf since CR's paste of Dec 27: a new, shorter abstract; a new introduction that opens with three numbers (0.88 paused, 0.41 with the fire running, 0.82 for the program); three shorter Contributions; orange "idea" text (four planned families of novelty with a table, a paragraph on crossing surprise with novelty, three other thinkers to test, one new limitation); one number changed (0.846 to 0.842); Related Work rewritten into paragraphs with real citations (73 entries in `references.bib`, every cited key found); a new file `old_front_dec28.tex` that keeps the old abstract, introduction and Related Work with CR's marks. The Benchmark section is as CR pasted it, with red, struck and purple marks and 12 notes.
+  - Who made the changes: not known. No chat on this laptop mentions `old_front_dec28.tex`.
+  - What Claude did: the working file `G:\iw-thinking-fast\what-next\icml-draft\main.tex` is now today's Overleaf file with the 12 notes and 6 struck parts removed and CR's red and purple turned dark blue (46 blue parts). A script check shows no other word differs from the Overleaf file. Yesterday's blue file is kept as `main_dec27_blue.tex`. The real style files, `references.bib` and figures are copied beside `main.tex`, and `compile.sh` uses them.
+  - Compile result with the real files: 13 pages, no errors, no undefined references or citations. Two tables run past the column: the five-writes table by 12 pt and the appendix table of benchmarks by 143 pt.
+  - Decided without CR, to review (A159): CR's abstract and introduction changes of Dec 27 (the predictability numbers 0.16 and 0.07, "one recorded run gives most of the program's score", "(2D and 3D)") are not carried into the rewritten front; the rewrite replaced those paragraphs.
+
+- **Dec 28, about 11:00 Eastern: LaTeX is installed on the laptop and the paper file compiles here.**
   - Why: CR: "can you install tex then", after I said the paper was never compiled because the laptop had no LaTeX program.
   - What was installed: TinyTeX (a small TeX Live), in `G:\iw-thinking-fast\TinyTeX`, 312 MB, nothing on C. The 74 MB archive came from the project's own GitHub release (rstudio/tinytex-releases, v2026.12.04) and was unpacked with 7-Zip; its installer was not run. Eight extra packages were added with its package tool (microtype, caption, cleveref, mathtools, eso-pic, forloop, grfext, courier). Downloads are kept in `G:\iw-thinking-fast\downloads`.
   - How to compile: `bash /g/iw-thinking-fast/what-next/icml-draft/compile.sh` in Git Bash. It writes `build/main.pdf` beside `main.tex` and prints errors, undefined references and text that runs past the column.
