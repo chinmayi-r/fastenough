@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Sun Dec 27 2026, 10:31 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
+Last updated: Mon Dec 28 2026, 10:56 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -14,6 +14,14 @@ Last updated: Sun Dec 27 2026, 10:31 (Eastern time). The laptop clock is on Indi
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 28, about 11:00 Eastern: LaTeX is installed on the laptop and the paper file compiles here: 11 pages, no LaTeX errors.**
+  - Why: CR: "can you install tex then", after I said the paper was never compiled because the laptop had no LaTeX program.
+  - What was installed: TinyTeX (a small TeX Live), in `G:\iw-thinking-fast\TinyTeX`, 312 MB, nothing on C. The 74 MB archive came from the project's own GitHub release (rstudio/tinytex-releases, v2026.12.04) and was unpacked with 7-Zip; its installer was not run. Eight extra packages were added with its package tool (microtype, caption, cleveref, mathtools, eso-pic, forloop, grfext, courier). Downloads are kept in `G:\iw-thinking-fast\downloads`.
+  - How to compile: `bash /g/iw-thinking-fast/what-next/icml-draft/compile.sh` in Git Bash. It writes `build/main.pdf` beside `main.tex` and prints errors, undefined references and text that runs past the column.
+  - What differs from Overleaf, so the PDF here is a check and not the real paper (decided without CR, to review, A158): the ICML 2027 style kit is not on the ICML site (404), so the build copy uses the ICML 2026 kit; `references.bib` is not on the laptop, so every citation prints "?"; `lock_novelty.png` is a grey placeholder; `thinking_time.png` is the copy from the Dec 8 slides folder.
+  - Result: no errors, no undefined section, table or figure references. Two tables run past the column edge, both Liane's (the five-writes table by 12 pt, the appendix benchmark table by 51 pt). I looked at pages 1, 3, 4 and 5 of the PDF: the dark blue reads as different from black, and the full-width task table fits.
+  - CR, same turn: "and remove all the crnotes. looks bad. change the paper however. dont matter". `main.tex` has no notes (0 found). The copy in Overleaf may still be the older paste that has them.
 
 - **Dec 27, about noon Eastern: the paper draft now lives in one working file that Claude edits, `G:\iw-thinking-fast\what-next\icml-draft\main.tex`. CR's changes are dark blue, with no notes and no struck text.**
   - Why: CR: "non in the overleaf. she said she didnt care as much about the draft it isnt serious do what you want. she already had some red sections right so just make all my changes a dark blue? put that full overleaf text in a actaul tex file and edit. pasing it all here every time seems like a token intensive cumbersome job".
