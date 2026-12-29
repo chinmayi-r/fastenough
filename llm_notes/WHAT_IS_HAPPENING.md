@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 29 2026, 12:03 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
+Last updated: Tue Dec 29 2026, 13:13 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -14,6 +14,15 @@ Last updated: Tue Dec 29 2026, 12:03 (Eastern time). The laptop clock is on Indi
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 29 13:13: the collaborator's three-line chart made for the fire task (your words: "build the three lines for fire").**
+  - Fire rooms 0 to 49, grid version, rooms planner at caution 1.5, real planning time not counted. Each plan is set to take 2, 10 or 30 ticks (0.2, 1, 3 seconds). Scores are given as a share of the cheat planner's mean score on the same rooms (0.987; it is 1.0 in 38 rooms, no plan cut off).
+  - Made to wait before every small action (one square, a pick or a drop): 79%, 18%, 4%.
+  - Made to wait before every command (about 5 squares): 92%, 78%, 46%.
+  - Never made to wait, follows the newest finished plan: 94%, 92%, 68%.
+  - Plans that take no time: 95% (planning before every command) and 95% (planning before every square).
+  - Files in `G:\iw-thinking-fast\paper\_work\dec29\`: `three_lines.py`, `three_lines_chart.py`, `fire_three_lines.png`, `fire_three_lines_per_room.csv`, `chunks/`. Laptop on battery, 9 minutes, 23 processes.
+  - No practice-games axis: the planner has no part that practice changes. Choices made without you: A164.
 
 - **Dec 29, 13:05 Eastern: the thesis Tom pointed to, read as far as the file goes, and set beside CR's scale. Chat only.**
   - The file `C:\Users\Chinm_user\Downloads\out.pdf` is a 24-page preview: Shivam Goel, "Structured Abstractions for Learning and Adaptation in Open-World Environments", Tufts, August 2026, adviser Jivko Sinapov. It holds the abstract, contents, Chapter 1 and the first page of Chapter 2. Section 4.3, where novelty is defined, is not in it.
