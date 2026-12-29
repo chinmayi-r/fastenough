@@ -15,6 +15,13 @@ Last updated: Tue Dec 29 2026, 12:03 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 29, 13:05 Eastern: the thesis Tom pointed to, read as far as the file goes, and set beside CR's scale. Chat only.**
+  - The file `C:\Users\Chinm_user\Downloads\out.pdf` is a 24-page preview: Shivam Goel, "Structured Abstractions for Learning and Adaptation in Open-World Environments", Tufts, August 2026, adviser Jivko Sinapov. It holds the abstract, contents, Chapter 1 and the first page of Chapter 2. Section 4.3, where novelty is defined, is not in it.
+  - For the definition a helper read his benchmark paper NovelGym (arXiv 2401.03546, AAMAS 2024), about the first 40 percent word for word and the rest through a summary.
+  - What he does: novelty is a change applied to a base environment, and whether it is novel depends on what the agent knows; categories only (what was changed; helps, hurts or does not matter), no number for how novel; measures are the drop right after the change, the time to adapt over many episodes, and the score after adapting; no time pressure inside an episode.
+  - Against CR's scale ("how many different situations can arise during the run that preparation would have had to cover"): same on base-plus-change and on novelty being relative to the agent; his two-way split (fits what the agent has, or needs revising) sits at the last step of her scale; he has no amount and no clock.
+  - Jones and Bertsekas placed on the scale: all their tasks are at "very many situations, fixed rules". Jones shows preparation can still remove search there, at a cost that grows about 7 times per step of board size (CR's Dec 7 note). So the scale reads better as "how much preparation it costs to remove lookahead" than as "preparation cannot help".
+
 - **Dec 29 12:03: fire task, the planner with fire information 10 ticks old and with a wait of 10 ticks, for the collaborator's toy comparison (her Slack request after the Dec 29 meeting).**
   - Rooms 0 to 49, grid version, rooms planner with caution 1.5 and limit 200,000, planning time not counted. Mean score: current information 0.941; fire information 10 ticks old and the robot not standing 0.929; made to wait 10 ticks before every command 0.773.
   - Late minus current: -0.012, interval [-0.024, -0.001], 1.2% of the current mean score. Wait minus current: -0.169, interval [-0.243, -0.107], 17.9%. Wait minus late: -0.157.
