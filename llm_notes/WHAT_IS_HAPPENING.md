@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
+Last updated: Tue Dec 29 2026, 12:03 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -14,6 +14,12 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 29 12:03: fire task, the planner with fire information 10 ticks old and with a wait of 10 ticks, for the collaborator's toy comparison (her Slack request after the Dec 29 meeting).**
+  - Rooms 0 to 49, grid version, rooms planner with caution 1.5 and limit 200,000, planning time not counted. Mean score: current information 0.941; fire information 10 ticks old and the robot not standing 0.929; made to wait 10 ticks before every command 0.773.
+  - Late minus current: -0.012, interval [-0.024, -0.001], 1.2% of the current mean score. Wait minus current: -0.169, interval [-0.243, -0.107], 17.9%. Wait minus late: -0.157.
+  - Files: `G:\iw-thinking-fast\paper\_work\dec29\` (`late_info.py`, `fire_current.csv`, `fire_late_10.csv`, `fire_wait_10.csv`, `fire_late_information_per_room.csv`). Check: delay 0 gives the rows of the normal run on rooms 0 to 2.
+  - Decided without you, to review (A162): only the fire is old, the robot's own cell, health and bag are current; the planner knows the age of the information; the wait is per command (about 8 a room), not per grid step; the planner is the rooms planner at caution 1.5, not fire's own planner; the late run exists for the fire task only.
 
 - **Dec 29, 11:58 Eastern: Jones 2021 and Bertsekas 2021 read in more detail, set beside Tom's toy example. Chat only, no document changed.**
   - Why: CR: "too brief, more detail, what tom said then what they say, define terminology for botth and how they overlap", and her point that fire and timed items were both called surprise tasks yet differ in whether preparation can replace looking ahead.
