@@ -15,6 +15,18 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 29, 11:37 Eastern: the meeting with Tom and Liane (11:00 to 11:34 Eastern) changed what comes next. Read in full from Granola (note `not_kq26jqx3ojowmi`).**
+  - Tom's ask, his words: "let's try to like just like deeply understand things without LLMs, without novelty, just, you know, What can we formally define the terms that we're talking about and work it all the way through in a toy example?"
+  - His toy setup: the robot chooses by tree search to some depth with a value function at the leaves; preparation improves the value function; more time pressure means less lookahead during the run, so more preparation is needed.
+  - What he said is missing from it: "the fact that the world is going to continue changing while we're doing this planning ... I'm not yet sure how to change, how to put that into my formulation."
+  - On novelty: "novelty is very hard to define. And I think once you've defined it, you sort of lose what's interesting about it" and "return to the novelty question" after the rest is nailed down.
+  - Questions he named: how much preparation a robot needs for peak performance under time pressure; what is special about time pressure for preparation; how to quantify time pressure in a task.
+  - CR's definition of time pressure, which Tom said he liked: how much worse one does when always working with information that is 1 second late.
+  - CR's worry, said in the meeting: without new information a tree search always beats a language model, so the language model has no place. Tom: set language models aside to formalise, "we'll bring it back soon"; they still matter where there is no model of the world to search with.
+  - Three phases Tom described: pre-training at the factory; preparation after the robot arrives at the house (this one can have a budget, such as overnight); deployment under time pressure.
+  - Tom will send a Google Scholar link of someone who worked on open-world novelty.
+  - Nothing built or run for this yet. The paper draft and its surprise/novelty framing are unchanged.
+
 - **Dec 29, 10:52 Eastern: the room figure, the range paragraph and the filled "Future adds" column are pushed to Overleaf.**
   - Why: CR: "push paper first." She had the compiled PDF (`what-next\icml-draft\paper_dec29_room_3d_and_above.pdf`) before the push.
   - What went up: commits `1e64602` and `e936614`, on top of `5a196ec`. Overleaf had no newer commit from Liane at that moment.
