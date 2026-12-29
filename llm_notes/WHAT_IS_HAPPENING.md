@@ -15,6 +15,12 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 29, 11:58 Eastern: Jones 2021 and Bertsekas 2021 read in more detail, set beside Tom's toy example. Chat only, no document changed.**
+  - Why: CR: "too brief, more detail, what tom said then what they say, define terminology for botth and how they overlap", and her point that fire and timed items were both called surprise tasks yet differ in whether preparation can replace looking ahead.
+  - Jones 2021 (a helper read the main text on ar5iv, appendices not read): Hex up to 9 by 9, no language model, no clock; at equal playing strength 10 times more training compute removes about 15 times of search, down to a search of one node; the author's own reason is that search works on one position while training has to cover all of them; the author says it may hold only for Hex.
+  - Bertsekas 2021 (I extracted the text of the arXiv v1 PDF with a script and read the first page and the passages on lookahead length, computing time and changing systems; not the whole 69 pages): play during the game is lookahead plus a cost trained beforehand, which he describes as one step of Newton's method; computing during play has to meet real-time limits; games have fixed rules, and when a system's parameters change he estimates them during the run and replans by lookahead, since retraining during the run may be impossible.
+  - Idea offered in chat, mine and untested: one scale of how many different situations preparation would have had to cover (few, one hidden number, very many, outside what it believed possible), with CR's number as a second measure of how much score depends on what unfolds.
+
 - **Dec 29, 11:47 Eastern: checked whether Tom's toy example is already in older work. It is, apart from the moving world.**
   - Why: CR: "check if the toy example is already in older planning papers." and "isnt the time pressure vs prep a very basic thing?"
   - In CR's own Dec 7 note (`what-next\Prior research - preparation against thinking on the spot.md`): Jones 2021 (4.4) measures the exchange on the game Hex, 10 times more training removes about 15 times of search, no clock; Bertsekas 2021 (4.11) gives the theory of a value function trained before plus lookahead during play, abstract only read.
