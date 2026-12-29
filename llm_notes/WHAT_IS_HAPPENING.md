@@ -15,7 +15,7 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
-- **Dec 29, 10:20 Eastern: three changes to the paper file, committed in the git folder, NOT pushed (waiting for CR's yes after she sees the PDF).**
+- **Dec 29, 10:08 Eastern: three changes to the paper file, committed in the git folder, NOT pushed (waiting for CR's yes after she sees the PDF).**
   - Why: CR: "1. do the [TODO: figure: top-down view of a room.] 2. ... can we instead say we made our tasks in a range of prep and novelty.fire and lock for noverly, timed tasks the baked and fermentatinonf for prepable? 3. we have prep number for surprises, how do we measure novelty?"
   - Figure: room 0 of the fire task from above at tick 150, robot standing still. Script `G:\iw-thinking-fast\paper\figures\make_room_figure.py`; it built the room once in the simulator (one room, no player, laptop on battery at 59 percent) and stored the floor in a JSON file beside it, so redrawing needs no simulator. In the paper as Figure 2.
   - Range paragraph, dark blue, in front of the lock description: future adds 0.02 to 0.19; timed items 0.07 (0.89 against 0.96); fire and alarm 0.16; fire's program loses nothing on alarm and 0.26 to 0.28 on glass.
