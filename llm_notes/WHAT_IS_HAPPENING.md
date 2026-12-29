@@ -15,6 +15,14 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 29, about 10:25 Eastern: CR objects to the novelty measure; the figure now has the 3D picture too. Still NOT pushed.**
+  - CR: "shouldnt it be 3d? the image?" and, on the novelty number, "but why minus fire? not all tasks are on fire so what you measuring then? ... a setting we chosse is still not telling me how we measure novelty generally, just moves the question down. did you add this ot the paper? why? this is just a discussion. look i already have objetions".
+  - Figure 2 is now two pictures across the page: the simulator's picture of room 0 at tick 150 (the Dec 26 slide picture, cropped; tiles, outline and labels are drawn on, the caption says so) and the view from above.
+  - The one novelty sentence added today ("a program prepared on fire loses nothing on alarm and 0.26--0.28 on glass ...") is taken out again. The definition in "What is unknown in a task" and the table column "Fire's program loses" are from the Dec 27 rewrite, which CR pasted into Overleaf that day (commit `46c452c`); they are still there. Whether they stay is CR's decision.
+  - Her objection stands: "own program minus fire's program" exists only for the tasks that share fire's room and commands, and it measures distance from one chosen preparation, not novelty in general. No general novelty measure exists in the project yet.
+  - Rule for me: a discussion answer does not go into the paper unless she asks for the paper to change.
+  - Two local commits wait in `G:\Princeton\6b251803286293f5d5395a88` (`1e64602` and the one after it). PDF: `what-next\icml-draft\paper_dec29_room_3d_and_above.pdf`.
+
 - **Dec 29, 10:08 Eastern: three changes to the paper file, committed in the git folder, NOT pushed (waiting for CR's yes after she sees the PDF).**
   - Why: CR: "1. do the [TODO: figure: top-down view of a room.] 2. ... can we instead say we made our tasks in a range of prep and novelty.fire and lock for noverly, timed tasks the baked and fermentatinonf for prepable? 3. we have prep number for surprises, how do we measure novelty?"
   - Figure: room 0 of the fire task from above at tick 150, robot standing still. Script `G:\iw-thinking-fast\paper\figures\make_room_figure.py`; it built the room once in the simulator (one room, no player, laptop on battery at 59 percent) and stored the floor in a JSON file beside it, so redrawing needs no simulator. In the paper as Figure 2.
