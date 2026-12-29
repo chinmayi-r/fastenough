@@ -15,6 +15,13 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 29, 9:38 Eastern: the dark blue version is pushed to Overleaf.**
+  - Why: CR: "please dot change the overleaf without showing me a complile of what you are doing. what does without notes mean? yes push it".
+  - What was sent to her first: two PDFs in `what-next\icml-draft`, `paper_to_push_no_notes.pdf` (what went up) and `paper_overleaf_now_with_notes.pdf` (what Overleaf had). Both are 13 pages with no errors. The strike-through package `ulem` was added to TinyTeX to compile the second.
+  - What went up: commit `5a196ec`, only `main.tex`. Overleaf was checked just before and had no newer commit than Liane's `fac47a8`.
+  - Rule from now on: before any push, a compiled PDF of exactly what will go up, and the change described with an example.
+  - Also this turn, her question: "while making noew tasks, we think ogf entirely way too many things ... sdo they do this much?" Two helpers read the task sections of two benchmark papers (Procgen, ICML 2020, 16 environments; HAZARD, ICLR 2024, 3 scenarios). Neither reports a per-task list near ours (31 conditions in `what-next\Task review - conditions (Dec 24).md`). Nothing about the conditions was changed.
+
 - **Dec 29, about 9:35 Eastern: the paper now lives in a git copy of the Overleaf project, `G:\Princeton\6b251803286293f5d5395a88`.**
   - Why: CR: "im doing git integration with overleaf. paper in this folder:G:\Princeton\6b251803286293f5d5395a88".
   - What the folder is: a git clone of the Overleaf project (address `git.overleaf.com/6b251803286293f5d5395a88`, branch `main`). Its sign-in is kept by the Windows credential manager, not in the folder. Its newest Overleaf commit is `fac47a8` by Liane, Dec 28 10:46 Eastern.
