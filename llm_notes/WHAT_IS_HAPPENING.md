@@ -15,6 +15,12 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 29, 10:52 Eastern: the room figure, the range paragraph and the filled "Future adds" column are pushed to Overleaf.**
+  - Why: CR: "push paper first." She had the compiled PDF (`what-next\icml-draft\paper_dec29_room_3d_and_above.pdf`) before the push.
+  - What went up: commits `1e64602` and `e936614`, on top of `5a196ec`. Overleaf had no newer commit from Liane at that moment.
+  - Still on Overleaf from Dec 27, and objected to by CR: the novelty definition in "What is unknown in a task" and the table column "Fire's program loses". Not removed; she has not said to.
+  - In chat only, nothing written anywhere: a line-up of four players (cheat planner, planner, program prepared for the task, program prepared for another task) with one loss between each pair. CR asked what it changes and why. Liane and Tom have not seen it.
+
 - **Dec 29, 10:37 Eastern: CR objects to the novelty measure; the figure now has the 3D picture too. Still NOT pushed.**
   - CR: "shouldnt it be 3d? the image?" and, on the novelty number, "but why minus fire? not all tasks are on fire so what you measuring then? ... a setting we chosse is still not telling me how we measure novelty generally, just moves the question down. did you add this ot the paper? why? this is just a discussion. look i already have objetions".
   - Figure 2 is now two pictures across the page: the simulator's picture of room 0 at tick 150 (the Dec 26 slide picture, cropped; tiles, outline and labels are drawn on, the caption says so) and the view from above.
