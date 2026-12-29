@@ -15,7 +15,7 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
-- **Dec 29, about 10:25 Eastern: CR objects to the novelty measure; the figure now has the 3D picture too. Still NOT pushed.**
+- **Dec 29, 10:37 Eastern: CR objects to the novelty measure; the figure now has the 3D picture too. Still NOT pushed.**
   - CR: "shouldnt it be 3d? the image?" and, on the novelty number, "but why minus fire? not all tasks are on fire so what you measuring then? ... a setting we chosse is still not telling me how we measure novelty generally, just moves the question down. did you add this ot the paper? why? this is just a discussion. look i already have objetions".
   - Figure 2 is now two pictures across the page: the simulator's picture of room 0 at tick 150 (the Dec 26 slide picture, cropped; tiles, outline and labels are drawn on, the caption says so) and the view from above.
   - The one novelty sentence added today ("a program prepared on fire loses nothing on alarm and 0.26--0.28 on glass ...") is taken out again. The definition in "What is unknown in a task" and the table column "Fire's program loses" are from the Dec 27 rewrite, which CR pasted into Overleaf that day (commit `46c452c`); they are still there. Whether they stay is CR's decision.
