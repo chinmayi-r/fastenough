@@ -15,6 +15,14 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 29, 10:20 Eastern: three changes to the paper file, committed in the git folder, NOT pushed (waiting for CR's yes after she sees the PDF).**
+  - Why: CR: "1. do the [TODO: figure: top-down view of a room.] 2. ... can we instead say we made our tasks in a range of prep and novelty.fire and lock for noverly, timed tasks the baked and fermentatinonf for prepable? 3. we have prep number for surprises, how do we measure novelty?"
+  - Figure: room 0 of the fire task from above at tick 150, robot standing still. Script `G:\iw-thinking-fast\paper\figures\make_room_figure.py`; it built the room once in the simulator (one room, no player, laptop on battery at 59 percent) and stored the floor in a JSON file beside it, so redrawing needs no simulator. In the paper as Figure 2.
+  - Range paragraph, dark blue, in front of the lock description: future adds 0.02 to 0.19; timed items 0.07 (0.89 against 0.96); fire and alarm 0.16; fire's program loses nothing on alarm and 0.26 to 0.28 on glass.
+  - "Future adds" column of the task table filled for 13 more rows from the stored rows of the entry below; caption says which planner each group uses and that fire's value is from an earlier version.
+  - Decided without CR, to review (A161): her wording "fire and lock for novelty" is written as "a program prepared on fire meets novelty on glass; the lock tasks set novelty directly", because fire itself is not new to a program prepared on fire (Liane, Dec 28: "fire is hard to predict, but it's not novel"). Filling the table column was not asked for.
+  - Local commit in `G:\Princeton\6b251803286293f5d5395a88`; PDF sent: `what-next\icml-draft\paper_dec29_room_figure_and_range.pdf`.
+
 - **Dec 29, 10:02 Eastern: every task placed on CR's measure (cheat planner minus planner), from stored rows.**
   - Why: CR: "read the granola for lianes meeting yesterday. do we have the number for future planner - planner for all tasks?" In the Dec 28 call Liane asked: "Can you place all the tasks on your measure with the same planner for all of them, like what we already have, and then we will see the range we are missing." CR: "Okay, I'll do that."
   - What exists: 14 of 15 tasks have both players stored on rooms 0 to 49, grid version, room paused. Smallest: maze 0.02, extinguisher 0.03. Largest: hidden room 0.19, falling object 0.15 to 0.19, alarm 0.16. Table, picture and the two scripts: `G:\iw-thinking-fast\what-next\predictability_dec29`. No room was played; rows are from `release-prep` (`board_planners_v3`, `timed_rooms_0/board_scores.csv`, `design/results/bench_3d`, `design/results/maze_3d`).
