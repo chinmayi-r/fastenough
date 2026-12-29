@@ -15,6 +15,15 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 29, about 9:35 Eastern: the paper now lives in a git copy of the Overleaf project, `G:\Princeton\6b251803286293f5d5395a88`.**
+  - Why: CR: "im doing git integration with overleaf. paper in this folder:G:\Princeton\6b251803286293f5d5395a88".
+  - What the folder is: a git clone of the Overleaf project (address `git.overleaf.com/6b251803286293f5d5395a88`, branch `main`). Its sign-in is kept by the Windows credential manager, not in the folder. Its newest Overleaf commit is `fac47a8` by Liane, Dec 28 10:46 Eastern.
+  - What I checked: every file in it is the same as the zip CR downloaded on Dec 28 (`downloads\overleaf_dec28`), so Overleaf has not changed since then.
+  - What I did: copied the dark blue working file over `main.tex` in that folder and committed it there as `5a196ec` ("Benchmark section: Chinmayi's changes in dark blue; notes and struck text removed"): 31 lines added, 76 removed, only `main.tex`. **Not pushed.** Overleaf still shows the 12 notes until it is pushed.
+  - `compile.sh` (still in `what-next\icml-draft`) now reads the paper from the git folder and writes the PDF to `what-next\icml-draft\build`, so no LaTeX helper file lands in the git folder. Result: 13 pages, no errors, no undefined references or citations.
+  - From now on the git folder is the one working copy. `what-next\icml-draft\main.tex` is the same text as of this commit and is no longer edited.
+  - Decided without CR, to review (A160): the local commit, and that pushing to Overleaf waits for her yes each time.
+
 - **Dec 28, about 11:15 Eastern: the Overleaf project was rewritten today by someone else, and the working file `main.tex` is now built from today's Overleaf file.**
   - Why: CR downloaded the Overleaf project as a zip ("see donloads as source. whats new btw"). It is unpacked, untouched, in `G:\iw-thinking-fast\downloads\overleaf_dec28`.
   - What is new in Overleaf since CR's paste of Dec 27: a new, shorter abstract; a new introduction that opens with three numbers (0.88 paused, 0.41 with the fire running, 0.82 for the program); three shorter Contributions; orange "idea" text (four planned families of novelty with a table, a paragraph on crossing surprise with novelty, three other thinkers to test, one new limitation); one number changed (0.846 to 0.842); Related Work rewritten into paragraphs with real citations (73 entries in `references.bib`, every cited key found); a new file `old_front_dec28.tex` that keeps the old abstract, introduction and Related Work with CR's marks. The Benchmark section is as CR pasted it, with red, struck and purple marks and 12 notes.
