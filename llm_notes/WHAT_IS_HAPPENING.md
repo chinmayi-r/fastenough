@@ -15,6 +15,13 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 29, 10:02 Eastern: every task placed on CR's measure (cheat planner minus planner), from stored rows.**
+  - Why: CR: "read the granola for lianes meeting yesterday. do we have the number for future planner - planner for all tasks?" In the Dec 28 call Liane asked: "Can you place all the tasks on your measure with the same planner for all of them, like what we already have, and then we will see the range we are missing." CR: "Okay, I'll do that."
+  - What exists: 14 of 15 tasks have both players stored on rooms 0 to 49, grid version, room paused. Smallest: maze 0.02, extinguisher 0.03. Largest: hidden room 0.19, falling object 0.15 to 0.19, alarm 0.16. Table, picture and the two scripts: `G:\iw-thinking-fast\what-next\predictability_dec29`. No room was played; rows are from `release-prep` (`board_planners_v3`, `timed_rooms_0/board_scores.csv`, `design/results/bench_3d`, `design/results/maze_3d`).
+  - What is missing: fire with the shared planner (`rooms_planner`). Its planner row is stored (0.94) but no cheat planner row. The 0.16 used for fire so far is from the first grid version with an earlier planner.
+  - "The same planner for all" holds for the nine fire-room tasks only. Timed items, falling object, maze, hidden room and people walking each use their own search program. Liane's lock tasks have no such number.
+  - Not run: the fire rows (laptop was on battery at 61 percent; needs mains or Della).
+
 - **Dec 29, 9:38 Eastern: the dark blue version is pushed to Overleaf.**
   - Why: CR: "please dot change the overleaf without showing me a complile of what you are doing. what does without notes mean? yes push it".
   - What was sent to her first: two PDFs in `what-next\icml-draft`, `paper_to_push_no_notes.pdf` (what went up) and `paper_overleaf_now_with_notes.pdf` (what Overleaf had). Both are 13 pages with no errors. The strike-through package `ulem` was added to TinyTeX to compile the second.
