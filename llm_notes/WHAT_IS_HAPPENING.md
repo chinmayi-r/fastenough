@@ -15,6 +15,13 @@ Last updated: Mon Dec 28 2026, 11:01 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 29, 11:47 Eastern: checked whether Tom's toy example is already in older work. It is, apart from the moving world.**
+  - Why: CR: "check if the toy example is already in older planning papers." and "isnt the time pressure vs prep a very basic thing?"
+  - In CR's own Dec 7 note (`what-next\Prior research - preparation against thinking on the spot.md`): Jones 2021 (4.4) measures the exchange on the game Hex, 10 times more training removes about 15 times of search, no clock; Bertsekas 2021 (4.11) gives the theory of a value function trained before plus lookahead during play, abstract only read.
+  - From web search summaries only, papers not opened: Bulitko and others on real-time heuristic search with a database built before the run and a fixed time per move during it (D LRTA*, kNN LRTA*, JAIR 2010); Huntley and Bulitko (arXiv 1308.3309) relate how well such search does to properties of the search space.
+  - Not found in one search: the same trade when the world keeps changing during the lookahead. The planning line in the vault (Cashmore 2018, Shperberg 2021, Coles 2024) was not rechecked for it.
+  - CR's point, in her words: prep lowers "the future leaves needed" only "for some tasks"; "we are int that predictablity measurement world, not the surprises and novelty world. But this is weird, I feel like they shouldnt be so distinct." In chat I offered one way to join them: sort what decides the score by when it becomes known (before the task, on seeing the room, never in time). Not written into any document.
+
 - **Dec 29, 11:37 Eastern: the meeting with Tom and Liane (11:00 to 11:34 Eastern) changed what comes next. Read in full from Granola (note `not_kq26jqx3ojowmi`).**
   - Tom's ask, his words: "let's try to like just like deeply understand things without LLMs, without novelty, just, you know, What can we formally define the terms that we're talking about and work it all the way through in a toy example?"
   - His toy setup: the robot chooses by tree search to some depth with a value function at the leaves; preparation improves the value function; more time pressure means less lookahead during the run, so more preparation is needed.
