@@ -15,6 +15,15 @@ Last updated: Tue Dec 29 2026, 13:13 (Eastern time). The laptop clock is on Indi
 
 ## Right now
 
+- **Dec 30, 06:33 Eastern: the full thesis Tom pointed to, chosen sections read. Chat only, no document changed.**
+  - File: `C:\Users\Chinm_user\Downloads\Structured_Abstractions_for_Le.pdf` (Shivam Goel, Tufts, August 2026, about 250 pages). Text taken out with `pdftext2.py` in the scratch folder (it skips pictures; the first extractor did not finish on a 24 MB file).
+  - Read word for word: 2.2 and 2.3 (pages 11 to 16), 4.3 whole (pages 46 to 53), 5.3.2 and 5.3.3 (pages 67 to 71), 5.4.3 and 5.4.5 (pages 76 to 80), 9.2 (pages 215 to 216). Searched the whole text for an amount of novelty, time pressure, deadline, preparation: none found.
+  - Definition 4.3.1: something is a novelty for an agent if the agent cannot represent it or derive it from what it knows. Either new elements (objects, actions, states) or known elements that now behave differently.
+  - By effect on the task (4.3.2): prohibitive (no plan works until the new thing is learned), obstructive (the plan is valid, a step fails when carried out), beneficial, nuisance. By what changed (4.3.3): object, attribute, action. Categories only, no number.
+  - Page 12, after Barto: novelty is a comparison with past experience; surprise is a gap between what was expected and what happened; "Novelty and surprise can coincide, but neither implies the other." A traffic light failing is surprising and not novel if failures are in the model.
+  - Measures (5.4.5): score before, drop right after the change, time to adapt, score after adapting, change in completion time. No clock inside a run.
+  - Set beside CR's scale (my reading, untested): his split "fits what the agent has" against "needs the agent's structure revised" is the line before the last step of her scale; her first three steps all sit inside his "fits". He has no measure for those steps. His surprise/novelty split matches the two axes CR and the collaborator named on Dec 28.
+
 - **Dec 29 13:13: the collaborator's three-line chart made for the fire task (your words: "build the three lines for fire").**
   - Fire rooms 0 to 49, grid version, rooms planner at caution 1.5, real planning time not counted. Each plan is set to take 2, 10 or 30 ticks (0.2, 1, 3 seconds). Scores are given as a share of the cheat planner's mean score on the same rooms (0.987; it is 1.0 in 38 rooms, no plan cut off).
   - Made to wait before every small action (one square, a pick or a drop): 79%, 18%, 4%.
