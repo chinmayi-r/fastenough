@@ -2,7 +2,7 @@
 
 One file to open when you want to know what Claude is doing. Claude updates it every time something important happens: a helper starts or comes back, a result, a task designed or built, money spent, something that now waits on you. Newest things are at the top of each list.
 
-Last updated: Tue Dec 29 2026, 13:13 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
+Last updated: Thu Dec 31 2026, 09:10 (Eastern time). The laptop clock is on India time; times in this file stay in Eastern time.
 
 ## Words used here
 
@@ -14,6 +14,24 @@ Last updated: Tue Dec 29 2026, 13:13 (Eastern time). The laptop clock is on Indi
 - **Della:** Princeton's computer cluster. It has been unreachable today.
 
 ## Right now
+
+- **Dec 31, 09:10 Eastern: three-panel chart for the fire task with practice games. Nothing sent to anyone. No money. Choices are in A165.**
+  - Asked by CR through the other chat, Dec 31 07:26 Eastern: "Look at lianes response on slack amd send it to the fork and tell it to make a better three fig chart". My reading of "better": three panels like the collaborator's, with practice games across.
+  - Chart: `G:\iw-thinking-fast\paper\_work\dec31\fire_three_panels.png`. Scores per room: `fire_three_panels_per_room.csv` in the same folder. Code: `practice.py`, `three_lines_practice.py`, `chart_practice.py`, `time_plans.py`. Nothing in a repository was changed.
+  - Practice: a table with one number per (items taken, items in the bag, where the robot is, size of the fire in blocks of 8 squares). It starts at 0. Each practice game is the same room with a new random fire, 10% random moves, numbers updated last to first. The collaborator's table has the fire's place in it; ours cannot (209 squares).
+  - Plan in the real game: at each state try every command once, score it reward + table number, take the best, repeat to the end. A plan takes (rate times commands tried) fire ticks. Three rates: plans take 1.7, 5.7 and 16.0 ticks on average.
+  - Results, mean score, rooms 0 to 49, grid version, 30,000 practice games minus 0 practice games, 95% interval:
+    - plans take no time: 0.898 minus 0.663 = +0.234 [+0.185, +0.285]
+    - 1.7 ticks, waits then takes several steps: 0.873 minus 0.667 = +0.206 [+0.160, +0.252]
+    - 1.7 ticks, moves on last plan: 0.854 minus 0.672 = +0.183 [+0.112, +0.249]
+    - 1.7 ticks, waits and thinks before every step: 0.674 minus 0.572 = +0.102 [+0.017, +0.185]
+    - 5.7 ticks: several +0.164 [+0.110, +0.215]; last +0.120 [+0.061, +0.176]; every step -0.000 [-0.077, +0.076]
+    - 16.0 ticks: several -0.032 [-0.121, +0.055]; last +0.039 [-0.033, +0.106]; every step -0.126 [-0.177, -0.075]
+  - With the slowest plans, practice gives more rooms that end at score 0: "several" 1 room with no practice, 15 rooms with 30,000 games; "every step" 22 rooms and 44 rooms. In 13 of those 15 the robot's health reached 0.
+  - My reading, not tested: practice games have no thinking time, so the table's numbers are for trips the robot cannot finish when every plan costs 16 ticks.
+  - Real speed on this laptop (rooms 0 to 9, first plan): a table plan takes about 8 ms, a full search about 1.3 s. Full search with no time counted scores 0.941 (95.4% of best); the table with no time counted scores 0.898 (91.0%).
+  - Not done: practice that includes thinking time; a search deeper than one command with the table; rooms 50 to 99; any other task.
+  - Room 14 failed to start in the first run (Windows ran out of paging file with 18 processes) and was run again alone. All 50 rooms are in the chart.
 
 - **Dec 30, 06:33 Eastern: the full thesis Tom pointed to, chosen sections read. Chat only, no document changed.**
   - File: `C:\Users\Chinm_user\Downloads\Structured_Abstractions_for_Le.pdf` (Shivam Goel, Tufts, August 2026, about 250 pages). Text taken out with `pdftext2.py` in the scratch folder (it skips pictures; the first extractor did not finish on a 24 MB file).
